@@ -18,7 +18,7 @@
   f.setAttribute('height', h);
   f.style.width = w + 'px';
   f.style.height = h + 'px';
-  f.src = './?date=' + (p.get('date') || '2026-12-17') + (p.get('hash') ? '#' + p.get('hash') : '');
+  f.src = './?date=' + (p.get('date') || '2026-12-17') + '&_=' + Date.now() + (p.get('hash') ? '#' + p.get('hash') : '');
   document.body.appendChild(f);
 </script>
 </body>
