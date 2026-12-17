@@ -3161,10 +3161,11 @@
     var text = (t && t.text) || q.text;
     var note = (t && t.note) || q.note;
     var author = (t && t.author) || q.author || '';
+    var source = (t && t.source) || q.source;
     var html = '<blockquote class="quote-big">' + text + '</blockquote>' +
       '<p class="quote-author">— ' + author + '</p>';
     if (note) html += '<p class="card-hint">' + note + '</p>';
-    if (q.source) html += '<p class="quote-source">※ ' + q.source + '</p>';
+    if (source) html += '<p class="quote-source">※ ' + source + '</p>';
     if (issue.lead && issue.lead.paragraphs && issue.lead.paragraphs.length) {
       html += '<details class="more"><summary>자세히 보기 — ' + (issue.lead.label || '편집장의 말') + '</summary>' +
         '<div class="more__body">' + issue.lead.paragraphs.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></details>';
@@ -3356,7 +3357,7 @@
       var q = issue.quote;
       list.push(makeCard({
         id: 'quote', kicker: ui('quoteKicker'), num: '00', title: ui('quoteTitle'),
-        sub: uiFill('quoteSub', { author: q.author || '' }),
+        sub: uiFill('quoteSub', { author: (q.i18n && q.i18n[LANG] && q.i18n[LANG].author) || q.author || '' }),
         hero: 'images/hero-quote.webp',
         heroAlt: '웃으며 손을 흔드는 다정한 어르신 캐릭터',
         body: quoteBody(issue), index: 0, total: total, date: issue.date,
