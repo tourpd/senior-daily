@@ -15,11 +15,11 @@ echo "== 에브리데이 포스트 라이브 점검 ($DATE)"
 check "$BASE/" "첫 화면"
 check "$BASE/data/issues.json" "지난 호 목록"
 check "$BASE/data/$DATE.json" "오늘 호 지면 데이터"
-if curl -s -L --max-time 25 "$BASE/data/$DATE.json" | grep -q 'tangramPuzzles'; then
-  echo "$(printf '%-58s' '두뇌 놀이터 칠교 문제')" "OK"
-else
-  echo "$(printf '%-58s' '두뇌 놀이터 칠교 문제')" "MISSING"
-fi
+body=$(curl -s -L --max-time 25 "$BASE/data/$DATE.json")
+case "$body" in
+  *tangramPuzzles*) echo "$(printf '%-58s' '두뇌 놀이터 칠교 문제')" "OK" ;;
+  *) echo "$(printf '%-58s' '두뇌 놀이터 칠교 문제')" "MISSING" ;;
+esac
 check "$BASE/assets/style.css" "스타일"
 check "$BASE/assets/app.js" "스크립트"
 check "$BASE/audio/$DATE-poem.mp3" "시 낭독 MP3"
