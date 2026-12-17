@@ -1,4 +1,4 @@
-<p class="card-lead">15×15 바둑판에서 컴퓨터와 한판. <b>먼저 다섯 개를 한 줄</b>로 놓으면 이깁니다. 이길 때마다 승률과 급수가 올라갑니다.</p>
+<p class="card-lead">컴퓨터와 한판. <b>다섯 개를 먼저</b> 한 줄로 놓으면 이기고, 이길 때마다 급수가 오릅니다.</p>
 
 <div class="omok">
   <div class="omok__score">
@@ -7,13 +7,13 @@
     <span>승률 <b id="omokRate">–</b></span>
   </div>
 
-  <div class="omok__boardwrap">
-    <canvas id="omokBoard" width="640" height="640" aria-label="오목판 — 돌을 놓으려면 판을 누르세요"></canvas>
-  </div>
-
   <div class="omok__cta">
     <button type="button" id="omokNew" class="btn-primary">새로 두기 (나는 흑)</button>
     <button type="button" id="omokUndo" class="omok__undo">무르기</button>
+  </div>
+
+  <div class="omok__boardwrap">
+    <canvas id="omokBoard" width="640" height="640" aria-label="오목판 — 돌을 놓으려면 판을 누르세요"></canvas>
   </div>
 
   <p class="omok__status" id="omokStatus" aria-live="polite">당신 차례입니다. 검은 돌을 놓으세요.</p>

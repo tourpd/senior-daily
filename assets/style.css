@@ -1057,3 +1057,4 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   .card--focus .card__hero { display: none; }
 }
 .card--focus .card__head { padding-top: .85rem; }
+.omok__cta { margin: .15em 0 .5em; }
