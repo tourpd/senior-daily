@@ -1,0 +1,95 @@
+<h3>손놀이 — 딱지 한 장 접어 봅시다</h3>
+<p>예전 골목에서 딱지치기를 하던 손맛, 기억하십니까? 색종이 두 장이면 됩니다. 다 접어서 손바닥으로 내리치면, 오늘 집안의 웃음소리가 조금 커집니다. 손끝을 쓰는 일은 머리에 참 좋습니다.</p>
+
+<div class="fold">
+  <figure>
+    <img src="images/fold-ttakji-1.svg" alt="딱지 접기 1단계 — 색종이 두 장을 세로로 반 접어 긴 띠 두 개를 만듭니다" width="160" height="160">
+    <figcaption><b>1단계</b>색종이 두 장을 각각 세로로 반 접어 <em>긴 띠 두 개</em>를 만듭니다.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/fold-ttakji-2.svg" alt="딱지 접기 2단계 — 두 띠를 십자 모양으로 겹칩니다" width="160" height="160">
+    <figcaption><b>2단계</b>두 띠를 <em>십자(+)</em>가 되게 겹칩니다. 가운데가 어긋나면 네모가 반듯하지 않습니다.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/fold-ttakji-3.svg" alt="딱지 접기 3단계 — 네 귀를 차례로 삼각형이 되게 접습니다" width="160" height="160">
+    <figcaption><b>3단계</b>아래 띠 끝을 삼각형으로 접어 올려 가운데에 걸치고, 시계 방향으로 <em>네 번</em> 돌려 접습니다.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/fold-ttakji-4.svg" alt="딱지 접기 4단계 — 마지막 삼각형을 틈에 밀어 넣어 완성합니다" width="160" height="160">
+    <figcaption><b>4단계</b>마지막 삼각형 끝을 <em>틈에 밀어 넣으면</em> 완성. 손바닥으로 쳐서 뒤집으면 이깁니다.</figcaption>
+  </figure>
+</div>
+
+<div class="note">
+  <p class="note__title">잘 접히지 않을 때</p>
+  <ul>
+    <li>띠가 <strong>너무 짧으면</strong> 네 번 접어 넣지 못합니다. 색종이는 보통 15cm가 알맞습니다.</li>
+    <li>네 번째 접을 때 삼각형 끝이 <strong>넣을 틈을 찾기 어려우면</strong>, 손톱으로 틈을 살짝 벌려 밀어 넣으십시오.</li>
+    <li>딱딱하게 만들고 싶으면 두꺼운 종이 한 장을 가운데 넣어 함께 접습니다.</li>
+  </ul>
+</div>
+
+<h3>내 사진, 그 시절로 한 장</h3>
+<p>사진첩에 있는 <strong>내 사진 한 장</strong>을 옛날 우리 동네 배경에 올려 보십시오. 세피아 빛으로 물들여, 마치 70~80년대에 찍은 사진처럼 만들어 드립니다. 사진은 <strong>이 기기 안에서만</strong> 쓰이고 어디에도 올라가지 않습니다.</p>
+
+<div class="lab" id="photoLab">
+  <h3>추억 사진 만들기</h3>
+  <p class="small muted">① 사진 고르기 → ② 배경 고르기 → ③ 사진을 끌어서 자리 잡기 → ④ 내려받기</p>
+
+  <div class="lab__stage">
+    <canvas id="labCanvas" width="1000" height="700" aria-label="추억 사진 미리보기"></canvas>
+    <div class="lab__empty" id="labEmpty">
+      <b>아직 사진이 없습니다</b>
+      <span>아래의 <strong>‘내 사진 고르기’</strong>를 눌러 주세요.</span>
+      <small></small>
+    </div>
+  </div>
+
+  <div class="lab__controls">
+    <div>
+      <label class="file-btn" for="labFile">📷 내 사진 고르기
+        <input type="file" id="labFile" accept="image/*">
+      </label>
+    </div>
+    <div>
+      <label for="labBg">배경 그림</label>
+      <select id="labBg">
+        <option value="images/bg-alley.png">옛 골목 (1978년 겨울)</option>
+        <option value="images/bg-village.png">시골 마을 (1975년 늦가을)</option>
+      </select>
+    </div>
+    <div>
+      <label for="labScale">사진 크기</label>
+      <input type="range" id="labScale" min="45" max="110" value="80" step="1">
+    </div>
+    <div>
+      <label for="labTone">옛날 느낌</label>
+      <input type="range" id="labTone" min="0" max="100" value="72" step="1">
+    </div>
+  </div>
+
+  <div class="lab__controls" style="margin-top:.6rem">
+    <button class="save-btn" type="button" id="labSave" disabled>💾 이 사진 내려받기 (저장)</button>
+    <button class="save-btn" type="button" id="labSharePhoto" disabled style="background:#a33d24">📱 친구에게 사진 보내기</button>
+  </div>
+  <p class="lab__hint">사진을 마우스나 손가락으로 끌면 위치가 옮겨집니다. 저장한 사진은 휴대폰의 ‘사진’이나 컴퓨터의 ‘다운로드’ 폴더에 들어갑니다.</p>
+</div>
+
+<h3>오늘의 두뇌 퀴즈</h3>
+<p>머리를 조금 쓰면 머리가 조금 젊어집니다. 정답을 고르시면 바로 알려 드립니다. 틀려도 괜찮습니다. 내일 또 나옵니다.</p>
+
+<div class="quiz" data-quiz
+     data-question="어제가 수요일이면, 모레는 무슨 요일일까요?"
+     data-answer="3"
+     data-explain="어제가 수요일이면 오늘은 목요일입니다. 내일이 금요일, 모레는 토요일입니다. 하루씩 짚어 보면 헷갈리지 않습니다.">
+  <p class="quiz__q">어제가 수요일이면, <strong>모레</strong>는 무슨 요일일까요?</p>
+  <ul class="quiz__opts">
+    <li><button class="quiz__opt" type="button" data-key="1"><span class="mark">1</span><span>목요일</span></button></li>
+    <li><button class="quiz__opt" type="button" data-key="2"><span class="mark">2</span><span>금요일</span></button></li>
+    <li><button class="quiz__opt" type="button" data-key="3"><span class="mark">3</span><span>토요일</span></button></li>
+    <li><button class="quiz__opt" type="button" data-key="4"><span class="mark">4</span><span>일요일</span></button></li>
+  </ul>
+  <div class="quiz__result" aria-live="polite"></div>
+</div>
+
+<p class="muted" style="margin-top:1rem">오늘의 놀이터는 여기까지입니다. 사진을 한 장 만드셨다면, 자녀나 손주에게 보내 보십시오. “이게 누구게?” 하고 물으시면 대화가 길어집니다.</p>

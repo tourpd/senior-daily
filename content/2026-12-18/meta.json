@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-18",
+  "weekday": "금",
+  "no": 2,
+  "label": "제2호",
+  "quote": {
+    "text": "겨울이 오면 봄이 어찌 멀리 있으랴.",
+    "author": "퍼시 비시 셸리",
+    "note": "한겨울 한가운데 서서도 봄을 미리 그려 보라는 말입니다. 오늘 같은 아침에는 따뜻한 물 한 잔에 손을 데우며, 곧 올 봄에 무엇을 심고 누구를 만날지 미리 생각해 보십시오.",
+    "source": "셸리(Percy Bysshe Shelley)의 시 「서풍의 노래」(Ode to the West Wind, 1819) 마지막 구절 “If Winter comes, can Spring be far behind?”를 옮긴 것입니다.",
+    "i18n": {
+      "en": {
+        "text": "If Winter comes, can Spring be far behind?",
+        "note": "Even in the middle of winter, picture the spring ahead. On a cold morning like this, warm your hands on a cup of tea and think ahead to what you will plant and who you will meet when spring comes.",
+        "source": "The closing line of Percy Bysshe Shelley's poem “Ode to the West Wind” (1819).",
+        "author": "Percy Bysshe Shelley"
+      },
+      "ja": {
+        "text": "冬が来れば、春が遠いわけがあろうか。",
+        "note": "真冬のさなかにいても、春を先に思い描いてみてください。今朝のような寒い日は、温かいお茶で手を温めながら、もうすぐ来る春に何を植え、誰に会うかを考えてみましょう。",
+        "source": "シェリーの詩「西風の歌」（Ode to the West Wind, 1819）の最後の一節 “If Winter comes, can Spring be far behind?” の訳です。",
+        "author": "パーシー・ビッシュ・シェリー"
+      },
+      "zh": {
+        "text": "冬天来了，春天还会远吗？",
+        "note": "即使身处隆冬，也请先把春天想一想。像今天这样寒冷的早晨，捧一杯热水暖暖手，想想春天要种什么、要见谁。",
+        "source": "译自雪莱（Percy Bysshe Shelley）诗作《西风颂》（Ode to the West Wind, 1819）的最后一行 “If Winter comes, can Spring be far behind?”。",
+        "author": "雪莱"
+      },
+      "es": {
+        "text": "Si llega el invierno, ¿puede la primavera estar lejos?",
+        "note": "Aun en pleno invierno, imagine la primavera que viene. En una mañana fría como esta, caliente las manos con una taza de té y piense qué sembrará y a quién verá cuando llegue la primavera.",
+        "source": "Es el último verso del poema «Oda al viento del oeste» (1819) de Percy Bysshe Shelley.",
+        "author": "Percy Bysshe Shelley"
+      }
+    }
+  },
+  "lead": {
+    "label": "창간사 · 편집장의 말",
+    "paragraphs": [
+      "2026년 12월 17일, 어른을 위한 신문 한 장이 처음 여러분께 찾아갔습니다. 이름은 <strong>「에브리데이 포스트」</strong>입니다. 뉴스도 있고 급한 소식도 있지만, 이 신문은 조금 다릅니다. 읽고 나면 몸이 조금 가벼워지고, 손이 조금 근질거리고, 오늘 하루가 조금 기다려지는 그런 신문입니다.",
+      "길게 내리지 않습니다. <strong>한 화면에 한 가지씩</strong>, 모두 열일곱 장입니다. 화면을 손가락으로 좌우로 밀거나, 아래의 <strong>‘다음’</strong> 단추를 누르면 다음 장이 넘어옵니다. 마지막 장에서 한 번 더 누르면 다시 첫 장으로 돌아옵니다. 위의 코너 이름(명언·감사일기·소식·만화…)을 누르면 그 장으로 바로 갑니다.",
+      "글씨가 작으면 위의 <strong>‘글자 크게’</strong>를 눌러 주십시오. 혼자 보기 아까운 날에는 각 장 아래의 <strong>‘친구에게 보내기’</strong>로 한 장 보내 주십시오. 아침마다 <strong>세 줄 감사 일기</strong>를 먼저 적어 보시고, 그날그날 챙기실 <strong>소식 세 가지</strong>도 함께 보십시오. 오늘도 건강하십시오."
+    ]
+  },
+  "sections": [
+    {
+      "id": "gratitude",
+      "kicker": "감사일기",
+      "file": "13-gratitude.html",
+      "title": "세 줄 미리 감사 일기",
+      "sub": "아침에 먼저 감사 세 줄 · 말로 써도 됩니다",
+      "shareText": "오늘의 세 줄 감사 일기",
+      "hero": "images/hero-gratitude.webp",
+      "heroAlt": "아침 햇살이 드는 나무 책상 위에 펼친 일기장과 따뜻한 차 한 잔, 붉은 동백꽃 한 송이",
+      "num": "01"
+    },
+    {
+      "id": "news",
+      "kicker": "소식",
+      "file": "14-news.html",
+      "title": "오늘의 소식 — 챙길 것 세 가지",
+      "sub": "오늘 마감하는 혜택·기한이 늘어난 신청·내년 기초연금",
+      "shareText": "오늘 챙겨야 할 소식 세 가지",
+      "hero": "images/hero-news.webp",
+      "heroAlt": "큰 활자를 펼친 신문과 돋보기, 따뜻한 차가 놓인 나무 식탁",
+      "num": "02"
+    },
+    {
+      "id": "kculture",
+      "kicker": "K-컬처",
+      "file": "17-kculture.html",
+      "title": "🇰🇷 K-컬처 & K-힐링",
+      "sub": "한국 문화 · K-의료·한의학 · 시니어 건강·피부 · 힐링 코스 · 글로벌 문의",
+      "shareText": "K-컬처 & K-힐링 — 한국 문화·건강·힐링 코스와 글로벌 문의",
+      "hero": "images/hero-kculture.webp",
+      "heroAlt": "따뜻한 한옥 마루에 놓인 차 한 잔과 온천 김이 피어오르는 한국 전통 웰니스 그림",
+      "num": "03"
+    },
+    {
+      "id": "comic",
+      "num": "04",
+      "kicker": "만화",
+      "file": "03-comic.html",
+      "title": "추억의 4컷 만화",
+      "sub": "사진 한 장 · 오늘 아침 우리 집 이야기",
+      "shareText": "추억의 4컷 만화 — 사진 한 장",
+      "hero": "images/comic-p1.webp",
+      "heroAlt": "할아버지가 휴대폰을 멀리 들고 셀카를 찍으려는 만화 첫 칸"
+    },
+    {
+      "id": "art",
+      "num": "05",
+      "kicker": "명화",
+      "file": "11-art.html",
+      "title": "오늘의 명화 큐레이터",
+      "sub": "매일 한 점 · 큐레이터의 삼 분 감상",
+      "shareText": "오늘의 명화 한 점과 큐레이터의 해설",
+      "hero": "images/art-sunflowers.webp",
+      "heroAlt": "노란 벽 앞 노란 화병에 해바라기를 꽂은 유화",
+      "focus": true
+    },
+    {
+      "id": "flower",
+      "num": "06",
+      "kicker": "꽃꽂이",
+      "file": "12-flower.html",
+      "title": "오늘의 꽃꽂이",
+      "sub": "이번 계절 꽃 네 가지 · 네 단계면 끝",
+      "shareText": "오늘의 꽃꽂이 — 네 단계로 따라 하기",
+      "hero": "images/flower-winter-camellia.webp",
+      "heroAlt": "흰 도자기 원병에 붉은 동백과 미니 장미, 안개꽃, 유칼립투스를 꽂은 겨울 꽃꽂이"
+    },
+    {
+      "id": "exercise",
+      "num": "07",
+      "kicker": "운동",
+      "file": "01-exercise.html",
+      "title": "요일별 맞춤 운동",
+      "sub": "금요일 — 의자에 앉아 하는 다리·무릎 운동",
+      "shareText": "앉아서 하는 다리·무릎 운동 3동작",
+      "hero": "images/hero-exercise-legs.webp",
+      "heroAlt": "의자에 앉아 한쪽 다리를 쭉 뻗어 올리며 다리 운동을 하는 밝은 표정의 어르신",
+      "youtubeId": ""
+    },
+    {
+      "id": "learn",
+      "num": "08",
+      "kicker": "배움",
+      "file": "02-learn.html",
+      "title": "배워보세요",
+      "sub": "동백꽃 따라 그리기 · 오늘의 고전 영어 명대사 · 4개국어 한 마디",
+      "shareText": "동백꽃 그리기, 오늘의 영어 명대사, 4개국어 한 마디",
+      "hero": "images/hero-learn.webp",
+      "heroAlt": "따뜻한 식탁에서 색연필로 동백꽃을 함께 그리는 두 사람"
+    },
+    {
+      "id": "slang",
+      "kicker": "세대이해",
+      "file": "15-slang.html",
+      "title": "젊은 세대 이해하기",
+      "sub": "요즘 노는 법·유행 + 오늘의 신조어",
+      "shareText": "요즘 젊은이들은 이렇게 놀아요 + 오늘의 신조어",
+      "hero": "images/hero-slang.webp",
+      "heroAlt": "손녀가 할머니께 휴대폰 화면을 보여 주며 웃고 이야기하는 따뜻한 그림",
+      "num": "09"
+    },
+    {
+      "id": "listen",
+      "num": "10",
+      "kicker": "책",
+      "file": "03-listen.html",
+      "title": "귀로 듣는 책 · 오늘의 시",
+      "sub": "윤동주 「서시」 · 옛이야기 「콩쥐팥쥐」",
+      "shareText": "소리로 듣는 시와 옛이야기",
+      "hero": "images/hero-listen.webp",
+      "heroAlt": "창가 안락의자에 앉아 차를 곁에 두고 눈을 감은 채 이야기를 듣는 어르신"
+    },
+    {
+      "id": "food",
+      "num": "11",
+      "kicker": "밥상",
+      "file": "04-food.html",
+      "title": "오늘은 뭐 먹을까?",
+      "sub": "12월 제철 — 황태와 콩나물로 끓이는 아침 국",
+      "shareText": "12월 아침 황태 콩나물국 1인분",
+      "hero": "images/hero-food-hwangtae.webp",
+      "heroAlt": "김이 모락모락 나는 황태와 콩나물, 두부를 넣은 뚝배기 국 한 그릇"
+    },
+    {
+      "id": "style",
+      "num": "12",
+      "kicker": "스타일",
+      "file": "09-style.html",
+      "title": "오늘의 스타일 코디",
+      "sub": "내 사진에 나들이·모임·겨울 룩을 입혀 봅니다",
+      "shareText": "오늘의 스타일 코디",
+      "hero": "images/style-winter.webp",
+      "heroAlt": "겨울 외출 차림의 어르신 전신 그림",
+      "focus": true
+    },
+    {
+      "id": "photo",
+      "num": "13",
+      "kicker": "추억사진",
+      "file": "05-photo.html",
+      "title": "내 사진, 그 시절로 한 장",
+      "sub": "혼자 한 장, 둘이 두 장 · 이 기기 안에서만",
+      "shareText": "내 사진으로 만드는 추억 사진",
+      "hero": "images/hero-photo.webp",
+      "heroAlt": "오래된 사진첩과 옛 가족사진을 들여다보는 모습",
+      "focus": true
+    },
+    {
+      "id": "omok",
+      "num": "14",
+      "kicker": "오목",
+      "file": "10-omok.html",
+      "title": "오목 한판",
+      "sub": "컴퓨터와 한판 · 이기면 급수가 오릅니다",
+      "shareText": "컴퓨터와 오목 한판",
+      "hero": "images/hero-omok.webp",
+      "heroAlt": "바둑판과 흑백 돌, 돌을 놓는 손",
+      "focus": true,
+      "layout": "board"
+    },
+    {
+      "id": "playground",
+      "num": "15",
+      "kicker": "놀이터",
+      "file": "06-playground.html",
+      "title": "두뇌 놀이터",
+      "sub": "가로세로 · 칠교놀이 · 산수 · 기억력 꼬리물기",
+      "shareText": "오늘의 두뇌 놀이터 — 칠교·산수·기억력",
+      "hero": "images/hero-quiz.webp",
+      "heroAlt": "알록달록한 칠교 조각과 색종이 놀이",
+      "focus": true,
+      "layout": "board"
+    },
+    {
+      "id": "companion",
+      "num": "16",
+      "kicker": "반려·식물",
+      "file": "16-companion.html",
+      "title": "반려동물 · 반려식물",
+      "sub": "금요일은 고양이 날 — 겨울 고양이 돌보기와 접종 계산기",
+      "shareText": "겨울 고양이 돌보기와 접종일 계산",
+      "hero": "images/hero-companion.webp",
+      "heroAlt": "햇살 드는 거실 마루에 나란히 앉은 강아지와 고양이, 옆에 놓인 산세베리아·스파티필름·몬스테라 화분"
+    }
+  ],
+  "crossword": {
+    "title": "겨울 저녁 낱말 퀴즈",
+    "size": 5,
+    "grid": [
+      "겨울.전선",
+      "자음.국물"
+    ],
+    "clues": {
+      "겨울": "한 해의 마지막 계절. 12월·1월·2월이 여기 듭니다.",
+      "전선": "전기가 흐르는 줄. 콘센트에서 이어집니다.",
+      "자음": "ㄱ·ㄴ·ㄷ처럼 목청을 막았다 터뜨려 내는 글자. 모음과 짝을 이룹니다.",
+      "국물": "국에 든 물. 겨울엔 이게 제일 따뜻합니다.",
+      "겨자": "톡 쏘는 노란 양념. 냉면이나 겨자장에 씁니다.",
+      "울음": "서럽거나 아플 때 터져 나오는 소리. 웃음의 반대입니다.",
+      "전국": "우리나라 전체. ‘전국 방방곡곡’이라고 합니다.",
+      "선물": "고마운 마음을 담아 주고받는 물건."
+    }
+  },
+  "styleLooks": [
+    {
+      "id": "winter",
+      "name": "겨울 따뜻 보온 룩",
+      "emoji": "❄️",
+      "image": "images/style-winter.webp",
+      "colors": ["#E8A33D", "#F6EEDC", "#3D4C5C"],
+      "when": "눈 오는 날, 아침 병원 가는 날, 찬 바람 부는 외출",
+      "hair": "귀를 덮는 니트 모자. 머리가 눌리지 않게 조금 헐렁한 사이즈가 좋습니다.",
+      "outer": "무릎 위까지 오는 가벼운 패딩. 색은 겨자를 고르면 얼굴이 화사해집니다.",
+      "top": "목이 긴 기모 니트 위에 크림색 울 머플러를 한 번 감고, 앞은 푹 여밉니다.",
+      "acc": "손잡이 가방보다 가벼운 크로스백. 장갑은 손끝이 잘 움직이는 니트 장갑으로.",
+      "shoes": "미끄럽지 않은 밑창의 방한 부츠. 발목을 덮으면 시린 바람을 막아 줍니다.",
+      "tip": "겉옷은 한 겹, 속은 얇게 두 겹. 실내에 들어가서 벗기 쉬운 구성이 가장 좋습니다."
+    },
+    {
+      "id": "outing",
+      "name": "산뜻한 나들이 룩",
+      "emoji": "🌿",
+      "image": "images/style-outing.webp",
+      "colors": ["#E7D8BE", "#8FA98B", "#FFFDF8"],
+      "when": "공원 산책, 시장 보기, 약속이 있는 오전",
+      "hair": "짧게 다듬은 웨이브에 옆으로 살짝 넘긴 가르마. 모자는 챙 넓은 밀짚모자.",
+      "outer": "가벼운 베이지 카디건이나 얇은 트렌치. 단추는 하나만 잠가도 단정합니다.",
+      "top": "아이보리 면 셔츠나 부드러운 니트. 목이 답답하면 브이넥으로.",
+      "acc": "세이지빛 실크 스카프를 목에 한 번만 둘러 주세요. 손목에는 가벼운 시계 하나면 충분합니다.",
+      "shoes": "쿠션 좋은 흰색 운동화. 발등이 높으면 벨크로(찍찍이) 신발이 편합니다.",
+      "tip": "색은 세 가지까지만. 크림·세이지·베이지로 맞추면 어떤 옷장에서도 어색하지 않습니다."
+    },
+    {
+      "id": "meeting",
+      "name": "모임·외식 단정 룩",
+      "emoji": "🍽️",
+      "image": "images/style-meeting.webp",
+      "colors": ["#2C3E5C", "#A9C3DA", "#8A6A45"],
+      "when": "친구 모임, 식당 외식, 경조사",
+      "hair": "깔끔하게 빗어 넘기고, 옆머리는 짧게 정돈합니다. 흰머리는 그대로 두어도 좋습니다.",
+      "outer": "남색 재킷 한 벌. 어깨선이 살아 있으면 등이 곧아 보입니다.",
+      "top": "옅은 하늘색 셔츠에 단추 두 개만 열고, 속에 흰 러닝셔츠를 받칩니다.",
+      "acc": "손목의 시계와 어두운 색 허리띠. 안경은 깨끗이 닦아 주세요. 넥타이는 없어도 됩니다.",
+      "shoes": "가벼운 갈색 로퍼나 깔끔한 단화. 굽이 2cm 이하인 것이 오래 서 있어도 편합니다.",
+      "tip": "외식 자리에서는 밝은 색 셔츠가 얼굴을 환하게 보이게 합니다. 주머니에는 손수건 한 장."
+    }
+  ]
+}

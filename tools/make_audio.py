@@ -65,10 +65,10 @@ STORY = """오늘은 옛이야기 한 토막을 들려 드리겠습니다. 콩�
 오늘도 좋은 하루 보내십시오."""
 
 HELLO = [
-    ("hello-ko", "ko-KR-SunHiNeural", "오늘도 건강하세요."),
-    ("hello-en", "en-US-AriaNeural", "Stay healthy today."),
-    ("hello-zh", "zh-CN-XiaoxiaoNeural", "祝您今天也健康。"),
-    ("hello-ja", "ja-JP-NanamiNeural", "今日もお元気で。"),
+    ("hello-ko", "ko-KR-SunHiNeural", "좋은 하루 보내세요."),
+    ("hello-en", "en-US-AriaNeural", "Have a nice day."),
+    ("hello-zh", "zh-CN-XiaoxiaoNeural", "祝您今天愉快。"),
+    ("hello-ja", "ja-JP-NanamiNeural", "よい一日を。"),
 ]
 
 
