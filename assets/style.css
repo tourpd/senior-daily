@@ -1058,3 +1058,7 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 }
 .card--focus .card__head { padding-top: .85rem; }
 .omok__cta { margin: .15em 0 .5em; }
+@media (max-width: 560px) {
+  .cw__board { max-width: 15em; }
+  .omok__score { margin-bottom: .35em; }
+}
