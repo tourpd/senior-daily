@@ -1062,3 +1062,4 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   .cw__board { max-width: 15em; }
   .omok__score { margin-bottom: .35em; }
 }
+.lab__stage { max-width: 24em; margin-left: auto; margin-right: auto; }
