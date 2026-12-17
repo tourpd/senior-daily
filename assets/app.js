@@ -9,7 +9,8 @@
 
   var FONT_KEY = 'seniorDaily.fontSize';
   var ATT_KEY = 'seniorDaily.attendance';
-  var ZODIAC_KEY = 'seniorDaily.zodiac';
+  var GRAT_KEY = 'seniorDaily.gratitude';
+  var COMP_KEY = 'seniorDaily.companion';
   var OMOK_KEY = 'seniorDaily.omok';
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   var SIZES = ['normal', 'large', 'xlarge'];
@@ -616,233 +617,552 @@
     draw();
   }
 
-  /* ═══ 띠별 운세 ═══════════════════════════ */
-  var ZODIAC = [
-    { name: '쥐', emoji: '🐭' }, { name: '소', emoji: '🐮' }, { name: '호랑이', emoji: '🐯' },
-    { name: '토끼', emoji: '🐰' }, { name: '용', emoji: '🐲' }, { name: '뱀', emoji: '🐍' },
-    { name: '말', emoji: '🐴' }, { name: '양', emoji: '🐐' }, { name: '원숭이', emoji: '🐵' },
-    { name: '닭', emoji: '🐔' }, { name: '개', emoji: '🐶' }, { name: '돼지', emoji: '🐷' }
+  /* ═══ 세 줄 미리 감사 일기 ═══════════════ */
+  var GRAT_EXAMPLES = [
+    '오늘 아침 눈을 떠서 이렇게 움직일 수 있어서 감사합니다.',
+    '좋은 하루를 주셔서 감사합니다.',
+    '맛있는 음식을 먹을 수 있게 해 주셔서 감사합니다.'
   ];
-  var FORTUNE_POOL = {
-    summary: [
-      '오늘은 발걸음이 가볍습니다. 미뤄 둔 일 하나를 아침에 해치우면 하루가 길게 느껴집니다.',
-      '작은 일에 마음이 흔들릴 수 있습니다. 크게 키우지 말고 한 박자 쉬어 가십시오.',
-      '오랜만에 연락이 옵니다. 반가운 소식이면 천천히, 아쉬운 소식이면 웃으며 넘기십시오.',
-      '몸이 먼저 알아주는 날입니다. 따뜻한 물 한 잔과 짧은 산책이 약이 됩니다.',
-      '오늘은 남을 돕는 일에 복이 붙습니다. 작은 친절 하나가 크게 돌아옵니다.',
-      '생각이 많아지는 날입니다. 종이에 세 가지만 적어 두면 머리가 가벼워집니다.',
-      '돈보다 사람이 먼저인 날. 점심 한 끼를 함께하면 오래 갈 인연이 됩니다.',
-      '집안에 손볼 곳이 눈에 들어옵니다. 오늘 하나만 고쳐도 마음이 놓입니다.',
-      '기다리던 소식이 조금 늦어집니다. 조급해하지 마시고 오후를 기다려 보십시오.',
-      '말 한마디가 하루를 바꿉니다. 오늘은 듣는 쪽이 더 좋습니다.',
-      '몸도 마음도 가벼운 날입니다. 새로 배우는 일을 시작하기에 좋습니다.',
-      '작은 실수가 있을 수 있습니다. 웃어넘기면 오히려 웃음거리가 됩니다.'
-    ],
-    money: [
-      '들어오는 돈은 크지 않아도 나가는 돈이 적습니다. 장바구니를 한 번 더 보십시오.',
-      '미뤄 둔 고지서 하나를 정리하면 마음이 놓입니다.',
-      '작은 이득이 있습니다. 다만 남의 권유로 큰돈을 움직이지는 마십시오.',
-      '오늘은 사지 말고 견주어 보는 날. 값을 비교하면 좋은 것을 고릅니다.',
-      '가까운 사람과의 돈 이야기는 오늘 피하는 편이 좋습니다.',
-      '몇 달 미뤄 둔 것을 오늘 처리하면 다음 달이 편합니다.'
-    ],
-    health: [
-      '허리와 무릎이 먼저 피곤해할 수 있습니다. 오래 앉아 있지 마십시오.',
-      '잠이 얕을 수 있습니다. 저녁에는 따뜻한 차 한 잔으로 마무리하십시오.',
-      '소화가 좋은 날입니다. 다만 저녁은 조금 가볍게 드십시오.',
-      '기침이나 콧물이 있으면 오늘은 무리하지 마십시오. 물을 자주 드십시오.',
-      '혈압 약 드시는 시간을 잊지 마십시오. 휴대폰 알람이 도움이 됩니다.',
-      '기분이 좋아지면 몸도 풀립니다. 오늘은 노래를 한 곡 불러 보십시오.'
-    ],
-    people: [
-      '오랜 친구에게 먼저 연락해 보십시오. 받는 쪽이 더 반가워합니다.',
-      '가족과의 대화에서 한 번만 더 들어 주면 일이 풀립니다.',
-      '모임에서 말수가 줄어도 괜찮습니다. 웃는 얼굴이면 충분합니다.',
-      '손주에게 짧은 메시지 한 줄. 답이 늦어도 서운해하지 마십시오.',
-      '이웃과 마주치면 먼저 인사하십시오. 좋은 일이 따라옵니다.',
-      '오늘은 칭찬 한마디가 큰 힘이 됩니다. 아끼지 마십시오.'
-    ],
-    one: [
-      '오늘은 한 걸음 천천히.', '웃는 얼굴이 최고의 운.', '따뜻한 말 한마디가 복을 부릅니다.',
-      '서두르지 않으면 다 됩니다.', '지금 이 순간에 마음을 두세요.', '작은 친절이 큰 기쁨이 됩니다.',
-      '오늘도 건강이 제일입니다.', '먼저 인사하는 사람이 이깁니다.', '물 한 잔, 숨 한 번.',
-      '가족이 가장 좋은 약입니다.', '해는 다시 뜹니다.', '천천히 걸어도 도착합니다.'
-    ],
-    colors: ['따뜻한 주황', '차분한 남색', '연둣빛', '아이보리', '다홍빛', '하늘색', '겨자색', '회색과 흰색', '보랏빛', '분홍빛', '버건디', '은은한 금색'],
-    times: ['아침 7~9시', '오전 10~12시', '점심 무렵', '오후 2~4시', '해질녘', '저녁 7~9시'],
-    foods: ['따뜻한 국 한 그릇', '귤 두 개', '나물 반찬', '생강차', '잣과 대추', '고구마', '콩나물국', '배 한 조각']
-  };
-  function zodiacYears(z, base) {
-    var out = [];
-    for (var y = (base || new Date().getFullYear()); y >= 1930; y--) {
-      if (((y - 1900) % 12 + 12) % 12 === z) out.push(y);
-      if (out.length === 3) break;
+  function gratLoad() {
+    try {
+      var d = JSON.parse(localStorage.getItem(GRAT_KEY) || '{}');
+      if (!d || typeof d !== 'object' || !d.entries || typeof d.entries !== 'object') return { entries: {} };
+      return d;
+    } catch (e) { return { entries: {} }; }
+  }
+  function gratStore(d) { try { localStorage.setItem(GRAT_KEY, JSON.stringify(d)); } catch (e) {} }
+  function gratWrap(ctx, text, maxW) {
+    var out = [], line = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch === '\n') { out.push(line); line = ''; continue; }
+      if (ctx.measureText(line + ch).width > maxW && line) {
+        var cut = line.lastIndexOf(' ');
+        if (cut > line.length * 0.5) { out.push(line.slice(0, cut)); line = line.slice(cut + 1) + ch; }
+        else { out.push(line); line = ch; }
+      } else { line += ch; }
     }
+    if (line) out.push(line);
     return out;
   }
-  function zodiacFromYear(y) { return ((y - 1900) % 12 + 12) % 12; }
-
-  function renderFortune(host, z, year) {
+  function initGratitude(root) {
+    var host = root.querySelector('#gratDiary');
+    if (!host || host.dataset.inited) return;
+    host.dataset.inited = '1';
     var dateStr = state.issue ? state.issue.date : ymd(new Date());
-    var rnd = rngFrom(hashStr(dateStr + '|fortune|' + z));
-    var zz = ZODIAC[z];
-    var stars = 3 + (rnd() > 0.45 ? 1 : 0) + (rnd() > 0.8 ? 1 : 0);
-    if (stars > 5) stars = 5;
-    var years = year ? [year].concat(zodiacYears(z).filter(function (y) { return y !== year; })).slice(0, 3) : zodiacYears(z);
-    host.innerHTML =
-      '<div class="fortune__top">' +
-        '<span class="fortune__emoji" aria-hidden="true">' + zz.emoji + '</span>' +
-        '<div class="fortune__who">' +
-          '<p class="fortune__name">' + zz.name + '띠 <span>' + years.join('·') + '년생</span></p>' +
-          '<p class="fortune__stars" aria-label="오늘의 기운 ' + stars + '점">' + '★'.repeat(stars) + '<i>' + '★'.repeat(5 - stars) + '</i></p>' +
-        '</div>' +
-      '</div>' +
-      '<p class="fortune__line">' + pick(FORTUNE_POOL.summary, rnd) + '</p>' +
-      '<dl class="fortune__grid">' +
-        '<div><dt>재물운</dt><dd>' + pick(FORTUNE_POOL.money, rnd) + '</dd></div>' +
-        '<div><dt>건강운</dt><dd>' + pick(FORTUNE_POOL.health, rnd) + '</dd></div>' +
-        '<div><dt>인연운</dt><dd>' + pick(FORTUNE_POOL.people, rnd) + '</dd></div>' +
-      '</dl>' +
-      '<div class="fortune__lucky">' +
-        '<span><i>숫자</i><b>' + (1 + Math.floor(rnd() * 45)) + '</b></span>' +
-        '<span><i>색</i><b>' + pick(FORTUNE_POOL.colors, rnd) + '</b></span>' +
-        '<span><i>시간</i><b>' + pick(FORTUNE_POOL.times, rnd) + '</b></span>' +
-        '<span><i>음식</i><b>' + pick(FORTUNE_POOL.foods, rnd) + '</b></span>' +
-      '</div>' +
-      '<p class="fortune__one">“' + pick(FORTUNE_POOL.one, rnd) + '”</p>';
-  }
+    var day = parseYmd(dateStr);
+    var inputs = [1, 2, 3].map(function (n) { return root.querySelector('#gratLine' + n); });
+    var statusEl = root.querySelector('#gratStatus');
+    var daysEl = root.querySelector('#gratDays');
+    var archEl = root.querySelector('#gratArchive');
+    var canvas = root.querySelector('#gratCanvas');
+    var dateEl = root.querySelector('#gratDate');
+    var saveBtn = root.querySelector('#gratSave');
+    var cardBtn = root.querySelector('#gratCard');
+    var shareBtn = root.querySelector('#gratShare');
+    if (dateEl) dateEl.textContent = longDate(day) + ' · 세 줄이면 충분합니다';
 
-  function initFortune(root) {
-    var host = root.querySelector('#fortuneResult');
-    if (!host) return;
-    var grid = root.querySelector('#zodiacGrid');
-    var yearInput = root.querySelector('#birthYear');
-    var yearBtn = root.querySelector('#birthYearBtn');
-    var current = -1;
+    function lines() {
+      return inputs.map(function (i) { return (i && i.value || '').replace(/\s+/g, ' ').trim(); });
+    }
+    function filled() { return lines().filter(function (t) { return t; }); }
 
-    function choose(z, year) {
-      current = z;
-      if (grid) {
-        $$('.zodiac__btn', grid).forEach(function (b) {
-          b.setAttribute('aria-pressed', String(parseInt(b.dataset.zodiac, 10) === z));
-          b.classList.toggle('is-on', parseInt(b.dataset.zodiac, 10) === z);
-        });
+    function paintArchive() {
+      var data = gratLoad();
+      var keys = Object.keys(data.entries).filter(function (k) { return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort().reverse();
+      if (daysEl) daysEl.textContent = keys.length + '일';
+      if (!archEl) return;
+      if (!keys.length) {
+        archEl.innerHTML = '<p class="muted">아직 쌓인 일기가 없습니다. 오늘 세 줄을 저장하시면 여기에 하나씩 쌓입니다.</p>';
+        return;
       }
-      renderFortune(host, z, year);
-      try { localStorage.setItem(ZODIAC_KEY, String(z)); } catch (e) {}
+      archEl.innerHTML = '<p class="grat__count">지금까지 <b>' + keys.length + '일</b> 치를 모았습니다. 하루 세 줄, 그것으로 충분합니다.</p>' +
+        keys.slice(0, 31).map(function (k) {
+          var e = data.entries[k] || {};
+          var arr = Array.isArray(e.text) ? e.text : [];
+          return '<div class="grat__day"><p class="grat__dayd">' + longDate(parseYmd(k)) + '</p><ol class="grat__daylist">' +
+            arr.filter(function (t) { return t; }).map(function (t) { return '<li>' + escAttr(t) + '</li>'; }).join('') +
+            '</ol></div>';
+        }).join('') +
+        (keys.length > 31 ? '<p class="muted small">최근 31일 치만 보여 드립니다.</p>' : '');
     }
 
-    if (grid) {
-      $$('.zodiac__btn', grid).forEach(function (b) {
-        b.addEventListener('click', function () { choose(parseInt(b.dataset.zodiac, 10)); });
-      });
+    function setStatus(html) { if (statusEl) statusEl.innerHTML = html; }
+
+    // 오늘 저장한 일기가 있으면 그대로 불러옵니다.
+    var saved = gratLoad().entries[dateStr];
+    if (saved && Array.isArray(saved.text)) {
+      saved.text.forEach(function (t, i) { if (inputs[i]) inputs[i].value = t || ''; });
+      setStatus('오늘 감사 일기를 <b>저장해 두셨습니다.</b> 고쳐 쓰시고 다시 저장하시면 됩니다.');
     }
-    if (yearBtn && yearInput) {
-      yearBtn.addEventListener('click', function () {
-        var y = parseInt(yearInput.value, 10);
-        if (!y || y < 1900 || y > 2100) { toast('태어난 해를 네 자리로 넣어 주세요. 예: 1952'); return; }
-        var z = zodiacFromYear(y);
-        choose(z, y);
-        toast(y + '년생은 ' + ZODIAC[z].name + '띠입니다.', 3200);
-      });
-      yearInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') yearBtn.click(); });
+    paintArchive();
+
+    // ── 말로 쓰기 ──
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    var rec = null, recLine = 0, recBase = '';
+    function resetMics() {
+      $$('.grat__mic', host).forEach(function (b) { b.classList.remove('is-rec'); b.textContent = '🎙️ 말로 쓰기'; });
     }
-    var saved = -1;
-    try { saved = parseInt(localStorage.getItem(ZODIAC_KEY), 10); } catch (e) {}
-    if (!(saved >= 0 && saved < 12)) saved = 10; // 처음엔 개띠로 보여 드립니다
-    choose(saved);
-  }
-
-  /* ═══ 손금 보기 ═══════════════════════════ */
-  var PALM_POOL = {
-    life: [
-      '생명선이 길고 힘있게 뻗어 있습니다. 젊을 적보다 지금 몸을 더 아끼라는 뜻입니다. 무리한 일은 하루 미루십시오.',
-      '생명선이 부드럽게 휘어 있습니다. 마음이 여려 남의 걱정을 먼저 하는 사람입니다. 오늘은 내 몸을 먼저 챙기십시오.',
-      '생명선이 손목 가까이까지 이어집니다. 기운이 오래가는 상입니다. 다만 물을 자주 드셔야 그 기운이 이어집니다.',
-      '생명선 가운데에 작은 가지가 있습니다. 한 번 크게 쉬어 간 사람의 손금입니다. 그 덕에 지금이 더 편안합니다.',
-      '생명선이 또렷합니다. 잔병이 적은 편이나, 겨울에는 관절이 먼저 알려 줍니다. 따뜻하게 입으십시오.',
-      '생명선이 넉넉하게 감싸고 있습니다. 사람을 오래 품는 손금입니다. 오늘은 오래된 인연에게 밥 한 끼 어때요.'
-    ],
-    head: [
-      '두뇌선이 길고 곧습니다. 생각이 반듯하고 계산이 빠른 편입니다. 다만 생각을 오래 붙들지 마십시오.',
-      '두뇌선이 살짝 내려앉았습니다. 상상이 많고 이야기 짓기를 좋아하는 손금입니다. 오늘 한 줄 적어 보십시오.',
-      '두뇌선이 힘있게 시작합니다. 결정을 미루지 않는 사람입니다. 다만 말은 한 번 더 다듬으면 좋습니다.',
-      '두뇌선이 가운데서 갈라집니다. 두 가지 일을 함께 잘하는 손금입니다. 오늘은 하나만 골라 보십시오.',
-      '두뇌선이 짧고 또렷합니다. 핵심만 콕 집는 재주가 있습니다. 회의나 모임에서 그 재주를 쓰십시오.',
-      '두뇌선이 손바닥을 가로질러 깊습니다. 기억력이 좋은 손금입니다. 오늘 배운 것을 누군가에게 알려 주십시오.'
-    ],
-    money: [
-      '재물선이 손가락 사이로 올라옵니다. 손으로 버는 재복입니다. 한 가지 기술이나 취미가 곧 돈이 됩니다.',
-      '재물선이 약하게 시작해 아래에서 굵어집니다. 늦게 피는 재복입니다. 지금부터 모으는 습관이 약이 됩니다.',
-      '재물선이 두 줄입니다. 들어오는 길이 둘인 손금입니다. 하나는 아직 숨어 있으니 주변을 살펴보십시오.',
-      '재물선이 새끼손가락 아래로 곧게 뻗습니다. 낭비가 적은 손금입니다. 다만 자식 일에는 조금 후하십니다.',
-      '재물선이 손목 쪽에서 올라옵니다. 집안을 일으키는 재복입니다. 큰 결정은 가족과 상의하십시오.',
-      '재물선이 흐릿합니다. 돈은 사람을 통해 들어오는 손금입니다. 오늘 만나는 사람에게 잘해 보십시오.'
-    ],
-    today: [
-      '오늘은 지갑보다 웃음이 먼저입니다.',
-      '오늘 만나는 사람 한 명이 내일의 복입니다.',
-      '따뜻한 물 한 잔이 오늘의 부적입니다.',
-      '한 번 웃으면 손금이 조금 더 좋아집니다.',
-      '오늘은 사지 말고 한 번 더 견주어 보세요.',
-      '오래된 친구에게 전화 한 통, 그것이 최고의 재물입니다.'
-    ]
-  };
-
-  function initPalm(root) {
-    var img = root.querySelector('#palmImg');
-    if (!img || root.querySelector('.palm').dataset.inited) return;
-    root.querySelector('.palm').dataset.inited = '1';
-    var tag = root.querySelector('#palmTag');
-    var reading = root.querySelector('#palmReading');
-    var fileInput = root.querySelector('#palmFile');
-    var hand = 'left';
-    var sig = 'sample';
-
-    function render() {
-      var dateStr = state.issue ? state.issue.date : ymd(new Date());
-      var rnd = rngFrom(hashStr(dateStr + '|palm|' + hand + '|' + sig));
-      function row(ico, name, text) {
-        return '<div class="palm__row"><span class="palm__ico" aria-hidden="true">' + ico + '</span>' +
-          '<div><b>' + name + '</b><p>' + text + '</p></div></div>';
-      }
-      reading.innerHTML =
-        row('❤️', '생명선', pick(PALM_POOL.life, rnd)) +
-        row('🧠', '두뇌선', pick(PALM_POOL.head, rnd)) +
-        row('💰', '재물선', pick(PALM_POOL.money, rnd)) +
-        '<p class="palm__one">오늘의 한마디 — ' + pick(PALM_POOL.today, rnd) + '</p>';
-      if (tag) tag.textContent = hand === 'photo' ? '내 사진' : ('샘플 · ' + (hand === 'left' ? '왼손' : '오른손'));
-      $$('.palm__samples button', root).forEach(function (b) {
-        b.classList.toggle('is-on', b.dataset.palmHand === hand);
-      });
-    }
-
-    $$('.palm__samples button', root).forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (b.disabled) return;
-        hand = b.dataset.palmHand;
-        if (hand !== 'photo') { img.src = 'images/sample-palm.webp'; sig = 'sample'; }
-        render();
-        toast(hand === 'left' ? '샘플 왼손으로 보았습니다.' : (hand === 'right' ? '샘플 오른손으로 보았습니다.' : '내 사진으로 보았습니다.'));
+    function stopRec() { if (rec) { try { rec.stop(); } catch (e) {} } }
+    $$('.grat__mic', host).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var n = parseInt(btn.dataset.line, 10);
+        if (!SR) {
+          toast('이 브라우저에서는 말로 쓰기가 어렵습니다. 키보드의 마이크(🎤) 단추를 눌러 말씀하셔도 됩니다.', 4400);
+          return;
+        }
+        if (rec) { stopRec(); return; }
+        var input = inputs[n - 1];
+        if (!input) return;
+        recLine = n;
+        recBase = (input.value || '').replace(/\s+$/, '');
+        if (recBase) recBase += ' ';
+        try { rec = new SR(); } catch (e) { rec = null; toast('말로 쓰기를 시작하지 못했습니다.'); return; }
+        rec.lang = 'ko-KR';
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.onresult = function (e) {
+          var fin = '', mid = '';
+          for (var i = e.resultIndex; i < e.results.length; i++) {
+            var t = e.results[i][0].transcript;
+            if (e.results[i].isFinal) fin += t; else mid += t;
+          }
+          if (fin) recBase += fin;
+          input.value = (recBase + mid).trim();
+        };
+        rec.onerror = function (e) {
+          var c = e && e.error;
+          if (c === 'not-allowed' || c === 'service-not-allowed') toast('마이크 사용을 허락해 주셔야 합니다. 브라우저 위쪽의 허용을 눌러 주세요.', 4600);
+          else if (c === 'no-speech') toast('잘 들리지 않았습니다. 단추를 다시 누르고 조금 크게 말씀해 주세요.', 4200);
+          else if (c === 'network') toast('인터넷 연결을 확인한 뒤 다시 해 주십시오.', 3800);
+        };
+        rec.onend = function () { rec = null; resetMics(); };
+        btn.classList.add('is-rec');
+        btn.textContent = '● 듣고 있습니다 — 누르면 멈춤';
+        try { rec.start(); } catch (e) { rec = null; resetMics(); }
       });
     });
 
-    if (fileInput) {
-      fileInput.addEventListener('change', function () {
-        var f = fileInput.files && fileInput.files[0];
-        if (!f) return;
-        if (!/^image\//.test(f.type)) { toast('사진 파일을 골라 주세요.'); return; }
-        img.src = URL.createObjectURL(f);
-        img.alt = '내가 올린 손바닥 사진';
-        hand = 'photo';
-        sig = f.name + '|' + f.size + '|' + f.lastModified;
-        var photoBtn = root.querySelector('[data-palm-hand="photo"]');
-        if (photoBtn) photoBtn.disabled = false;
-        render();
-        toast('사진은 이 기기 안에서만 쓰입니다. 재미로 보는 풀이입니다.', 3600);
+    var fillBtn = root.querySelector('#gratFillExample');
+    if (fillBtn) fillBtn.addEventListener('click', function () {
+      GRAT_EXAMPLES.forEach(function (t, i) { if (inputs[i]) inputs[i].value = t; });
+      toast('예시 세 줄을 그대로 담았습니다. 마음에 맞게 고쳐 쓰십시오.');
+    });
+    var clearBtn = root.querySelector('#gratClear');
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      inputs.forEach(function (i) { if (i) i.value = ''; });
+      recBase = '';
+      setStatus('지웠습니다. 새로 적어 보십시오.');
+    });
+
+    if (saveBtn) saveBtn.addEventListener('click', function () {
+      var arr = lines();
+      if (!filled().length) { toast('한 줄이라도 적어 주세요. 짧아도 좋습니다.'); return; }
+      var data = gratLoad();
+      data.entries[dateStr] = { text: arr, savedAt: new Date().toISOString() };
+      gratStore(data);
+      paintArchive();
+      setStatus('오늘 감사 일기를 <b>저장했습니다.</b> 지금까지 ' + Object.keys(data.entries).length + '일 치가 모였습니다.');
+      toast('감사 일기를 저장했습니다. 내일도 세 줄로 만나요.');
+    });
+
+    // ── 감사 카드 그리기 ──
+    function drawCard() {
+      if (!canvas) return null;
+      var ctx = canvas.getContext('2d');
+      var W = canvas.width, H = canvas.height;
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#fff8ec'); g.addColorStop(1, '#f6e8d1');
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+      // 아침 해
+      var sun = ctx.createRadialGradient(W - 190, 200, 20, W - 190, 200, 250);
+      sun.addColorStop(0, 'rgba(240, 176, 84, .34)');
+      sun.addColorStop(1, 'rgba(240, 176, 84, 0)');
+      ctx.fillStyle = sun; ctx.fillRect(0, 0, W, 620);
+      ctx.beginPath(); ctx.arc(W - 190, 200, 74, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(237, 169, 61, .30)'; ctx.fill();
+
+      // 테두리
+      ctx.save();
+      roundRect(ctx, 54, 54, W - 108, H - 108, 34);
+      ctx.strokeStyle = 'rgba(200, 170, 130, .75)'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.restore();
+      ctx.save();
+      roundRect(ctx, 72, 72, W - 144, H - 144, 26);
+      ctx.strokeStyle = 'rgba(224, 86, 60, .18)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.restore();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#c7462c';
+      ctx.font = 'bold 46px "Batang", "Nanum Myeongjo", serif';
+      ctx.fillText('오늘의 세 줄 감사 일기', W / 2, 208);
+      ctx.fillStyle = '#8b8072';
+      ctx.font = '30px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      ctx.fillText(longDate(day), W / 2, 262);
+
+      ctx.strokeStyle = 'rgba(224, 86, 60, .45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(W / 2 - 60, 300); ctx.lineTo(W / 2 + 60, 300); ctx.stroke();
+      ctx.beginPath(); ctx.arc(W / 2, 300, 5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(224, 86, 60, .55)'; ctx.fill();
+
+      var arr = filled();
+      if (!arr.length) arr = [''];
+      var y = 400;
+      arr.slice(0, 3).forEach(function (t, i) {
+        ctx.textAlign = 'center';
+        ctx.beginPath(); ctx.arc(W / 2 - 400, y - 12, 30, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(63, 113, 89, .12)'; ctx.fill();
+        ctx.fillStyle = '#3f7159';
+        ctx.font = 'bold 30px "Apple SD Gothic Neo", sans-serif';
+        ctx.fillText(String(i + 1), W / 2 - 400, y - 1);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#2a231b';
+        ctx.font = '40px "Batang", "Nanum Myeongjo", serif';
+        var rows = gratWrap(ctx, t || ' ', W - 320);
+        rows.forEach(function (r, k) { ctx.fillText(r, 200, y + k * 62); });
+        y += Math.max(1, rows.length) * 62 + 74;
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#8b8072';
+      ctx.font = '26px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      ctx.fillText('에브리데이 포스트 · 매일 아침 일곱 시', W / 2, H - 118);
+      ctx.fillStyle = 'rgba(199, 70, 44, .75)';
+      ctx.font = '24px "Batang", serif';
+      ctx.fillText('세 줄이면 충분합니다', W / 2, H - 76);
+      return canvas;
+    }
+
+    function fileName() { return '감사일기_' + dateStr + '.png'; }
+    function download(blob) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName();
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    }
+    if (cardBtn) cardBtn.addEventListener('click', function () {
+      if (!filled().length) { toast('먼저 감사한 일을 한 줄이라도 적어 주세요.'); return; }
+      drawCard();
+      canvas.toBlob(function (blob) {
+        if (!blob) { toast('카드를 만들지 못했습니다. 다시 시도해 주세요.'); return; }
+        download(blob);
+        toast('감사 카드를 내려받았습니다. ‘다운로드’ 폴더를 보세요.', 3600);
+      }, 'image/png');
+    });
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      if (!filled().length) { toast('먼저 감사한 일을 한 줄이라도 적어 주세요.'); return; }
+      drawCard();
+      canvas.toBlob(function (blob) {
+        if (!blob) return;
+        var file = new File([blob], fileName(), { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          navigator.share({ files: [file], title: '오늘의 세 줄 감사 일기', text: '에브리데이 포스트에서 쓴 감사 일기예요.' }).catch(function () {});
+        } else {
+          download(blob);
+          toast('이 브라우저는 바로 보내기를 지원하지 않아 사진으로 저장했습니다. 카카오톡에서 사진첩의 파일을 골라 보내 주십시오.', 4800);
+        }
+      }, 'image/png');
+    });
+  }
+
+  /* ═══ 손주 신조어 ═════════════════════════ */
+  function initSlang(root) {
+    var host = root.querySelector('#slangCard');
+    if (!host || host.dataset.inited) return;
+    host.dataset.inited = '1';
+    var words = (state.issue && state.issue.slangToday) || [];
+    if (!words.length) { host.innerHTML = '<p class="muted">오늘의 신조어는 준비 중입니다. 내일 다시 찾아뵙겠습니다.</p>'; return; }
+
+    host.innerHTML = words.map(function (w, i) {
+      return '<article class="slang__card">' +
+        '<p class="slang__no">' + (i + 1) + '번째 마디</p>' +
+        '<p class="slang__word">' + w.word + '</p>' +
+        (w.origin ? '<p class="slang__origin">' + w.origin + '</p>' : '') +
+        '<p class="slang__mean"><span class="slang__k">뜻</span>' + w.meaning + '</p>' +
+        '<p class="slang__ex"><span class="slang__k">손주가 이렇게 말합니다</span>“' + w.example + '”</p>' +
+        '<p class="slang__reply"><span class="slang__k">손주한테 이렇게 답해 보세요!</span>' + w.reply + '</p>' +
+      '</article>';
+    }).join('');
+
+    var qHost = root.querySelector('#slangQuizHost');
+    if (qHost) {
+      var qh = '';
+      words.forEach(function (w, i) {
+        var q = w.quiz;
+        if (!q || !q.opts) return;
+        qh += '<div class="quiz" data-quiz data-answer="' + q.answer + '" data-explain="' + escAttr(q.explain || '') + '">' +
+          '<p class="quiz__q"><b>' + (i + 1) + '.</b> ' + q.q + '</p>' +
+          '<ul class="quiz__opts">' +
+          q.opts.map(function (o, j) {
+            var k = j + 1;
+            return '<li><button class="quiz__opt" type="button" data-key="' + k + '"><span class="mark">' + k + '</span><span>' + o + '</span></button></li>';
+          }).join('') +
+          '</ul><div class="quiz__result" aria-live="polite"></div></div>';
+      });
+      qHost.innerHTML = qh || '<p class="muted">오늘의 퀴즈는 준비 중입니다.</p>';
+      bindQuiz(qHost);
+    }
+
+    var moreHost = root.querySelector('#slangMore');
+    if (moreHost) {
+      var all = (state.issue && state.issue.slangAll) || [];
+      var todays = words.map(function (w) { return w.slug; });
+      var rest = all.filter(function (w) { return todays.indexOf(w.slug) < 0; });
+      moreHost.innerHTML = rest.length
+        ? '<p class="muted small">지난날 배운 말들입니다. 손주와 이야기하다 막히면 여기를 펴 보십시오.</p>' +
+          '<ul class="slangdict">' + rest.map(function (w) {
+            return '<li><b>' + w.word + '</b><span>' + w.meaning + '</span></li>';
+          }).join('') + '</ul>'
+        : '<p class="muted">신조어 사전을 준비하고 있습니다.</p>';
+    }
+  }
+
+  /* ═══ 반려동물 · 반려식물 ════════════════ */
+  var PLANTS = [
+    {
+      name: '산세베리아', emoji: '🌿', sun: [0, 1, 2], water: [1, 2],
+      line: '물을 거의 안 줘도 되는, 손이 가장 적게 가는 아이입니다.',
+      light: '햇빛이 드는 창가가 좋지만, 어두운 방에서도 두어 달은 견딥니다.',
+      care: '흙이 바싹 마르면 그때 한 번 듬뿍. 겨울에는 두 달에 한 번이면 넉넉합니다.',
+      warn: '물을 자주 주면 뿌리가 썩습니다. 잎 밑동이 물러지면 물을 끊으십시오.'
+    },
+    {
+      name: '금전수', emoji: '🪙', sun: [1, 2], water: [1, 2],
+      line: '그늘에서도 잘 자라고, 물을 잊어도 잎이 쉽게 시들지 않습니다.',
+      light: '반그늘이나 창에서 조금 떨어진 자리가 알맞습니다. 볕이 세면 잎이 탑니다.',
+      care: '흙이 마르고 며칠 더 지나서 주십시오. 보름에 한 번이면 충분합니다.',
+      warn: '잎이 노래지면 물이 많은 것입니다. 그때는 흙을 말려 주십시오.'
+    },
+    {
+      name: '스킨답서스', emoji: '🌱', sun: [1, 2], water: [0, 1, 2],
+      line: '햇빛이 적고 물 주는 솜씨가 들쭉날쭉해도 잘 버티는 아이입니다.',
+      light: '어두운 편에서도 자라지만, 반그늘에서 잎이 더 곱습니다.',
+      care: '흙이 마르면 주십시오. 잎이 축 처지면 그때 주어도 늦지 않습니다.',
+      warn: '줄기가 길게 자라면 잘라 물에 꽂아 두십시오. 금방 뿌리가 내립니다.'
+    },
+    {
+      name: '스파티필름', emoji: '🤍', sun: [1, 2], water: [0, 1],
+      line: '물을 자주 주시는 분에게 맞고, 잎이 축 처지면 바로 알려 줍니다.',
+      light: '반그늘이 가장 좋습니다. 볕이 강하면 잎 끝이 탑니다.',
+      care: '흙이 살짝 마르면 주십시오. 일주일에 한두 번이면 됩니다.',
+      warn: '물이 모자라면 잎이 축 늘어집니다. 그때 한 번 주면 다시 섭니다.'
+    },
+    {
+      name: '몬스테라', emoji: '🍃', sun: [0, 1], water: [0, 1],
+      line: '잎이 크고 시원한 아이입니다. 밝은 곳에서 잘 자랍니다.',
+      light: '햇빛이 잘 드는 창가의 밝은 간접광이 좋습니다. 한여름 볕은 피하십시오.',
+      care: '흙이 마르면 듬뿍 주십시오. 일주일에 한 번이면 됩니다.',
+      warn: '잎에 구멍이 나는 것은 정상입니다. 잎이 노랗게 되면 물을 줄이십시오.'
+    },
+    {
+      name: '행운목', emoji: '🌳', sun: [1], water: [1, 2],
+      line: '줄기가 굵어 물을 자주 주지 않아도 되는, 초보에게 좋은 아이입니다.',
+      light: '반그늘에서 잘 자랍니다. 볕이 세면 잎이 누렇게 됩니다.',
+      care: '흙이 마르고 일주일 뒤에 주십시오. 겨울에는 보름에 한 번이면 됩니다.',
+      warn: '물이 고이면 줄기가 무릅니다. 화분 밑에 물이 남지 않게 하십시오.'
+    }
+  ];
+  function compLoad() {
+    try { return JSON.parse(localStorage.getItem(COMP_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function compSaveOne(kind, obj) {
+    var all = compLoad(); all[kind] = obj;
+    try { localStorage.setItem(COMP_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+  function compMonth(v) {
+    if (!v) return null;
+    var m = String(v).match(/(\d{4})\D*(\d{1,2})?/);
+    if (!m) return null;
+    var mo = m[2] ? Math.min(12, Math.max(1, parseInt(m[2], 10))) : 1;
+    return new Date(parseInt(m[1], 10), mo - 1, 1);
+  }
+  function compDate(v) {
+    if (!v) return null;
+    var m = String(v).match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/);
+    if (!m) return null;
+    return new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+  }
+  function addYears(d, n) { var x = new Date(d.getTime()); x.setFullYear(x.getFullYear() + n); return x; }
+  function addMonths(d, n) {
+    var x = new Date(d.getTime()), day = x.getDate();
+    x.setMonth(x.getMonth() + n);
+    if (x.getDate() < day) x.setDate(0);
+    return x;
+  }
+  function today0() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function fmtKo(d) { return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function ageText(birth) {
+    var now = new Date(), y = now.getFullYear() - birth.getFullYear(), m = now.getMonth() - birth.getMonth();
+    if (m < 0) { y -= 1; m += 12; }
+    if (y <= 0) return m + '개월쯤';
+    return y + '살' + (m ? ' ' + m + '개월' : '');
+  }
+  function dueItem(label, date) {
+    if (!date) return '<li><b>' + label + '</b> <span class="muted">날짜를 넣으시면 다음 날을 알려 드립니다.</span></li>';
+    var dd = Math.round((date - today0()) / 86400000);
+    var tag = dd < 0 ? '<span class="calc__dd is-late">' + (-dd) + '일 지났습니다</span>'
+      : (dd === 0 ? '<span class="calc__dd is-soon">오늘이 그날입니다</span>' : '<span class="calc__dd">D-' + dd + '</span>');
+    return '<li><b>' + label + '</b> ' + fmtKo(date) + ' ' + tag + '</li>';
+  }
+  function initCompanion(root) {
+    var comp = root.querySelector('#companion');
+    if (!comp || comp.dataset.inited) return;
+    comp.dataset.inited = '1';
+    var panels = { dog: root.querySelector('#compDog'), cat: root.querySelector('#compCat'), plant: root.querySelector('#compPlant') };
+    var tabs = $$('.comp__tab', comp);
+
+    function showPanel(id) {
+      Object.keys(panels).forEach(function (k) { if (panels[k]) panels[k].hidden = (k !== id); });
+      tabs.forEach(function (b) {
+        var on = b.dataset.comp === id;
+        b.setAttribute('aria-selected', String(on));
+        b.classList.toggle('is-on', on);
       });
     }
-    render();
+    tabs.forEach(function (b) { b.addEventListener('click', function () { showPanel(b.dataset.comp); }); });
+
+    // 요일별 기본 화면 — 월·목 강아지 / 화·금 고양이 / 수·토·일 반려식물
+    var wd = (state.issue ? parseYmd(state.issue.date) : new Date()).getDay();
+    var first = (wd === 1 || wd === 4) ? 'dog' : ((wd === 2 || wd === 5) ? 'cat' : 'plant');
+    showPanel(first);
+    $$('.comp__when', comp).forEach(function (p) {
+      var key = p.parentNode && p.parentNode.id;
+      p.classList.toggle('is-now', (key === 'compDog' && first === 'dog') || (key === 'compCat' && first === 'cat') || (key === 'compPlant' && first === 'plant'));
+    });
+
+    function val(sel) { var el = root.querySelector(sel); return el ? el.value : ''; }
+    function setVal(sel, v) { var el = root.querySelector(sel); if (el && v) el.value = v; }
+
+    // ── 강아지 ──
+    function updateDog(fromClick) {
+      var out = root.querySelector('#dogOut');
+      if (!out) return;
+      var name = (val('#dogName') || '').trim();
+      var birth = compMonth(val('#dogBirth'));
+      var vacc = compDate(val('#dogVacc'));
+      var rab = compDate(val('#dogRabies'));
+      var heart = compDate(val('#dogHeart'));
+      var rec = { name: name, birth: val('#dogBirth'), vacc: val('#dogVacc'), rabies: val('#dogRabies'), heart: val('#dogHeart') };
+      compSaveOne('dog', rec);
+      if (!birth && !vacc && !rab && !heart && !name) {
+        out.innerHTML = '<p class="muted small">이름과 날짜를 넣으시고 ‘다음 날짜 계산하기’를 누르면, 다음 접종일과 심장사상충 먹일 날을 알려 드립니다.</p>';
+        return;
+      }
+      var heartLine;
+      if (heart) {
+        var hd = addMonths(heart, 1);
+        heartLine = '다음은 <b>' + fmtKo(hd) + '</b>이고, 그 뒤로는 <b>매달 ' + heart.getDate() + '일</b>에 먹이시면 됩니다.';
+      } else {
+        heartLine = '마지막으로 먹인 날을 넣으시면, 매달 먹일 날을 알려 드립니다.';
+      }
+      out.innerHTML = '<div class="calc__card">' +
+        '<p class="calc__who"><b>' + escAttr(name || '우리 강아지') + '</b>' +
+        (birth ? ' <span>' + birth.getFullYear() + '년 ' + (birth.getMonth() + 1) + '월생 · ' + ageText(birth) + '</span>' : '') + '</p>' +
+        '<ul class="calc__list">' +
+        dueItem('종합백신 다음 접종', vacc ? addYears(vacc, 1) : null) +
+        dueItem('광견병 다음 접종', rab ? addYears(rab, 1) : null) +
+        '<li><b>심장사상충</b> ' + heartLine + '</li>' +
+        '</ul>' +
+        '<p class="calc__note">1년 간격을 기준으로 계산한 어림입니다. 아이 나이와 병원 기록에 따라 다르니 마지막 결정은 동물병원에서 하십시오.</p>' +
+        '</div>';
+      if (fromClick) toast('다음 날짜를 계산했습니다. 이 기기에 기억해 두었습니다.');
+    }
+    var dogBtn = root.querySelector('#dogCalc');
+    if (dogBtn) dogBtn.addEventListener('click', function () { updateDog(true); });
+
+    // ── 고양이 ──
+    function updateCat(fromClick) {
+      var out = root.querySelector('#catOut');
+      if (!out) return;
+      var name = (val('#catName') || '').trim();
+      var birth = compMonth(val('#catBirth'));
+      var vacc = compDate(val('#catVacc'));
+      var rab = compDate(val('#catRabies'));
+      var chk = compDate(val('#catCheck'));
+      compSaveOne('cat', { name: name, birth: val('#catBirth'), vacc: val('#catVacc'), rabies: val('#catRabies'), check: val('#catCheck') });
+      if (!birth && !vacc && !rab && !chk && !name) {
+        out.innerHTML = '<p class="muted small">이름과 날짜를 넣으시고 ‘다음 날짜 계산하기’를 누르면, 다음 접종일과 건강검진 날을 알려 드립니다.</p>';
+        return;
+      }
+      out.innerHTML = '<div class="calc__card">' +
+        '<p class="calc__who"><b>' + escAttr(name || '우리 고양이') + '</b>' +
+        (birth ? ' <span>' + birth.getFullYear() + '년 ' + (birth.getMonth() + 1) + '월생 · ' + ageText(birth) + '</span>' : '') + '</p>' +
+        '<ul class="calc__list">' +
+        dueItem('종합백신 다음 접종', vacc ? addYears(vacc, 1) : null) +
+        dueItem('광견병 다음 접종', rab ? addYears(rab, 1) : null) +
+        dueItem('다음 건강검진', chk ? addYears(chk, 1) : null) +
+        '</ul>' +
+        '<p class="calc__note">고양이는 7살부터 콩팥과 이빨을 반년에 한 번 보는 것이 좋습니다. 계산은 1년 간격 기준입니다.</p>' +
+        '</div>';
+      if (fromClick) toast('다음 날짜를 계산했습니다. 이 기기에 기억해 두었습니다.');
+    }
+    var catBtn = root.querySelector('#catCalc');
+    if (catBtn) catBtn.addEventListener('click', function () { updateCat(true); });
+
+    // ── 반려식물 ──
+    var pick = { sun: null, water: null };
+    $$('.plant__opts', comp).forEach(function (group) {
+      var q = group.dataset.q;
+      $$('button', group).forEach(function (b) {
+        b.addEventListener('click', function () {
+          pick[q] = parseInt(b.dataset.v, 10);
+          $$('button', group).forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        });
+      });
+    });
+    function updatePlant(fromClick) {
+      var out = root.querySelector('#plantOut');
+      if (!out) return;
+      if (pick.sun === null || pick.water === null) {
+        if (fromClick) toast('두 가지를 모두 골라 주십시오.');
+        return;
+      }
+      compSaveOne('plant', { sun: pick.sun, water: pick.water });
+      var fit = PLANTS.filter(function (p) { return p.sun.indexOf(pick.sun) >= 0 && p.water.indexOf(pick.water) >= 0; });
+      if (!fit.length) fit = PLANTS.slice(0, 1);
+      var top = fit[0];
+      out.innerHTML = '<div class="calc__card plant__pick">' +
+        '<p class="plant__badge">오늘의 추천</p>' +
+        '<p class="plant__name"><span aria-hidden="true">' + top.emoji + '</span>' + top.name + '</p>' +
+        '<p class="plant__line">' + top.line + '</p>' +
+        '<ul class="plant__care">' +
+        '<li><b>햇빛</b> ' + top.light + '</li>' +
+        '<li><b>물 주기</b> ' + top.care + '</li>' +
+        '<li><b>조심할 것</b> ' + top.warn + '</li>' +
+        '</ul>' +
+        (fit.length > 1 ? '<p class="plant__alt"><b>이 아이도 맞습니다</b> ' + fit.slice(1, 3).map(function (p) { return p.emoji + ' ' + p.name; }).join(' · ') + '</p>' : '') +
+        '</div>';
+      if (fromClick) toast(top.name + '을(를) 골랐습니다.');
+    }
+    var plantBtn = root.querySelector('#plantPick');
+    if (plantBtn) plantBtn.addEventListener('click', function () { updatePlant(true); });
+
+    // ── 저장해 둔 값 되살리기 ──
+    var saved = compLoad();
+    if (saved.dog) {
+      setVal('#dogName', saved.dog.name); setVal('#dogBirth', saved.dog.birth);
+      setVal('#dogVacc', saved.dog.vacc); setVal('#dogRabies', saved.dog.rabies); setVal('#dogHeart', saved.dog.heart);
+      updateDog(false);
+    }
+    if (saved.cat) {
+      setVal('#catName', saved.cat.name); setVal('#catBirth', saved.cat.birth);
+      setVal('#catVacc', saved.cat.vacc); setVal('#catRabies', saved.cat.rabies); setVal('#catCheck', saved.cat.check);
+      updateCat(false);
+    }
+    if (saved.plant) {
+      pick.sun = typeof saved.plant.sun === 'number' ? saved.plant.sun : null;
+      pick.water = typeof saved.plant.water === 'number' ? saved.plant.water : null;
+      $$('.plant__opts', comp).forEach(function (group) {
+        var q = group.dataset.q;
+        $$('button', group).forEach(function (b) { b.classList.toggle('is-on', pick[q] === parseInt(b.dataset.v, 10)); });
+      });
+      updatePlant(false);
+    }
+    if (!root.querySelector('#dogOut').innerHTML) updateDog(false);
+    if (!root.querySelector('#catOut').innerHTML) updateCat(false);
   }
 
   /* ═══ 오늘의 스타일 코디 ══════════════════ */
@@ -1773,7 +2093,7 @@
     if (issue.quote) {
       var q = issue.quote;
       list.push(makeCard({
-        id: 'quote', kicker: '명언', num: '', title: '오늘의 마음 한 줄',
+        id: 'quote', kicker: '명언', num: '00', title: '오늘의 마음 한 줄',
         sub: q.author + '의 말 · 매일 아침 한 줄',
         hero: 'images/hero-quote.webp',
         heroAlt: '웃으며 손을 흔드는 다정한 어르신 캐릭터',
@@ -1842,8 +2162,9 @@
     bindTimers(track);
     bindQuiz(track);
     initPhotoLab(track);
-    initFortune(track);
-    initPalm(track);
+    initGratitude(track);
+    initSlang(track);
+    initCompanion(track);
     initStyle(track);
     initOmok(track);
     initCrossword(track);

@@ -37,6 +37,18 @@ def pick_art(gallery, date_str):
     return items[day_number(date_str) % len(items)]
 
 
+def pick_slang(pool, date_str, count=2):
+    """그날의 신조어 — 날마다 두 개씩, 겹치지 않게 돌아가며 고릅니다."""
+    words = (pool or {}).get("words") or []
+    if not words:
+        return []
+    n = day_number(date_str)
+    out = []
+    for i in range(min(count, len(words))):
+        out.append(words[(n * count + i) % len(words)])
+    return out
+
+
 def pick_flower(corner, date_str):
     """그날의 꽃꽂이 — 그 달에 어울리는 꽃 가운데에서 날마다 돌아가며 고릅니다."""
     items = (corner or {}).get("arrangements") or []
@@ -54,8 +66,17 @@ def build_one(date_str):
         meta = json.load(f)
 
     sections = []
-    for s in meta.get("sections", []):
+    meta_sections = list(meta.get("sections", []))
+    # 번호(num) 차례대로 싣습니다. 같은 번호가 두 번 나오면 알려 줍니다.
+    nums = [x.get("num") for x in meta_sections]
+    dup = sorted({n for n in nums if nums.count(n) > 1})
+    if dup:
+        print("  ! 번호가 겹치는 코너:", ", ".join(dup))
+    meta_sections.sort(key=lambda x: str(x.get("num") or "99"))
+    for s in meta_sections:
         path = os.path.join(folder, s["file"])
+        if not os.path.exists(path):
+            raise SystemExit("  ! 코너 파일이 없습니다: " + s["file"] + " (meta.json 의 id: " + str(s.get("id")) + ")")
         with open(path, encoding="utf-8") as f:
             html = f.read().strip()
         # meta.json 의 코너 항목을 그대로 옮깁니다(file 은 뺍니다).
@@ -83,6 +104,7 @@ def build_one(date_str):
     # ── 명화 큐레이터 · 꽃꽂이 (모든 호가 함께 쓰는 자료) ──
     gallery = load_shared("art.json")
     flowers = load_shared("flowers.json")
+    slang = load_shared("slang.json")
     today_art = None
     today_flower = None
     if gallery:
@@ -90,6 +112,9 @@ def build_one(date_str):
         today_art = pick_art(gallery, date_str)
         if today_art:
             issue["artToday"] = today_art["slug"]
+    if slang:
+        issue["slangAll"] = slang.get("words") or []
+        issue["slangToday"] = pick_slang(slang, date_str)
     if flowers:
         issue["flowerCorner"] = flowers
         today_flower = pick_flower(flowers, date_str)
@@ -108,7 +133,7 @@ def build_one(date_str):
     out = os.path.join(DATA, date_str + ".json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(issue, f, ensure_ascii=False, indent=1)
-    print("  ·", os.path.relpath(out, ROOT), f"({os.path.getsize(out)/1024:.0f} KB)")
+    print("  ·", os.path.relpath(out, ROOT), f"({os.path.getsize(out)/1024:.0f} KB) — {len(sections)}개 코너")
     return {"date": meta["date"], "weekday": meta["weekday"], "no": meta["no"], "label": meta.get("label", "")}
 
 
