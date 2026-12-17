@@ -7,6 +7,12 @@
 (function () {
   'use strict';
 
+  /* 화면에 오류를 바로 보이게 (점검용) */
+  window.addEventListener('error', function (e) {
+    var el = document.getElementById('loading');
+    if (el) { el.style.display = ''; el.textContent = 'ERR: ' + (e.message || '') + ' @ ' + String(e.filename || '').split('/').pop() + ':' + e.lineno; }
+  });
+
   var FONT_KEY = 'seniorDaily.fontSize';
   var ATT_KEY = 'seniorDaily.attendance';
   var GRAT_KEY = 'seniorDaily.gratitude';
