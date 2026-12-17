@@ -27,12 +27,12 @@ for y in range(H):
 d.rectangle([70 * S, 60 * S, W - 70 * S, 66 * S], fill=INK)
 d.rectangle([70 * S, H - 70 * S, W - 70 * S, H - 68 * S], fill=(190, 176, 148))
 
-d.text((90 * S, 92 * S), "SINCE 2026 · 매일 아침 7시", fill=ACC, font=f(SANS, 26))
-d.text((86 * S, 132 * S), "어른들의 놀이터", fill=INK, font=f(SERIF, 96))
-d.text((94 * S, 286 * S), "시 니 어   일 간 지", fill=SOFT, font=f(SANS, 28))
+d.text((90 * S, 92 * S), "EVERYDAY POST · 매일 아침 7시", fill=ACC, font=f(SANS, 26))
+d.text((86 * S, 132 * S), "에브리데이 포스트", fill=INK, font=f(SERIF, 88))
+d.text((94 * S, 286 * S), "세 대 를   잇 는   일 간 지", fill=SOFT, font=f(SANS, 28))
 
-lines = ["운동 · 그림 · 시 낭독 · 겨울 국 한 그릇 · 딱지접기와 두뇌 퀴즈",
-         "글씨는 크게, 소리로도 듣고, 지난 호는 그대로 남습니다."]
+lines = ["운동 · 그림 · 시 낭독 · 오늘의 밥상 · 손금 · 스타일 · 오목 · 낱말 퀴즈",
+         "글씨는 크게, 소리로도 듣고, 한 장씩 넘겨 봅니다."]
 yy = 400 * S
 for ln in lines:
     d.text((92 * S, yy), ln, fill=SOFT, font=f(SANS, 24))
