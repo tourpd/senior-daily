@@ -1771,26 +1771,10 @@
     function fit() {
       if (!wrapEl) return;
       if (!isBoard) { canvas.style.width = ''; canvas.style.height = ''; wrapEl.style.height = ''; return; }
-      var body = canvas.closest('.card__body');
-      var boxW = (body ? body.clientWidth : wrapEl.clientWidth) - 6;
-      var avail = body ? body.clientHeight : 0;
-      var others = 0;
-      if (body) {
-        Array.prototype.forEach.call(body.children, function (ch) {
-          if (ch.classList.contains('omok')) return;
-          others += ch.offsetHeight + 8;
-        });
-        var om = body.querySelector('.omok');
-        if (om) {
-          Array.prototype.forEach.call(om.children, function (ch) {
-            if (ch === wrapEl) return;
-            others += ch.offsetHeight + 6;
-          });
-        }
-      }
-      var side = Math.floor(Math.min(boxW, Math.max(200, avail - others - 6)));
-      side = Math.max(180, side);
-      wrapEl.style.height = side + 'px';
+      // 판 칸(flex:1)이 실제로 받은 크기에 정사각형을 맞춥니다.
+      var w = wrapEl.clientWidth, h = wrapEl.clientHeight;
+      if (!w || !h) return;
+      var side = Math.max(160, Math.floor(Math.min(w, h)));
       canvas.style.width = side + 'px';
       canvas.style.height = side + 'px';
     }

@@ -1523,7 +1523,7 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .card--board .omok__status { margin: 0; text-align: center; flex: 1 1 100%; font-size: .86em; color: var(--coral-d); font-weight: 700; }
 .card--board .omok__cta { margin: 0 0 .35em; max-width: 30em; align-self: center; width: 100%; }
 .card--board .omok__boardwrap {
-  flex: 0 0 auto; max-width: none; margin: 0 auto;
+  flex: 1 1 auto; min-height: 0; max-width: none; margin: 0 auto;
   display: grid; place-items: center;
   border-radius: 16px; overflow: hidden;
   border: 1px solid #d8b57c; background: #e8c98f;
