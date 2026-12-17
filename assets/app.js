@@ -2328,7 +2328,7 @@
           var slotRot = pc.rot % 360;
           return {
             uid: uid, id: pc.id, color: pc.color,
-            rot: (slotRot + 45) % 360, x: 50, y: 50,
+            rot: (slotRot + 315) % 360, x: 50, y: 50,
             placed: false, locked: false, el: null
           };
         });
@@ -2501,7 +2501,7 @@
       function genAddSub(rnd) {
         var a = rint(rnd, 24, 89), b = rint(rnd, 11, 79);
         if (rnd() < 0.5) return { q: a + ' + ' + b + ' = ?', a: a + b, unit: '' };
-        if (b > a) { var t = a; a = b; b = t; }
+        if (b >= a) b = a - rint(rnd, 3, 9);
         return { q: a + ' − ' + b + ' = ?', a: a - b, unit: '' };
       }
       function genThree(rnd) {
@@ -2700,7 +2700,7 @@
         seq.forEach(function (it, i) {
           timers.push(setTimeout(function () {
             stripEl.innerHTML += '<span class="mem__cell"><b>' + it.e + '</b>' + it.k + '</span>';
-          }, i * 620));
+          }, i * 900));
         });
         timers.push(setTimeout(function () {
           stripEl.innerHTML = seq.map(function () {
@@ -2710,7 +2710,7 @@
           answer = [];
           status('순서대로 눌러 보세요. (' + seq.length + '개)');
           if (guideEl) guideEl.textContent = '장바구니가 잠깐 보였다 사라졌습니다. 순서 그대로 눌러 보세요.';
-        }, seq.length * 620 + 1300));
+        }, seq.length * 900 + 1900));
       }
 
       function tap(i) {
@@ -2738,17 +2738,17 @@
             timers.push(setTimeout(function () { start(); }, 1500));
           }
         } else {
-          status('아쉽습니다. 정답은 위와 같았습니다. 다시 해 보세요.');
+          status('아쉽습니다. 정답은 위와 같았습니다. ‘다시 보기’로 한 번 더 보고 다시 해 보세요.');
           stripEl.innerHTML = seq.map(function (x) {
             return '<span class="mem__cell is-answer"><b>' + x.e + '</b>' + x.k + '</span>';
           }).join('');
-          seq = [];
         }
       }
 
       if (startBtn) startBtn.addEventListener('click', function () { seq = []; start(); });
       if (againBtn) againBtn.addEventListener('click', function () {
         if (!seq.length) { status('먼저 ‘시작’을 눌러 주세요.'); return; }
+        playing = true;
         showSeq(true);
       });
       if (speakBtn) speakBtn.addEventListener('click', function () {
