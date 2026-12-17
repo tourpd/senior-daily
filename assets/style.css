@@ -1514,6 +1514,8 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   padding: .35rem .8rem .3rem;
 }
 .card--board .card__foot { padding: .25rem .9rem .3rem; }
+.card--board .card__kick { display: none; }
+.card--board .card__head { padding: .2rem 1rem 0; }
 .card--board .omok__bar { margin-bottom: .2em; }
 .card--board .omok__cta { margin-bottom: .25em; }
 .card--board .more > summary { padding: .3em .7em; font-size: .8em; }
