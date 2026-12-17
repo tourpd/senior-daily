@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko" data-size="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어른들의 놀이터 · 시니어 일간지</title>
+<meta name="description" content="50대 이상 어른을 위한 매일 아침 인터넷 신문. 요일별 운동, 그림 그리기, 4개국어 한 마디, 귀로 듣는 시와 옛이야기, 오늘의 요리, 손놀이와 두뇌 퀴즈를 매일 아침 7시에 전합니다.">
+<meta name="theme-color" content="#fbf7ec">
+<meta property="og:title" content="어른들의 놀이터 · 시니어 일간지">
+<meta property="og:description" content="매일 아침 7시, 어른을 위한 신문이 찾아옵니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- ── 상단 도구 ── -->
+<div class="toolbar">
+  <div class="toolbar__inner">
+    <a class="toolbar__brand" href="./">어른들의 <b>놀이터</b></a>
+
+    <div class="toolgroup" role="group" aria-label="글자 크기 조절">
+      <span class="toolgroup__label">글자</span>
+      <button class="btn-size" type="button" data-size="normal" aria-pressed="true">보통</button>
+      <button class="btn-size" type="button" data-size="large" aria-pressed="false">크게</button>
+      <button class="btn-size" type="button" data-size="xlarge" aria-pressed="false">아주 크게</button>
+    </div>
+
+    <div class="toolgroup">
+      <label class="toolgroup__label" for="archiveSelect">지난 호</label>
+      <select id="archiveSelect" aria-label="지난 호 고르기">
+        <option>불러오는 중…</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- ── 제호 ── -->
+<header class="masthead">
+  <p class="masthead__kicker">SINCE 2026 · 매일 아침 7시</p>
+  <h1 class="masthead__title">어른들의 놀이터<span>시니어 일간지</span></h1>
+  <div class="masthead__rules">
+    <span id="mastDate">2026년 12월 17일 목요일</span>
+    <span id="mastIssue"><b>제1호</b> · 창간호</span>
+    <span id="mastDaysLeft">올해도 15일 남았습니다</span>
+  </div>
+</header>
+
+<!-- ── 오늘의 출석 도장 ── -->
+<section class="stamp" id="stampPanel" aria-labelledby="stampTitle" hidden>
+  <div class="stamp__seal" aria-hidden="true">
+    <span class="stamp__seal-num" id="stampStreak">1</span>
+    <span class="stamp__seal-unit">일째</span>
+  </div>
+  <div class="stamp__body">
+    <h2 class="stamp__title" id="stampTitle">오늘의 출석 도장</h2>
+    <p class="stamp__text" id="stampText">오늘도 어른들의 놀이터에 오셨네요. 도장을 찍었습니다.</p>
+    <div class="stamp__week" id="stampWeek" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ── 호 이동 ── -->
+<nav class="issue-nav" aria-label="호 이동">
+  <button type="button" id="prevIssue" disabled>← 지난 호</button>
+  <span class="issue-nav__now" id="nowIssue">제1호 · 창간호</span>
+  <button type="button" id="nextIssue" disabled>다음 호 →</button>
+</nav>
+
+<main id="main">
+  <div id="issueRoot" class="loading">오늘의 신문을 펼치고 있습니다…</div>
+</main>
+
+<footer>
+  <div class="footer__inner">
+    <p class="footer__brand">어른들의 놀이터 · 시니어 일간지</p>
+    <ul>
+      <li>매일 아침 7시에 새 호가 올라옵니다. 지난 호는 위의 <b>‘지난 호’</b> 단추로 언제든 다시 보실 수 있습니다.</li>
+      <li>글씨가 작으면 위의 <b>‘크게’</b> 또는 <b>‘아주 크게’</b>를 눌러 주세요. 다음에 오실 때도 그대로 기억합니다.</li>
+      <li>이 신문은 KAF뉴스와 별개의 서비스입니다. 광고나 협찬 없이 편안히 읽으실 수 있습니다.</li>
+    </ul>
+    <p class="small">
+      수록 작품 안내 — 시 「서시」는 윤동주 선생(1917~1945)의 작품으로 저작재산권 보호기간이 지나 자유롭게 실을 수 있습니다.
+      「콩쥐팥쥐」는 오래된 전래동화를 이 신문에 맞게 다시 쓴 것이며, 모든 음성은 인공지능 합성 음성입니다.
+    </p>
+    <p class="small">문의·제보: 어른들의 놀이터 편집실 · <span id="footDate">2026-12-17</span> 발행</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
