@@ -1019,7 +1019,7 @@
       var qh = '';
       words.forEach(function (w, i) {
         var q = w.quiz;
-        if (!q || !q.opts) return;
+        if (i > 0 || !q || !q.opts) return;
         qh += '<div class="quiz" data-quiz data-answer="' + q.answer + '" data-explain="' + escAttr(q.explain || '') + '">' +
           '<p class="quiz__q"><b>' + (i + 1) + '.</b> ' + q.q + '</p>' +
           '<ul class="quiz__opts">' +

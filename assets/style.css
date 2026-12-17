@@ -1282,3 +1282,24 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .market__how b { color: var(--sage-d); }
 .market__src { margin: .45em 0 0; font-size: .72em; line-height: 1.5; color: var(--ink-faint); }
 .market .more { margin-top: .55em; }
+
+/* ── 젊은 세대 이해하기 ─────────────────── */
+.culture { margin: 0 0 1.1em; }
+.card .culture__title { margin-top: 0; }
+.culture__item {
+  margin: 0 0 .7em; padding: .65em .8em;
+  background: #fdf8ef; border: 1px solid var(--line); border-radius: 16px;
+}
+.culture__head { margin: 0 0 .3em; font-family: var(--serif); font-size: 1.02em; line-height: 1.4; color: var(--ink); }
+.culture__n {
+  display: inline-grid; place-items: center; width: 1.5em; height: 1.5em;
+  margin-right: .35em; border-radius: 50%;
+  background: var(--coral); color: #fff;
+  font-family: var(--ui); font-size: .72em; font-weight: 800; vertical-align: .1em;
+}
+.culture__body { margin: 0 0 .45em; font-size: .92em; line-height: 1.65; }
+.culture__say {
+  margin: 0; padding: .5em .65em; border-radius: 10px;
+  background: var(--coral-soft); color: var(--coral-d); font-size: .86em; line-height: 1.55;
+}
+.culture__say b { color: var(--coral-d); }

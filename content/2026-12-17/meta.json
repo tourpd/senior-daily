@@ -99,11 +99,11 @@
     },
     {
       "id": "slang",
-      "kicker": "신조어",
+      "kicker": "세대이해",
       "file": "15-slang.html",
-      "title": "손주 신조어 배우기",
-      "sub": "오늘의 두 마디 · 뜻과 손주와의 대화",
-      "shareText": "오늘 배운 손주 신조어",
+      "title": "젊은 세대 이해하기",
+      "sub": "요즘 노는 법·유행 + 오늘의 신조어",
+      "shareText": "요즘 젊은이들은 이렇게 놀아요 + 오늘의 신조어",
       "hero": "images/hero-slang.webp",
       "heroAlt": "손녀가 할머니께 휴대폰 화면을 보여 주며 웃고 이야기하는 따뜻한 그림",
       "num": "08"
