@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tourpd.github.io/senior-daily/sitemap.xml
