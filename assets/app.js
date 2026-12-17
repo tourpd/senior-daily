@@ -1032,17 +1032,17 @@
         return '<h3>' + s.h + '</h3><p>' + s.p + '</p>';
       }).join('');
       host.innerHTML =
-        '<div class="persona">' +
-          '<img src="' + (curator.image || 'images/curator.webp') + '" alt="AI 큐레이터 ' + escAttr(curator.name || '') + '">' +
-          '<div><p class="persona__name">큐레이터 <b>' + (curator.name || '') + '</b></p>' +
-          '<p class="persona__say">“' + (p.say || '') + '”</p></div>' +
-        '</div>' +
         '<figure class="art__fig">' +
           '<img src="' + p.image + '" alt="' + escAttr(p.alt || '') + '">' +
           '<figcaption>' + p.title + ' — ' + p.artist + '</figcaption>' +
         '</figure>' +
         '<p class="art__title">《' + p.title + '》</p>' +
         '<p class="art__meta">' + metaLine(p) + '</p>' +
+        '<div class="persona">' +
+          '<img src="' + (curator.image || 'images/curator.webp') + '" alt="AI 큐레이터 ' + escAttr(curator.name || '') + '">' +
+          '<div><p class="persona__name">큐레이터 <b>' + (curator.name || '') + '</b></p>' +
+          '<p class="persona__say">“' + (p.say || '') + '”</p></div>' +
+        '</div>' +
         '<ul class="art__points">' + points + '</ul>' +
         '<div class="player player--hero">' +
           '<p class="player__label">큐레이터의 목소리 · 약 ' + (p.audioSec || '40') + '초</p>' +
