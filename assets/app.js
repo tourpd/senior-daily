@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   어른들의 놀이터 · 시니어 일간지 (v2)
+   에브리데이 포스트 · 세대를 잇는 일간지 (v2)
    - 한 화면 = 한 장. 좌우로 넘기는 카드 덱 + 무한 순환.
    - data/issues.json 목록 + data/YYYY-MM-DD.json 지면을 읽어 그립니다.
    - 글자 크기 / 출석 도장 / 띠 / 오목 전적은 이 기기(localStorage)에만.
@@ -161,7 +161,7 @@
       btn.addEventListener('click', function () {
         var mode = btn.dataset.share;
         var url = btn.dataset.url || location.href;
-        var title = btn.dataset.title || '어른들의 놀이터';
+        var title = btn.dataset.title || '에브리데이 포스트';
         var text = btn.dataset.text || title;
         if (mode === 'send' && navigator.share) {
           navigator.share({ title: title, text: text, url: url }).catch(function () {});
@@ -603,7 +603,7 @@
           if (!blob) return;
           var file = new File([blob], fileName(), { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-            navigator.share({ files: [file], title: '추억 속의 우리', text: '어른들의 놀이터에서 만든 추억 사진이에요.' }).catch(function () {});
+            navigator.share({ files: [file], title: '추억 속의 우리', text: '에브리데이 포스트에서 만든 추억 사진이에요.' }).catch(function () {});
           } else {
             saveBtn.click();
             toast('이 브라우저는 바로 보내기를 지원하지 않아 사진으로 저장했습니다. 카카오톡에서 사진첩의 파일을 골라 보내 주세요.', 4600);
@@ -920,7 +920,7 @@
       ctx.fillText(look.name, pad + 56, H - pad - bandH + 26);
       ctx.fillStyle = '#8b8072';
       ctx.font = '26px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      ctx.fillText('어른들의 놀이터 · 오늘의 스타일', pad + 56, H - pad - bandH + 70);
+      ctx.fillText('에브리데이 포스트 · 오늘의 스타일', pad + 56, H - pad - bandH + 70);
       for (var j = 0; j < 3; j++) {
         ctx.beginPath();
         ctx.arc(pad + 56 + 20 + j * 46, H - pad - 62, 16, 0, Math.PI * 2);
@@ -1620,7 +1620,7 @@
         heroAlt: '웃으며 손을 흔드는 다정한 어르신 캐릭터',
         body: quoteBody(issue), index: 0, total: total, date: issue.date,
         shareTitle: '오늘의 마음 한 줄 — ' + q.author,
-        shareText: '【어른들의 놀이터】 ' + q.text + ' — ' + q.author
+        shareText: '【에브리데이 포스트】 ' + q.text + ' — ' + q.author
       }));
     }
     (issue.sections || []).forEach(function (s, i) {
@@ -1628,8 +1628,8 @@
         id: s.id, kicker: s.kicker || s.title, num: s.num || '', title: s.title, sub: s.sub,
         hero: s.hero, heroAlt: s.heroAlt, body: s.html, focus: s.focus,
         index: (issue.quote ? 1 : 0) + i, total: total, date: issue.date,
-        shareTitle: '어른들의 놀이터 — ' + s.title,
-        shareText: '【어른들의 놀이터 · 제' + issue.no + '호】 ' + s.title + (s.shareText ? ' — ' + s.shareText : '')
+        shareTitle: '에브리데이 포스트 — ' + s.title,
+        shareText: '【에브리데이 포스트 · 제' + issue.no + '호】 ' + s.title + (s.shareText ? ' — ' + s.shareText : '')
       }));
     });
 
@@ -1699,7 +1699,7 @@
       if (found > 0) setTimeout(function () { goTo(found, false); }, 30);
     }
 
-    document.title = '제' + issue.no + '호 ' + (issue.label || '') + ' · 어른들의 놀이터';
+    document.title = '제' + issue.no + '호 ' + (issue.label || '') + ' · 에브리데이 포스트';
     var fd = $('#footDate');
     if (fd) fd.textContent = issue.date;
   }

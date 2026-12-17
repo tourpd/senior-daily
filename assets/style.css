@@ -88,6 +88,12 @@ a { color: var(--coral-d); }
   display: flex; align-items: center; gap: 10px;
   padding: 4px 14px 6px;
 }
+.brandwrap { display: flex; flex-direction: column; justify-content: center; line-height: 1.2; min-width: 0; }
+.brand__tag {
+  margin-top: 2px; padding-left: 16px;
+  font-family: var(--ui); font-size: .64rem; font-weight: 600;
+  letter-spacing: .01em; color: var(--ink-faint); white-space: nowrap;
+}
 .brand {
   display: inline-flex; align-items: center; gap: .45em;
   font-family: var(--serif);
@@ -145,6 +151,8 @@ a { color: var(--coral-d); }
   z-index: 90;
 }
 .pop__panel--wide { width: min(92vw, 27rem); }
+.pop__en { font-family: var(--ui); font-size: .72em; font-weight: 600; color: var(--ink-faint); letter-spacing: .02em; }
+.pop__sub { margin: -.25rem 0 .6rem; font-size: .8rem; color: var(--coral-d); font-weight: 700; }
 .pop__title {
   margin: 0 0 .5rem; font-size: .98rem; color: var(--ink); font-weight: 800;
   font-family: var(--ui);
@@ -758,6 +766,7 @@ a { color: var(--coral-d); }
 @media (max-width: 560px) {
   .brand { font-size: .92rem; }
   .brand__dot { width: 9px; height: 9px; }
+  .brand__tag { display: none; }
   .pill { min-height: 32px; padding: 0 .65em; font-size: .78rem; }
   .pill--icon { width: 32px; }
   .pill__hide-sm { display: none; }

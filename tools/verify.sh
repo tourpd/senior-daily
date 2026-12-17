@@ -11,7 +11,7 @@ check() {  # $1=url  $2=설명
   printf '%-58s %s  (%s bytes)\n' "$2" "$code" "$size"
 }
 
-echo "== 어른들의 놀이터 라이브 점검 ($DATE)"
+echo "== 에브리데이 포스트 라이브 점검 ($DATE)"
 check "$BASE/" "첫 화면"
 check "$BASE/data/issues.json" "지난 호 목록"
 check "$BASE/data/$DATE.json" "오늘 호 지면 데이터"
