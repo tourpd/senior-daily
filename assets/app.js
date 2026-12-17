@@ -2174,22 +2174,17 @@
 
       function draw() {
         if (!layerPiece) return;
+        while (layerPiece.firstChild) layerPiece.removeChild(layerPiece.firstChild);
         pieces.forEach(function (pc) {
-          if (!pc.placed) {
-            if (pc.el && pc.el.parentNode) pc.el.parentNode.removeChild(pc.el);
-            pc.el = null;
-            return;
-          }
-          if (!pc.el) {
-            pc.el = document.createElementNS(SVGNS, 'polygon');
-            pc.el.setAttribute('class', 'tg__piece');
-            pc.el.dataset.uid = pc.uid;
-          }
-          if (pc.el.parentNode !== layerPiece) layerPiece.appendChild(pc.el);
-          pc.el.setAttribute('fill', pc.color);
-          pc.el.classList.toggle('is-locked', !!pc.locked);
-          pc.el.classList.toggle('is-on', selected === pc);
-          setPoly(pc.el, polyOf(pc));
+          pc.el = null;
+          if (!pc.placed) return;
+          var el = document.createElementNS(SVGNS, 'polygon');
+          el.setAttribute('class', 'tg__piece' + (pc.locked ? ' is-locked' : '') + (selected === pc ? ' is-on' : ''));
+          el.dataset.uid = pc.uid;
+          el.setAttribute('fill', pc.color);
+          setPoly(el, polyOf(pc));
+          layerPiece.appendChild(el);
+          pc.el = el;
         });
         renderIcons();
       }
