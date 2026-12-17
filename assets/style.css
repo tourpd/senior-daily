@@ -187,7 +187,7 @@ a { color: var(--coral-d); }
 .chip--select select {
   font-family: var(--ui); font-size: .8rem; font-weight: 700;
   color: var(--ink); background: transparent; border: 0;
-  padding: .1em .1em; max-width: 8.5em; cursor: pointer;
+  padding: .1em .1em; max-width: 10em; cursor: pointer;
 }
 
 /* ── 카드 덱 ─────────────────────────────── */

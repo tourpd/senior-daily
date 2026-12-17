@@ -1498,6 +1498,15 @@
     if (p > deck.n + 1) p = deck.n + 1;
     setPos(p, true);
     if (deck.w === 0) deck.busy = false;
+    clearTimeout(deck.busyTimer);
+    deck.busyTimer = setTimeout(finishMove, 750);
+  }
+  function finishMove() {
+    clearTimeout(deck.busyTimer);
+    deck.busy = false;
+    if (deck.pos === 0) setPos(deck.n, false);
+    else if (deck.pos === deck.n + 1) setPos(1, false);
+    updateChrome();
   }
   function layoutDeck() {
     deck.w = deck.viewport.clientWidth;
@@ -1505,13 +1514,12 @@
   }
   function initDeckEvents() {
     var track = deck.track;
+    if (deck.eventsBound) return;
+    deck.eventsBound = true;
 
     track.addEventListener('transitionend', function (e) {
       if (e.target !== track || e.propertyName !== 'transform') return;
-      deck.busy = false;
-      if (deck.pos === 0) setPos(deck.n, false);
-      else if (deck.pos === deck.n + 1) setPos(1, false);
-      updateChrome();
+      finishMove();
     });
 
     var prev = $('#prevCard'), next = $('#nextCard');
@@ -1531,7 +1539,7 @@
     var drag = null;
     track.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      if (e.target.closest('input, select, textarea, canvas, .lab, .omok__boardwrap, [data-nodrag]')) return;
+      if (e.target.closest('input, select, textarea, canvas, .lab__stage, .omok__boardwrap, [data-nodrag]')) return;
       drag = { x: e.clientX, y: e.clientY, dx: 0, axis: null, id: e.pointerId };
     });
     window.addEventListener('pointermove', function (e) {
@@ -1595,7 +1603,7 @@
       var o = document.createElement('option');
       o.value = it.date;
       var d = parseYmd(it.date);
-      o.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 · 제' + it.no + '호';
+      o.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 · ' + it.no + '호';
       sel.appendChild(o);
     });
     sel.addEventListener('change', function () { loadIssue(sel.value); });
