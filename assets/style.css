@@ -52,7 +52,7 @@ body {
 }
 
 img, svg { max-width: 100%; }
-svg { height: auto; }
+img, svg { height: auto; }
 
 a { color: var(--accent); }
 
@@ -669,6 +669,7 @@ footer li { margin: .25rem 0; }
 footer a { color: var(--accent); }
 
 /* ── 오늘의 출석 도장 ───────────────────── */
+.stamp[hidden] { display: none; }
 .stamp {
   max-width: var(--maxw);
   margin: 0 auto 1rem;
@@ -750,6 +751,11 @@ footer a { color: var(--accent); }
   margin: .55rem auto 0; max-width: 30em;
   font-size: .88rem; color: var(--ink-soft); line-height: 1.7;
 }
+.quote__source {
+  margin: .5rem auto 0; max-width: 32em;
+  font-size: .74rem; line-height: 1.65; color: var(--ink-faint);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
 .quote .share { justify-content: center; margin-top: .9rem; }
 
 /* ── 나눠 보내기 ─────────────────────────── */
@@ -793,6 +799,23 @@ footer a { color: var(--accent); }
   color: var(--ink-soft);
 }
 .error h2 { color: var(--accent); font-family: "Batang", "바탕", serif; }
+
+/* ── 좁은 화면 ─────────────────────────── */
+@media (max-width: 560px) {
+  .toolbar { position: static; }
+  .toolbar__brand { display: none; }
+  .toolbar__inner { gap: .4rem .5rem; padding: .5rem .7rem; }
+  .toolbar .btn-size { padding: .45em .8em; }
+  select#archiveSelect { font-size: .8rem; max-width: 11.5em; }
+  .week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .week li { font-size: .68rem; }
+  .masthead__rules { gap: .3rem .8rem; font-size: .74rem; }
+  .section { padding: 1rem .85rem 1.1rem; }
+  .section__title { font-size: 1.28rem; }
+  .stamp { gap: .7rem; padding: .65rem .7rem; }
+  .stamp__seal { width: 3.5rem; height: 3.5rem; }
+  .quote__text { font-size: 1.12rem; }
+}
 
 @media print {
   .toolbar, .issue-nav, .lab__controls, .file-btn, .save-btn, .btn-timer, .quiz__again { display: none !important; }

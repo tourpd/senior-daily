@@ -274,10 +274,11 @@
       }
       btn.addEventListener('click', function () {
         if (id) { clearInterval(id); id = null; btn.classList.remove('is-running'); btn.textContent = '계속하기'; return; }
-        if (left <= 0) { left = total; paint(); }
+        if (left <= 0) { left = total; }
+        clock.classList.remove('is-done');
         btn.classList.add('is-running');
         btn.textContent = '잠시 멈춤';
-        clock.classList.remove('is-done');
+        paint();
         id = setInterval(function () {
           left--;
           if (left <= 0) {
@@ -489,7 +490,7 @@
       ctx.save();
       ctx.translate(W - 78, H - 62);
       ctx.rotate(-4 * Math.PI / 180);
-      ctx.font = 'bold 34px "Baton", "Batang", serif';
+      ctx.font = 'bold 34px "Batang", serif';
       ctx.fillStyle = 'rgba(196, 90, 40, .72)';
       ctx.textAlign = 'center';
       ctx.fillText('1978', 0, 0);
@@ -627,6 +628,7 @@
         '<p class="quote__text">' + issue.quote.text + '</p>' +
         '<p class="quote__author">' + issue.quote.author + '</p>' +
         (issue.quote.note ? '<p class="quote__note">' + issue.quote.note + '</p>' : '') +
+        (issue.quote.source ? '<p class="quote__source">※ ' + issue.quote.source + '</p>' : '') +
         '<div class="share" style="justify-content:center">' +
           '<button class="share__btn" type="button" data-share="copy" data-url="' + escAttr(baseUrl() + '?date=' + issue.date + '#quote') + '" data-title="오늘의 마음 한 줄 — ' + escAttr(issue.quote.author) + '">📋 링크 복사</button>' +
           '<button class="share__btn share__btn--send" type="button" data-share="send" data-url="' + escAttr(baseUrl() + '?date=' + issue.date + '#quote') + '" data-title="오늘의 마음 한 줄" data-text="' + escAttr(issue.quote.text + ' — ' + issue.quote.author + '\n어른들의 놀이터 오늘의 마음 한 줄') + '">📱 친구에게 보내기</button>' +
