@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="화병에 물을 3분의 2까지 받고 꽃 길이를 화병보다 길게 잡는 그림">
+  <defs>
+    <clipPath id="v1"><path d="M84 64 L116 64 L116 76 C126 92 128 108 128 128 C128 152 116 166 100 166 C84 166 72 152 72 128 C72 108 74 92 84 76 Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#v1)">
+    <rect x="68" y="120" width="64" height="50" fill="#cfe1e9"/>
+  </g>
+  <path d="M84 64 L116 64 L116 76 C126 92 128 108 128 128 C128 152 116 166 100 166 C84 166 72 152 72 128 C72 108 74 92 84 76 Z" fill="none" stroke="#3d3428" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M72 120 H128" stroke="#4e86a0" stroke-width="2.6"/>
+  <path d="M160 64 V166" stroke="#a33d24" stroke-width="2.2" stroke-dasharray="6 5"/>
+  <path d="M154 70 L160 64 L166 70 M154 160 L160 166 L166 160" fill="none" stroke="#a33d24" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M160 20 V64" stroke="#a33d24" stroke-width="2.2" stroke-dasharray="6 5"/>
+  <path d="M154 26 L160 20 L166 26" fill="none" stroke="#a33d24" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M40 40 V150" stroke="#8b8071" stroke-width="2.2" stroke-dasharray="6 5"/>
+  <path d="M34 46 L40 40 L46 46 M34 144 L40 150 L46 144" fill="none" stroke="#8b8071" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="46" y="99" font-size="12" fill="#8b8071" font-family="sans-serif">1.5~2배</text>
+  <text x="100" y="184" font-size="12" fill="#a33d24" font-family="sans-serif" text-anchor="middle">물 2/3</text>
+</svg>

@@ -10,8 +10,42 @@ import json, os, sys, glob, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "content")
+SHARED = os.path.join(CONTENT, "_shared")
 DATA = os.path.join(ROOT, "data")
 os.makedirs(DATA, exist_ok=True)
+
+
+def load_shared(name):
+    """모든 호가 함께 쓰는 자료(명화첩·꽃꽂이)를 읽습니다. 없으면 None."""
+    path = os.path.join(SHARED, name)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def day_number(date_str):
+    d = datetime.date.fromisoformat(date_str)
+    return (d - datetime.date(1970, 1, 1)).days
+
+
+def pick_art(gallery, date_str):
+    """그날의 명화 — 날짜가 하루 지날 때마다 다음 그림으로 넘어갑니다."""
+    items = (gallery or {}).get("paintings") or []
+    if not items:
+        return None
+    return items[day_number(date_str) % len(items)]
+
+
+def pick_flower(corner, date_str):
+    """그날의 꽃꽂이 — 그 달에 어울리는 꽃 가운데에서 날마다 돌아가며 고릅니다."""
+    items = (corner or {}).get("arrangements") or []
+    if not items:
+        return None
+    month = datetime.date.fromisoformat(date_str).month
+    season = [a for a in items if month in (a.get("months") or [])]
+    pool = season or items
+    return pool[day_number(date_str) % len(pool)]
 
 
 def build_one(date_str):
@@ -45,6 +79,32 @@ def build_one(date_str):
     for k, v in meta.items():
         if k not in issue and k != "sections":
             issue[k] = v
+
+    # ── 명화 큐레이터 · 꽃꽂이 (모든 호가 함께 쓰는 자료) ──
+    gallery = load_shared("art.json")
+    flowers = load_shared("flowers.json")
+    today_art = None
+    today_flower = None
+    if gallery:
+        issue["artGallery"] = gallery
+        today_art = pick_art(gallery, date_str)
+        if today_art:
+            issue["artToday"] = today_art["slug"]
+    if flowers:
+        issue["flowerCorner"] = flowers
+        today_flower = pick_flower(flowers, date_str)
+        if today_flower:
+            issue["flowerToday"] = today_flower["slug"]
+
+    # 카드 맨 위 그림(hero)은 그날 고른 그림·꽃으로 바꿔 답니다.
+    for sec in sections:
+        if sec.get("id") == "art" and today_art:
+            sec["hero"] = today_art["image"]
+            sec["heroAlt"] = today_art.get("alt", sec.get("heroAlt", ""))
+        elif sec.get("id") == "flower" and today_flower:
+            sec["hero"] = today_flower["image"]
+            sec["heroAlt"] = today_flower.get("alt", sec.get("heroAlt", ""))
+
     out = os.path.join(DATA, date_str + ".json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(issue, f, ensure_ascii=False, indent=1)
@@ -54,7 +114,8 @@ def build_one(date_str):
 
 def main():
     only = sys.argv[1] if len(sys.argv) > 1 else None
-    dates = sorted(d for d in os.listdir(CONTENT) if os.path.isdir(os.path.join(CONTENT, d)))
+    dates = sorted(d for d in os.listdir(CONTENT)
+                   if os.path.isdir(os.path.join(CONTENT, d)) and not d.startswith("_"))
     if only:
         dates = [d for d in dates if d == only]
 

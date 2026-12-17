@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="가위로 꽃줄기 끝을 45도 비스듬히 한 번에 자르는 그림">
+  <path d="M104 26 C104 60 104 92 108 118" fill="none" stroke="#3f7159" stroke-width="7" stroke-linecap="round"/>
+  <path d="M96 22 C92 40 90 52 92 62" fill="none" stroke="#3f7159" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="96" cy="20" r="9" fill="#c05a3f" stroke="#a33d24" stroke-width="2"/>
+  <circle cx="108" cy="22" r="7" fill="#d9788a" stroke="#a33d24" stroke-width="2"/>
+  <path d="M50 104 L142 126" stroke="#a33d24" stroke-width="2.4" stroke-dasharray="7 6"/>
+  <g stroke="#3d3428" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M64 86 L128 140"/>
+    <path d="M64 140 L128 86"/>
+  </g>
+  <circle cx="58" cy="80" r="10" fill="none" stroke="#3d3428" stroke-width="4"/>
+  <circle cx="58" cy="146" r="10" fill="none" stroke="#3d3428" stroke-width="4"/>
+  <path d="M124 142 C140 150 150 160 152 172" fill="none" stroke="#3d3428" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <text x="100" y="190" font-size="12" fill="#a33d24" font-family="sans-serif" text-anchor="middle">45도 사선으로 한 번에</text>
+</svg>

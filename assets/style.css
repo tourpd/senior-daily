@@ -1072,3 +1072,60 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   .omok__score { margin-bottom: .35em; }
 }
 .lab__stage { max-width: 24em; margin-left: auto; margin-right: auto; }
+
+/* ═══════════════════════════════════════════════════════════
+   v2.2 추가 코너 — 오늘의 명화 · 오늘의 꽃꽂이
+   ═══════════════════════════════════════════════════════════ */
+
+/* 사람 얼굴이 있는 안내자 (AI 큐레이터 · 플로리스트) */
+.persona {
+  display: flex; gap: .6em; align-items: center;
+  padding: .55em .7em; margin: 0 0 .6em;
+  background: #fffaf0; border: 1px solid var(--line); border-radius: 16px;
+}
+.persona img {
+  width: 3.1em; height: 3.1em; border-radius: 50%; object-fit: cover;
+  border: 2px solid #fff; box-shadow: 0 8px 16px -12px rgba(60, 40, 10, .8); flex: none;
+}
+.persona__name { margin: 0; font-size: .9em; font-weight: 800; color: var(--ink); }
+.persona__name b { color: var(--coral-d); }
+.persona__say { margin: .15em 0 0; font-size: .79em; line-height: 1.45; color: var(--ink-soft); }
+
+/* 명화 */
+.card--art .card__hero { background: #241f19; }
+.card--art .card__hero img { object-fit: contain; }
+.card--flower .card__hero img { object-position: center 38%; }
+
+.art__fig {
+  margin: .1em 0 .6em; border: 1px solid var(--line-2);
+  border-radius: 14px; overflow: hidden; background: #f4ede1;
+}
+.art__fig img { display: block; width: 100%; max-height: 46vh; object-fit: contain; margin: 0 auto; }
+.art__fig figcaption {
+  margin: 0; padding: .35em .6em .45em; font-size: .72em; color: var(--ink-soft);
+  background: #fffdf8; border-top: 1px solid var(--line);
+}
+.art__title { margin: .15em 0 .05em; font-family: var(--serif); font-size: 1.12em; font-weight: 700; color: var(--ink); }
+.art__meta { margin: 0 0 .5em; font-size: .76em; line-height: 1.5; color: var(--ink-soft); }
+.art__points { margin: .35em 0 .6em; padding-left: 1.15em; font-size: .9em; line-height: 1.6; }
+.art__points li { margin: .25em 0; }
+.art__points li::marker { color: var(--coral); }
+@media (min-width: 900px) { .art__fig { display: none; } }
+
+/* 꽃꽂이 */
+.matlist { margin: .45em 0 .7em; }
+.matlist li { padding: .3em .75em; font-weight: 700; }
+.matlist li b { font-weight: 800; }
+.mat__note { color: #a97338; font-size: .92em; font-weight: 600; }
+.flower .moves { margin: .5em 0 .7em; }
+.flower .move__art { display: grid; place-items: center; }
+.flower .move__art img { width: 100%; max-width: 76px; }
+
+/* 다른 그림·꽃 고르기 */
+.pick { display: flex; align-items: center; gap: .5em; margin: .7em 0 .1em; font-size: .8em; }
+.pick label { font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.pick select {
+  flex: 1 1 auto; min-width: 0; padding: .42em .55em;
+  border: 1.5px solid var(--line-2); border-radius: 10px; background: #fff;
+  color: var(--ink); font-family: var(--ui); font-size: 1em;
+}
