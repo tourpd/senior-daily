@@ -1299,11 +1299,11 @@
       clueHost.innerHTML =
         '<div class="cw__group"><p class="cw__gtitle">가로</p><ol class="cw__list">' +
         across.map(function (s) {
-          return '<li><b>' + s.num + '.</b> ' + (clues[s.num + '가로'] || '') + ' <span class="cw__len">(' + s.ans.length + '글자)</span></li>';
+          return '<li><b>' + s.num + '.</b> ' + (clues[s.num + '가로'] || clues[s.ans] || '') + ' <span class="cw__len">(' + s.ans.length + '글자)</span></li>';
         }).join('') + '</ol></div>' +
         '<div class="cw__group"><p class="cw__gtitle">세로</p><ol class="cw__list">' +
         down.map(function (s) {
-          return '<li><b>' + s.num + '.</b> ' + (clues[s.num + '세로'] || '') + ' <span class="cw__len">(' + s.ans.length + '글자)</span></li>';
+          return '<li><b>' + s.num + '.</b> ' + (clues[s.num + '세로'] || clues[s.ans] || '') + ' <span class="cw__len">(' + s.ans.length + '글자)</span></li>';
         }).join('') + '</ol></div>';
     }
 
