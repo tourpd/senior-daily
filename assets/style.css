@@ -1506,14 +1506,17 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   max-width: min(100%, 820px);
 }
 .card--board .card__hero { display: none; }
-.card--board .card__head { padding: .55rem 1rem .1rem; }
-.card--board .card__title { font-size: 1.16em; }
-.card--board .card__sub { font-size: .74em; margin-top: .15em; }
+.card--board .card__head { padding: .35rem 1rem .05rem; }
+.card--board .card__title { font-size: 1.08em; }
+.card--board .card__sub { display: none; }
 .card--board .card__body {
   display: flex; flex-direction: column; min-height: 0;
   padding: .35rem .8rem .3rem;
 }
-.card--board .card__foot { padding: .35rem .9rem .5rem; }
+.card--board .card__foot { padding: .25rem .9rem .3rem; }
+.card--board .omok__bar { margin-bottom: .2em; }
+.card--board .omok__cta { margin-bottom: .25em; }
+.card--board .more > summary { padding: .3em .7em; font-size: .8em; }
 
 /* 오목 — 위에 간결한 상태줄, 가운데 판, 아래 단추 */
 .card--board .omok { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
