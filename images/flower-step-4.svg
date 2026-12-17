@@ -33,5 +33,4 @@
   <path d="M88 118 L112 118 L112 126 C120 138 122 150 122 164 C122 180 113 188 100 188 C87 188 78 180 78 164 C78 150 80 138 88 126 Z" fill="none" stroke="#3d3428" stroke-width="4" stroke-linejoin="round"/>
   <path d="M150 130 C160 118 158 104 146 100" fill="none" stroke="#a33d24" stroke-width="2.4" stroke-linecap="round"/>
   <path d="M140 106 L146 99 L154 104" fill="none" stroke="#a33d24" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="100" y="24" font-size="12" fill="#8b8071" font-family="sans-serif" text-anchor="middle">빈 곳에 채우기</text>
 </svg>

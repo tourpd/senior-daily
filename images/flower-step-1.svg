@@ -13,6 +13,4 @@
   <path d="M154 26 L160 20 L166 26" fill="none" stroke="#a33d24" stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M40 40 V150" stroke="#8b8071" stroke-width="2.2" stroke-dasharray="6 5"/>
   <path d="M34 46 L40 40 L46 46 M34 144 L40 150 L46 144" fill="none" stroke="#8b8071" stroke-width="2.2" stroke-linejoin="round"/>
-  <text x="46" y="99" font-size="12" fill="#8b8071" font-family="sans-serif">1.5~2배</text>
-  <text x="100" y="184" font-size="12" fill="#a33d24" font-family="sans-serif" text-anchor="middle">물 2/3</text>
 </svg>

@@ -11,5 +11,4 @@
   <circle cx="58" cy="80" r="10" fill="none" stroke="#3d3428" stroke-width="4"/>
   <circle cx="58" cy="146" r="10" fill="none" stroke="#3d3428" stroke-width="4"/>
   <path d="M124 142 C140 150 150 160 152 172" fill="none" stroke="#3d3428" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5"/>
-  <text x="100" y="190" font-size="12" fill="#a33d24" font-family="sans-serif" text-anchor="middle">45도 사선으로 한 번에</text>
 </svg>

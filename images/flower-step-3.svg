@@ -22,7 +22,4 @@
   <path d="M88 118 L112 118 L112 126 C120 138 122 150 122 164 C122 180 113 188 100 188 C87 188 78 180 78 164 C78 150 80 138 88 126 Z" fill="none" stroke="#3d3428" stroke-width="4" stroke-linejoin="round"/>
   <path d="M146 62 V118" stroke="#a33d24" stroke-width="2.2" stroke-dasharray="6 5"/>
   <path d="M140 68 L146 62 L152 68 M140 112 L146 118 L152 112" fill="none" stroke="#a33d24" stroke-width="2.2" stroke-linejoin="round"/>
-  <text x="156" y="94" font-size="12" fill="#a33d24" font-family="sans-serif">한 뼘</text>
-  <text x="30" y="94" font-size="12" fill="#8b8071" font-family="sans-serif">높이를</text>
-  <text x="30" y="110" font-size="12" fill="#8b8071" font-family="sans-serif">달리해</text>
 </svg>
