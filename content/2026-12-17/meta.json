@@ -169,13 +169,13 @@
     {
       "id": "playground",
       "num": "14",
-      "kicker": "퀴즈",
+      "kicker": "놀이터",
       "file": "06-playground.html",
-      "title": "오늘의 가로세로 퀴즈",
-      "sub": "낱말 퍼즐 · 두뇌 퀴즈 · 딱지접기",
-      "shareText": "오늘의 가로세로 낱말 퀴즈",
+      "title": "두뇌 놀이터",
+      "sub": "가로세로 · 칠교놀이 · 산수 · 기억력 꼬리물기",
+      "shareText": "오늘의 두뇌 놀이터 — 칠교·산수·기억력",
       "hero": "images/hero-quiz.webp",
-      "heroAlt": "알록달록한 딱지와 색종이 놀이",
+      "heroAlt": "알록달록한 칠교 조각과 색종이 놀이",
       "focus": true
     },
     {

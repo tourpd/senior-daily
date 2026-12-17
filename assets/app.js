@@ -1998,6 +1998,788 @@
     });
   }
 
+  /* ═══ 두뇌 놀이터 — 오늘의 학습지 · 내 급수 도전 ════════ */
+  var BRAIN_KEY = 'seniorDaily.brain';
+
+  function brainLoad() {
+    try { return JSON.parse(localStorage.getItem(BRAIN_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function brainSave(d) {
+    try { localStorage.setItem(BRAIN_KEY, JSON.stringify(d)); } catch (e) {}
+  }
+
+  var MEM_ITEMS = [
+    { k: '김치', e: '🥬' }, { k: '김밥', e: '🍙' }, { k: '오이', e: '🥒' },
+    { k: '사과', e: '🍎' }, { k: '국수', e: '🍜' }, { k: '계란', e: '🥚' },
+    { k: '고구마', e: '🍠' }, { k: '귤', e: '🍊' }, { k: '두부', e: '🧊' },
+    { k: '생선', e: '🐟' }, { k: '당근', e: '🥕' }, { k: '떡', e: '🍡' }
+  ];
+  var MEM_GRADES = [
+    { n: 3, name: '새싹' }, { n: 5, name: '꽃' },
+    { n: 8, name: '열매' }, { n: 10, name: '달인' }
+  ];
+
+  function memGrade(n) {
+    var g = MEM_GRADES[0];
+    MEM_GRADES.forEach(function (x) { if (n >= x.n) g = x; });
+    return g;
+  }
+
+  function initBrain(root) {
+    var host = root.querySelector('#brain');
+    if (!host || host.dataset.inited) return;
+    host.dataset.inited = '1';
+
+    var data = (state.issue && state.issue.tangramPuzzles) || {};
+    var puzzles = data.puzzles || [];
+    var shapes = data.pieceShapes || {};
+    var today = (state.issue && state.issue.date) || ymd(new Date());
+    var store = brainLoad();
+    store.daily = store.daily || {};
+    store.stamps = store.stamps || {};
+    store.tg = store.tg || {};
+    store.tg.done = store.tg.done || {};
+    if (typeof store.tg.stage !== 'number') store.tg.stage = 0;
+    store.math = store.math || {};
+    if (typeof store.math.grade !== 'number') store.math.grade = 1;
+    store.mem = store.mem || {};
+    if (typeof store.mem.level !== 'number') store.mem.level = 3;
+    if (typeof store.mem.best !== 'number') store.mem.best = 0;
+    var day = store.daily[today];
+    if (!day) { day = { tg: false, math: [false, false, false], mem: false }; store.daily[today] = day; }
+    if (!day.math) day.math = [false, false, false];
+    while (day.math.length < 3) day.math.push(false);
+
+    function save() { brainSave(store); }
+    function isDaily() { return host.dataset.mode !== 'rank'; }
+
+    var stampEl = root.querySelector('#brainStamp');
+    var noteEl = root.querySelector('#brainNote');
+
+    function stampCount() {
+      var n = 0;
+      if (day.tg) n++;
+      if (day.math[0] && day.math[1] && day.math[2]) n++;
+      if (day.mem) n++;
+      return n;
+    }
+    function updateStamp() {
+      if (!stampEl) return;
+      var n = stampCount();
+      if (n >= 3) {
+        stampEl.innerHTML = '⭐ 오늘 도장을 받았습니다';
+        stampEl.classList.add('is-done');
+        if (!store.stamps[today]) { store.stamps[today] = 1; save(); }
+      } else {
+        stampEl.innerHTML = '오늘 도장 <b>' + n + '/3</b>';
+        stampEl.classList.remove('is-done');
+      }
+    }
+    function markDaily(key, i) {
+      if (!isDaily() || !isDailyKey(key)) return;
+      if (key === 'math') { if (i != null) day.math[i] = true; }
+      else day[key] = true;
+      save();
+      updateStamp();
+      if (stampCount() >= 3) toast('⭐ 오늘 도장을 받았습니다. 세 가지를 모두 마쳤습니다!');
+    }
+    function isDailyKey() { return true; }
+
+    /* ── 방식 · 탭 ───────────────────────── */
+    function setMode(m) {
+      host.dataset.mode = m;
+      $$('.brain__mode', host).forEach(function (b) {
+        var on = b.dataset.mode === m;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (noteEl) {
+        noteEl.innerHTML = m === 'rank'
+          ? '내 기록에 맞춰 <b>다음 급수·다음 단계</b>가 열립니다. 맞히면 바로 승급합니다.'
+          : '오늘 날짜의 문제가 나옵니다. 세 가지를 마치면 <b>오늘 도장</b>을 받습니다.';
+      }
+      tg.enter();
+      mathGame.enter();
+      mem.enter();
+      updateStamp();
+    }
+    function setTab(t) {
+      host.dataset.tab = t;
+      $$('.brain__tab', host).forEach(function (b) {
+        var on = b.dataset.tab === t;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      $$('.brain__panel', host).forEach(function (p) { p.hidden = p.dataset.panel !== t; });
+    }
+    $$('.brain__mode', host).forEach(function (b) {
+      b.addEventListener('click', function () { setMode(b.dataset.mode); });
+    });
+    $$('.brain__tab', host).forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.dataset.tab); });
+    });
+
+    /* ══ 1. 칠교놀이 ═════════════════════ */
+    var tg = (function () {
+      var svg = root.querySelector('#tgBoard');
+      var badge = root.querySelector('#tgBadge');
+      var goal = root.querySelector('#tgGoal');
+      var statusEl = root.querySelector('#tgStatus');
+      var rotBtn = root.querySelector('#tgRotate');
+      var helpBtn = root.querySelector('#tgHelp');
+      var resetBtn = root.querySelector('#tgReset');
+      var SVGNS = 'http://www.w3.org/2000/svg';
+      var puzzle = null;
+      var free = [];
+      var pieces = [];
+      var selected = null;
+      var layerTarget = null;
+      var layerPiece = null;
+      var uid = 0;
+
+      function rotPts(shape, deg) {
+        var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+        return shape.map(function (p) { return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; });
+      }
+      function centroid(pts) {
+        var x = 0, y = 0;
+        pts.forEach(function (p) { x += p[0]; y += p[1]; });
+        return [x / pts.length, y / pts.length];
+      }
+      function polyOf(pc) {
+        var u = puzzle ? puzzle.unit : 10;
+        var base = rotPts(shapes[pc.id] || [[0, 0]], pc.rot);
+        return base.map(function (p) { return [pc.x + u * p[0], pc.y + u * p[1]]; });
+      }
+      function setPoly(el, pts) {
+        el.setAttribute('points', pts.map(function (p) {
+          return p[0].toFixed(2) + ',' + (100 - p[1]).toFixed(2);
+        }).join(' '));
+      }
+      function sameVerts(a, b) {
+        if (a.length !== b.length) return false;
+        var used = b.map(function () { return false; });
+        for (var i = 0; i < a.length; i++) {
+          var hit = -1, best = 1e9;
+          for (var j = 0; j < b.length; j++) {
+            if (used[j]) continue;
+            var d = Math.hypot(a[i][0] - b[j][0], a[i][1] - b[j][1]);
+            if (d < best) { best = d; hit = j; }
+          }
+          if (hit < 0 || best > 1.4) return false;
+          used[hit] = true;
+        }
+        return true;
+      }
+
+      function draw() {
+        if (!layerPiece) return;
+        while (layerPiece.firstChild) layerPiece.removeChild(layerPiece.firstChild);
+        pieces.forEach(function (pc) {
+          if (!pc.placed) { pc.el = null; return; }
+          if (!pc.el) {
+            pc.el = document.createElementNS(SVGNS, 'polygon');
+            pc.el.setAttribute('class', 'tg__piece');
+            pc.el.dataset.uid = pc.uid;
+            layerPiece.appendChild(pc.el);
+          }
+          pc.el.setAttribute('fill', pc.color);
+          pc.el.classList.toggle('is-locked', !!pc.locked);
+          pc.el.classList.toggle('is-on', selected === pc);
+          setPoly(pc.el, polyOf(pc));
+        });
+        renderIcons();
+      }
+
+      var icons = {};
+      function renderIcons() {
+        Object.keys(icons).forEach(function (id) {
+          var box = icons[id];
+          var pc = pieces.filter(function (p) { return p.id === id; })[0];
+          if (!pc) return;
+          var btn = box.btn;
+          btn.classList.toggle('is-on', selected === pc);
+          btn.classList.toggle('is-locked', !!pc.locked);
+          btn.disabled = !!pc.locked;
+          var svgEl = box.svg;
+          var base = rotPts(shapes[id] || [[0, 0]], pc.rot);
+          var xs = base.map(function (p) { return p[0]; }), ys = base.map(function (p) { return p[1]; });
+          var w = Math.max.apply(null, xs) - Math.min.apply(null, xs) || 1;
+          var h = Math.max.apply(null, ys) - Math.min.apply(null, ys) || 1;
+          var s = Math.min(34 / w, 34 / h);
+          var cx = (Math.max.apply(null, xs) + Math.min.apply(null, xs)) / 2;
+          var cy = (Math.max.apply(null, ys) + Math.min.apply(null, ys)) / 2;
+          svgEl.setAttribute('viewBox', '0 0 40 40');
+          var pts = base.map(function (p) {
+            return ((p[0] - cx) * s + 20).toFixed(1) + ',' + (20 - (p[1] - cy) * s).toFixed(1);
+          }).join(' ');
+          var poly = svgEl.querySelector('polygon');
+          poly.setAttribute('points', pts);
+          poly.setAttribute('fill', pc.color);
+        });
+      }
+
+      function buildTray() {
+        var tray = root.querySelector('#tgTray');
+        if (!tray) return;
+        tray.innerHTML = '';
+        icons = {};
+        pieces.forEach(function (pc) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tg__icon';
+          btn.setAttribute('aria-label', '조각 ' + pc.id);
+          var svgEl = document.createElementNS(SVGNS, 'svg');
+          svgEl.setAttribute('viewBox', '0 0 40 40');
+          svgEl.setAttribute('aria-hidden', 'true');
+          var poly = document.createElementNS(SVGNS, 'polygon');
+          svgEl.appendChild(poly);
+          btn.appendChild(svgEl);
+          btn.addEventListener('click', function () {
+            if (pc.locked) return;
+            selected = pc;
+            setStatus(pc.placed ? '옮길 자리를 판에서 눌러 주세요. ( ↻ 로 돌릴 수 있습니다 )'
+              : '판에서 놓을 자리를 눌러 주세요. ( ↻ 로 먼저 돌려 보세요 )');
+            draw();
+          });
+          tray.appendChild(btn);
+          icons[pc.id] = { btn: btn, svg: svgEl };
+        });
+        renderIcons();
+      }
+
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function tryLock(pc, quiet) {
+        if (!pc || pc.locked) return false;
+        var poly = polyOf(pc);
+        var cp = centroid(poly);
+        for (var i = 0; i < free.length; i++) {
+          var slot = free[i];
+          if (slot.id !== pc.id) continue;
+          var ct = centroid(slot.pts);
+          var dist = Math.hypot(ct[0] - cp[0], ct[1] - cp[1]);
+          if (dist > 11) continue;
+          var moved = poly.map(function (p) { return [p[0] + (ct[0] - cp[0]), p[1] + (ct[1] - cp[1])]; });
+          if (!sameVerts(moved, slot.pts)) continue;
+          pc.x += ct[0] - cp[0];
+          pc.y += ct[1] - cp[1];
+          pc.locked = true;
+          if (selected === pc) selected = null;
+          free.splice(i, 1);
+          draw();
+          setStatus(free.length ? '딱 맞았습니다! 남은 조각 ' + free.length + '개.' : '완성했습니다! 🎉');
+          if (!quiet) toast('딱 맞았습니다!');
+          if (!free.length) finish();
+          return true;
+        }
+        setStatus('아직 자리가 아니네요. ↻ 로 45도씩 돌려 보고, 판의 빈칸을 다시 눌러 보세요.');
+        return false;
+      }
+
+      function finish() {
+        if (isDaily()) {
+          markDaily('tg');
+          setStatus('🎉 오늘의 칠교를 마쳤습니다. 다른 놀이도 해 보세요.');
+        } else {
+          store.tg.done[puzzle.id] = 1;
+          var stagePuzzles = puzzles.filter(function (p) { return p.stage === store.tg.stage; });
+          var left = stagePuzzles.filter(function (p) { return !store.tg.done[p.id]; });
+          if (!left.length && store.tg.stage < 3) {
+            store.tg.stage += 1;
+            toast('🎉 ' + stageName(store.tg.stage) + ' 단계가 열렸습니다!');
+          }
+          save();
+          setStatus('🎉 이 문제를 마쳤습니다. 잠시 뒤 다음 문제로 넘어갑니다.');
+          setTimeout(function () { if (!isDaily()) enter(); }, 1600);
+        }
+      }
+
+      function stageName(i) { return ['입문', '초급', '중급', '고급'][i] || '입문'; }
+
+      function puzzleForMode() {
+        if (!puzzles.length) return null;
+        if (isDaily()) {
+          var pool = puzzles.filter(function (p) { return p.stage <= 1; });
+          if (!pool.length) pool = puzzles;
+          var n = hashStr(today + '·칠교');
+          return pool[n % pool.length];
+        }
+        var stage = Math.min(3, Math.max(0, store.tg.stage));
+        var list = puzzles.filter(function (p) { return p.stage === stage; });
+        if (!list.length) list = puzzles;
+        var todo = list.filter(function (p) { return !store.tg.done[p.id]; });
+        return (todo.length ? todo : list)[0];
+      }
+
+      function enter() {
+        if (!svg || !puzzles.length) {
+          if (svg) svg.innerHTML = '';
+          if (goal) goal.textContent = '칠교 문제를 준비하고 있습니다.';
+          return;
+        }
+        var p = puzzleForMode();
+        puzzle = p;
+        free = p.pieces.map(function (pc) {
+          return { id: pc.id, pts: pc.pts, rot: pc.rot, t: pc.t };
+        });
+        pieces = p.pieces.map(function (pc) {
+          uid += 1;
+          var slotRot = pc.rot % 360;
+          return {
+            uid: uid, id: pc.id, color: pc.color,
+            rot: (slotRot + 45) % 360, x: 50, y: 50,
+            placed: false, locked: false, el: null
+          };
+        });
+        selected = null;
+        if (badge) {
+          badge.textContent = (isDaily() ? '오늘의 칠교 · ' : stageName(p.stage) + ' · ') + p.name;
+        }
+        if (goal) goal.innerHTML = p.hint + (p.guide ? ' <b>가이드 선</b>을 따라가면 쉽습니다.' : '');
+
+        // 판 그리기
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var bg = document.createElementNS(SVGNS, 'rect');
+        bg.setAttribute('x', '0'); bg.setAttribute('y', '0');
+        bg.setAttribute('width', '100'); bg.setAttribute('height', '100');
+        bg.setAttribute('class', 'tg__bg');
+        svg.appendChild(bg);
+        layerTarget = document.createElementNS(SVGNS, 'g');
+        layerPiece = document.createElementNS(SVGNS, 'g');
+        svg.appendChild(layerTarget);
+        svg.appendChild(layerPiece);
+        p.pieces.forEach(function (pc) {
+          var poly = document.createElementNS(SVGNS, 'polygon');
+          poly.setAttribute('points', pc.pts.map(function (q) {
+            return q[0].toFixed(2) + ',' + (100 - q[1]).toFixed(2);
+          }).join(' '));
+          poly.setAttribute('class', p.guide ? 'tg__slot is-guide' : 'tg__slot');
+          layerTarget.appendChild(poly);
+        });
+
+        // 입문: 몇 조각 미리 놓아 둡니다.
+        var pre = isDaily() ? Math.max(2, p.pre) : p.pre;
+        pre = Math.min(pre, Math.max(0, pieces.length - 2));
+        for (var i = 0; i < pre; i++) {
+          var pc = pieces[i];
+          var slot = free.filter(function (s) { return s.id === pc.id; })[0];
+          if (!slot) continue;
+          var base = rotPts(shapes[pc.id], slot.rot);
+          var c = centroid(slot.pts);
+          var cb = centroid(base.map(function (q) { return [puzzle.unit * q[0], puzzle.unit * q[1]]; }));
+          pc.rot = slot.rot;
+          pc.x = c[0] - cb[0];
+          pc.y = c[1] - cb[1];
+          pc.placed = true;
+          pc.locked = true;
+          free = free.filter(function (s) { return s !== slot; });
+        }
+        buildTray();
+        draw();
+        setStatus('조각을 눌러 고른 뒤, 판의 빈칸을 눌러 보세요. 고른 조각은 ↻ 로 45도씩 돌아갑니다.');
+      }
+
+      function placeAt(pc, x, y) {
+        pc.placed = true;
+        var base = rotPts(shapes[pc.id], pc.rot);
+        var cb = centroid(base.map(function (q) { return [puzzle.unit * q[0], puzzle.unit * q[1]]; }));
+        pc.x = Math.min(94, Math.max(6, x)) - cb[0];
+        pc.y = Math.min(94, Math.max(6, y)) - cb[1];
+      }
+
+      function evPoint(ev) {
+        var pt = svg.createSVGPoint();
+        pt.x = ev.clientX; pt.y = ev.clientY;
+        var m = svg.getScreenCTM();
+        if (!m) return null;
+        var q = pt.matrixTransform(m.inverse());
+        return [q.x, 100 - q.y];
+      }
+
+      var drag = null;
+      if (svg) {
+        svg.addEventListener('pointerdown', function (ev) {
+          if (!puzzle) return;
+          var g = ev.target.closest ? ev.target.closest('.tg__piece') : null;
+          var p = evPoint(ev);
+          if (g) {
+            var id = g.dataset.uid;
+            var pc = pieces.filter(function (x) { return String(x.uid) === id; })[0];
+            if (pc) {
+              selected = pc;
+              if (!pc.locked && p) drag = { pc: pc, dx: pc.x - p[0], dy: pc.y - p[1], moved: false };
+              draw();
+              setStatus('고른 조각입니다. 판을 눌러 옮기거나, ↻ 로 45도 돌려 보세요.');
+            }
+            return;
+          }
+          if (!p) return;
+          if (selected && !selected.locked) {
+            placeAt(selected, p[0], p[1]);
+            draw();
+            tryLock(selected);
+          } else if (selected && selected.locked) {
+            setStatus('이 조각은 자리에 들어갔습니다. 다른 조각을 고르세요.');
+          } else {
+            setStatus('먼저 아래에서 조각을 눌러 고르세요.');
+          }
+        });
+        svg.addEventListener('pointermove', function (ev) {
+          if (!drag) return;
+          var p = evPoint(ev);
+          if (!p) return;
+          drag.moved = true;
+          drag.pc.x = p[0] + drag.dx;
+          drag.pc.y = p[1] + drag.dy;
+          draw();
+        });
+        svg.addEventListener('pointerup', function () {
+          if (!drag) return;
+          var pc = drag.pc;
+          drag = null;
+          tryLock(pc);
+        });
+        svg.addEventListener('pointercancel', function () { drag = null; });
+      }
+
+      if (rotBtn) rotBtn.addEventListener('click', function () {
+        if (!selected || selected.locked) {
+          var cand = pieces.filter(function (p) { return !p.locked; })[0];
+          if (!cand) { setStatus('모든 조각이 자리에 들어갔습니다.'); return; }
+          selected = cand;
+        }
+        selected.rot = (selected.rot + 45) % 360;
+        draw();
+        if (selected.placed) tryLock(selected);
+        else setStatus('45도 돌렸습니다. 판에서 놓을 자리를 눌러 주세요.');
+      });
+
+      if (helpBtn) helpBtn.addEventListener('click', function () {
+        if (!free.length) { setStatus('이미 다 맞았습니다!'); return; }
+        var slot = free[0];
+        var pc = pieces.filter(function (p) { return p.id === slot.id && !p.locked; })[0];
+        if (!pc) { setStatus('도와줄 조각이 없습니다.'); return; }
+        var base = rotPts(shapes[pc.id], slot.rot);
+        var c = centroid(slot.pts);
+        var cb = centroid(base.map(function (q) { return [puzzle.unit * q[0], puzzle.unit * q[1]]; }));
+        pc.rot = slot.rot;
+        pc.x = c[0] - cb[0];
+        pc.y = c[1] - cb[1];
+        pc.placed = true;
+        selected = pc;
+        draw();
+        toast('한 조각을 놓아 드렸습니다.');
+        tryLock(pc);
+      });
+
+      if (resetBtn) resetBtn.addEventListener('click', function () {
+        enter();
+        toast('처음부터 다시 시작합니다.');
+      });
+
+      return { enter: enter };
+    })();
+
+    /* ══ 2. 산수 · 수 논리 ═══════════════ */
+    var mathGame = (function () {
+      var qEl = root.querySelector('#mathQ');
+      var ansEl = root.querySelector('#mathAns');
+      var fbEl = root.querySelector('#mathFb');
+      var badgeEl = root.querySelector('#mathBadge');
+      var pad = root.querySelector('#mathPad');
+      if (!qEl || !ansEl) return { enter: function () {} };
+      var buf = '';
+      var current = null;
+      var idx = 0;
+
+      function fmt(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+      function rint(rnd, a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+
+      function genAddSub(rnd) {
+        var a = rint(rnd, 24, 89), b = rint(rnd, 11, 79);
+        if (rnd() < 0.5) return { q: a + ' + ' + b + ' = ?', a: a + b, unit: '' };
+        if (b > a) { var t = a; a = b; b = t; }
+        return { q: a + ' − ' + b + ' = ?', a: a - b, unit: '' };
+      }
+      function genThree(rnd) {
+        var a = rint(rnd, 30, 90), b = rint(rnd, 20, 60), c = rint(rnd, 10, 40);
+        if (rnd() < 0.5) return { q: a + ' + ' + b + ' − ' + c + ' = ?', a: a + b - c, unit: '' };
+        return { q: a + ' − ' + b + ' + ' + c + ' = ?', a: a - b + c, unit: '' };
+      }
+      function genMulDiv(rnd) {
+        if (rnd() < 0.55) {
+          var a = rint(rnd, 3, 9), b = rint(rnd, 3, 9);
+          return { q: a + ' × ' + b + ' = ?', a: a * b, unit: '' };
+        }
+        var b2 = rint(rnd, 3, 9), ans = rint(rnd, 3, 12);
+        return { q: (b2 * ans) + ' ÷ ' + b2 + ' = ?', a: ans, unit: '' };
+      }
+      function genSeq(rnd) {
+        var s = rint(rnd, 1, 9), d = rint(rnd, 2, 6), step = rint(rnd, 1, 3);
+        var arr = [s], dd = d;
+        for (var i = 0; i < 4; i++) { arr.push(arr[arr.length - 1] + dd); dd += step; }
+        var next = arr.pop();
+        return { q: arr.join(', ') + ', ? — 다음 수는?', a: next, unit: '' };
+      }
+      function genMarket(rnd) {
+        var p1 = rint(rnd, 12, 45) * 100, p2 = rint(rnd, 8, 40) * 100;
+        var pay = 10000;
+        return {
+          q: '시장에서 ' + fmt(p1) + '원짜리와 ' + fmt(p2) + '원짜리를 샀습니다. 10,000원을 냈을 때 <b>거스름돈</b>은?',
+          a: pay - p1 - p2, unit: '원'
+        };
+      }
+      function genApply(rnd) {
+        var per = rint(rnd, 4, 9), box = rint(rnd, 3, 8), extra = rint(rnd, 1, 9);
+        return {
+          q: '한 봉지에 ' + per + '개씩 ' + box + '봉지와, 낱개 ' + extra + '개가 있습니다. 모두 몇 개일까요?',
+          a: per * box + extra, unit: '개'
+        };
+      }
+      function byGrade(g, rnd) {
+        if (g <= 1) return genAddSub(rnd);
+        if (g === 2) return rnd() < 0.5 ? genThree(rnd) : genMarket(rnd);
+        if (g === 3) return rnd() < 0.5 ? genMulDiv(rnd) : genThree(rnd);
+        if (g === 4) return genSeq(rnd);
+        return rnd() < 0.5 ? genApply(rnd) : genMarket(rnd);
+      }
+      function dailySet() {
+        var rnd = rngFrom(hashStr(today + '·산수'));
+        return [genAddSub(rnd), genMarket(rnd), genSeq(rnd)];
+      }
+      var set = [];
+
+      function paint() {
+        if (!current) return;
+        qEl.innerHTML = current.q;
+        ansEl.textContent = buf ? fmt(Number(buf)) + (current.unit || '') : '?';
+        if (badgeEl) {
+          badgeEl.textContent = isDaily()
+            ? '오늘의 학습지 · ' + (idx + 1) + '번째 문제'
+            : '내 급수 도전 · ' + store.math.grade + '급';
+        }
+      }
+      function load() {
+        buf = '';
+        if (isDaily()) {
+          if (!set.length) set = dailySet();
+          var nextIdx = day.math.indexOf(false);
+          if (nextIdx < 0) nextIdx = 0;
+          idx = nextIdx;
+          current = set[idx];
+          if (fbEl) {
+            fbEl.textContent = day.math[0] && day.math[1] && day.math[2]
+              ? '오늘 세 문제를 모두 마쳤습니다. 다른 놀이도 해 보세요.' : '';
+          }
+        } else {
+          var rnd = rngFrom(hashStr(today + '·급수·' + store.math.grade + '·' + Date.now() % 100000));
+          current = byGrade(store.math.grade, rnd);
+          idx = 0;
+          if (fbEl) fbEl.textContent = '';
+        }
+        paint();
+      }
+      function enter() { set = []; load(); }
+
+      function key(k) {
+        if (!current) return;
+        if (k === 'back') { buf = buf.slice(0, -1); paint(); return; }
+        if (k === 'ok') { check(); return; }
+        if (buf.length >= 6) return;
+        buf += k;
+        paint();
+      }
+      function check() {
+        if (!buf) { if (fbEl) fbEl.textContent = '숫자를 눌러 답을 적어 주세요.'; return; }
+        var v = Number(buf);
+        if (v === current.a) {
+          if (fbEl) fbEl.innerHTML = '<b>맞았습니다!</b> ' + fmt(current.a) + (current.unit || '') + ' — 정답입니다.';
+          if (isDaily()) { markDaily('math', idx); }
+          else if (store.math.grade < 5) {
+            store.math.grade += 1;
+            save();
+            toast('🎉 ' + store.math.grade + '급으로 승급했습니다!');
+          } else {
+            if (fbEl) fbEl.innerHTML = '<b>맞았습니다!</b> 5급 달인입니다. 대단합니다.';
+          }
+          setTimeout(load, 1200);
+        } else {
+          if (fbEl) fbEl.innerHTML = '조금 다릅니다. <b>천천히 다시</b> 계산해 보세요.';
+          buf = '';
+          paint();
+        }
+      }
+      if (pad) {
+        pad.addEventListener('click', function (ev) {
+          var b = ev.target.closest ? ev.target.closest('button[data-k]') : null;
+          if (b) key(b.dataset.k);
+        });
+      }
+      return { enter: enter };
+    })();
+
+    /* ══ 3. 기억력 꼬리물기 ═══════════════ */
+    var mem = (function () {
+      var stripEl = root.querySelector('#memStrip');
+      var padEl = root.querySelector('#memPad');
+      var badgeEl = root.querySelector('#memBadge');
+      var bestEl = root.querySelector('#memBest');
+      var statusEl = root.querySelector('#memStatus');
+      var guideEl = root.querySelector('#memGuide');
+      var startBtn = root.querySelector('#memStart');
+      var speakBtn = root.querySelector('#memSpeak');
+      var againBtn = root.querySelector('#memAgain');
+      if (!stripEl || !padEl) return { enter: function () {} };
+      var seq = [];
+      var answer = [];
+      var playing = false;
+      var showing = false;
+      var timers = [];
+
+      function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+      function target() {
+        return isDaily() ? 3 : Math.max(3, store.mem.level);
+      }
+      function badge() {
+        var n = target();
+        var g = memGrade(n);
+        if (badgeEl) badgeEl.textContent = (isDaily() ? '오늘의 기억력 · ' : '내 기록 · ') + g.name + ' · ' + n + '개';
+        if (bestEl) bestEl.textContent = store.mem.best ? '최고 기록 ' + store.mem.best + '개' : '';
+      }
+      function paintStrip(items, hidden) {
+        stripEl.innerHTML = items.map(function (it) {
+          if (!it) return '<span class="mem__cell is-empty">?</span>';
+          if (hidden) return '<span class="mem__cell is-hidden">❓</span>';
+          return '<span class="mem__cell"><b>' + it.e + '</b>' + it.k + '</span>';
+        }).join('');
+      }
+      function buildPad() {
+        if (padEl.dataset.built) return;
+        padEl.dataset.built = '1';
+        padEl.innerHTML = MEM_ITEMS.map(function (it, i) {
+          return '<button type="button" class="mem__item" data-i="' + i + '"><b>' + it.e + '</b>' + it.k + '</button>';
+        }).join('');
+        padEl.addEventListener('click', function (ev) {
+          var b = ev.target.closest ? ev.target.closest('button[data-i]') : null;
+          if (!b || !playing || showing) return;
+          tap(Number(b.dataset.i));
+        });
+      }
+      function status(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function start() {
+        if (!puzzles.length && !MEM_ITEMS.length) return;
+        clearTimers();
+        buildPad();
+        badge();
+        var n = target();
+        if (seq.length < n) {
+          seq = [];
+          var rnd = rngFrom(hashStr(today + '·기억·' + n + '·' + (Date.now() % 997)));
+          var last = -1;
+          for (var i = 0; i < n; i++) {
+            var k = Math.floor(rnd() * MEM_ITEMS.length);
+            if (k === last) k = (k + 1) % MEM_ITEMS.length;
+            last = k;
+            seq.push(MEM_ITEMS[k]);
+          }
+        }
+        answer = [];
+        playing = true;
+        showSeq(false);
+      }
+
+      function showSeq(replay) {
+        showing = true;
+        clearTimers();
+        paintStrip(seq.map(function () { return null; }), false);
+        stripEl.innerHTML = '';
+        seq.forEach(function (it, i) {
+          timers.push(setTimeout(function () {
+            stripEl.innerHTML += '<span class="mem__cell"><b>' + it.e + '</b>' + it.k + '</span>';
+          }, i * 620));
+        });
+        timers.push(setTimeout(function () {
+          stripEl.innerHTML = seq.map(function () {
+            return '<span class="mem__cell is-hidden">❓</span>';
+          }).join('');
+          showing = false;
+          answer = [];
+          status('순서대로 눌러 보세요. (' + seq.length + '개)');
+          if (guideEl) guideEl.textContent = '장바구니가 잠깐 보였다 사라졌습니다. 순서 그대로 눌러 보세요.';
+        }, seq.length * 620 + 1300));
+      }
+
+      function tap(i) {
+        var it = MEM_ITEMS[i];
+        answer.push(it);
+        stripEl.innerHTML = answer.map(function (x) {
+          return '<span class="mem__cell"><b>' + x.e + '</b>' + x.k + '</span>';
+        }).join('') + seq.slice(answer.length).map(function () {
+          return '<span class="mem__cell is-hidden">❓</span>';
+        }).join('');
+        if (answer.length < seq.length) { status((answer.length) + '개 눌렀습니다. 이어서 눌러 보세요.'); return; }
+        var ok = answer.every(function (x, k) { return x.k === seq[k].k; });
+        playing = false;
+        if (ok) {
+          status('🎉 모두 맞았습니다! (' + seq.length + '개)');
+          if (seq.length > store.mem.best) { store.mem.best = seq.length; }
+          if (isDaily()) { markDaily('mem'); }
+          else if (store.mem.level < seq.length + 1) { store.mem.level = seq.length + 1; }
+          save();
+          badge();
+          seq = [];
+          if (isDaily()) {
+            if (guideEl) guideEl.textContent = '오늘의 기억력 놀이를 마쳤습니다. ‘시작’을 누르면 한 번 더 할 수 있습니다.';
+          } else {
+            timers.push(setTimeout(function () { start(); }, 1500));
+          }
+        } else {
+          status('아쉽습니다. 정답은 위와 같았습니다. 다시 해 보세요.');
+          stripEl.innerHTML = seq.map(function (x) {
+            return '<span class="mem__cell is-answer"><b>' + x.e + '</b>' + x.k + '</span>';
+          }).join('');
+          seq = [];
+        }
+      }
+
+      if (startBtn) startBtn.addEventListener('click', function () { seq = []; start(); });
+      if (againBtn) againBtn.addEventListener('click', function () {
+        if (!seq.length) { status('먼저 ‘시작’을 눌러 주세요.'); return; }
+        showSeq(true);
+      });
+      if (speakBtn) speakBtn.addEventListener('click', function () {
+        if (!('speechSynthesis' in window)) { status('이 브라우저에서는 소리 읽기를 쓸 수 없습니다.'); return; }
+        if (!seq.length) { status('먼저 ‘시작’을 눌러 주세요.'); return; }
+        try {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance('나는 ' + seq.map(function (x) { return x.k; }).join(' 먹고 ') + ' 먹고');
+          u.lang = 'ko-KR'; u.rate = 0.85;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      });
+
+      function enter() {
+        clearTimers();
+        playing = false; showing = false;
+        seq = []; answer = [];
+        buildPad();
+        badge();
+        paintStrip([null, null, null], false);
+        status('‘시작’을 누르면 장바구니가 하나씩 늘어납니다.');
+        if (guideEl) guideEl.textContent = '‘시작’을 누르면 장바구니가 하나씩 늘어납니다. 순서 그대로 따라 눌러 보세요.';
+      }
+      return { enter: enter };
+    })();
+
+    updateStamp();
+    setMode('daily');
+    setTab('cross');
+  }
+
   /* ═══ AI 체조 강사 영상 자리 ═══════════════ */
   function hydrateCoach(root, sec) {
     var slot = root.querySelector('.coach__video');
@@ -2300,6 +3082,7 @@
     initStyle(track);
     initOmok(track);
     initCrossword(track);
+    initBrain(track);
     (issue.sections || []).forEach(function (s) {
       if (s.id === 'exercise') hydrateCoach(track, s);
     });

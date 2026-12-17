@@ -28,7 +28,7 @@
 | 11 | 오늘의 스타일 코디 | 09-style.html | 내 사진 + 나들이·모임·겨울 룩 3가지, 저장 |
 | 12 | 내 사진, 그 시절로 | 05-photo.html | 사진 1~2장 + 글귀 → 옛날 사진/엽서 (Canvas) |
 | 13 | 오목 한판 | 10-omok.html | 15×15 AI 대국, 승률·급수(18급→1급→초단) 저장 |
-| 14 | 오늘의 가로세로 퀴즈 | 06-playground.html | 낱말 퍼즐 + 두뇌 퀴즈 + 딱지접기 |
+| 14 | 두뇌 놀이터 | 06-playground.html | **오늘의 학습지 / 내 급수 도전** 2트랙 · 네 탭: 가로세로 낱말 · 칠교놀이(8문제) · 산수·수 논리 · 기억력 꼬리물기 + 두뇌 퀴즈·딱지접기 |
 | 15 | 반려동물 · 반려식물 | 16-companion.html | 요일별 기본(월·목 강아지 / 화·금 고양이 / 수·토·일 식물) · 접종·심장사상충 계산기(localStorage) · 우리 집 환경에 맞는 식물 찾기 |
 
 어르신 친화 기능: 글자 크기 3단계(보통/크게/아주 크게, 브라우저에 기억),
@@ -73,6 +73,7 @@ tools/                제작 도구
 | `content/_shared/art.json` | 명화 8점 — 작가·연대·소장처·감상 포인트 3·긴 해설·대본(narration) |
 | `content/_shared/flowers.json` | 꽃꽂이 5가지(계절별) — 꽃 재료·화병·4단계·손질법·대본 |
 | `content/_shared/slang.json` | 손주 신조어 12가지 — 뜻·손주 예문·손주에게 답하는 말·퀴즈 (날마다 두 개씩) |
+| `content/_shared/tangram.json` | 칠교 문제 8가지 — 조각 배치·정답 좌표(`tools/make_tangram_json.py` 가 만듦) |
 | `images/art-*.webp` | 저작권이 끝난 명화(퍼블릭 도메인, 위키미디어 공용) |
 | `images/flower-*.webp` | 꽃꽂이 완성 사진(`images` CLI 로 생성) |
 | `images/flower-step-1~4.svg` | 꽃꽂이 네 단계 도해 |

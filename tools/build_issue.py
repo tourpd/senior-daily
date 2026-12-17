@@ -115,6 +115,9 @@ def build_one(date_str):
     if slang:
         issue["slangAll"] = slang.get("words") or []
         issue["slangToday"] = pick_slang(slang, date_str)
+    tangram = load_shared("tangram.json")
+    if tangram:
+        issue["tangramPuzzles"] = tangram
     if flowers:
         issue["flowerCorner"] = flowers
         today_flower = pick_flower(flowers, date_str)

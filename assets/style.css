@@ -1303,3 +1303,170 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   background: var(--coral-soft); color: var(--coral-d); font-size: .86em; line-height: 1.55;
 }
 .culture__say b { color: var(--coral-d); }
+
+/* ═══════════════════════════════════════════════════════════
+   두뇌 놀이터 — 오늘의 학습지 · 내 급수 도전
+   ═══════════════════════════════════════════════════════════ */
+.brain { margin: .1em 0 .3em; }
+.brain__bar { display: flex; align-items: center; gap: .5em; flex-wrap: wrap; }
+.brain__modes {
+  display: flex; gap: .15em; padding: .2em;
+  background: #f6ecdc; border: 1px solid var(--line); border-radius: 999px;
+}
+.brain__mode {
+  border: 0; background: transparent; font-family: var(--ui); font-size: .8em;
+  font-weight: 800; color: var(--ink-soft); padding: .45em .75em; border-radius: 999px;
+  cursor: pointer; white-space: nowrap;
+}
+.brain__mode:hover { color: var(--ink); }
+.brain__mode.is-on { background: #fff; color: var(--coral-d); box-shadow: 0 3px 8px -6px rgba(60, 30, 0, .9); }
+.brain__stamp { margin: 0 0 0 auto; font-size: .78em; font-weight: 800; color: var(--ink-soft); }
+.brain__stamp b { color: var(--coral-d); }
+.brain__stamp.is-done { color: var(--sage-d); }
+.brain__note { margin: .5em 0 .2em; font-size: .78em; line-height: 1.5; color: var(--ink-soft); }
+.brain__note b { color: var(--coral-d); }
+.brain__tabs {
+  display: flex; gap: .3em; overflow-x: auto; margin: .5em 0 .6em;
+  padding-bottom: 3px; scrollbar-width: thin;
+}
+.brain__tab {
+  flex: 0 0 auto; border: 1px solid var(--line-2); background: #fff;
+  border-radius: 12px; padding: .5em .75em; font-family: var(--ui);
+  font-size: .8em; font-weight: 800; color: var(--ink-soft); cursor: pointer;
+}
+.brain__tab:hover { border-color: var(--coral); color: var(--coral-d); }
+.brain__tab.is-on { background: var(--coral); border-color: var(--coral); color: #fff; }
+.brain__panel[hidden] { display: none !important; }
+.brain__panel { animation: brainIn .18s ease-out; }
+@keyframes brainIn { from { opacity: .4; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+/* ── 칠교놀이 ─────────────────────────────── */
+.tg__top { margin: 0 0 .4em; }
+.tg__badge {
+  display: inline-block; margin: 0 0 .25em; padding: .18em .6em;
+  background: var(--coral-soft); color: var(--coral-d);
+  border-radius: 999px; font-size: .74em; font-weight: 800;
+}
+.tg__goal { margin: 0; font-size: .82em; line-height: 1.55; color: var(--ink-soft); }
+.tg__goal b { color: var(--coral-d); }
+.tg__stage {
+  display: flex; justify-content: center;
+  margin: .1em 0 .5em; padding: .3em;
+  background: linear-gradient(180deg, #fffdf7, #fbf3e4);
+  border: 1px solid var(--line); border-radius: 18px;
+}
+.tg__stage svg {
+  display: block; width: 100%; max-width: 320px; height: auto;
+  touch-action: none; user-select: none;
+}
+.tg__bg { fill: transparent; }
+.tg__slot { fill: #e9e1d2; stroke: #e9e1d2; stroke-width: 1.4; }
+.tg__slot.is-guide { fill: #efe8da; stroke: #cbbda3; stroke-width: .5; stroke-dasharray: 2 2; }
+.tg__piece {
+  stroke: #fff; stroke-width: 1; cursor: grab;
+  transition: opacity .12s;
+}
+.tg__piece.is-on { stroke: #2c2318; stroke-width: 1.8; }
+.tg__piece.is-locked { opacity: .96; }
+.tg__tray {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+  gap: .35em; margin: 0 0 .55em; padding: .45em;
+  background: #fbf4e7; border: 1px dashed var(--line-2); border-radius: 16px;
+}
+.tg__icon {
+  display: grid; place-items: center; padding: .2em;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  cursor: pointer; min-height: 46px;
+}
+.tg__icon svg { width: 38px; height: 38px; display: block; }
+.tg__icon:hover { border-color: var(--mustard); }
+.tg__icon.is-on { border-color: var(--coral); box-shadow: 0 0 0 3px var(--coral-soft); }
+.tg__icon.is-locked { opacity: .3; cursor: default; }
+.tg__tools { display: flex; gap: .35em; flex-wrap: wrap; }
+.tg__tools .btn-primary { flex: 1 1 100%; min-height: 2.8em; font-size: .92em; }
+.tg__btn {
+  flex: 1 1 0; min-height: 2.5em; border: 1px solid var(--line-2); background: #fff;
+  border-radius: 12px; font-family: var(--ui); font-size: .8em; font-weight: 800;
+  color: var(--ink-soft); cursor: pointer;
+}
+.tg__btn:hover { border-color: var(--sage); color: var(--sage-d); }
+.tg__status { margin: .55em 0 0; min-height: 1.4em; font-size: .78em; color: var(--sage-d); }
+
+/* ── 산수 · 수 논리 ───────────────────────── */
+.math__head { display: flex; align-items: center; gap: .5em; flex-wrap: wrap; margin: 0 0 .4em; }
+.math__badge {
+  margin: 0; padding: .18em .6em; background: var(--sage-soft); color: var(--sage-d);
+  border-radius: 999px; font-size: .74em; font-weight: 800;
+}
+.math__grade { margin: 0 0 0 auto; font-size: .76em; color: var(--ink-soft); font-weight: 700; }
+.math__q {
+  margin: 0 0 .5em; padding: .7em .8em; min-height: 3.1em;
+  background: #fffdf6; border: 1px solid var(--line); border-radius: 14px;
+  font-size: 1.02em; line-height: 1.6;
+}
+.math__q b { color: var(--coral-d); }
+.math__ans {
+  margin: 0 0 .55em; text-align: center; font-family: var(--serif);
+  font-size: 1.6em; font-weight: 800; color: var(--coral-d);
+  letter-spacing: .02em; min-height: 1.3em;
+}
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35em; }
+.keypad button {
+  min-height: 2.9em; border: 1px solid var(--line-2); background: #fff;
+  border-radius: 12px; font-family: var(--ui); font-size: 1.15em; font-weight: 800;
+  color: var(--ink); cursor: pointer;
+}
+.keypad button:hover { background: #fffaf0; border-color: var(--mustard); }
+.keypad button:active { transform: translateY(1px); }
+.keypad__wide { font-size: .92em !important; color: var(--ink-soft); }
+.keypad__ok { background: linear-gradient(180deg, #4d8570, #35604c) !important; color: #fff !important; border-color: #35604c !important; }
+.math__fb { margin: .55em 0 0; min-height: 1.4em; font-size: .82em; color: var(--ink-soft); }
+.math__fb b { color: var(--sage-d); }
+
+/* ── 기억력 꼬리물기 ───────────────────────── */
+.mem__head { display: flex; align-items: center; gap: .5em; flex-wrap: wrap; margin: 0 0 .4em; }
+.mem__badge {
+  margin: 0; padding: .18em .6em; background: var(--coral-soft); color: var(--coral-d);
+  border-radius: 999px; font-size: .74em; font-weight: 800;
+}
+.mem__best { margin: 0 0 0 auto; font-size: .76em; color: var(--ink-soft); font-weight: 700; }
+.mem__guide { margin: 0 0 .45em; font-size: .8em; line-height: 1.5; color: var(--ink-soft); }
+.mem__strip {
+  display: flex; gap: .3em; flex-wrap: wrap; min-height: 3.2em;
+  padding: .4em; margin: 0 0 .5em;
+  background: #fffdf6; border: 1px solid var(--line); border-radius: 14px;
+}
+.mem__cell {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 2.6em; padding: .2em .35em; border-radius: 10px;
+  background: var(--cream-2); border: 1px solid var(--line);
+  font-size: .7em; font-weight: 700; color: var(--ink-soft); line-height: 1.2;
+}
+.mem__cell b { font-size: 1.5em; line-height: 1.1; }
+.mem__cell.is-hidden { background: #f0ece4; color: var(--ink-faint); font-size: 1em; }
+.mem__cell.is-answer { background: var(--sage-soft); border-color: var(--sage); color: var(--sage-d); }
+.mem__pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35em; margin: 0 0 .5em; }
+.mem__item {
+  display: flex; flex-direction: column; align-items: center; gap: .1em;
+  padding: .45em .2em; border: 1px solid var(--line-2); background: #fff;
+  border-radius: 12px; font-family: var(--ui); font-size: .72em; font-weight: 700;
+  color: var(--ink); cursor: pointer;
+}
+.mem__item b { font-size: 1.5em; line-height: 1.1; }
+.mem__item:hover { border-color: var(--mustard); background: #fffaf0; }
+.mem__item:active { transform: translateY(1px); }
+.mem__tools { display: flex; gap: .35em; flex-wrap: wrap; }
+.mem__tools .btn-primary { flex: 1 1 100%; min-height: 2.8em; font-size: .92em; }
+.mem__btn {
+  flex: 1 1 0; min-height: 2.5em; border: 1px solid var(--line-2); background: #fff;
+  border-radius: 12px; font-family: var(--ui); font-size: .8em; font-weight: 800;
+  color: var(--ink-soft); cursor: pointer;
+}
+.mem__btn:hover { border-color: var(--sage); color: var(--sage-d); }
+.mem__status { margin: .55em 0 0; min-height: 1.4em; font-size: .78em; color: var(--sage-d); }
+
+@media (min-width: 900px) {
+  .tg__stage svg { max-width: 380px; }
+  .mem__pad { grid-template-columns: repeat(6, 1fr); }
+  .keypad { grid-template-columns: repeat(3, 1fr); max-width: 320px; }
+}
