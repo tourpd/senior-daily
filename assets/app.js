@@ -1611,6 +1611,7 @@
 
   /* ═══ 지면 그리기 ═════════════════════════ */
   function renderIssue(issue) {
+    var initialHash = (location.hash || '').replace('#', '');
     var list = [];
     var total = (issue.quote ? 1 : 0) + (issue.sections || []).length;
 
@@ -1696,10 +1697,9 @@
     initDeckEvents();
 
     // 주소의 #코너 로 열기
-    var hash = location.hash.replace('#', '');
-    if (hash) {
+    if (initialHash) {
       var found = -1;
-      list.forEach(function (c, i) { if (c.dataset.id === hash) found = i; });
+      list.forEach(function (c, i) { if (c.dataset.id === initialHash) found = i; });
       if (found > 0) setTimeout(function () { goTo(found, false); }, 30);
     }
 
