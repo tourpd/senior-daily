@@ -87,11 +87,12 @@ tools/                제작 도구
 
 - `images` CLI — 캐릭터·코너 그림 생성(스킬 `media-generation` 참고). 결과는 webp로 변환해 `images/`에.
 - `python3 tools/make_backgrounds.py` — 옛 골목·시골 마을 배경 PNG
+- `python3 tools/make_illustrations.py` — 운동 3동작·동백꽃 4단계·딱지 4단계 SVG
+- `tools/AI체조강사_영상_제작지시문.md` — 유튜브 체조 쇼츠 제작 지시문
 
 ### 칠교 문제 만들기
 
 `content/_shared/tangram.json` 은 `python3 tools/make_tangram_json.py` 가 만듭니다. 문제를 더하려면 그 파일의 `PUZZLES` 에 도형(정수 좌표, 면적 = 조각 면적 합)·쓸 조각·단계·힌트를 적고 다시 실행하면 됩니다. 정답은 `tools/tangram_design.py` 의 정확 덮기 풀이로 찾으므로, 풀 수 없는 도형을 넣으면 《풀지 못했습니다》로 멈춥니다.
-- `tools/AI체조강사_영상_제작지시문.md` — 유튜브 체조 쇼츠 제작 지시문
 
 ## 저작권·개인정보
 
