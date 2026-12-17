@@ -3438,8 +3438,12 @@
       if (found > 0) setTimeout(function () { goTo(found, false); }, keepPos ? 0 : 30);
     }
 
-    document.title = (LANG === 'ko' ? '제' + issue.no + '호 ' + (issue.label || '')
-      : 'No.' + issue.no + ' ' + (issue.label || '')) + ' · ' + ui('brand1') + ' ' + ui('brand2');
+    // 호번과 이름표가 겹치지 않게 합니다(예: 이름표가 '제2호'이면 '제2호'만).
+    var issueLabel = issue.label || '';
+    var koLabel = (/^제\s*\d+\s*호$/.test(issueLabel.trim()) ? issueLabel.trim()
+      : '제' + issue.no + '호' + (issueLabel ? ' ' + issueLabel : ''));
+    document.title = (LANG === 'ko' ? koLabel
+      : 'No.' + issue.no + ' ' + issueLabel) + ' · ' + ui('brand1') + ' ' + ui('brand2');
     var fd = $('#footDate');
     if (fd) fd.textContent = issue.date;
   }
