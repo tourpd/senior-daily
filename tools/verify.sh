@@ -2,7 +2,7 @@
 # 발행 뒤 라이브 상태를 확인합니다.
 #   사용법: bash tools/verify.sh [날짜]
 set -uo pipefail
-DATE="${1:-2026-12-17}"
+DATE="${1:-$(date +%F)}"
 BASE="https://tourpd.github.io/senior-daily"
 
 check() {  # $1=url  $2=설명
@@ -27,5 +27,11 @@ check "$BASE/images/bg-alley.png" "배경 그림(골목)"
 check "$BASE/images/bg-village.png" "배경 그림(시골)"
 check "$BASE/images/exercise-1.svg" "운동 도해"
 check "$BASE/images/og.png" "미리보기 그림"
+check "$BASE/images/hero-quote.webp" "명언 카드 그림"
+check "$BASE/images/coach.webp" "AI 체조 강사"
+check "$BASE/images/chef.webp" "AI 셰프"
+check "$BASE/images/comic-p1.webp" "4컷 만화 1칸"
+check "$BASE/images/sample-palm.webp" "손금 샘플"
+check "$BASE/images/style-outing.webp" "스타일 룩"
 echo
 echo "· 오늘 호 주소: $BASE/?date=$DATE"
