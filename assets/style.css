@@ -1119,7 +1119,7 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .mat__note { color: #a97338; font-size: .92em; font-weight: 600; }
 .flower .moves { margin: .5em 0 .7em; }
 .flower .move__art { display: grid; place-items: center; }
-.flower .move__art img { width: 100%; max-width: 76px; }
+.flower .move__art img { width: 100%; max-width: 88px; }
 
 /* 다른 그림·꽃 고르기 */
 .pick { display: flex; align-items: center; gap: .5em; margin: .7em 0 .1em; font-size: .8em; }

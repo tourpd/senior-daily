@@ -49,6 +49,7 @@
    "shareText": "오늘의 명화 한 점과 큐레이터의 해설",
    "hero": "images/art-gleaners.webp",
    "heroAlt": "추수가 끝난 넓은 밭에서 세 여인이 허리를 굽혀 이삭을 줍는 유화",
+   "focus": true,
    "html": "<div id=\"artCard\" class=\"art\">\n  <p class=\"card-lead\">오늘의 그림 한 점을 걸어 두었습니다. 큐레이터의 짧은 해설과 함께, 삼 분만 천천히 보십시오.</p>\n  <p class=\"muted small\">그림을 불러오고 있습니다…</p>\n</div>"
   },
   {

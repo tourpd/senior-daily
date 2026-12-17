@@ -49,7 +49,8 @@
       "sub": "매일 한 점 · 큐레이터의 삼 분 감상",
       "shareText": "오늘의 명화 한 점과 큐레이터의 해설",
       "hero": "images/art-sunflowers.webp",
-      "heroAlt": "노란 벽 앞 노란 화병에 해바라기를 꽂은 유화"
+      "heroAlt": "노란 벽 앞 노란 화병에 해바라기를 꽂은 유화",
+      "focus": true
     },
     {
       "id": "flower",
