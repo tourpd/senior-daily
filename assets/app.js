@@ -46,14 +46,14 @@
     }
     return 'ko';
   }
-  function pick(packObj, key) {
+  function dict(packObj, key) {
     if (!packObj) return undefined;
     var p = packObj[LANG] || packObj.ko || {};
     var v = p[key];
     if (v === undefined) v = (packObj.ko || {})[key];
     return v;
   }
-  function ui(key) { var v = pick(I18N.UI, key); return v === undefined ? '' : v; }
+  function ui(key) { var v = dict(I18N.UI, key); return v === undefined ? '' : v; }
   function uiFill(key, vars) {
     var s = ui(key);
     Object.keys(vars || {}).forEach(function (k) { s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]); });
@@ -65,8 +65,8 @@
     var p = s[LANG] || s.ko || {};
     return p[field] || (s.ko || {})[field] || '';
   }
-  function omokText(key) { var v = pick(I18N.OMOK, key); return v === undefined ? '' : v; }
-  function brainText(key) { var v = pick(I18N.BRAIN, key); return v === undefined ? '' : v; }
+  function omokText(key) { var v = dict(I18N.OMOK, key); return v === undefined ? '' : v; }
+  function brainText(key) { var v = dict(I18N.BRAIN, key); return v === undefined ? '' : v; }
   function langOf(code) {
     for (var i = 0; i < I18N.LANGS.length; i++) if (I18N.LANGS[i].code === code) return I18N.LANGS[i];
     return { code: code, name: code, short: code.toUpperCase(), flag: '' };
