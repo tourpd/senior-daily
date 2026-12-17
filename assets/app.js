@@ -7,12 +7,6 @@
 (function () {
   'use strict';
 
-  /* 화면에 오류를 바로 보이게 (점검용) */
-  window.addEventListener('error', function (e) {
-    var el = document.getElementById('loading');
-    if (el) { el.style.display = ''; el.textContent = 'ERR: ' + (e.message || '') + ' @ ' + String(e.filename || '').split('/').pop() + ':' + e.lineno; }
-  });
-
   var FONT_KEY = 'seniorDaily.fontSize';
   var ATT_KEY = 'seniorDaily.attendance';
   var GRAT_KEY = 'seniorDaily.gratitude';
@@ -3166,8 +3160,9 @@
     var t = q.i18n && q.i18n[LANG] ? q.i18n[LANG] : null;
     var text = (t && t.text) || q.text;
     var note = (t && t.note) || q.note;
+    var author = (t && t.author) || q.author || '';
     var html = '<blockquote class="quote-big">' + text + '</blockquote>' +
-      '<p class="quote-author">— ' + (q.author || '') + '</p>';
+      '<p class="quote-author">— ' + author + '</p>';
     if (note) html += '<p class="card-hint">' + note + '</p>';
     if (q.source) html += '<p class="quote-source">※ ' + q.source + '</p>';
     if (issue.lead && issue.lead.paragraphs && issue.lead.paragraphs.length) {
@@ -3448,6 +3443,7 @@
     });
 
     initDeckEvents();
+    applyI18n(track);
 
     // #코너 로 열기 (언어를 바꿔 다시 그릴 때는 보던 자리에 그대로 둡니다)
     var want = keepPos ? stayId : initialHash;
@@ -3457,7 +3453,8 @@
       if (found > 0) setTimeout(function () { goTo(found, false); }, keepPos ? 0 : 30);
     }
 
-    document.title = '제' + issue.no + '호 ' + (issue.label || '') + ' · ' + ui('brand1') + ' ' + ui('brand2');
+    document.title = (LANG === 'ko' ? '제' + issue.no + '호 ' + (issue.label || '')
+      : 'No.' + issue.no + ' ' + (issue.label || '')) + ' · ' + ui('brand1') + ' ' + ui('brand2');
     var fd = $('#footDate');
     if (fd) fd.textContent = issue.date;
   }
