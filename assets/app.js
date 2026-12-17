@@ -2174,15 +2174,18 @@
 
       function draw() {
         if (!layerPiece) return;
-        while (layerPiece.firstChild) layerPiece.removeChild(layerPiece.firstChild);
         pieces.forEach(function (pc) {
-          if (!pc.placed) { pc.el = null; return; }
+          if (!pc.placed) {
+            if (pc.el && pc.el.parentNode) pc.el.parentNode.removeChild(pc.el);
+            pc.el = null;
+            return;
+          }
           if (!pc.el) {
             pc.el = document.createElementNS(SVGNS, 'polygon');
             pc.el.setAttribute('class', 'tg__piece');
             pc.el.dataset.uid = pc.uid;
-            layerPiece.appendChild(pc.el);
           }
+          if (pc.el.parentNode !== layerPiece) layerPiece.appendChild(pc.el);
           pc.el.setAttribute('fill', pc.color);
           pc.el.classList.toggle('is-locked', !!pc.locked);
           pc.el.classList.toggle('is-on', selected === pc);
