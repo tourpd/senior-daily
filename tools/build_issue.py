@@ -24,14 +24,13 @@ def build_one(date_str):
         path = os.path.join(folder, s["file"])
         with open(path, encoding="utf-8") as f:
             html = f.read().strip()
-        sections.append({
-            "id": s["id"],
-            "num": s["num"],
-            "title": s["title"],
-            "sub": s.get("sub", ""),
-            "shareText": s.get("shareText", ""),
-            "html": html,
-        })
+        # meta.json 의 코너 항목을 그대로 옮깁니다(file 은 뺍니다).
+        # kicker·hero·heroAlt·color 같은 카드용 값이 있으면 함께 실립니다.
+        sec = {k: v for k, v in s.items() if k != "file"}
+        sec.setdefault("sub", "")
+        sec.setdefault("shareText", "")
+        sec["html"] = html
+        sections.append(sec)
 
     issue = {
         "date": meta["date"],
@@ -42,6 +41,10 @@ def build_one(date_str):
         "lead": meta.get("lead"),
         "sections": sections,
     }
+    # crossword·styleLooks 처럼 카드가 직접 쓰는 값도 함께 실어 보냅니다.
+    for k, v in meta.items():
+        if k not in issue and k != "sections":
+            issue[k] = v
     out = os.path.join(DATA, date_str + ".json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(issue, f, ensure_ascii=False, indent=1)
