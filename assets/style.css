@@ -91,13 +91,13 @@ a { color: var(--coral-d); }
 .brandwrap { display: flex; flex-direction: column; justify-content: center; line-height: 1.2; min-width: 0; }
 .brand__tag {
   margin-top: 2px; padding-left: 16px;
-  font-family: var(--ui); font-size: .64rem; font-weight: 600;
-  letter-spacing: .01em; color: var(--ink-faint); white-space: nowrap;
+  font-family: var(--ui); font-size: .7rem; font-weight: 600;
+  letter-spacing: .01em; color: var(--ink-soft); white-space: nowrap;
 }
 .brand {
   display: inline-flex; align-items: center; gap: .45em;
   font-family: var(--serif);
-  font-size: 1rem; font-weight: 700; letter-spacing: -.02em;
+  font-size: 1.02rem; font-weight: 700; letter-spacing: -.02em;
   color: var(--ink); text-decoration: none; white-space: nowrap;
 }
 .brand b { color: var(--coral-d); }
