@@ -712,6 +712,44 @@ a { color: var(--coral-d); }
   .moves { grid-template-columns: 1fr; }
 }
 
+/* ── 오늘의 고전 영어 명대사 ─────────────── */
+.qten {
+  margin: 0 0 .9em; padding: .85em .95em;
+  background: linear-gradient(180deg, #fffdf6, #fdf3e3);
+  border: 1px solid var(--line-2); border-radius: 20px;
+  box-shadow: 0 14px 26px -24px rgba(92, 62, 26, .8);
+}
+.qten__kicker { margin: 0 0 .35em; font-size: .76em; font-weight: 800; letter-spacing: .04em; color: var(--coral-d); }
+.qten__en {
+  margin: 0; padding: 0; border: 0;
+  font-family: Georgia, "Times New Roman", var(--serif);
+  font-size: 1.22em; line-height: 1.4; color: var(--ink);
+  letter-spacing: -.01em;
+}
+.qten__ko { margin: .35em 0 0; font-family: var(--serif); font-size: 1em; color: var(--coral-d); }
+.qten__say { margin: .2em 0 0; font-size: .84em; color: var(--ink-soft); }
+.qten__from { margin: .35em 0 0; font-size: .74em; color: var(--ink-faint); }
+.qten__btns { display: flex; gap: .45em; flex-wrap: wrap; margin: .7em 0 .3em; }
+.qten__btns .btn-play { flex: 1 1 auto; min-height: 2.7em; font-size: .86em; }
+.btn-play--slow { border-color: var(--mustard); color: #8a5320; }
+.btn-play--slow:hover { background: var(--mustard); border-color: var(--mustard); color: #fff; }
+.qten__status { margin: 0 0 .5em; font-size: .76em; line-height: 1.5; color: var(--ink-soft); }
+.qten__rec {
+  display: flex; gap: .45em; align-items: center; flex-wrap: wrap;
+  padding-top: .55em; border-top: 1px dashed var(--line-2);
+}
+.btn-rec {
+  min-height: 2.7em; padding: .35em 1em;
+  border: 1.5px solid var(--coral); border-radius: 999px;
+  background: var(--coral-soft); color: var(--coral-d);
+  font-family: var(--ui); font-size: .86em; font-weight: 800; cursor: pointer;
+}
+.btn-rec:hover { background: #fbe2d9; }
+.btn-rec.is-rec { background: var(--coral); border-color: var(--coral); color: #fff; }
+.btn-rec--mine { border-color: var(--sage); background: var(--sage-soft); color: var(--sage-d); }
+.qten__rect { flex: 1 1 100%; font-size: .74em; line-height: 1.5; color: var(--ink-faint); }
+.qten .card-hint { margin-top: .5em; }
+
 /* ── 세 줄 미리 감사 일기 ───────────────── */
 .grat__date { margin: 0 0 .6em; font-size: .86em; font-weight: 800; color: var(--coral-d); letter-spacing: .02em; }
 .grat__rows { display: grid; gap: .7em; }
@@ -745,7 +783,7 @@ a { color: var(--coral-d); }
   background: #fffaf0; border: 1px dashed var(--line-2); border-radius: 16px;
 }
 .grat__exlabel { margin: 0 0 .3em; font-size: .82em; font-weight: 800; color: var(--coral-d); }
-.grat__exlist { margin: 0 0 .55em; padding-left: 1.2em; font-family: var(--serif); font-size: .92em; line-height: 1.65; color: var(--ink-soft); }
+.card .grat__exlist { margin: 0 0 .55em; padding-left: 1.2em; font-family: var(--serif); font-size: .92em; line-height: 1.65; color: var(--ink-soft); }
 .grat__exbtns { display: flex; gap: .4em; flex-wrap: wrap; align-items: center; }
 .grat__fill {
   min-height: 2.7em; padding: .35em 1em; border: 0; border-radius: 999px;
@@ -768,10 +806,10 @@ a { color: var(--coral-d); }
 .grat__count b { color: var(--coral-d); }
 .grat__day { margin: 0 0 .65em; padding: .55em .7em; background: #fffdf6; border: 1px solid var(--line); border-radius: 12px; }
 .grat__dayd { margin: 0 0 .25em; font-size: .78em; font-weight: 800; color: var(--coral-d); }
-.grat__daylist { margin: 0; padding-left: 1.1em; font-size: .88em; line-height: 1.55; }
+.card .grat__daylist { margin: 0; padding-left: 1.1em; font-size: .88em; line-height: 1.55; }
 
 /* ── 오늘의 소식 ────────────────────────── */
-.newslist { list-style: none; margin: .2em 0 0; padding: 0; display: grid; gap: .8em; }
+.card .newslist { list-style: none; margin: .2em 0 0; padding: 0; display: grid; gap: .8em; }
 .newsitem { margin: 0; padding: .8em .9em; background: #fffdf7; border: 1px solid var(--line); border-radius: 18px; }
 .newsitem__when {
   display: inline-block; margin: 0 0 .4em; padding: .22em .7em;
@@ -815,7 +853,7 @@ a { color: var(--coral-d); }
 .slang__reply .slang__k { color: var(--coral-d); }
 .slangquiz { margin-top: 1.1em; }
 .card .slangquiz__title { margin-top: .2em; }
-.slangdict { list-style: none; margin: .5em 0 0; padding: 0; display: grid; gap: .45em; }
+.card .slangdict { list-style: none; margin: .5em 0 0; padding: 0; display: grid; gap: .45em; }
 .slangdict li {
   padding: .45em .6em; background: #fffdf6; border: 1px solid var(--line);
   border-radius: 10px; font-size: .86em; line-height: 1.55;
@@ -858,7 +896,7 @@ a { color: var(--coral-d); }
 .calc__who { margin: 0 0 .4em; font-size: .95em; }
 .calc__who b { color: var(--coral-d); }
 .calc__who span { font-size: .8em; color: var(--ink-faint); }
-.calc__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35em; font-size: .88em; line-height: 1.55; }
+.card .calc__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35em; font-size: .88em; line-height: 1.55; }
 .calc__list b { color: var(--sage-d); }
 .calc__dd {
   display: inline-block; margin-left: .25em; padding: .1em .5em; border-radius: 999px;
@@ -884,7 +922,7 @@ a { color: var(--coral-d); }
 }
 .plant__name { margin: 0 0 .2em; font-family: var(--serif); font-size: 1.35em; color: var(--ink); }
 .plant__line { margin: 0 0 .45em; font-size: .9em; line-height: 1.6; }
-.plant__care { list-style: none; margin: 0; padding: 0; display: grid; gap: .3em; font-size: .86em; line-height: 1.55; }
+.card .plant__care { list-style: none; margin: 0; padding: 0; display: grid; gap: .3em; font-size: .86em; line-height: 1.55; }
 .plant__care b { color: var(--sage-d); }
 .plant__alt { margin: .5em 0 0; font-size: .82em; color: var(--ink-soft); }
 
