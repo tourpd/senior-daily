@@ -926,14 +926,6 @@ a { color: var(--coral-d); }
 .plant__care b { color: var(--sage-d); }
 .plant__alt { margin: .5em 0 0; font-size: .82em; color: var(--ink-soft); }
 
-@media (min-width: 620px) {
-  .calc__grid { grid-template-columns: 1fr 1fr; }
-  .comp__tips { grid-template-columns: 1fr 1fr; }
-  .slang { grid-template-columns: 1fr 1fr; }
-  .warm { display: grid; gap: 0 .8em; grid-template-columns: 1fr 1fr; }
-  .warm__title, .warm__lead, .warm .card-hint { grid-column: 1 / -1; }
-}
-
 /* ── 아래 넘기기 단추 ───────────────────── */
 .navbar {
   display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -1290,7 +1282,3 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .market__how b { color: var(--sage-d); }
 .market__src { margin: .45em 0 0; font-size: .72em; line-height: 1.5; color: var(--ink-faint); }
 .market .more { margin-top: .55em; }
-@media (min-width: 620px) {
-  .market { display: grid; gap: 0 .8em; grid-template-columns: 1fr 1fr; }
-  .market__title, .market__lead { grid-column: 1 / -1; }
-}
