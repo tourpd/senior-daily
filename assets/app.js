@@ -623,8 +623,8 @@
     if (!box || box.dataset.inited) return;
     box.dataset.inited = '1';
     var au = root.querySelector('#quoteEnAudio');
-    var src = box.dataset.audio || '';
-    var line = box.dataset.say || '';
+    var src = box.dataset.quoteAudio || '';
+    var line = box.dataset.quoteSay || '';
     var statusEl = root.querySelector('#quoteEnStatus');
     var playBtn = root.querySelector('#quoteEnPlay');
     var slowBtn = root.querySelector('#quoteEnSlow');
