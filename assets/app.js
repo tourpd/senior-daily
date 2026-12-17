@@ -895,10 +895,6 @@
           ctx.fillStyle = look.colors[i] || '#eee';
           ctx.fill();
         }
-        ctx.fillStyle = '#8b8072';
-        ctx.font = '34px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('사진을 올리면 코디가 입혀집니다', W / 2, H * 0.62);
       }
       ctx.restore();
 
