@@ -66,13 +66,18 @@ function doPost(e) {
       var found = findRow_(sheet, email, phone);
       if (found > 0) {
         // 같은 사람이 다시 보내면 새 줄을 만들지 않고 갱신합니다.
+        sheet.getRange(found, 1, 1, 13).setNumberFormat('@');
         sheet.getRange(found, 2, 1, 12).setValues([[
           name, country, lang, interest, email, phone, message, source, 'active', 'Y', ua, at
         ]]);
         return out({ ok: true, action: 'update', row: found });
       }
-      sheet.appendRow([at, name, country, lang, interest, email, phone, message, source, 'new', 'Y', ua, at]);
-      var row = sheet.getLastRow();
+      // '+82 10…' 처럼 +·= 로 시작하는 값을 수식으로 읽지 않도록 글자 서식으로 넣습니다.
+      var row = sheet.getLastRow() + 1;
+      sheet.getRange(row, 1, 1, 13).setNumberFormat('@');
+      sheet.getRange(row, 1, 1, 13).setValues([[
+        at, name, country, lang, interest, email, phone, message, source, 'new', 'Y', ua, at
+      ]]);
       trim_(sheet);
       notify_(name, country, lang, interest, email, phone, message, at);
       return out({ ok: true, action: 'create', row: row });
