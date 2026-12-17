@@ -1050,3 +1050,10 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   border: 1.5px solid var(--line-2); border-radius: 10px;
   background: #fff; color: var(--ink); font-family: var(--ui); font-size: 1em;
 }
+
+/* 게임·체험 카드: 좁은 화면에서는 그림 대신 조작판에 자리를 내줍니다 */
+@media (max-width: 899px) {
+  .card--focus .card__inner { grid-template-rows: minmax(0, 1fr); }
+  .card--focus .card__hero { display: none; }
+}
+.card--focus .card__head { padding-top: .85rem; }

@@ -94,7 +94,8 @@
       "sub": "손바닥 사진 한 장 · 재미로 보는 풀이",
       "shareText": "재미로 보는 오늘의 손금",
       "hero": "images/sample-palm.webp",
-      "heroAlt": "손금이 그려진 샘플 손바닥 그림"
+      "heroAlt": "손금이 그려진 샘플 손바닥 그림",
+      "focus": true
     },
     {
       "id": "style",
@@ -105,7 +106,8 @@
       "sub": "내 사진에 나들이·모임·겨울 룩을 입혀 봅니다",
       "shareText": "오늘의 시니어 스타일 코디",
       "hero": "images/style-outing.webp",
-      "heroAlt": "산뜻한 나들이 차림의 어르신 전신 그림"
+      "heroAlt": "산뜻한 나들이 차림의 어르신 전신 그림",
+      "focus": true
     },
     {
       "id": "photo",
@@ -116,7 +118,8 @@
       "sub": "혼자 한 장, 둘이 두 장 · 이 기기 안에서만",
       "shareText": "내 사진으로 만드는 추억 사진",
       "hero": "images/hero-photo.webp",
-      "heroAlt": "오래된 사진첩과 옛 가족사진을 들여다보는 모습"
+      "heroAlt": "오래된 사진첩과 옛 가족사진을 들여다보는 모습",
+      "focus": true
     },
     {
       "id": "omok",
@@ -127,7 +130,8 @@
       "sub": "컴퓨터와 한판 · 이기면 급수가 오릅니다",
       "shareText": "컴퓨터와 오목 한판",
       "hero": "images/hero-omok.webp",
-      "heroAlt": "바둑판과 흑백 돌, 돌을 놓는 손"
+      "heroAlt": "바둑판과 흑백 돌, 돌을 놓는 손",
+      "focus": true
     },
     {
       "id": "playground",
@@ -138,13 +142,20 @@
       "sub": "낱말 퍼즐 · 두뇌 퀴즈 · 딱지접기",
       "shareText": "오늘의 가로세로 낱말 퀴즈",
       "hero": "images/hero-quiz.webp",
-      "heroAlt": "알록달록한 딱지와 색종이 놀이"
+      "heroAlt": "알록달록한 딱지와 색종이 놀이",
+      "focus": true
     }
   ],
   "crossword": {
     "title": "겨울 살림 낱말 퀴즈",
     "size": 5,
-    "grid": ["동백...", "네모...", ".....", "...국수", "...물건"],
+    "grid": [
+      "동백...",
+      "네모...",
+      ".....",
+      "...국수",
+      "...물건"
+    ],
     "clues": {
       "1가로": "겨울에 붉게 피는 꽃. ‘겨울의 벗’이라 불립니다.",
       "1세로": "우리가 사는 골목, 또는 이웃 마을.",
@@ -162,7 +173,11 @@
       "name": "산뜻한 나들이 룩",
       "emoji": "🌿",
       "image": "images/style-outing.webp",
-      "colors": ["#E7D8BE", "#8FA98B", "#FFFDF8"],
+      "colors": [
+        "#E7D8BE",
+        "#8FA98B",
+        "#FFFDF8"
+      ],
       "when": "공원 산책, 시장 보기, 약속이 있는 오전",
       "hair": "짧게 다듬은 웨이브에 옆으로 살짝 넘긴 가르마. 모자는 챙 넓은 밀짚모자.",
       "outer": "가벼운 베이지 카디건이나 얇은 트렌치. 단추는 하나만 잠가도 단정합니다.",
@@ -176,7 +191,11 @@
       "name": "모임·외식 단정 룩",
       "emoji": "🍽️",
       "image": "images/style-meeting.webp",
-      "colors": ["#2C3E5C", "#A9C3DA", "#8A6A45"],
+      "colors": [
+        "#2C3E5C",
+        "#A9C3DA",
+        "#8A6A45"
+      ],
       "when": "친구 모임, 식당 외식, 경조사",
       "hair": "깔끔하게 빗어 넘기고, 옆머리는 짧게 정돈합니다. 흰머리는 그대로 두어도 좋습니다.",
       "outer": "남색 재킷 한 벌. 어깨선이 살아 있으면 등이 곧아 보입니다.",
@@ -190,7 +209,11 @@
       "name": "겨울 따뜻 보온 룩",
       "emoji": "❄️",
       "image": "images/style-winter.webp",
-      "colors": ["#E8A33D", "#F6EEDC", "#3D4C5C"],
+      "colors": [
+        "#E8A33D",
+        "#F6EEDC",
+        "#3D4C5C"
+      ],
       "when": "눈 오는 날, 아침 병원 가는 날, 찬 바람 부는 외출",
       "hair": "귀를 덮는 니트 모자. 머리가 눌리지 않게 조금 헐렁한 사이즈가 좋습니다.",
       "outer": "무릎 위까지 오는 가벼운 패딩. 색은 겨자를 고르면 얼굴이 화사해집니다.",

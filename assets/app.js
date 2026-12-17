@@ -1408,7 +1408,7 @@
   /* ═══ 카드 만들기 ═════════════════════════ */
   function makeCard(o) {
     var card = document.createElement('article');
-    card.className = 'card';
+    card.className = 'card' + (o.focus ? ' card--focus' : '');
     card.dataset.id = o.id;
     card.dataset.chipLabel = o.kicker;
     card.setAttribute('role', 'group');
@@ -1630,7 +1630,7 @@
     (issue.sections || []).forEach(function (s, i) {
       list.push(makeCard({
         id: s.id, kicker: s.kicker || s.title, num: s.num || '', title: s.title, sub: s.sub,
-        hero: s.hero, heroAlt: s.heroAlt, body: s.html,
+        hero: s.hero, heroAlt: s.heroAlt, body: s.html, focus: s.focus,
         index: (issue.quote ? 1 : 0) + i, total: total, date: issue.date,
         shareTitle: '어른들의 놀이터 — ' + s.title,
         shareText: '【어른들의 놀이터 · 제' + issue.no + '호】 ' + s.title + (s.shareText ? ' — ' + s.shareText : '')
