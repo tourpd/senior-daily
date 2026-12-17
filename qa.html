@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>QA viewport</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #2b2622; }
+  iframe { display: block; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<script>
+  var p = new URLSearchParams(location.search);
+  var w = parseInt(p.get('w') || '1280', 10);
+  var h = parseInt(p.get('h') || '800', 10);
+  var f = document.createElement('iframe');
+  f.setAttribute('width', w);
+  f.setAttribute('height', h);
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+  f.src = './?date=' + (p.get('date') || '2026-12-17') + '&_=' + Date.now() + (p.get('hash') ? '#' + p.get('hash') : '');
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
