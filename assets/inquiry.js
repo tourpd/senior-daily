@@ -6,7 +6,7 @@
    - 코드 원본: 저장소 `tools/apps_script_inquiry.gs`
    웹앱을 다시 배포해 주소가 바뀌면 이 파일 한 줄만 고치면 됩니다. */
 window.EP_INQUIRY = {
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbz74H_r5C4kj-_x1ameEhQHPyt6rLd8XSnMd-QuZh9_n6EByguWkwHyBfkXeZ-2jAe5/exec',
   sheetId: '1ILoG77SDQuQTV0OF6cKbxZM5SImTWJroQxk-EPy4CeY',
   sheetUrl: 'https://docs.google.com/spreadsheets/d/1ILoG77SDQuQTV0OF6cKbxZM5SImTWJroQxk-EPy4CeY/edit'
 };
