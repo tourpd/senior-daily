@@ -633,6 +633,7 @@
     var mineAu = root.querySelector('#quoteEnMineA');
     var recT = root.querySelector('#quoteEnRecT');
     var broken = false;
+    if (au && src) { try { au.src = src; } catch (e) { broken = true; } }
 
     function setStatus(t) { if (statusEl) statusEl.textContent = t; }
     function speakOut(rate) {
@@ -651,12 +652,15 @@
       }
       try { au.playbackRate = rate; } catch (e) {}
       try { au.currentTime = 0; } catch (e) {}
-      var p = au.play();
-      if (p && p.catch) {
+      var p = null;
+      try { p = au.play(); } catch (e) { p = null; }
+      if (p && p.then) {
         p.then(function () { setStatus(label + ' — 소리로 듣고 계십니다.'); })
          .catch(function () { broken = true; speakOut(rate); setStatus(label + ' — 기기 음성으로 들려 드렸습니다.'); });
-      } else {
+      } else if (p) {
         setStatus(label + ' — 소리로 듣고 계십니다.');
+      } else {
+        broken = true; speakOut(rate); setStatus(label + ' — 기기 음성으로 들려 드렸습니다.');
       }
     }
     if (au) au.addEventListener('error', function () { broken = true; });
