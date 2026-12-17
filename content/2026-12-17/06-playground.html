@@ -3,18 +3,18 @@
 <div class="brain" id="brain" data-mode="daily" data-tab="cross">
   <div class="brain__bar">
     <div class="brain__modes" role="group" aria-label="놀이 방식 고르기">
-      <button type="button" class="brain__mode is-on" data-mode="daily" aria-pressed="true">📅 오늘의 학습지</button>
-      <button type="button" class="brain__mode" data-mode="rank" aria-pressed="false">🏅 내 급수 도전</button>
+      <button type="button" class="brain__mode is-on" data-mode="daily" aria-pressed="true" data-i18n-brain="modeDaily">📅 오늘의 학습지</button>
+      <button type="button" class="brain__mode" data-mode="rank" aria-pressed="false" data-i18n-brain="modeRank">🏅 내 급수 도전</button>
     </div>
     <p class="brain__stamp" id="brainStamp" aria-live="polite">오늘 도장 <b>0/3</b></p>
   </div>
   <p class="brain__note" id="brainNote">오늘 날짜의 문제가 나옵니다. 세 가지를 마치면 <b>오늘 도장</b>을 받습니다.</p>
 
   <div class="brain__tabs" role="tablist" aria-label="두뇌 놀이 고르기">
-    <button type="button" class="brain__tab is-on" role="tab" data-tab="cross" aria-selected="true">가로세로</button>
-    <button type="button" class="brain__tab" role="tab" data-tab="tangram" aria-selected="false">칠교놀이</button>
-    <button type="button" class="brain__tab" role="tab" data-tab="math" aria-selected="false">산수·수 논리</button>
-    <button type="button" class="brain__tab" role="tab" data-tab="memory" aria-selected="false">기억력 꼬리물기</button>
+    <button type="button" class="brain__tab is-on" role="tab" data-tab="cross" aria-selected="true" data-i18n-brain="tabCross">가로세로</button>
+    <button type="button" class="brain__tab" role="tab" data-tab="tangram" aria-selected="false" data-i18n-brain="tabTangram">칠교놀이</button>
+    <button type="button" class="brain__tab" role="tab" data-tab="math" aria-selected="false" data-i18n-brain="tabMath">산수·수 논리</button>
+    <button type="button" class="brain__tab" role="tab" data-tab="memory" aria-selected="false" data-i18n-brain="tabMemory">기억력 꼬리물기</button>
   </div>
 
   <section class="brain__panel" data-panel="cross" role="tabpanel" aria-label="가로세로 낱말 퀴즈">
@@ -22,9 +22,9 @@
       <p class="cw__title" id="cwTitle">겨울 살림 낱말 퀴즈</p>
       <div class="cw__grid" id="cwGrid" role="grid" aria-label="가로세로 낱말판"></div>
       <div class="cw__cta">
-        <button type="button" class="btn-primary cw__check" id="cwCheck">정답 확인</button>
-        <button type="button" class="cw__btn" id="cwHint">한 칸 보기</button>
-        <button type="button" class="cw__btn" id="cwReveal">모두 보기</button>
+        <button type="button" class="btn-primary cw__check" id="cwCheck" data-i18n-brain="check">정답 확인</button>
+        <button type="button" class="cw__btn" id="cwHint" data-i18n-brain="hint">한 칸 보기</button>
+        <button type="button" class="cw__btn" id="cwReveal" data-i18n-brain="reveal">모두 보기</button>
       </div>
       <p class="cw__status" id="cwStatus" aria-live="polite"></p>
       <div class="cw__clues" id="cwClues"></div>
@@ -95,9 +95,9 @@
       </div>
       <div class="tg__tray" id="tgTray" aria-label="칠교 조각 고르기"></div>
       <div class="tg__tools">
-        <button type="button" class="btn-primary tg__rot" id="tgRotate">↻ 45도 돌리기</button>
-        <button type="button" class="tg__btn" id="tgHelp">한 조각 도와주기</button>
-        <button type="button" class="tg__btn" id="tgReset">처음부터</button>
+        <button type="button" class="btn-primary tg__rot" id="tgRotate" data-i18n-brain="rotate">↻ 45도 돌리기</button>
+        <button type="button" class="tg__btn" id="tgHelp" data-i18n-brain="tgHelp">한 조각 도와주기</button>
+        <button type="button" class="tg__btn" id="tgReset" data-i18n-brain="tgReset">처음부터</button>
       </div>
       <p class="tg__status" id="tgStatus" aria-live="polite">조각을 눌러 고른 뒤, 판의 빈칸을 눌러 보세요.</p>
     </div>
@@ -122,8 +122,8 @@
         <button type="button" data-k="8">8</button>
         <button type="button" data-k="9">9</button>
         <button type="button" data-k="0">0</button>
-        <button type="button" data-k="back" class="keypad__wide">지우기</button>
-        <button type="button" data-k="ok" class="keypad__ok">확인</button>
+        <button type="button" data-k="back" class="keypad__wide" data-i18n-brain="erase">지우기</button>
+        <button type="button" data-k="ok" class="keypad__ok" data-i18n-brain="ok">확인</button>
       </div>
       <p class="math__fb" id="mathFb" aria-live="polite"></p>
     </div>
@@ -139,9 +139,9 @@
       <div class="mem__strip" id="memStrip" aria-live="polite"></div>
       <div class="mem__pad" id="memPad"></div>
       <div class="mem__tools">
-        <button type="button" class="btn-primary" id="memStart">시작</button>
-        <button type="button" class="mem__btn" id="memSpeak">🔊 읽어 주기</button>
-        <button type="button" class="mem__btn" id="memAgain">다시 보기</button>
+        <button type="button" class="btn-primary" id="memStart" data-i18n-brain="memStart">시작</button>
+        <button type="button" class="mem__btn" id="memSpeak" data-i18n-brain="memSpeak">🔊 읽어 주기</button>
+        <button type="button" class="mem__btn" id="memAgain" data-i18n-brain="memAgain">다시 보기</button>
       </div>
       <p class="mem__status" id="memStatus" aria-live="polite"></p>
     </div>

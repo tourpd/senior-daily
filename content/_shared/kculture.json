@@ -1,0 +1,623 @@
+{
+ "updated": "2026-12-17",
+ "note": "K-컬처 코너의 5개 국어 콘텐츠. build_issue.py가 모든 호에 issue.kculture 로 실어 보내고, assets/app.js 의 initKculture 가 그린다. 사실(요금·운영시간·제도)은 확인한 값만 적고, 비교광고·치료 보장 표현은 쓰지 않는다.",
+ "ko": {
+  "lead": "한국의 문화와 건강 이야기를 다섯 개 국어로 전합니다. 오늘은 <b>왜 지금 한국인가</b>, <b>시니어 건강·피부</b>, <b>서울 밖 힐링 코스</b>, 그리고 <b>해외에서 보내는 문의 창구</b>를 한 장에 담았습니다.",
+  "tabs": ["🇰🇷 왜 지금 한국인가", "✨ 건강·피부", "🏝️ 힐링 코스", "🌏 문의 창구"],
+  "why": {
+   "title": "왜 지금 한국인가 — K-의료·한의학",
+   "intro": "K-드라마와 영화가 세계로 퍼지면서, 한옥 마당·목욕탕(사우나)·한방원 풍경은 이제 낯설지 않은 장면이 되었습니다. 한국은 <b>몸을 따뜻하게 하고, 먹고, 쉬게 하는 '전인(全人) 돌봄'</b>을 오래 해 온 나라입니다.",
+   "blocks": [
+    {
+     "h": "우리 어르신께 — 65세 이상 외래 정액제",
+     "p": "65세 이상 건강보험 가입자·피부양자가 <b>의원·치과의원·한의원·보건의료원</b>에서 외래진료를 받고 급여비용 총액이 <b>15,000원 이하</b>이면 본인부담은 <b>1,500원</b>입니다. 한의원에서 투약 처방을 함께 받는 경우에도 15,000원 이하이면 1,500원입니다. <b>병원급 이상</b> 외래에는 이 정액제가 적용되지 않습니다."
+    },
+    {
+     "h": "보건소에서 무료로 받으실 수 있는 것",
+     "p": "<b>국가건강검진</b>은 보건소에서도 받으실 수 있고, <b>65세 이상 독감(인플루엔자) 예방접종</b>은 무료입니다. 신분증을 챙겨 가까운 보건소에 문의해 보십시오. 해마다 접종 기간이 정해져 있습니다."
+    },
+    {
+     "h": "해외에서 오시는 분께 — 한국의 건강검진과 웰니스",
+     "p": "한국에는 <b>국가건강검진</b> 제도가 있어 성인은 2년에 한 번(비사무직 등 일부는 매년) 기본 검진을 받습니다. 대학병원·검진센터에서는 예약 후 하루 안에 혈액·영상 검사를 묶어 받는 <b>종합검진</b>이 일반화되어 있습니다. 온천·사우나·한방 찜질·차(茶) 문화는 병원이 아니라 <b>쉼과 회복의 생활 문화</b>로 자리 잡고 있습니다."
+    }
+   ],
+   "bullets": [
+    "한방(韓方)은 침·뜸·부항·한약으로 몸의 균형을 살피는 한국의 전통 의학입니다.",
+    "사우나와 목욕탕은 때를 밀고 온몸을 데우는 한국인의 일상 휴식입니다.",
+    "식후 차 한 잔, 아침 산책, 발 마사지 — 거창하지 않은 회복이 일상에 있습니다."
+   ],
+   "note": "금액과 적용 범위는 국민건강보험법 시행규칙 별표 3(2026년 기준)에 따른 것입니다. 진료 내용·비급여 항목에 따라 실제 부담액은 달라질 수 있습니다."
+  },
+  "health": {
+   "title": "K-시니어 건강·피부 비결",
+   "intro": "한국 어르신들이 오래 해 온 습관에는 공통점이 있습니다. <b>매일 조금씩, 몸을 차갑게 두지 않고, 먹는 것으로 채우는</b> 것입니다. 값비싼 것보다 꾸준한 것이 낫습니다.",
+   "blocks": [
+    {
+     "h": "① 발효 식단 — 하루 한 번은 장(醬)과 김치",
+     "p": "된장·간장·고추장·청국장과 김치는 발효 과정에서 생긴 유산균과 구수한 맛이 특징입니다. <b>국 한 그릇, 김치 한 접시</b> 정도면 충분하고, 짜게 먹지 않도록 국물은 조금만 드십시오."
+    },
+    {
+     "h": "② 아침 10분 체조 — 목·어깨·무릎",
+     "p": "일어나서 물 한 잔, 그리고 <b>목 좌우로 돌리기 10회, 어깨 돌리기 10회, 의자에서 무릎 펴기 10회, 제자리 걷기 1분</b>. 숨이 조금 찰 정도면 알맞습니다. 어지럽거나 통증이 있으면 바로 멈추십시오."
+    },
+    {
+     "h": "③ 피부 3단계 — 씻고, 채우고, 가리고",
+     "p": "<b>순한 세안 → 보습(세라마이드·히알루론산) → 자외선 차단</b> 순서입니다. 얼굴만이 아니라 <b>목과 손등</b>까지 바르십시오. 목욕·사우나 뒤 <b>3분 안</b>에 보습하면 가장 촉촉합니다. 겨울 실내 습도는 40~50%가 알맞습니다."
+    }
+   ],
+   "bullets": [
+    "물은 하루 5~6잔, 한 번에 많이보다 조금씩 자주.",
+    "찬 바람이 부는 날은 목도리·장갑으로 피부를 먼저 가려 주십시오.",
+    "수면 7시간, 같은 시간에 자고 일어나기."
+   ],
+   "note": "이 내용은 생활 습관 안내입니다. 화장품·건강기능식품의 효능을 보장하지 않으며, 피부 질환이나 통증은 피부과·의원 진료를 받으십시오."
+  },
+  "healing": {
+   "title": "서울 밖 K-힐링 — 촬영지×전통시장×치유",
+   "intro": "서울을 벗어나야 보이는 한국이 있습니다. <b>온천·해수찜·약수</b>로 몸을 데우고, <b>전통시장</b>에서 한 끼 먹고, <b>드라마 촬영지</b>를 걸어 보는 하루입니다. 오늘의 추천 세 곳입니다.",
+   "courses": [
+    {
+     "title": "청송 — 솔샘온천과 달기약수",
+     "place": "경상북도 청송 · 주왕산 아래",
+     "lines": [
+      "<b>솔샘온천</b>은 지하 1,000m에서 끌어올린 물을 쓰는 온천으로, 하루 570톤을 양수합니다. 황산염·칼슘·스트론튬이 들어 있고 약알칼리성입니다. 운영 06:00~21:00, 정상가 어른 20,000원(2026년 12월 안내 기준), 월~목 13:00~13:30은 청소 시간입니다.",
+      "<b>달기약수</b>로 끓인 닭백숙은 청송에서 꼭 먹는 한 끼입니다. 산 아래 식당가에 모여 있습니다.",
+      "겨울 <b>청송 사과</b>는 아삭하고 단단합니다. 주왕산 계곡 산책까지 더하면 하루가 꽉 찹니다."
+     ],
+     "tip": "온천은 주말 오전 7시 전후와 오후 5시 이후가 붐빕니다. 평일 오전이 한적합니다."
+    },
+    {
+     "title": "함평·완도 — 해수찜과 해양치유",
+     "place": "전라남도 함평 · 완도",
+     "lines": [
+      "<b>함평 돌머리해수찜치유센터</b>(함평읍 주포로 624)는 유황 성분이 많은 돌을 달군 뒤 바닷물에 넣어 찜질하는 방식입니다. 평일 09:00~17:00, 주말 09:00~19:00, 연중무휴. 2인 40,000원, 1인 추가 15,000원(2026년 안내 기준). 문의 061-324-1600.",
+      "<b>완도해양치유센터</b>는 해수·머드·해조류로 하는 테라피 시설입니다. 09:20~18:00, 기본1 프로그램(5가지) 대인 36,000원, 기본2(4가지) 28,000원."
+     ],
+     "tip": "해수찜은 뜨거운 돌을 넣자마자 온도가 크게 오릅니다. 안내에 따라 발밑부터 천천히 몸을 들이십시오."
+    },
+    {
+     "title": "촬영지×전통시장 — 강릉 하루 코스",
+     "place": "강원도 강릉 · 주문진",
+     "lines": [
+      "드라마 촬영지로 이름난 <b>주문진 방파제</b>를 걷고, 항구 옆 <b>주문진 수산시장</b>에서 국수·회·건어물을 봅니다.",
+      "시장 골목에서 <b>커피 한 잔</b>으로 마무리하면 서울에서 기차로 다녀오는 당일 코스가 됩니다."
+     ],
+     "tip": "촬영지 위치와 시장 운영 시간은 방문 전에 관광 안내(1330)로 확인하시면 헛걸음이 없습니다."
+    }
+   ],
+   "note": "요금·운영시간은 2026년 12월에 확인한 값이며 바뀔 수 있습니다. 방문 전에 시설로 전화해 확인하십시오. 이 코너는 여행·문화 정보이며, 진료 예약이나 치료를 대신하지 않습니다."
+  },
+  "inquiry": {
+   "title": "🌏 글로벌 문의 창구",
+   "lead": "한국 웰니스·문화·치유 투어와 건강검진·한의학 안내에 대해 궁금한 점을 남겨 주십시오. <b>이름·연락처·관심 분야</b>만 있으면 됩니다. 무료이며, 남겨 주신 연락처로 <b>정보 안내</b>를 드립니다.",
+   "fields": {
+    "name": "이름",
+    "namePh": "예: 김영수 / John Kim",
+    "country": "국가·지역",
+    "countryPh": "예: 대한민국 / USA / 日本",
+    "lang": "선호 언어",
+    "interest": "관심 분야",
+    "email": "이메일",
+    "phone": "연락처(전화·카카오톡)",
+    "message": "남기실 말 (선택)",
+    "messagePh": "예: 3월에 부모님과 온천 여행을 계획하고 있습니다."
+   },
+   "interests": [
+    "웰니스·온천·해수찜 투어",
+    "K-드라마·전통시장 투어",
+    "건강검진·한의학 안내",
+    "K-건강식품·스킨케어 문의"
+   ],
+   "consent": "개인정보 수집·이용에 동의합니다 (문의 응대 목적, 이름·국가·연락처, 1년 보관)",
+   "submit": "문의 보내기",
+   "sending": "보내는 중…",
+   "ok": "접수되었습니다. 남겨 주신 연락처로 안내드리겠습니다.",
+   "err": "보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.",
+   "required": "이름과 이메일 또는 연락처를 넣어 주세요.",
+   "consentRequired": "개인정보 수집·이용 동의에 체크해 주세요.",
+   "privacy": "남겨 주신 정보는 문의 응대 목적으로만 쓰고 1년 뒤 지웁니다. 언제든 지워 달라고 하실 수 있습니다."
+  },
+  "law": "이 코너는 한국의 제도·문화·웰니스 정보를 소개하는 안내입니다. 진료 예약을 대행하거나 치료 효과를 보장하지 않으며, 다른 나라나 다른 병원과 비교하지 않습니다.",
+  "sources": [
+   "국민건강보험법 시행규칙 별표 3 (노인 외래 정액제)",
+   "질병관리청 예방접종 안내 · 보건복지부 국가건강검진 안내",
+   "소노벨 청송 공식 안내(솔샘온천) · 함평군 관광 안내 · 완도해양치유센터 요금 안내"
+  ]
+ },
+
+ "en": {
+  "lead": "Korean culture and wellbeing, in five languages. Today: <b>why Korea now</b>, <b>senior health and skin</b>, <b>healing routes outside Seoul</b>, and a <b>free inquiry desk</b> for readers abroad.",
+  "tabs": ["🇰🇷 Why Korea now", "✨ Health & skin", "🏝️ Healing routes", "🌏 Inquiry"],
+  "why": {
+   "title": "Why Korea now — K-medicine and hanbang",
+   "intro": "As K-dramas and films travel the world, hanok courtyards, public bathhouses (sauna) and herbal clinics have become familiar scenes. Korea has long practised <b>whole-person care</b>: warm the body, eat well, and rest properly.",
+   "blocks": [
+    {
+     "h": "For Korean residents — flat rate for outpatient visits over 65",
+     "p": "Health-insurance members and dependants aged 65 or older pay a flat <b>1,500 won</b> for an outpatient visit at a <b>clinic, dental clinic, Korean-medicine clinic or public medical centre</b> when the covered cost is <b>15,000 won or less</b>. The same 1,500 won applies at a Korean-medicine clinic that also prescribes herbal medicine within that amount. The flat rate does <b>not</b> apply to hospitals or general hospitals."
+    },
+    {
+     "h": "Free at the public health centre",
+     "p": "The <b>National Health Screening</b> is available at public health centres, and the <b>influenza vaccination for those aged 65 and over</b> is free. Take an ID card and ask at the nearest centre. Vaccination periods are set each season."
+    },
+    {
+     "h": "For visitors — check-ups and wellbeing in Korea",
+     "p": "Korea runs a <b>national screening programme</b>: adults receive a basic check-up every two years (annually for some occupations). At large hospitals and screening centres, a <b>comprehensive check-up</b> — blood tests and imaging in one visit — is routine after booking. Hot springs, saunas, herbal steam and tea culture are part of <b>everyday rest</b>, not a hospital service."
+    }
+   ],
+   "bullets": [
+    "Hanbang is Korea's traditional medicine: acupuncture, moxibustion, cupping and herbal prescriptions.",
+    "A bathhouse visit — scrubbing, soaking, warming up — is ordinary weekly rest for many Koreans.",
+    "A cup of tea after a meal, a morning walk, a foot rub: small recoveries built into the day."
+   ],
+   "note": "Amounts and scope follow the Enforcement Rule of the National Health Insurance Act, attached Table 3 (2026). The actual amount you pay can differ with the treatment and with non-covered items."
+  },
+  "health": {
+   "title": "K-senior health and skin",
+   "intro": "The habits Korean elders share are simple: <b>a little every day, never let the body get cold, and eat to nourish</b>. Steady beats expensive.",
+   "blocks": [
+    {
+     "h": "1. Fermented food — once a day",
+     "p": "Doenjang, ganjang, gochujang, cheonggukjang and kimchi are fermented, with live cultures and a deep savoury taste. <b>One bowl of soup and one small plate of kimchi</b> is enough. Keep it low in salt: sip the broth rather than drinking it all."
+    },
+    {
+     "h": "2. Ten minutes of morning exercise",
+     "p": "A glass of water, then <b>neck turns 10 times, shoulder rolls 10 times, seated knee extensions 10 times, marching in place for one minute</b>. You should be slightly out of breath. Stop at once if you feel dizzy or in pain."
+    },
+    {
+     "h": "3. Skin in three steps — cleanse, moisturise, protect",
+     "p": "<b>Gentle cleanse → moisturiser (ceramide or hyaluronic acid) → sunscreen.</b> Apply to the <b>neck and the back of the hands</b>, not only the face. Moisturise <b>within three minutes</b> of a bath or sauna. In winter, keep indoor humidity around 40–50%."
+    }
+   ],
+   "bullets": [
+    "Five or six glasses of water a day, little and often.",
+    "On cold, windy days cover the skin first — scarf and gloves.",
+    "Sleep seven hours, at the same time each night."
+   ],
+   "note": "This is everyday-habit guidance. It does not promise any effect from cosmetics or supplements; for a skin condition or pain, see a doctor."
+  },
+  "healing": {
+   "title": "K-healing outside Seoul — filming spots, markets, therapy",
+   "intro": "Some of Korea only appears once you leave Seoul. Warm up in a <b>hot spring, sea-steam bath or mineral spring</b>, eat a meal in a <b>traditional market</b>, and walk a <b>drama filming location</b>. Three suggestions for today.",
+   "courses": [
+    {
+     "title": "Cheongsong — Solsaem hot spring and Dalgi mineral water",
+     "place": "Cheongsong, Gyeongsangbuk-do · below Juwangsan",
+     "lines": [
+      "<b>Solsaem Oncheon</b> draws its water from 1,000 m underground, about 570 tonnes a day, rich in sulphates, calcium and strontium, mildly alkaline. Open 06:00–21:00; adult admission 20,000 won (December 2026 listing); closed for cleaning 13:00–13:30 Monday to Thursday.",
+      "<b>Chicken baek-suk</b> cooked in Dalgi mineral water is the meal to have here; the restaurants cluster at the foot of the mountain.",
+      "Winter <b>Cheongsong apples</b> are crisp and firm. Add a walk in the Juwangsan valley and the day is full."
+     ],
+     "tip": "Weekends are busiest around 7 a.m. and after 5 p.m.; a weekday morning is quiet."
+    },
+    {
+     "title": "Hampyeong and Wando — sea-steam and ocean therapy",
+     "place": "Hampyeong and Wando, Jeollanam-do",
+     "lines": [
+      "<b>Hampyeong Dolmeori Sea-steam Healing Centre</b> (Jupo-ro 624, Hampyeong-eup) heats sulphur-rich stones and lowers them into seawater for a steam bath. Weekdays 09:00–17:00, weekends 09:00–19:00, open all year. 40,000 won for two, 15,000 won per extra person (2026 listing). Tel. 061-324-1600.",
+      "<b>Wando Ocean Healing Centre</b> offers therapies using seawater, mud and seaweed. Open 09:20–18:00; Basic 1 (five therapies) 36,000 won, Basic 2 (four) 28,000 won per adult."
+     ],
+     "tip": "The room heats up quickly once the hot stones go in. Ease yourself in from the feet, following staff instructions."
+    },
+    {
+     "title": "Filming spot and market — a day in Gangneung",
+     "place": "Gangneung · Jumunjin, Gangwon-do",
+     "lines": [
+      "Walk the <b>Jumunjin breakwater</b>, long known as a drama filming spot, then browse <b>Jumunjin fish market</b> beside the harbour for noodles, raw fish and dried seafood.",
+      "Finish with <b>a cup of coffee</b> in the market alleys: an easy day trip from Seoul by train."
+     ],
+     "tip": "Check the filming spot and market hours with the tourist hotline (1330) before you go."
+    }
+   ],
+   "note": "Prices and hours were checked in December 2026 and may change — please call ahead. This is travel and culture information; it does not book appointments or provide treatment."
+  },
+  "inquiry": {
+   "title": "🌏 Global inquiry desk",
+   "lead": "Leave a question about Korean wellness, culture and healing tours, health check-ups or Korean medicine. <b>Your name, a contact and your area of interest</b> are all we need. It is free, and we will send you <b>information</b> at the contact you leave.",
+   "fields": {
+    "name": "Name",
+    "namePh": "e.g. John Kim",
+    "country": "Country / region",
+    "countryPh": "e.g. USA / Japan / 대한민국",
+    "lang": "Preferred language",
+    "interest": "Area of interest",
+    "email": "Email",
+    "phone": "Phone or messenger ID",
+    "message": "Message (optional)",
+    "messagePh": "e.g. We are planning a hot-spring trip with my parents in March."
+   },
+   "interests": [
+    "Wellness, hot spring and sea-steam tours",
+    "K-drama and traditional market tours",
+    "Health check-up and Korean medicine information",
+    "K-health food and skincare"
+   ],
+   "consent": "I agree to the collection and use of my information (to answer this inquiry; name, country, contact; kept for one year)",
+   "submit": "Send inquiry",
+   "sending": "Sending…",
+   "ok": "Received. We will get back to you at the contact you left.",
+   "err": "It did not go through. Please try again in a moment.",
+   "required": "Please add your name and an email or phone number.",
+   "consentRequired": "Please tick the consent box.",
+   "privacy": "Your details are used only to answer this inquiry and are deleted after one year. You can ask us to delete them at any time."
+  },
+  "law": "This section introduces Korean systems, culture and wellbeing information. It does not book medical appointments or guarantee any treatment, and it does not compare Korea with other countries or hospitals.",
+  "sources": [
+   "Enforcement Rule of the National Health Insurance Act, attached Table 3 (flat rate for senior outpatients)",
+   "Korea Disease Control and Prevention Agency (vaccination) · Ministry of Health and Welfare (national screening)",
+   "Sono Belle Cheongsong (Solsaem Oncheon) · Hampyeong tourism · Wando Ocean Healing Centre price list"
+  ]
+ },
+
+ "ja": {
+  "lead": "韓国の文化と健康の話を五つの言語でお届けします。今日は<b>なぜ今、韓国なのか</b>、<b>シニアの健康と肌</b>、<b>ソウル郊外の癒しコース</b>、そして<b>海外からのお問い合わせ窓口</b>を一枚にまとめました。",
+  "tabs": ["🇰🇷 なぜ今、韓国", "✨ 健康と肌", "🏝️ 癒しコース", "🌏 お問い合わせ"],
+  "why": {
+   "title": "なぜ今、韓国なのか — K医療と韓方",
+   "intro": "K-ドラマや映画が世界に広がり、韓屋（ハノク）の中庭、公衆浴場（サウナ）、韓方院の風景は珍しいものではなくなりました。韓国は古くから<b>体を温め、食べ、休ませる「全人的なケア」</b>を大切にしてきた国です。",
+   "blocks": [
+    {
+     "h": "韓国にお住まいの方へ — 65歳以上の外来定額制",
+     "p": "65歳以上の健康保険加入者・被扶養者が<b>医院・歯科医院・韓医院・保健医療院</b>で外来診療を受け、保険適用の総額が<b>15,000ウォン以下</b>の場合、自己負担は<b>1,500ウォン</b>です。韓医院で処方も受ける場合も、15,000ウォン以下なら1,500ウォンです。<b>病院級以上</b>の外来にはこの定額制は適用されません。"
+    },
+    {
+     "h": "保健所で無料で受けられるもの",
+     "p": "<b>国家健康検診</b>は保健所でも受けられ、<b>65歳以上のインフルエンザ予防接種</b>は無料です。身分証明書を持って近くの保健所にお尋ねください。接種期間は毎年決まっています。"
+    },
+    {
+     "h": "海外から来られる方へ — 健康検診とウェルネス",
+     "p": "韓国には<b>国家健康検診</b>制度があり、成人は2年に1回（職種によっては毎年）基本検診を受けます。大学病院や検診センターでは、予約後に血液検査と画像検査を一日でまとめて受ける<b>総合検診</b>が一般的です。温泉・サウナ・韓方蒸し・お茶の文化は、病院ではなく<b>休息と回復の生活文化</b>として根づいています。"
+    }
+   ],
+   "bullets": [
+    "韓方（ハンバン）は鍼・灸・吸い玉・漢方薬で体のバランスをみる韓国の伝統医学です。",
+    "サウナと公衆浴場は、体を温めて垢を落とす韓国人の日常の休息です。",
+    "食後のお茶、朝の散歩、足もみ — 大げさでない回復が日常の中にあります。"
+   ],
+   "note": "金額と適用範囲は国民健康保険法施行規則・別表第3（2026年基準）によります。診療内容や保険適用外の項目によって実際の負担額は変わります。"
+  },
+  "health": {
+   "title": "K-シニアの健康と肌の秘訣",
+   "intro": "韓国の年配の方に共通する習慣はとても素朴です。<b>毎日少しずつ、体を冷やさず、食べて養う</b>こと。高価なものより、続けられることが勝ちます。",
+   "blocks": [
+    {
+     "h": "① 発酵食 — 一日に一度",
+     "p": "テンジャン・カンジャン・コチュジャン・チョングッチャンとキムチは発酵食品で、乳酸菌と深い旨みが特徴です。<b>スープ一杯とキムチ一小皿</b>で十分。塩分を控えるため、スープは少しだけ飲むのがおすすめです。"
+    },
+    {
+     "h": "② 朝10分の体操 — 首・肩・ひざ",
+     "p": "起きたら水を一杯。そして<b>首を左右に10回、肩回し10回、椅子に座ってひざ伸ばし10回、その場足踏み1分</b>。少し息が上がる程度がちょうどよいです。めまいや痛みを感じたらすぐやめてください。"
+    },
+    {
+     "h": "③ 肌の3ステップ — 洗う・与える・守る",
+     "p": "<b>やさしい洗顔 → 保湿（セラミド・ヒアルロン酸）→ 紫外線対策</b>の順です。顔だけでなく<b>首と手の甲</b>にも。入浴やサウナのあと<b>3分以内</b>の保湿がいちばん潤います。冬の室内湿度は40〜50%が目安です。"
+    }
+   ],
+   "bullets": [
+    "水は一日5〜6杯、一度にたくさんより少しずつ。",
+    "冷たい風の日はマフラーと手袋で肌を先に守ってください。",
+    "睡眠は7時間、毎日同じ時刻に寝起きを。"
+   ],
+   "note": "これは生活習慣のご案内です。化粧品や健康食品の効能を保証するものではなく、肌の病気や痛みは皮膚科・医院でご相談ください。"
+  },
+  "healing": {
+   "title": "ソウル郊外のK-ヒーリング — 撮影地×市場×癒し",
+   "intro": "ソウルを離れてはじめて見える韓国があります。<b>温泉・海蒸し・鉱泉</b>で体を温め、<b>伝統市場</b>で一食いただき、<b>ドラマの撮影地</b>を歩く一日。今日のおすすめ三か所です。",
+   "courses": [
+    {
+     "title": "青松（チョンソン）— ソルセム温泉とタルギ鉱泉",
+     "place": "慶尚北道 青松 · 周王山のふもと",
+     "lines": [
+      "<b>ソルセム温泉</b>は地下1,000mから汲み上げる温泉で、一日570トンを揚水します。硫酸塩・カルシウム・ストロンチウムを含み、弱アルカリ性です。06:00〜21:00、大人20,000ウォン（2026年12月の案内）、月〜木の13:00〜13:30は清掃時間です。",
+      "<b>タルギ鉱泉</b>で煮た鶏の水炊き（タッペクスク）は青松で必ず食べたい一品。山のふもとに食堂が集まっています。",
+      "冬の<b>青松りんご</b>は歯ごたえがしっかり。周王山の渓谷散策を足せば一日が満ちます。"
+     ],
+     "tip": "週末は朝7時前後と17時以降が混みます。平日の午前が空いています。"
+    },
+    {
+     "title": "咸平（ハムピョン）・莞島（ワンド）— 海蒸しと海洋治癒",
+     "place": "全羅南道 咸平・莞島",
+     "lines": [
+      "<b>咸平（ハムピョン）トルモリ海蒸し治癒センター</b>（咸平邑 周浦路624）は、硫黄分の多い石を熱して海水に入れ、蒸し風呂のように温まる施設です。平日09:00〜17:00、週末09:00〜19:00、年中無休。2人40,000ウォン、追加1人15,000ウォン（2026年案内）。電話 061-324-1600。",
+      "<b>莞島（ワンド）海洋治癒センター</b>は海水・泥・海藻を使うセラピー施設です。09:20〜18:00、基本1（5種）大人36,000ウォン、基本2（4種）28,000ウォン。"
+     ],
+     "tip": "熱い石を入れると室温が一気に上がります。係りの案内に従って足元からゆっくり入ってください。"
+    },
+    {
+     "title": "撮影地×伝統市場 — 江陵（カンヌン）日帰り",
+     "place": "江原道 江陵 · 注文津（チュムンジン）",
+     "lines": [
+      "ドラマの撮影地として知られる<b>注文津の防波堤</b>を歩き、港の隣の<b>注文津水産市場</b>で麺や刺身、干物を見て回ります。",
+      "市場の路地で<b>コーヒー一杯</b>なら、ソウルから列車で日帰りできるコースになります。"
+     ],
+     "tip": "撮影地の場所と市場の営業時間は、観光案内（1330）で確認してから出かけると安心です。"
+    }
+   ],
+   "note": "料金と営業時間は2026年12月に確認した値で、変わることがあります。お出かけ前に施設へお電話ください。このコーナーは旅行・文化の情報であり、診療予約や治療の代行ではありません。"
+  },
+  "inquiry": {
+   "title": "🌏 海外からのお問い合わせ窓口",
+   "lead": "韓国のウェルネス・文化・癒しの旅、健康検診、韓方についてのご質問をお寄せください。<b>お名前・ご連絡先・ご関心</b>だけで結構です。無料で、ご連絡先に<b>情報</b>をお送りします。",
+   "fields": {
+    "name": "お名前",
+    "namePh": "例：山田 花子",
+    "country": "国・地域",
+    "countryPh": "例：日本 / 대한민국 / USA",
+    "lang": "ご希望の言語",
+    "interest": "ご関心のある分野",
+    "email": "メールアドレス",
+    "phone": "ご連絡先（電話・メッセンジャー）",
+    "message": "ご質問・ご要望（任意）",
+    "messagePh": "例：3月に両親と温泉旅行を計画しています。"
+   },
+   "interests": [
+    "ウェルネス・温泉・海蒸しツアー",
+    "K-ドラマ・伝統市場ツアー",
+    "健康検診・韓方のご案内",
+    "K-健康食品・スキンケアのご相談"
+   ],
+   "consent": "個人情報の収集・利用に同意します（お問い合わせ対応のため、氏名・国・連絡先、1年間保管）",
+   "submit": "送信する",
+   "sending": "送信中…",
+   "ok": "受け付けました。ご連絡先にご案内をお送りします。",
+   "err": "送信できませんでした。少し時間をおいてもう一度お試しください。",
+   "required": "お名前と、メールアドレスか電話番号をご記入ください。",
+   "consentRequired": "個人情報の同意にチェックをお願いします。",
+   "privacy": "お預かりした情報はお問い合わせ対応にのみ使い、1年後に削除します。いつでも削除をご依頼いただけます。"
+  },
+  "law": "このコーナーは韓国の制度・文化・ウェルネス情報のご案内です。診療予約の代行や治療効果の保証ではなく、他国や他の病院との比較も行いません。",
+  "sources": [
+    "国民健康保険法施行規則 別表第3（シニア外来定額制）",
+    "疾病管理庁 予防接種案内 · 保健福祉部 国家健康検診案内",
+    "ソノベル青松 公式案内（ソルセム温泉）・咸平郡観光案内・莞島海洋治癒センター料金案内"
+  ]
+ },
+
+ "zh": {
+  "lead": "用五种语言介绍韩国的文化与健康。今天这一页包含<b>为什么是现在的韩国</b>、<b>长者健康与肌肤</b>、<b>首尔之外的疗愈路线</b>，以及<b>面向海外的咨询窗口</b>。",
+  "tabs": ["🇰🇷 为什么是韩国", "✨ 健康与肌肤", "🏝️ 疗愈路线", "🌏 咨询"],
+  "why": {
+   "title": "为什么是现在的韩国 — K医疗与韩方",
+   "intro": "随着K剧和电影走向世界，韩屋庭院、大众浴池（桑拿）、韩方诊所的画面已不再陌生。韩国长久以来重视<b>「暖身、好好吃、好好休息」的整体照护</b>。",
+   "blocks": [
+    {
+     "h": "居住在韩国的读者 — 65岁以上门诊定额制",
+     "p": "65岁以上的健康保险参保人和被抚养人在<b>诊所、牙科诊所、韩医院、保健医疗院</b>就诊，医保范围内的费用总额在<b>15,000韩元以下</b>时，本人负担为<b>1,500韩元</b>。在韩医院同时接受处方时，15,000韩元以下同样为1,500韩元。<b>医院级以上</b>门诊不适用该定额制。"
+    },
+    {
+     "h": "保健所可以免费做的",
+     "p": "<b>国家健康检查</b>可在保健所进行，<b>65岁以上流感疫苗接种</b>免费。请携带身份证到附近保健所咨询。接种时间每年固定。"
+    },
+    {
+     "h": "来自海外的读者 — 健康体检与养生",
+     "p": "韩国设有<b>国家健康检查</b>制度，成年人每两年做一次基础检查（部分职业每年一次）。在大学医院和体检中心，预约后一天内完成抽血与影像检查的<b>综合体检</b>十分普遍。温泉、桑拿、韩方汗蒸和茶文化不是医院，而是<b>休息与恢复的生活文化</b>。"
+    }
+   ],
+   "bullets": [
+    "韩方是用针、灸、拔罐和韩药调理身体平衡的韩国传统医学。",
+    "桑拿和大众浴池是韩国人日常放松、暖身去垢的地方。",
+    "饭后一杯茶、早晨散步、按按脚——不夸张的恢复就在日常里。"
+   ],
+   "note": "金额与适用范围依据《国民健康保险法施行规则》附表3（2026年标准）。实际负担额会因诊疗内容和自费项目而不同。"
+  },
+  "health": {
+   "title": "K长者健康与肌肤的秘诀",
+   "intro": "韩国长者的习惯很朴素：<b>每天一点、不让身体受凉、用饮食来补</b>。坚持胜过昂贵。",
+   "blocks": [
+    {
+     "h": "① 发酵饮食 — 每天一次",
+     "p": "大酱、酱油、辣椒酱、清麴酱和泡菜都是发酵食品，富含乳酸菌和醇厚味道。<b>一碗汤、一小碟泡菜</b>就够了；为了少盐，汤只喝一点。"
+    },
+    {
+     "h": "② 早晨10分钟体操 — 颈、肩、膝",
+     "p": "起床先喝一杯水，然后<b>左右转颈10次、绕肩10次、坐在椅子上伸膝10次、原地踏步1分钟</b>。略微气喘正好。若头晕或疼痛，请立刻停止。"
+    },
+    {
+     "h": "③ 护肤三步 — 洗净、补水、防晒",
+     "p": "<b>温和洁面 → 保湿（神经酰胺、玻尿酸）→ 防晒</b>。不只脸，<b>脖子和手背</b>也要涂。洗澡或桑拿后<b>3分钟内</b>保湿最润。冬季室内湿度以40~50%为宜。"
+    }
+   ],
+   "bullets": [
+    "每天5~6杯水，少量多次。",
+    "刮风的日子先用围巾和手套护住皮肤。",
+    "睡足7小时，每天同一时间起床。"
+   ],
+   "note": "以上是生活习惯提示，不保证化妆品或保健食品的功效；皮肤疾病或疼痛请就医。"
+  },
+  "healing": {
+   "title": "首尔之外的K疗愈 — 拍摄地×传统市场×疗愈",
+   "intro": "离开首尔才能看到的韩国。用<b>温泉、海水蒸、矿泉</b>暖身，在<b>传统市场</b>吃一顿，再走一段<b>电视剧拍摄地</b>——这就是一天。今天推荐三处。",
+   "courses": [
+    {
+     "title": "青松 — 松泉温泉与达基矿泉",
+     "place": "庆尚北道 青松 · 周王山下",
+     "lines": [
+      "<b>松泉温泉</b>取自地下1,000米，日抽水量约570吨，含硫酸盐、钙、锶，属弱碱性。营业06:00~21:00，成人20,000韩元（2026年12月公示），周一至周四13:00~13:30为清洁时间。",
+      "<b>达基矿泉</b>炖的参鸡汤是青松必吃的一餐，山脚下餐馆聚集。",
+      "冬季<b>青松苹果</b>脆而紧实。再加上周王山溪谷散步，一天就满了。"
+     ],
+     "tip": "周末上午7点前后和下午5点后最挤，平日上午清静。"
+    },
+    {
+     "title": "咸平、莞岛 — 海水蒸与海洋疗愈",
+     "place": "全罗南道 咸平 · 莞岛",
+     "lines": [
+      "<b>咸平石磨里海水蒸疗愈中心</b>（咸平邑周浦路624）将含硫磺的石头烧热后放入海水蒸浴。平日09:00~17:00，周末09:00~19:00，全年无休。两人40,000韩元，每加一人15,000韩元（2026年公示）。电话 061-324-1600。",
+      "<b>莞岛海洋疗愈中心</b>以海水、泥和海藻进行理疗。09:20~18:00，基本1（5项）成人36,000韩元，基本2（4项）28,000韩元。"
+     ],
+     "tip": "放入热石后室温会迅速升高，请按工作人员指引从脚部慢慢适应。"
+    },
+    {
+     "title": "拍摄地×传统市场 — 江陵一日",
+     "place": "江原道 江陵 · 注文津",
+     "lines": [
+      "走过以电视剧拍摄地闻名的<b>注文津防波堤</b>，再到港边的<b>注文津水产市场</b>看看面条、生鱼片和干货。",
+      "在市场小巷喝<b>一杯咖啡</b>收尾，就是从首尔坐火车当天往返的路线。"
+     ],
+     "tip": "拍摄地位置和市场营业时间，出发前可拨旅游热线（1330）确认。"
+    }
+   ],
+   "note": "费用与营业时间为2026年12月确认，可能变动，出发前请致电确认。本栏是旅行与文化信息，不代办就诊预约，也不提供治疗。"
+  },
+  "inquiry": {
+   "title": "🌏 海外咨询窗口",
+   "lead": "欢迎留下关于韩国养生、文化、疗愈旅行、健康体检与韩方的问题。<b>姓名、联系方式、关注方向</b>即可。免费，我们会通过您留下的联系方式发送<b>资讯</b>。",
+   "fields": {
+    "name": "姓名",
+    "namePh": "例：王小明",
+    "country": "国家/地区",
+    "countryPh": "例：中国 / USA / 대한민국",
+    "lang": "希望语言",
+    "interest": "关注方向",
+    "email": "电子邮箱",
+    "phone": "联系方式（电话、微信等）",
+    "message": "留言（可选）",
+    "messagePh": "例：打算三月和父母去泡温泉。"
+   },
+   "interests": [
+    "养生·温泉·海水蒸之旅",
+    "K剧·传统市场之旅",
+    "健康体检·韩方资讯",
+    "K健康食品·护肤咨询"
+   ],
+   "consent": "同意收集与使用个人信息（用于回复咨询；姓名、国家、联系方式；保存一年）",
+   "submit": "发送咨询",
+   "sending": "发送中…",
+   "ok": "已收到。我们会通过您留下的联系方式与您联系。",
+   "err": "未能发送，请稍后再试。",
+   "required": "请填写姓名，以及邮箱或电话。",
+   "consentRequired": "请勾选个人信息同意。",
+   "privacy": "您提供的信息仅用于回复本次咨询，一年后删除，也可随时要求删除。"
+  },
+  "law": "本栏介绍韩国的制度、文化与养生信息，不代办就诊预约，不保证治疗效果，也不与其他国家或医院作比较。",
+  "sources": [
+    "《国民健康保险法施行规则》附表3（长者门诊定额制）",
+    "疾病管理厅预防接种指南 · 保健福祉部国家健康检查指南",
+    "索诺贝尔青松官方指南（松泉温泉）· 咸平郡旅游指南 · 莞岛海洋疗愈中心费用指南"
+  ]
+ },
+
+ "es": {
+  "lead": "Cultura y bienestar de Corea en cinco idiomas. Hoy: <b>por qué Corea ahora</b>, <b>salud y piel para mayores</b>, <b>rutas de descanso fuera de Seúl</b> y una <b>ventanilla de consultas</b> para lectores del exterior.",
+  "tabs": ["🇰🇷 Por qué Corea", "✨ Salud y piel", "🏝️ Rutas de descanso", "🌏 Consultas"],
+  "why": {
+   "title": "Por qué Corea ahora — K-medicina y hanbang",
+   "intro": "Con los dramas y el cine coreano por el mundo, los patios de hanok, los baños públicos (sauna) y las clínicas de medicina herbal ya resultan familiares. Corea practica desde hace siglos el <b>cuidado de la persona entera</b>: calentar el cuerpo, comer bien y descansar.",
+   "blocks": [
+    {
+     "h": "Para quienes viven en Corea — tarifa plana para mayores de 65",
+     "p": "Los afiliados y beneficiarios del seguro de salud de 65 años o más pagan una tarifa plana de <b>1.500 wones</b> por consulta externa en <b>clínicas, clínicas dentales, clínicas de medicina coreana y centros médicos públicos</b> cuando el coste cubierto es de <b>15.000 wones o menos</b>. La misma tarifa se aplica en una clínica de medicina coreana que además receta hierbas dentro de ese importe. La tarifa <b>no</b> se aplica en hospitales ni hospitales generales."
+    },
+    {
+     "h": "Gratis en el centro de salud pública",
+     "p": "El <b>chequeo nacional de salud</b> puede hacerse en los centros de salud pública, y la <b>vacuna de la gripe para mayores de 65 años</b> es gratuita. Lleve su documento de identidad y pregunte en el centro más cercano. El periodo de vacunación se fija cada temporada."
+    },
+    {
+     "h": "Para quienes visitan — chequeos y bienestar",
+     "p": "Corea tiene un <b>programa nacional de cribado</b>: los adultos se hacen un chequeo básico cada dos años (cada año en algunas profesiones). En los grandes hospitales y centros de chequeo es habitual el <b>chequeo integral</b> —analíticas y pruebas de imagen en una sola visita— tras reservar cita. Las aguas termales, las saunas, el vapor herbal y el té forman parte del <b>descanso cotidiano</b>, no de un servicio hospitalario."
+    }
+   ],
+   "bullets": [
+    "El hanbang es la medicina tradicional coreana: acupuntura, moxibustión, ventosas y hierbas.",
+    "Ir al baño público —frotarse, remojarse, entrar en calor— es el descanso semanal de muchos coreanos.",
+    "Un té tras la comida, un paseo por la mañana, un masaje de pies: pequeñas recuperaciones dentro del día."
+   ],
+   "note": "Los importes y el alcance siguen el Reglamento de la Ley del Seguro Nacional de Salud, tabla 3 (2026). Lo que se paga puede variar según el tratamiento y los conceptos no cubiertos."
+  },
+  "health": {
+   "title": "Salud y piel de los mayores coreanos",
+   "intro": "Las costumbres de los mayores coreanos son sencillas: <b>un poco cada día, no dejar que el cuerpo se enfríe y alimentarse bien</b>. La constancia vale más que el precio.",
+   "blocks": [
+    {
+     "h": "1. Comida fermentada — una vez al día",
+     "p": "Doenjang, ganjang, gochujang, cheonggukjang y kimchi son fermentados, con cultivos vivos y un sabor profundo. <b>Un cuenco de sopa y un plato pequeño de kimchi</b> bastan. Con poca sal: tome el caldo a sorbos en vez de acabarlo."
+    },
+    {
+     "h": "2. Diez minutos de ejercicio por la mañana",
+     "p": "Un vaso de agua y luego <b>giros de cuello 10 veces, círculos de hombros 10 veces, extensión de rodillas sentado 10 veces y marcha en el sitio 1 minuto</b>. Debe faltarte un poco el aire. Detente si sientes mareo o dolor."
+    },
+    {
+     "h": "3. La piel en tres pasos — limpiar, hidratar, proteger",
+     "p": "<b>Limpiador suave → hidratante (ceramidas o ácido hialurónico) → protector solar.</b> Aplícalo también en el <b>cuello y el dorso de las manos</b>. Hidrata <b>en los tres minutos</b> siguientes al baño o la sauna. En invierno, mantén la humedad interior en torno al 40–50%."
+    }
+   ],
+   "bullets": [
+    "Cinco o seis vasos de agua al día, poco y a menudo.",
+    "En días de viento frío, protege la piel primero: bufanda y guantes.",
+    "Siete horas de sueño, a la misma hora cada noche."
+   ],
+   "note": "Son pautas de hábitos diarios. No garantizan efectos de cosméticos ni suplementos; ante un problema de piel o dolor, consulta a un médico."
+  },
+  "healing": {
+   "title": "K-descanso fuera de Seúl — rodajes, mercados, terapia",
+   "intro": "Hay una Corea que solo aparece al salir de Seúl. Calienta el cuerpo en una <b>fuente termal, un baño de vapor marino o un manantial</b>, come en un <b>mercado tradicional</b> y pasea por una <b>localización de drama</b>. Tres propuestas para hoy.",
+   "courses": [
+    {
+     "title": "Cheongsong — termas de Solsaem y agua mineral de Dalgi",
+     "place": "Cheongsong, Gyeongsangbuk-do · al pie del Juwangsan",
+     "lines": [
+      "<b>Solsaem Oncheon</b> toma el agua a 1.000 m de profundidad, unos 570 litros por minuto al día en total, rica en sulfatos, calcio y estroncio, ligeramente alcalina. Abre de 06:00 a 21:00; entrada de adulto 20.000 wones (tarifa de diciembre de 2026); limpieza de 13:00 a 13:30 de lunes a jueves.",
+      "El <b>pollo baek-suk</b> cocido con agua mineral de Dalgi es el plato que hay que probar; los restaurantes se agrupan al pie de la montaña.",
+      "Las <b>manzanas de Cheongsong</b> de invierno son crujientes. Con un paseo por el valle del Juwangsan, el día queda completo."
+     ],
+     "tip": "Los fines de semana hay más gente hacia las 7 y después de las 17; una mañana entre semana es tranquila."
+    },
+    {
+     "title": "Hampyeong y Wando — vapor marino y terapia oceánica",
+     "place": "Hampyeong y Wando, Jeollanam-do",
+     "lines": [
+      "El <b>Centro de Vapor Marino de Dolmeori, Hampyeong</b> (Jupo-ro 624, Hampyeong-eup) calienta piedras ricas en azufre y las introduce en agua de mar. Laborables 09:00–17:00, fines de semana 09:00–19:00, abierto todo el año. 40.000 wones para dos personas y 15.000 por persona adicional (tarifa de 2026). Tel. 061-324-1600.",
+      "El <b>Centro de Terapia Oceánica de Wando</b> ofrece terapias con agua de mar, barro y algas. Abre 09:20–18:00; programa Básico 1 (cinco terapias) 36.000 wones y Básico 2 (cuatro) 28.000 wones por adulto."
+     ],
+     "tip": "La sala se calienta rápido al entrar las piedras. Incorpora el cuerpo despacio, desde los pies, siguiendo al personal."
+    },
+    {
+     "title": "Rodaje y mercado — un día en Gangneung",
+     "place": "Gangneung · Jumunjin, Gangwon-do",
+     "lines": [
+      "Camina por el <b>espigón de Jumunjin</b>, conocido como localización de dramas, y recorre el <b>mercado de pescado de Jumunjin</b> junto al puerto: fideos, pescado crudo y pescado seco.",
+      "Termina con <b>un café</b> en los callejones del mercado: una excursión de un día desde Seúl en tren."
+     ],
+     "tip": "Confirma la localización y el horario del mercado en el teléfono de turismo (1330) antes de salir."
+    }
+   ],
+   "note": "Precios y horarios se comprobaron en diciembre de 2026 y pueden cambiar; llama antes. Es información de viaje y cultura: no reserva citas médicas ni ofrece tratamiento."
+  },
+  "inquiry": {
+   "title": "🌏 Ventanilla de consultas",
+   "lead": "Déjanos tu pregunta sobre bienestar, cultura y rutas de descanso en Corea, chequeos médicos o medicina coreana. Basta con <b>tu nombre, un contacto y tu área de interés</b>. Es gratuito y te enviaremos <b>información</b> al contacto que dejes.",
+   "fields": {
+    "name": "Nombre",
+    "namePh": "p. ej. Ana Pérez",
+    "country": "País / región",
+    "countryPh": "p. ej. España / USA / 대한민국",
+    "lang": "Idioma preferido",
+    "interest": "Área de interés",
+    "email": "Correo electrónico",
+    "phone": "Teléfono o mensajería",
+    "message": "Mensaje (opcional)",
+    "messagePh": "p. ej. En marzo queremos ir a las termas con mis padres."
+   },
+   "interests": [
+    "Bienestar, termas y vapor marino",
+    "Dramas coreanos y mercados tradicionales",
+    "Chequeos médicos y medicina coreana",
+    "Alimentos saludables y cuidado de la piel"
+   ],
+   "consent": "Acepto la recogida y el uso de mis datos (para responder a esta consulta; nombre, país, contacto; se conservan un año)",
+   "submit": "Enviar consulta",
+   "sending": "Enviando…",
+   "ok": "Recibido. Te escribiremos al contacto que dejaste.",
+   "err": "No se pudo enviar. Inténtalo de nuevo en un momento.",
+   "required": "Añade tu nombre y un correo o teléfono.",
+   "consentRequired": "Marca la casilla de consentimiento.",
+   "privacy": "Tus datos se usan solo para responder a esta consulta y se borran al año. Puedes pedir que los borremos cuando quieras."
+  },
+  "law": "Esta sección presenta información sobre sistemas, cultura y bienestar de Corea. No reserva citas médicas, no garantiza ningún tratamiento y no compara Corea con otros países ni hospitales.",
+  "sources": [
+   "Reglamento de la Ley del Seguro Nacional de Salud, tabla 3 (tarifa plana para mayores)",
+   "Agencia de Prevención y Control de Enfermedades (vacunas) · Ministerio de Salud y Bienestar (cribado nacional)",
+   "Sono Belle Cheongsong (Solsaem Oncheon) · Turismo de Hampyeong · Tarifas del Centro de Terapia Oceánica de Wando"
+  ]
+ }
+}

@@ -1,8 +1,11 @@
 <div class="omok">
-  <div class="omok__score">
-    <span class="omok__me"><span class="omok__face" aria-hidden="true">🧑‍🦳</span><b id="omokGrade">18급</b></span>
-    <span>전적 <b id="omokRecord">0승 0패</b></span>
-    <span>승률 <b id="omokRate">–</b></span>
+  <div class="omok__bar">
+    <div class="omok__score">
+      <span class="omok__me"><span class="omok__face" aria-hidden="true">🧑‍🦳</span><b id="omokGrade">18급</b></span>
+      <span><span data-i18n="omokRecord">전적</span> <b id="omokRecord">0승 0패</b></span>
+      <span><span data-i18n="omokRate">승률</span> <b id="omokRate">–</b></span>
+    </div>
+    <p class="omok__status" id="omokStatus" aria-live="polite">당신 차례입니다. 검은 돌을 놓으세요.</p>
   </div>
 
   <div class="omok__cta">
@@ -13,8 +16,6 @@
   <div class="omok__boardwrap">
     <canvas id="omokBoard" width="640" height="640" aria-label="오목판 — 돌을 놓으려면 판을 누르세요"></canvas>
   </div>
-
-  <p class="omok__status" id="omokStatus" aria-live="polite">당신 차례입니다. 검은 돌을 놓으세요.</p>
 </div>
 
 <details class="more">

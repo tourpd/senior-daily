@@ -20,6 +20,18 @@ case "$body" in
   *tangramPuzzles*) echo "$(printf '%-58s' '두뇌 놀이터 칠교 문제')" "OK" ;;
   *) echo "$(printf '%-58s' '두뇌 놀이터 칠교 문제')" "MISSING" ;;
 esac
+case "$body" in
+  *'"kculture"'*) echo "$(printf '%-58s' 'K-컬처 코너 데이터')" "OK" ;;
+  *) echo "$(printf '%-58s' 'K-컬처 코너 데이터')" "MISSING" ;;
+esac
+case "$body" in
+  *'"es"'*) echo "$(printf '%-58s' 'K-컬처 5개 국어')" "OK" ;;
+  *) echo "$(printf '%-58s' 'K-컬처 5개 국어')" "MISSING" ;;
+esac
+check "$BASE/assets/i18n.js" "5개 국어 사전"
+check "$BASE/assets/inquiry.js" "글로벌 문의 접수처 설정"
+check "$BASE/images/hero-kculture.webp" "K-컬처 카드 그림"
+check "$BASE/audio/$DATE-poem.mp3" "시 낭독 MP3"
 check "$BASE/assets/style.css" "스타일"
 check "$BASE/assets/app.js" "스크립트"
 check "$BASE/audio/$DATE-poem.mp3" "시 낭독 MP3"

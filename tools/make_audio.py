@@ -9,15 +9,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIO = os.path.join(ROOT, "audio")
 os.makedirs(AUDIO, exist_ok=True)
 
-POEM = """죽는 날까지 하늘을 우러러
-한 점 부끄럼이 없기를,
+# 시는 차분한 여성 성우(ko-KR-SunHiNeural)로, 느리게·낮게 읽고 연과 연 사이에 여백을 둡니다.
+POEM = """죽는 날까지 하늘을 우러러,
+한 점 부끄럼이 없기를.
 잎새에 이는 바람에도
-나는 괴로워했다.
+나는 괴로워했다……
+
 
 별을 노래하는 마음으로
 모든 죽어가는 것을 사랑해야지.
 그리고 나한테 주어진 길을
-걸어가야겠다.
+걸어가야겠다……
+
 
 오늘 밤에도, 별이 바람에 스치운다."""
 
@@ -83,19 +86,67 @@ def dur(path):
         return 0.0
 
 
-async def main(date_str):
+# 시는 연(聯) 단위로 따로 읽혀 사이에 여백(0.9초)을 둡니다 — 한 번에 읽히면 연 구분이 사라집니다.
+POEM_STANZAS = [
+    "죽는 날까지 하늘을 우러러,\n한 점 부끄럼이 없기를.\n잎새에 이는 바람에도\n나는 괴로워했다.",
+    "별을 노래하는 마음으로\n모든 죽어가는 것을 사랑해야지.\n그리고 나한테 주어진 길을\n걸어가야겠다.",
+    "오늘 밤에도, 별이 바람에 스치운다.",
+]
+POEM_GAP = 0.9  # 연과 연 사이 침묵(초)
+
+
+async def make_poem(path, voice="ko-KR-SunHiNeural", rate="-18%", pitch="-2Hz"):
+    """연 단위로 읽어 침묵을 끼워 붙입니다(ffmpeg)."""
+    tmpdir = os.path.join(AUDIO, ".poem_parts")
+    os.makedirs(tmpdir, exist_ok=True)
+    parts = []
+    for i, text in enumerate(POEM_STANZAS, 1):
+        p = os.path.join(tmpdir, f"part{i}.mp3")
+        await gen(p, voice, text, rate, pitch)
+        parts.append(p)
+    sil = os.path.join(tmpdir, "gap.mp3")
+    subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i",
+                    f"anullsrc=r=24000:cl=mono", "-t", str(POEM_GAP), "-q:a", "9", sil],
+                   capture_output=True)
+    seq = os.path.join(tmpdir, "list.txt")
+    with open(seq, "w") as f:
+        for i, p in enumerate(parts):
+            f.write(f"file '{p}'\n")
+            if i < len(parts) - 1:
+                f.write(f"file '{sil}'\n")
+    subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", seq,
+                    "-c:a", "libmp3lame", "-b:a", "128k", path], capture_output=True)
+    for p in parts + [sil, seq]:
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+    try:
+        os.rmdir(tmpdir)
+    except OSError:
+        pass
+
+
+async def main(date_str, only=None):
     jobs = [
-        (os.path.join(AUDIO, f"{date_str}-poem.mp3"), "ko-KR-InJoonNeural", POEM, "-12%", "-4Hz"),
-        (os.path.join(AUDIO, f"{date_str}-story.mp3"), "ko-KR-SunHiNeural", STORY, "-8%", "+0Hz"),
+        ("poem", os.path.join(AUDIO, f"{date_str}-poem.mp3"), "ko-KR-SunHiNeural", POEM, "-18%", "-2Hz"),
+        ("story", os.path.join(AUDIO, f"{date_str}-story.mp3"), "ko-KR-SunHiNeural", STORY, "-8%", "+0Hz"),
     ]
     for name, voice, text in HELLO:
-        jobs.append((os.path.join(AUDIO, f"{date_str}-{name}.mp3"), voice, text, "-8%", "+0Hz"))
+        jobs.append((name, os.path.join(AUDIO, f"{date_str}-{name}.mp3"), voice, text, "-8%", "+0Hz"))
+    if only:
+        jobs = [j for j in jobs if j[0] == only]
 
-    for path, voice, text, rate, pitch in jobs:
-        await gen(path, voice, text, rate, pitch)
+    for _name, path, voice, text, rate, pitch in jobs:
+        if _name == "poem":
+            await make_poem(path, voice, rate, pitch)
+        else:
+            await gen(path, voice, text, rate, pitch)
         print(f"  · {os.path.basename(path)}  {dur(path):.1f}초  ({os.path.getsize(path)/1024:.0f} KB)")
 
 
 if __name__ == "__main__":
     date = sys.argv[1] if len(sys.argv) > 1 else "2026-12-17"
-    asyncio.run(main(date))
+    # 두 번째 인자로 한 가지만 다시 뽑을 수 있습니다: poem · story · hello-ko …
+    only = sys.argv[2] if len(sys.argv) > 2 else None
+    asyncio.run(main(date, only))

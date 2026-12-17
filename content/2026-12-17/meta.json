@@ -7,7 +7,29 @@
     "text": "우울하면 과거에 살고 있는 것이며, 불안하면 미래에 살고 있는 것이고, 마음이 평온하면 지금 이 순간을 살고 있는 것이다.",
     "author": "노자",
     "note": "지난 일은 돌아보되 붙들지 말고, 오지 않은 일은 걱정하지 말고, 오늘 아침 이 신문을 펼친 이 순간에 마음을 두어 보십시오.",
-    "source": "《도덕경》의 한 구절을 그대로 옮긴 것이 아니라, 노자의 가르침을 오늘의 말로 풀어 널리 전해지는 글입니다."
+    "source": "《도덕경》의 한 구절을 그대로 옮긴 것이 아니라, 노자의 가르침을 오늘의 말로 풀어 널리 전해지는 글입니다.",
+    "i18n": {
+      "en": {
+        "text": "If you are depressed, you are living in the past. If you are anxious, you are living in the future. If you are at peace, you are living in this very moment.",
+        "note": "Look back on yesterday without holding on to it, do not worry about what has not yet come, and rest your mind on this moment — opening this paper this morning.",
+        "source": "A much-quoted paraphrase of Laozi's teaching, not a literal line from the Daodejing."
+      },
+      "ja": {
+        "text": "落ち込んでいるときは過去に生き、不安なときは未来に生き、心が穏やかなときは今この瞬間に生きている。",
+        "note": "昨日は振り返っても手放し、まだ来ないことは心配せず、今朝この新聞を開いたこの瞬間に心を置いてみてください。",
+        "source": "『道徳経』の一句をそのまま写したものではなく、老子の教えを今日の言葉にした広く伝わる言葉です。"
+      },
+      "zh": {
+        "text": "沮丧时，你活在过去；焦虑时，你活在未来；内心平静时，你活在当下这一刻。",
+        "note": "昨天可以回望，但不必紧抓；还没来的事不必担忧；把心放在今天早晨翻开这份报纸的这一刻。",
+        "source": "这是广泛流传的、对老子教诲的现代改写，并非《道德经》原文。"
+      },
+      "es": {
+        "text": "Si estás deprimido, vives en el pasado; si estás ansioso, vives en el futuro; si estás en paz, vives en este mismo momento.",
+        "note": "Mira el ayer sin aferrarte a él, no te preocupes por lo que aún no llega y descansa la mente en este momento, al abrir el diario esta mañana.",
+        "source": "Es una paráfrasis muy citada de la enseñanza de Laozi, no una línea literal del Daodejing."
+      }
+    }
   },
   "lead": {
     "label": "창간사 · 편집장의 말",
@@ -41,8 +63,19 @@
       "num": "02"
     },
     {
+      "id": "kculture",
+      "kicker": "K-컬처",
+      "file": "17-kculture.html",
+      "title": "🇰🇷 K-컬처 & K-힐링",
+      "sub": "한국 문화 · K-의료·한의학 · 시니어 건강·피부 · 힐링 코스 · 글로벌 문의",
+      "shareText": "K-컬처 & K-힐링 — 한국 문화·건강·힐링 코스와 글로벌 문의",
+      "hero": "images/hero-kculture.webp",
+      "heroAlt": "따뜻한 한옥 마루에 놓인 차 한 잔과 온천 김이 피어오르는 한국 전통 웰니스 그림",
+      "num": "03"
+    },
+    {
       "id": "comic",
-      "num": "03",
+      "num": "04",
       "kicker": "만화",
       "file": "03-comic.html",
       "title": "추억의 4컷 만화",
@@ -53,7 +86,7 @@
     },
     {
       "id": "art",
-      "num": "04",
+      "num": "05",
       "kicker": "명화",
       "file": "11-art.html",
       "title": "오늘의 명화 큐레이터",
@@ -65,7 +98,7 @@
     },
     {
       "id": "flower",
-      "num": "05",
+      "num": "06",
       "kicker": "꽃꽂이",
       "file": "12-flower.html",
       "title": "오늘의 꽃꽂이",
@@ -76,7 +109,7 @@
     },
     {
       "id": "exercise",
-      "num": "06",
+      "num": "07",
       "kicker": "운동",
       "file": "01-exercise.html",
       "title": "요일별 맞춤 운동",
@@ -88,7 +121,7 @@
     },
     {
       "id": "learn",
-      "num": "07",
+      "num": "08",
       "kicker": "배움",
       "file": "02-learn.html",
       "title": "배워보세요",
@@ -106,11 +139,11 @@
       "shareText": "요즘 젊은이들은 이렇게 놀아요 + 오늘의 신조어",
       "hero": "images/hero-slang.webp",
       "heroAlt": "손녀가 할머니께 휴대폰 화면을 보여 주며 웃고 이야기하는 따뜻한 그림",
-      "num": "08"
+      "num": "09"
     },
     {
       "id": "listen",
-      "num": "09",
+      "num": "10",
       "kicker": "책",
       "file": "03-listen.html",
       "title": "귀로 듣는 책 · 오늘의 시",
@@ -121,7 +154,7 @@
     },
     {
       "id": "food",
-      "num": "10",
+      "num": "11",
       "kicker": "밥상",
       "file": "04-food.html",
       "title": "오늘은 뭐 먹을까?",
@@ -132,7 +165,7 @@
     },
     {
       "id": "style",
-      "num": "11",
+      "num": "12",
       "kicker": "스타일",
       "file": "09-style.html",
       "title": "오늘의 스타일 코디",
@@ -144,7 +177,7 @@
     },
     {
       "id": "photo",
-      "num": "12",
+      "num": "13",
       "kicker": "추억사진",
       "file": "05-photo.html",
       "title": "내 사진, 그 시절로 한 장",
@@ -156,7 +189,7 @@
     },
     {
       "id": "omok",
-      "num": "13",
+      "num": "14",
       "kicker": "오목",
       "file": "10-omok.html",
       "title": "오목 한판",
@@ -164,11 +197,12 @@
       "shareText": "컴퓨터와 오목 한판",
       "hero": "images/hero-omok.webp",
       "heroAlt": "바둑판과 흑백 돌, 돌을 놓는 손",
-      "focus": true
+      "focus": true,
+      "layout": "board"
     },
     {
       "id": "playground",
-      "num": "14",
+      "num": "15",
       "kicker": "놀이터",
       "file": "06-playground.html",
       "title": "두뇌 놀이터",
@@ -176,11 +210,12 @@
       "shareText": "오늘의 두뇌 놀이터 — 칠교·산수·기억력",
       "hero": "images/hero-quiz.webp",
       "heroAlt": "알록달록한 칠교 조각과 색종이 놀이",
-      "focus": true
+      "focus": true,
+      "layout": "board"
     },
     {
       "id": "companion",
-      "num": "15",
+      "num": "16",
       "kicker": "반려·식물",
       "file": "16-companion.html",
       "title": "반려동물 · 반려식물",

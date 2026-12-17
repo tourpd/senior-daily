@@ -67,6 +67,35 @@ def build_one(date_str):
 
     sections = []
     meta_sections = list(meta.get("sections", []))
+
+    # ── 🇰🇷 K-컬처 & K-힐링 — 어느 호든 03번에 반드시 싣니다 ──
+    # (새 호를 쓸 때 meta.json 에 이 코너를 빼먹어도 자동으로 들어가고,
+    #  03번 이후 코너 번호는 하나씩 밀려 순서가 어긋나지 않습니다.)
+    if not any(str(s.get("id")) == "kculture" for s in meta_sections):
+        tpl = os.path.join(SHARED, "kculture.html")
+        if os.path.exists(tpl):
+            with open(tpl, encoding="utf-8") as f:
+                kc_html = f.read().strip()
+        else:
+            kc_html = '<div class="kc" id="kculture"></div>'
+        for s in meta_sections:
+            try:
+                n = int(str(s.get("num") or "99"))
+            except ValueError:
+                continue
+            if n >= 3:
+                s["num"] = "%02d" % (n + 1)
+        meta_sections.append({
+            "id": "kculture", "num": "03", "kicker": "K-컬처",
+            "title": "🇰🇷 K-컬처 & K-힐링",
+            "sub": "한국 문화 · K-의료·한의학 · 시니어 건강·피부 · 힐링 코스 · 글로벌 문의",
+            "shareText": "K-컬처 & K-힐링 — 한국 문화·건강·힐링 코스와 글로벌 문의",
+            "hero": "images/hero-kculture.webp",
+            "heroAlt": "따뜻한 한옥 마루에 놓인 차 한 잔과 온천 김이 피어오르는 한국 전통 웰니스 그림",
+            "file": "17-kculture.html", "_inject": True,
+        })
+        print("  · K-컬처 코너를 03번에 자동으로 넣었습니다.")
+
     # 번호(num) 차례대로 싣습니다. 같은 번호가 두 번 나오면 알려 줍니다.
     nums = [x.get("num") for x in meta_sections]
     dup = sorted({n for n in nums if nums.count(n) > 1})
@@ -75,13 +104,21 @@ def build_one(date_str):
     meta_sections.sort(key=lambda x: str(x.get("num") or "99"))
     for s in meta_sections:
         path = os.path.join(folder, s["file"])
+        if not os.path.exists(path) and s.pop("_inject", False):
+            html = kc_html
+            sec = {k: v for k, v in s.items() if k != "file"}
+            sec.setdefault("sub", "")
+            sec.setdefault("shareText", "")
+            sec["html"] = html
+            sections.append(sec)
+            continue
         if not os.path.exists(path):
             raise SystemExit("  ! 코너 파일이 없습니다: " + s["file"] + " (meta.json 의 id: " + str(s.get("id")) + ")")
         with open(path, encoding="utf-8") as f:
             html = f.read().strip()
         # meta.json 의 코너 항목을 그대로 옮깁니다(file 은 뺍니다).
         # kicker·hero·heroAlt·color 같은 카드용 값이 있으면 함께 실립니다.
-        sec = {k: v for k, v in s.items() if k != "file"}
+        sec = {k: v for k, v in s.items() if k not in ("file", "_inject")}
         sec.setdefault("sub", "")
         sec.setdefault("shareText", "")
         sec["html"] = html
@@ -105,6 +142,9 @@ def build_one(date_str):
     gallery = load_shared("art.json")
     flowers = load_shared("flowers.json")
     slang = load_shared("slang.json")
+    kculture = load_shared("kculture.json")
+    if kculture:
+        issue["kculture"] = kculture
     today_art = None
     today_flower = None
     if gallery:

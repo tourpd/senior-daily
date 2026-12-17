@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://tourpd.github.io/senior-daily/images/og.png">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="images/hero-quote.webp">
-<link rel="stylesheet" href="assets/style.css?v=20261217a6">
+<link rel="stylesheet" href="assets/style.css?v=20261218a1">
 </head>
 <body>
 <a class="skip" href="#deck">본문 바로가기</a>
@@ -28,30 +28,37 @@
   <header class="topbar">
     <div class="topbar__row">
       <div class="brandwrap">
-        <a class="brand" href="./"><span class="brand__dot" aria-hidden="true"></span>에브리데이 <b>포스트</b></a>
-        <span class="brand__tag">매일 아침 7시 · 세대를 잇는 일간지</span>
+        <a class="brand" href="./"><span class="brand__dot" aria-hidden="true"></span><span data-i18n="brand1">에브리데이</span> <b data-i18n="brand2">포스트</b></a>
+        <span class="brand__tag" data-i18n="tagline">매일 아침 7시 · 세대를 잇는 일간지</span>
       </div>
 
       <div class="topbar__tools">
-        <button class="pill pill--font" id="fontBtn" type="button" aria-label="글자 크기 바꾸기 (보통·크게·아주 크게)">
+        <details class="pop pop--lang" id="langPop">
+          <summary class="pill pill--lang" data-i18n-aria="langTitle" aria-label="언어 선택">
+            <span aria-hidden="true">🌐</span><span id="langNow">🇰🇷 한국어</span>
+          </summary>
+          <div class="pop__panel pop__panel--lang" id="langMenu" role="menu" aria-label="언어 선택"></div>
+        </details>
+
+        <button class="pill pill--font" id="fontBtn" type="button" data-i18n-aria="fontTitle" aria-label="글자 크기 바꾸기 (보통·크게·아주 크게)">
           <span class="pill__ga" aria-hidden="true">가</span><span id="fontLabel">보통</span>
         </button>
 
         <details class="pop" id="stampPop">
-          <summary class="pill pill--stamp" aria-label="오늘의 출석 도장">
+          <summary class="pill pill--stamp" data-i18n-aria="stampTitle" aria-label="오늘의 출석 도장">
             <span class="seal" aria-hidden="true"><b id="stampSeal">1</b><i>일째</i></span>
-            <span class="pill__hide-sm">출석</span>
+            <span class="pill__hide-sm" data-i18n="stamp">출석</span>
           </summary>
           <div class="pop__panel">
-            <h2 class="pop__title">오늘의 출석 도장</h2>
+            <h2 class="pop__title" data-i18n="stampTitle">오늘의 출석 도장</h2>
             <p class="stamp__text" id="stampText">도장을 찍었습니다.</p>
             <div class="stamp__week" id="stampWeek" aria-hidden="true"></div>
-            <p class="pop__foot">이 기기에만 기억합니다. 내일 또 오시면 하루가 더 쌓입니다.</p>
+            <p class="pop__foot" data-i18n="stampFoot">이 기기에만 기억합니다. 내일 또 오시면 하루가 더 쌓입니다.</p>
           </div>
         </details>
 
         <details class="pop pop--about">
-          <summary class="pill pill--icon" aria-label="이 신문에 대하여">ⓘ</summary>
+          <summary class="pill pill--icon" data-i18n-aria="about" aria-label="이 신문에 대하여">ⓘ</summary>
           <div class="pop__panel pop__panel--wide">
             <h2 class="pop__title">에브리데이 포스트 <span class="pop__en">Everyday Post</span></h2>
             <p class="pop__sub">매일 아침 7시 · 세대를 잇는 일간지</p>
@@ -78,20 +85,22 @@
   <main class="stage" id="main">
     <div class="deck" id="deck" tabindex="-1">
       <div class="deck__track" id="deckTrack" aria-live="off"></div>
-      <p class="loading" id="loading">오늘의 신문을 펼치고 있습니다…</p>
+      <p class="loading" id="loading" data-i18n="loading">오늘의 신문을 펼치고 있습니다…</p>
     </div>
   </main>
 
   <!-- ── 넘기기 ── -->
   <nav class="navbar" aria-label="카드 넘기기">
-    <button class="navbtn" id="prevCard" type="button"><span aria-hidden="true">◀</span> 이전</button>
-    <p class="count" id="deckCount" aria-live="polite">1 / 16</p>
-    <button class="navbtn navbtn--next" id="nextCard" type="button">다음 <span aria-hidden="true">▶</span></button>
+    <button class="navbtn" id="prevCard" type="button"><span aria-hidden="true">◀</span> <span data-i18n="prev">이전</span></button>
+    <p class="count" id="deckCount" aria-live="polite">1 / 17</p>
+    <button class="navbtn navbtn--next" id="nextCard" type="button"><span data-i18n="next">다음</span> <span aria-hidden="true">▶</span></button>
   </nav>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/app.js?v=20261217a6"></script>
+<script src="assets/i18n.js?v=20261218a1"></script>
+<script src="assets/inquiry.js?v=20261218a1"></script>
+<script src="assets/app.js?v=20261218a1"></script>
 </body>
 </html>
