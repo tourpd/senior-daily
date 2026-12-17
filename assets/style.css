@@ -1278,3 +1278,19 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   border: 1.5px solid var(--line-2); border-radius: 10px; background: #fff;
   color: var(--ink); font-family: var(--ui); font-size: 1em;
 }
+
+/* ── 전국 전통시장 · 5일장 ──────────────── */
+.market { margin-top: 1.15em; padding-top: .85em; border-top: 2px dashed #e6dcc8; }
+.card .market__title { margin: 0 0 .25em; padding-left: 0; border-left: 0; font-size: 1.06em; color: var(--sage-d); }
+.market__lead { margin: 0 0 .6em; font-size: .88em; color: var(--ink-soft); }
+.market__item { margin: 0 0 .7em; padding: .65em .8em; background: #f7fbf6; border: 1px solid #d9e7d8; border-radius: 16px; }
+.market__head { margin: 0 0 .3em; font-family: var(--serif); font-size: 1.02em; line-height: 1.4; color: var(--sage-d); }
+.market__body { margin: 0 0 .45em; font-size: .92em; line-height: 1.65; }
+.market__how { margin: 0; padding: .5em .65em; border-radius: 10px; background: #fffdf6; font-size: .84em; line-height: 1.55; color: var(--ink-soft); }
+.market__how b { color: var(--sage-d); }
+.market__src { margin: .45em 0 0; font-size: .72em; line-height: 1.5; color: var(--ink-faint); }
+.market .more { margin-top: .55em; }
+@media (min-width: 620px) {
+  .market { display: grid; gap: 0 .8em; grid-template-columns: 1fr 1fr; }
+  .market__title, .market__lead { grid-column: 1 / -1; }
+}

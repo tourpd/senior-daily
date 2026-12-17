@@ -904,12 +904,12 @@
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
       // 아침 해
-      var sun = ctx.createRadialGradient(W - 190, 200, 20, W - 190, 200, 250);
-      sun.addColorStop(0, 'rgba(240, 176, 84, .34)');
+      var sun = ctx.createRadialGradient(W - 168, 150, 16, W - 168, 150, 210);
+      sun.addColorStop(0, 'rgba(240, 176, 84, .26)');
       sun.addColorStop(1, 'rgba(240, 176, 84, 0)');
-      ctx.fillStyle = sun; ctx.fillRect(0, 0, W, 620);
-      ctx.beginPath(); ctx.arc(W - 190, 200, 74, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(237, 169, 61, .30)'; ctx.fill();
+      ctx.fillStyle = sun; ctx.fillRect(W * 0.45, 0, W * 0.55, 520);
+      ctx.beginPath(); ctx.arc(W - 168, 150, 58, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(237, 169, 61, .22)'; ctx.fill();
 
       // 테두리
       ctx.save();
@@ -955,10 +955,10 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = '#8b8072';
       ctx.font = '26px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      ctx.fillText('에브리데이 포스트 · 매일 아침 일곱 시', W / 2, H - 118);
+      ctx.fillText('에브리데이 포스트 · 매일 아침 일곱 시', W / 2, H - 152);
       ctx.fillStyle = 'rgba(199, 70, 44, .75)';
       ctx.font = '24px "Batang", serif';
-      ctx.fillText('세 줄이면 충분합니다', W / 2, H - 76);
+      ctx.fillText('세 줄이면 충분합니다', W / 2, H - 110);
       return canvas;
     }
 
