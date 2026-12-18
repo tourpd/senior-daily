@@ -2413,14 +2413,31 @@
         if (startA || startD) {
           n++;
           numbers[r2 + ',' + c2] = n;
-          if (startA) slots.push({ num: n, dir: '가로', r: r2, c: c2, ans: wordAt(r2, c2, 0, 1) });
-          if (startD) slots.push({ num: n, dir: '세로', r: r2, c: c2, ans: wordAt(r2, c2, 1, 0) });
+          if (startA) slots.push({ num: n, dir: '가로', dirK: 'across', r: r2, c: c2, ans: wordAt(r2, c2, 0, 1) });
+          if (startD) slots.push({ num: n, dir: '세로', dirK: 'down', r: r2, c: c2, ans: wordAt(r2, c2, 1, 0) });
         }
       }
     }
+    // 낱말마다 차지하는 칸 목록
+    slots.forEach(function (s) {
+      s.cells = [];
+      var dr = s.dirK === 'down' ? 1 : 0, dc = s.dirK === 'across' ? 1 : 0;
+      for (var k = 0; k < s.ans.length; k++) s.cells.push([s.r + dr * k, s.c + dc * k]);
+    });
 
-    var titleEl = root.querySelector('#cwTitle');
+    var titleEl = host.querySelector('#cwTitle');
     if (titleEl && data.title) titleEl.textContent = data.title;
+
+    /* 한 줄 안내 — 처음 보는 사람도 뭘 하는 놀이인지 바로 알게 */
+    var guideEl = host.querySelector('.cw__guide');
+    if (!guideEl) {
+      guideEl = document.createElement('p');
+      guideEl.className = 'cw__guide';
+      guideEl.setAttribute('data-i18n-brain', 'crossGuide');
+      guideEl.textContent = brainText('crossGuide') || '네모 칸을 누르고 힌트대로 단어를 쓰세요.';
+      if (titleEl) titleEl.insertAdjacentElement('afterend', guideEl);
+      else host.insertBefore(guideEl, host.firstChild);
+    }
 
     var boardHtml = '<div class="cw__board" style="--cols:' + cols + '">';
     for (var r3 = 0; r3 < rows; r3++) {
@@ -2435,61 +2452,154 @@
       }
     }
     boardHtml += '</div>';
-    var gridHost = root.querySelector('#cwGrid');
+    var gridHost = host.querySelector('#cwGrid');
     if (gridHost) gridHost.innerHTML = boardHtml;
 
+    /* 지금 고른 칸의 힌트 — 네모 판 바로 위에 크게 보여 줍니다 */
+    var nowEl = host.querySelector('#cwNow');
+    if (!nowEl && gridHost) {
+      nowEl = document.createElement('div');
+      nowEl.className = 'cw__now';
+      nowEl.id = 'cwNow';
+      nowEl.setAttribute('aria-live', 'polite');
+      gridHost.parentNode.insertBefore(nowEl, gridHost);
+    }
+
     var clues = data.clues || {};
+    function clueOf(s) { return clues[s.num + s.dir] || clues[s.ans] || ''; }
+    function dirLabel(s) { return brainText(s.dirK) || s.dir; }
+    function lenText(len) { return (brainText('clueLen') || '{n}글자').replace('{n}', len); }
+    function tagText(s) { return (brainText('clueTag') || '{n}번 {dir}').replace('{n}', s.num).replace('{dir}', dirLabel(s)); }
     var across = slots.filter(function (s) { return s.dir === '가로'; })
       .sort(function (a, b) { return a.num - b.num; });
     var down = slots.filter(function (s) { return s.dir === '세로'; })
       .sort(function (a, b) { return a.num - b.num; });
-    var clueHost = root.querySelector('#cwClues');
+    var clueHost = host.querySelector('#cwClues');
     if (clueHost) {
       clueHost.innerHTML =
-        '<div class="cw__group"><p class="cw__gtitle">가로</p><ol class="cw__list">' +
+        '<div class="cw__group"><p class="cw__gtitle">' + escAttr(brainText('across') || '가로') + '</p><ol class="cw__list">' +
         across.map(function (s) {
-          return '<li><b>' + s.num + '.</b> ' + (clues[s.num + '가로'] || clues[s.ans] || '') + ' <span class="cw__len">(' + s.ans.length + '글자)</span></li>';
+          return '<li><button type="button" class="cw__clue" data-num="' + s.num + '" data-dir="across"><b>' + s.num + '.</b> ' +
+            escAttr(clueOf(s)) + ' <span class="cw__len">(' + escAttr(lenText(s.ans.length)) + ')</span></button></li>';
         }).join('') + '</ol></div>' +
-        '<div class="cw__group"><p class="cw__gtitle">세로</p><ol class="cw__list">' +
+        '<div class="cw__group"><p class="cw__gtitle">' + escAttr(brainText('down') || '세로') + '</p><ol class="cw__list">' +
         down.map(function (s) {
-          return '<li><b>' + s.num + '.</b> ' + (clues[s.num + '세로'] || clues[s.ans] || '') + ' <span class="cw__len">(' + s.ans.length + '글자)</span></li>';
+          return '<li><button type="button" class="cw__clue" data-num="' + s.num + '" data-dir="down"><b>' + s.num + '.</b> ' +
+            escAttr(clueOf(s)) + ' <span class="cw__len">(' + escAttr(lenText(s.ans.length)) + ')</span></button></li>';
         }).join('') + '</ol></div>';
     }
 
-    var inputs = $$('.cw__input', root);
-    var composing = false;
-    function focusNext(inp, step) {
-      var r = parseInt(inp.dataset.r, 10), c = parseInt(inp.dataset.c, 10);
-      var order = inputs.slice().sort(function (a, b) {
-        return (parseInt(a.dataset.r, 10) - parseInt(b.dataset.r, 10)) ||
-          (parseInt(a.dataset.c, 10) - parseInt(b.dataset.c, 10));
+    var inputs = $$('.cw__input', host);
+    var inputAt = {}, slotAt = {};
+    inputs.forEach(function (inp) { inputAt[inp.dataset.r + ',' + inp.dataset.c] = inp; });
+    slots.forEach(function (s) {
+      s.cells.forEach(function (rc) {
+        var k = rc[0] + ',' + rc[1];
+        (slotAt[k] = slotAt[k] || []).push(s);
       });
-      var i = order.indexOf(inp);
-      var next = order[i + step];
-      if (next) next.focus();
+    });
+    var composing = false, cur = null, lastClickKey = null;
+
+    function updateNow() {
+      if (!nowEl || !cur) return;
+      nowEl.innerHTML =
+        '<div class="cw__now-head"><span class="cw__now-tag">' + escAttr(tagText(cur)) + '</span>' +
+        '<span class="cw__now-len">' + escAttr(lenText(cur.ans.length)) + '</span></div>' +
+        '<p class="cw__now-text">' + escAttr(clueOf(cur)) + '</p>';
+    }
+    function selectSlot(s, opts) {
+      if (!s) return;
+      cur = s;
+      $$('.cw__cell.is-word', host).forEach(function (el) { el.classList.remove('is-word'); });
+      s.cells.forEach(function (rc) {
+        var inp = inputAt[rc[0] + ',' + rc[1]];
+        if (inp && inp.parentNode) inp.parentNode.classList.add('is-word');
+      });
+      $$('.cw__clue', host).forEach(function (b) {
+        b.classList.toggle('is-on', parseInt(b.dataset.num, 10) === s.num && b.dataset.dir === s.dirK);
+      });
+      updateNow();
+      if (opts && opts.focus) {
+        var first = inputAt[s.cells[0][0] + ',' + s.cells[0][1]];
+        if (first) { first.focus(); if (first.select) first.select(); }
+      }
+    }
+    function stepInWord(inp, step) {
+      if (!cur) return false;
+      var cells = cur.cells, i = -1;
+      for (var j = 0; j < cells.length; j++) {
+        if (parseInt(inp.dataset.r, 10) === cells[j][0] && parseInt(inp.dataset.c, 10) === cells[j][1]) { i = j; break; }
+      }
+      if (i < 0) return false;
+      var ni = i + step;
+      if (ni < 0 || ni >= cells.length) return false;
+      var next = inputAt[cells[ni][0] + ',' + cells[ni][1]];
+      if (next) { next.focus(); if (next.select) next.select(); return true; }
+      return false;
+    }
+    // 낱말 안에서만 다음 칸으로 옮깁니다. 낱말 끝에서는 그 칸에 그대로 머무릅니다(힌트가 갑자기 바뀌지 않게).
+    function focusNext(inp, step) { stepInWord(inp, step); }
+    function moveBy(rr, cc) {
+      var inp = inputAt[rr + ',' + cc];
+      if (!inp) return false;
+      inp.focus(); if (inp.select) inp.select(); return true;
     }
     inputs.forEach(function (inp) {
+      inp.addEventListener('focus', function () {
+        var list = slotAt[inp.dataset.r + ',' + inp.dataset.c] || [];
+        if (!list.length) return;
+        if (!cur || list.indexOf(cur) < 0) selectSlot(list[0]);
+      });
+      inp.addEventListener('click', function () {
+        var key = inp.dataset.r + ',' + inp.dataset.c;
+        var list = slotAt[key] || [];
+        if (!list.length) return;
+        var want;
+        if (lastClickKey === key && list.length > 1 && cur && list.indexOf(cur) >= 0) {
+          want = list[(list.indexOf(cur) + 1) % list.length];
+        } else if (cur && list.indexOf(cur) >= 0) {
+          want = cur;
+        } else {
+          want = list[0];
+        }
+        lastClickKey = key;
+        selectSlot(want);
+      });
       inp.addEventListener('compositionstart', function () { composing = true; });
-      inp.addEventListener('compositionend', function (e) {
+      inp.addEventListener('compositionend', function () {
         composing = false;
         var v = (inp.value || '').trim();
         inp.value = v ? v.charAt(v.length - 1) : '';
-        inp.classList.remove('is-ok', 'is-bad');
-        setTimeout(function () { focusNext(inp, 1); }, 10);
+        inp.classList.remove('is-ok', 'is-bad', 'is-given');
+        if (inp.value) setTimeout(function () { focusNext(inp, 1); }, 10);
       });
       inp.addEventListener('input', function () {
         if (composing) return;
         var v = (inp.value || '').trim();
         inp.value = v ? v.charAt(v.length - 1) : '';
-        inp.classList.remove('is-ok', 'is-bad');
+        inp.classList.remove('is-ok', 'is-bad', 'is-given');
         if (inp.value) focusNext(inp, 1);
       });
       inp.addEventListener('keydown', function (e) {
-        if (e.key === 'Backspace' && !inp.value) { focusNext(inp, -1); }
-        else if (e.key === 'ArrowRight') { e.preventDefault(); focusNext(inp, 1); }
-        else if (e.key === 'ArrowLeft') { e.preventDefault(); focusNext(inp, -1); }
+        var rr = parseInt(inp.dataset.r, 10), cc = parseInt(inp.dataset.c, 10);
+        if (e.key === 'Backspace' && !inp.value) { e.preventDefault(); stepInWord(inp, -1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); moveBy(rr, cc + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); moveBy(rr, cc - 1); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); moveBy(rr + 1, cc); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); moveBy(rr - 1, cc); }
       });
     });
+    if (clueHost) $$('.cw__clue', clueHost).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var num = parseInt(b.dataset.num, 10);
+        for (var i = 0; i < slots.length; i++) {
+          if (slots[i].num === num && slots[i].dirK === b.dataset.dir) { selectSlot(slots[i], { focus: true }); break; }
+        }
+      });
+    });
+
+    // 처음에도 첫 낱말의 힌트를 보여 줍니다(칸을 누르기 전에 뭘 적을지 알게).
+    if (across.length) selectSlot(across[0]); else if (slots.length) selectSlot(slots[0]);
 
     function check() {
       var filled = 0, ok = 0, total = 0;
@@ -2502,16 +2612,16 @@
         if (v === sol[r][c]) { inp.classList.add('is-ok'); inp.classList.remove('is-bad'); ok++; }
         else { inp.classList.add('is-bad'); inp.classList.remove('is-ok'); }
       });
-      var st = root.querySelector('#cwStatus');
+      var st = host.querySelector('#cwStatus');
       if (st) {
         if (ok === total) st.innerHTML = '🎉 모두 맞았습니다! 오늘 머리가 아주 젊어졌습니다.';
         else st.textContent = total + '칸 가운데 ' + ok + '칸이 맞았습니다. 빨간 칸을 다시 보세요.';
       }
     }
-    var checkBtn = root.querySelector('#cwCheck');
+    var checkBtn = host.querySelector('#cwCheck');
     if (checkBtn) checkBtn.addEventListener('click', check);
 
-    var hintBtn = root.querySelector('#cwHint');
+    var hintBtn = host.querySelector('#cwHint');
     if (hintBtn) hintBtn.addEventListener('click', function () {
       for (var i = 0; i < inputs.length; i++) {
         var inp = inputs[i];
@@ -2528,7 +2638,7 @@
       toast('이미 다 맞았습니다!');
     });
 
-    var revealBtn = root.querySelector('#cwReveal');
+    var revealBtn = host.querySelector('#cwReveal');
     if (revealBtn) revealBtn.addEventListener('click', function () {
       inputs.forEach(function (inp) {
         var r = parseInt(inp.dataset.r, 10), c = parseInt(inp.dataset.c, 10);
@@ -2536,7 +2646,7 @@
         inp.classList.remove('is-bad');
         inp.classList.add('is-given');
       });
-      var st = root.querySelector('#cwStatus');
+      var st = host.querySelector('#cwStatus');
       if (st) st.textContent = '정답을 모두 채웠습니다. 내일은 새 낱말로 찾아옵니다.';
     });
   }
@@ -2654,6 +2764,9 @@
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       $$('.brain__panel', host).forEach(function (p) { p.hidden = p.dataset.panel !== t; });
+      // 놀이를 바꾸면 본문 스크롤을 맨 위로 올려 새 놀이를 처음부터 보게 합니다.
+      var bodyEl = host.closest('.card__body');
+      if (bodyEl) bodyEl.scrollTop = 0;
     }
     $$('.brain__mode', host).forEach(function (b) {
       b.addEventListener('click', function () { setMode(b.dataset.mode); });

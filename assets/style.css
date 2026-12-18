@@ -1015,7 +1015,10 @@ a { color: var(--coral-d); }
   /* 조작판(오목·놀이터)은 지금처럼 그림 없이 화면을 꽉 채운다.
      판이 길면(가로세로 낱말 등) 카드가 아니라 판 안에서만 움직인다. */
   .card--board .card__inner { height: 100%; }
-  .card--board .card__body { overflow-y: auto; }
+  /* 머리·꼬리는 절대 줄어들지 않게: 좁은 화면에서 제목·부제가 잘리지 않게 하고,
+     본문만 남는 높이를 차지해 그 안에서 스크롤합니다. */
+  .card--board .card__head, .card--board .card__foot { flex: 0 0 auto; }
+  .card--board .card__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 }
 
 /* ── 좁은 화면 ─────────────────────────── */
@@ -1048,6 +1051,9 @@ a { color: var(--coral-d); }
   .move { grid-template-columns: 74px minmax(0, 1fr); }
   .week li { font-size: .56em; }
   .share__btn { font-size: .76em; }
+  /* 휴대폰에서는 놀이터 모드 설명 줄을 접어, 네 놀이의 시작 판·조각·키패드가 첫 화면에 들어오게 합니다.
+     ("오늘의 학습지 · 오늘 도장 0/3" 단추가 같은 안내를 이미 보여 줍니다.) */
+  .brain__note { display: none; }
 }
 
 @media (max-height: 640px) {
@@ -1201,13 +1207,27 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .omok__status { margin: .45em 0 0; font-size: .8em; color: var(--ink-soft); min-height: 1.4em; }
 
 /* 가로세로 낱말 */
-.cw__title { margin: 0 0 .4em; font-size: .92em; font-weight: 800; color: var(--coral-d); }
+.cw__title { margin: 0 0 .2em; font-size: 1em; font-weight: 800; color: var(--coral-d); }
+.cw__guide { margin: 0 0 .4em; font-size: .82em; line-height: 1.45; font-weight: 700; color: var(--sage-d); }
+.cw__now {
+  margin: 0 0 .45em; padding: .42em .65em;
+  background: #fff5da; border: 1.5px solid #e6c273; border-radius: 14px;
+}
+.cw__now-head { display: flex; align-items: center; gap: .4em; margin-bottom: .12em; }
+.cw__now-tag {
+  display: inline-block; padding: .16em .6em; border-radius: 999px;
+  background: var(--coral); color: #fff; font-family: var(--ui);
+  font-size: .74em; font-weight: 800;
+}
+.cw__now-len { margin-left: auto; font-size: .74em; font-weight: 700; color: var(--ink-soft); }
+.cw__now-text { margin: 0; font-size: .9em; line-height: 1.45; font-weight: 700; color: var(--ink); }
 .cw__board {
   display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
   gap: 3px; max-width: 18em; margin: 0 auto .6em;
 }
 .cw__blank { aspect-ratio: 1 / 1; }
 .cw__cell { position: relative; aspect-ratio: 1 / 1; }
+.cw__cell.is-word .cw__input { background: #fff5da; border-color: #dfb45f; }
 .cw__num { position: absolute; left: 2px; top: 1px; z-index: 1; font-size: .5em; font-weight: 800; color: var(--ink-faint); line-height: 1; }
 .cw__input {
   width: 100%; height: 100%; padding: 0;
@@ -1223,9 +1243,16 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .cw__clues { display: grid; gap: .5em; font-size: .8em; line-height: 1.5; }
 @media (min-width: 640px) { .cw__clues { grid-template-columns: 1fr 1fr; } }
 .cw__gtitle { margin: 0 0 .2em; font-size: .92em; font-weight: 800; color: var(--sage-d); }
-.cw__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .25em; }
+.cw__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .2em; }
 .cw__list li { margin: 0; color: var(--ink-soft); }
 .cw__list b { color: var(--coral-d); margin-right: .2em; }
+.cw__clue {
+  display: block; width: 100%; margin: 0; padding: .18em .35em;
+  border: 0; border-radius: 8px; background: transparent;
+  font: inherit; line-height: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.cw__clue:hover { background: #fff5da; color: var(--ink); }
+.cw__clue.is-on { background: #ffe9bb; color: var(--ink); font-weight: 700; }
 .cw__len { color: var(--ink-faint); font-size: .9em; }
 .cw__cta { display: flex; gap: .4em; margin-top: .6em; flex-wrap: wrap; }
 .cw__cta .btn-primary { flex: 1 1 100%; min-height: 2.8em; font-size: .95em; }
@@ -1371,31 +1398,37 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
    두뇌 놀이터 — 오늘의 학습지 · 내 급수 도전
    ═══════════════════════════════════════════════════════════ */
 .brain { margin: .1em 0 .3em; }
-.brain__bar { display: flex; align-items: center; gap: .5em; flex-wrap: wrap; }
+.brain__bar { display: flex; align-items: center; gap: .4em; flex-wrap: wrap; }
 .brain__modes {
   display: flex; gap: .15em; padding: .2em;
   background: #f6ecdc; border: 1px solid var(--line); border-radius: 999px;
 }
 .brain__mode {
-  border: 0; background: transparent; font-family: var(--ui); font-size: .8em;
-  font-weight: 800; color: var(--ink-soft); padding: .45em .75em; border-radius: 999px;
+  border: 0; background: transparent; font-family: var(--ui); font-size: .78em;
+  font-weight: 800; color: var(--ink-soft); padding: .42em .65em; border-radius: 999px;
   cursor: pointer; white-space: nowrap;
 }
 .brain__mode:hover { color: var(--ink); }
 .brain__mode.is-on { background: #fff; color: var(--coral-d); box-shadow: 0 3px 8px -6px rgba(60, 30, 0, .9); }
-.brain__stamp { margin: 0 0 0 auto; font-size: .78em; font-weight: 800; color: var(--ink-soft); }
+.brain__stamp { margin: 0 0 0 auto; font-size: .76em; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
 .brain__stamp b { color: var(--coral-d); }
 .brain__stamp.is-done { color: var(--sage-d); }
-.brain__note { margin: .5em 0 .2em; font-size: .78em; line-height: 1.5; color: var(--ink-soft); }
+.brain__note { margin: .35em 0 .1em; font-size: .76em; line-height: 1.45; color: var(--ink-soft); }
 .brain__note b { color: var(--coral-d); }
+/* 네 탭은 좁은 화면에서 2×2로 모두 보이게(가로 스크롤·오른쪽 잘림 없음) */
 .brain__tabs {
-  display: flex; gap: .3em; overflow-x: auto; margin: .5em 0 .6em;
-  padding-bottom: 3px; scrollbar-width: thin;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35em; margin: .5em 0 .65em;
 }
 .brain__tab {
-  flex: 0 0 auto; border: 1px solid var(--line-2); background: #fff;
-  border-radius: 12px; padding: .5em .75em; font-family: var(--ui);
-  font-size: .8em; font-weight: 800; color: var(--ink-soft); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-2); background: #fff;
+  border-radius: 12px; padding: .55em .4em; font-family: var(--ui);
+  font-size: .8em; font-weight: 800; line-height: 1.25; color: var(--ink-soft);
+  cursor: pointer; text-align: center; white-space: normal; word-break: keep-all;
+}
+@media (min-width: 560px) {
+  .brain__tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .brain__tab:hover { border-color: var(--coral); color: var(--coral-d); }
 .brain__tab.is-on { background: var(--coral); border-color: var(--coral); color: #fff; }
@@ -1569,19 +1602,25 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   max-width: min(100%, 820px);
 }
 .card--board .card__hero { display: none; }
-.card--board .card__head { padding: .35rem 1rem .05rem; }
-.card--board .card__title { font-size: 1.08em; }
-.card--board .card__sub { display: none; }
+.card--board .card__head {
+  flex: 0 0 auto; position: relative; z-index: 1;
+  padding: .35rem 1rem .22rem; background: var(--cream);
+}
+.card--board .card__title { font-size: 1.12em; }
+.card--board .card__sub { display: block; margin: .1em 0 0; font-size: .78em; line-height: 1.45; }
 .card--board .card__body {
-  display: flex; flex-direction: column; min-height: 0;
-  padding: .35rem .8rem .3rem;
+  flex: 1 1 auto; min-height: 0;
+  display: flex; flex-direction: column;
+  padding: .3rem .8rem .3rem;
 }
-.card--board .card__foot { padding: .25rem .9rem .3rem; }
-.card--board .card__kick { display: none; }
-
-/* (넓은 화면 2단 배치는 오목판 계단식 배치와 맞지 않아 되돌림) */
-}
-.card--board .card__head { padding: .2rem 1rem 0; }
+.card--board .card__foot { flex: 0 0 auto; padding: .25rem .9rem .3rem; }
+.card--board .card__kicker { display: none; }
+/* 조작판 카드의 본문 조각들은 제 높이를 지킨다(줄어들어 다른 것과 겹치지 않고 본문 안에서 스크롤). */
+.card--board .card__body > .card-lead,
+.card--board .card__body > .card-hint,
+.card--board .card__body > .brain { flex: 0 0 auto; }
+/* 놀이터 맨 앞의 긴 안내문은 첫 화면을 다 차지하므로 조작판에서는 접는다(부제가 같은 말을 합니다). */
+.card--board .card__body > .card-lead { display: none; }
 .card--board .omok__bar { margin-bottom: .2em; }
 .card--board .omok__cta { margin-bottom: .25em; }
 .card--board .more > summary { padding: .3em .7em; font-size: .8em; }
@@ -1603,11 +1642,23 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .card--board .omok__boardwrap canvas { width: auto; height: auto; max-width: 100%; max-height: 100%; display: block; }
 
 /* 놀이터 — 판·키패드가 넓게 */
-.card--board .brain { flex: 1 1 auto; min-height: 0; }
 .card--board .cw__board { max-width: min(100%, 30em); }
 .card--board .tg__stage svg { max-width: min(100%, 460px); }
 .card--board .keypad { max-width: 26em; margin: 0 auto; }
 .card--board .mem__pad { max-width: 34em; margin: 0 auto; }
+@media (max-width: 899px) {
+  /* 좁은 화면: 네 놀이의 시작 단추·조각·키패드가 첫 화면에 들어오도록 크기를 조인다 */
+  .card--board .cw__board { max-width: min(100%, 17em); }
+  .card--board .tg__stage svg { max-width: min(100%, 282px); }
+  .card--board .tg__stage { padding: .2em; margin: .1em 0 .35em; }
+  .card--board .tg__goal { font-size: .78em; line-height: 1.45; }
+  .card--board .tg__tray { padding: .3em; }
+  .card--board .keypad button { min-height: 2.55em; }
+  .card--board .math__ans { font-size: 1.35em; min-height: 1.1em; margin-bottom: .4em; }
+  .card--board .mem__pad { gap: .3em; margin-bottom: .4em; }
+  .card--board .mem__item { padding: .35em .15em; }
+  .card--board .mem__strip { min-height: 2.6em; padding: .3em .4em; margin-bottom: .4em; }
+}
 @media (min-width: 900px) {
   .card--board .tg__stage svg { max-width: 460px; }
   .card--board .cw__board { max-width: 30em; }
