@@ -12,6 +12,9 @@
    쓰는 법:
        python3 tools/make_audio.py 2026-12-17            # 그날 소리 전부
        python3 tools/make_audio.py 2026-12-17 story      # 한 가지만 (poem|story|quote-en|hello-ko|...)
+       python3 tools/make_audio.py 2026-12-17 --lead     # 이미 만든 그날 소리 맨 앞에 0.6초 무음만 다시 붙이기
+
+   모든 오디오는 맨 앞에 0.6초(LEAD_SILENCE) 무음을 붙여 첫 글자가 잘리지 않게 만듭니다.
 """
 import asyncio, html as htmllib, json, os, re, shutil, subprocess, sys, tempfile
 import edge_tts
@@ -39,6 +42,8 @@ POEM_STANZAS = [
     "오늘 밤에도, 별이 바람에 스치운다.",
 ]
 POEM_GAP = 0.9
+# 모든 오디오 맨 앞 한 호흡(0.6초) 무음 — 첫 글자가 잘리지 않게 (2026-12-18 대표 지시: "한 호흡 쉬고 들어가")
+LEAD_SILENCE = 0.6
 
 TMPBASE = os.path.join(os.path.dirname(ROOT), ".tmp")
 os.makedirs(TMPBASE, exist_ok=True)
@@ -91,6 +96,36 @@ def make_silence(sec, path):
     return path
 
 
+def mp3_bitrate_label(src):
+    """원본과 비슷한 크기로 다시 담도록 비트레이트를 고릅니다(48/64/96/128k)."""
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=bit_rate",
+                              "-of", "default=nw=1:nk=1", src], capture_output=True, text=True)
+        br = int(float(out.stdout.strip() or 0))
+    except Exception:
+        br = 0
+    if 0 < br <= 56000:
+        return "48k"
+    if 0 < br <= 76000:
+        return "64k"
+    if 0 < br <= 104000:
+        return "96k"
+    return "128k"
+
+
+def add_lead_silence(src, dst=None, sec=LEAD_SILENCE):
+    """맨 앞에 한 호흡(0.6초) 무음을 붙입니다 — 첫 글자가 잘리지 않게.
+    src 와 dst 가 같으면 임시 파일을 거쳐 바꿔 씁니다."""
+    dst = dst or src
+    tmp = os.path.join(TMP, "lead_" + os.path.basename(dst))
+    ms = int(round(sec * 1000))
+    rate = mp3_bitrate_label(src)
+    subprocess.run(["ffmpeg", "-y", "-i", src, "-af", "adelay=%d:all=1" % ms,
+                    "-c:a", "libmp3lame", "-b:a", rate, tmp], check=True, capture_output=True)
+    shutil.move(tmp, dst)
+    return dst
+
+
 def concat_wavs(parts, out_mp3):
     seq = os.path.join(TMP, "seq_%d.txt" % (abs(hash(tuple(parts))) % 100000))
     with open(seq, "w", encoding="utf-8") as f:
@@ -101,7 +136,8 @@ def concat_wavs(parts, out_mp3):
 
 
 def make_poem(out_mp3):
-    parts = []
+    # 맨 앞 한 호흡(0.6초) 무음 — 첫 연 첫 글자가 잘리지 않게
+    parts = [make_silence(LEAD_SILENCE, os.path.join(TMP, "lead.wav"))]
     gap = make_silence(POEM_GAP, os.path.join(TMP, "poem_gap.wav"))
     for i, stanza in enumerate(POEM_STANZAS, 1):
         m = os.path.join(TMP, "poem_%d.mp3" % i)
@@ -121,7 +157,8 @@ def make_classic(out_mp3):
         data = json.load(f)
     speakers = data["speakers"]
     turns = data["turns"]
-    parts = []
+    # 맨 앞 한 호흡(0.6초) 무음 — 첫 마디 첫 글자가 잘리지 않게
+    parts = [make_silence(LEAD_SILENCE, os.path.join(TMP, "lead.wav"))]
     gap_short = make_silence(0.30, os.path.join(TMP, "gap_s.wav"))
     gap_long = make_silence(0.55, os.path.join(TMP, "gap_l.wav"))
     for i, t in enumerate(turns):
@@ -179,20 +216,31 @@ async def main(date_str, only=None):
         elif name == "quote-en":
             tmpm = os.path.join(TMP, "quote_en.mp3")
             await edge_say(quote_text(date_str), QUOTE_EN_VOICE, tmpm, rate="-8%")
-            shutil.copyfile(tmpm, path)
+            add_lead_silence(tmpm, path)   # 맨 앞 0.6초 한 호흡
         else:
             voice = dict((h[0], h[1]) for h in HELLO)[name]
             text = hello_texts(date_str)[name]
+            tmpm = os.path.join(TMP, name + ".mp3")
             if name == "hello-ko":
-                speak(text, voice, path)
+                speak(text, voice, tmpm)
             else:
-                await edge_say(text, voice, path, rate="-8%")
+                await edge_say(text, voice, tmpm, rate="-8%")
+            add_lead_silence(tmpm, path)   # 맨 앞 0.6초 한 호흡
         print("  · %-28s %6.1f초  (%4.0f KB)" % (os.path.basename(path), dur(path), os.path.getsize(path) / 1024))
 
 
 if __name__ == "__main__":
     date = sys.argv[1] if len(sys.argv) > 1 else "2026-12-17"
     only = sys.argv[2] if len(sys.argv) > 2 else None
+    if only == "--lead":
+        # 이미 만든 그날 오디오 맨 앞에 0.6초 무음만 다시 붙입니다(다시 읽지 않음).
+        for nm in ("poem", "story", "quote-en", "hello-ko", "hello-en", "hello-zh", "hello-ja"):
+            p = os.path.join(AUDIO, "%s-%s.mp3" % (date, nm))
+            if os.path.exists(p):
+                add_lead_silence(p)
+                print("  · %-28s %6.1f초  (%4.0f KB)" % (os.path.basename(p), dur(p), os.path.getsize(p) / 1024))
+        clean()
+        sys.exit(0)
     try:
         asyncio.run(main(date, only))
     finally:
