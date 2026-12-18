@@ -37,6 +37,14 @@ case "$body" in
   *'history__year'*) echo "$(printf '%-58s' '오늘의 역사 연도 배지')" "OK" ;;
   *) echo "$(printf '%-58s' '오늘의 역사 연도 배지')" "MISSING" ;;
 esac
+case "$body" in
+  *'data-storyboard'*) echo "$(printf '%-58s' '오늘의 소식 · 독자 사연 마당 칸')" "OK" ;;
+  *) echo "$(printf '%-58s' '오늘의 소식 · 독자 사연 마당 칸')" "MISSING" ;;
+esac
+case "$body" in
+  *'한국농수산TV 선물'*) echo "$(printf '%-58s' '사연 마당 · 실물 선물 약속 없음')" "STILL THERE" ;;
+  *) echo "$(printf '%-58s' '사연 마당 · 실물 선물 약속 없음')" "OK" ;;
+esac
 
 case "$body" in
   *'"id": "flower"'*|*'"id":"flower"'*|*flowerCorner*) echo "$(printf '%-58s' '꽃꽂이 코너 제거됨')" "STILL THERE" ;;
@@ -44,6 +52,23 @@ case "$body" in
 esac
 check "$BASE/assets/i18n.js" "5개 국어 사전"
 check "$BASE/assets/inquiry.js" "글로벌 문의 접수처 설정"
+check "$BASE/assets/points.js" "포인트 지갑·사연·라디오 퀴즈 서버 설정"
+i18n=$(curl -s -L --max-time 25 "$BASE/assets/i18n.js")
+for pair in 'bannerTitle|출석 배너 문구' 'sbLead|사연 마당 문구' 'qTitle|라디오 퀴즈 문구' 'mallBtn|자사몰 교환 단추'; do
+  pat=${pair%%|*}; label=${pair##*|}
+  case "$i18n" in
+    *"\"$pat\""*) echo "$(printf '%-52s' "i18n · $label")" "OK" ;;
+    *) echo "$(printf '%-52s' "i18n · $label")" "MISSING" ;;
+  esac
+done
+appjs=$(curl -s -L --max-time 25 "$BASE/assets/app.js")
+for pair in 'EP_POINTS|포인트 서버 연동' 'data-pts-banner|표지 출석 배너' 'initStoryBoard|사연 마당 스크립트' 'submitQuiz|라디오 퀴즈 응모' 'ptsAttend|출석 적립'; do
+  pat=${pair%%|*}; label=${pair##*|}
+  case "$appjs" in
+    *"$pat"*) echo "$(printf '%-52s' "app.js · $label")" "OK" ;;
+    *) echo "$(printf '%-52s' "app.js · $label")" "MISSING" ;;
+  esac
+done
 check "$BASE/images/hero-kculture.webp" "K-컬처 카드 그림"
 check "$BASE/audio/$DATE-poem.mp3" "시 낭독 MP3"
 check "$BASE/assets/style.css" "스타일"
@@ -96,7 +121,7 @@ for pair in '"name": "에브리데이 포스트"|설치 이름' '"start_url": "/
   esac
 done
 html=$(curl -s -L --max-time 25 "$BASE/")
-for pair in 'rel="manifest"|manifest 연결' 'apple-touch-icon-180.png|아이폰 아이콘' 'apple-mobile-web-app-capable|아이폰 앱 모드' 'name="theme-color"|테마 색' 'id="homeBtn"|🏠 홈 단추' 'data-install|홈 화면에 깔기 단추' 'assets/pwa.js|설치 도우미 스크립트 연결'; do
+for pair in 'rel="manifest"|manifest 연결' 'apple-touch-icon-180.png|아이폰 아이콘' 'apple-mobile-web-app-capable|아이폰 앱 모드' 'name="theme-color"|테마 색' 'id="homeBtn"|🏠 홈 단추' 'data-install|홈 화면에 깔기 단추' 'assets/pwa.js|설치 도우미 스크립트 연결' 'id="pointsBtn"|🎁 포인트 단추' 'id="pointsModal"|포인트 지갑 모달' 'assets/points.js|포인트 서버 설정 연결'; do
   pat=${pair%%|*}; label=${pair##*|}
   case "$html" in
     *"$pat"*) echo "$(printf '%-52s' "첫 화면 · $label")" "OK" ;;
