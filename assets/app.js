@@ -2992,13 +2992,14 @@
         }
         if (goal) goal.innerHTML = p.hint + (p.guide ? ' <b>가이드 선</b>을 따라가면 쉽습니다.' : '');
 
-        // 판 그리기
+        // 판 그리기 — 도형 범위에 맞춘 viewBox(여유 여백 포함)로 판을 맞춥니다.
         while (svg.firstChild) svg.removeChild(svg.firstChild);
         var bg = document.createElementNS(SVGNS, 'rect');
         bg.setAttribute('x', '0'); bg.setAttribute('y', '0');
         bg.setAttribute('width', '100'); bg.setAttribute('height', '100');
         bg.setAttribute('class', 'tg__bg');
         svg.appendChild(bg);
+        frameBoard(bg);
         layerTarget = document.createElementNS(SVGNS, 'g');
         layerPiece = document.createElementNS(SVGNS, 'g');
         svg.appendChild(layerTarget);
@@ -3031,7 +3032,7 @@
         }
         buildTray();
         draw();
-        setStatus('조각을 눌러 고른 뒤, 판의 빈칸을 눌러 보세요. 고른 조각은 ↻ 로 45도씩 돌아갑니다.');
+        setStatus('조각을 눌러 고른 뒤, 판의 빈칸을 누르세요.');
       }
 
       function placeAt(pc, x, y) {
@@ -3040,6 +3041,31 @@
         var cb = centroid(base.map(function (q) { return [puzzle.unit * q[0], puzzle.unit * q[1]]; }));
         pc.x = Math.min(94, Math.max(6, x)) - cb[0];
         pc.y = Math.min(94, Math.max(6, y)) - cb[1];
+      }
+
+      // 도형의 실제 꼭짓점 범위에 여유를 둔 viewBox — 집·배·산 등 어떤 도형이든
+      // 위·아래·좌우 꼭짓점과 테두리가 판 경계에 닿거나 잘리지 않게 합니다.
+      function frameBoard(bg) {
+        var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        puzzle.pieces.forEach(function (pc) {
+          pc.pts.forEach(function (q) {
+            if (q[0] < minX) minX = q[0];
+            if (q[0] > maxX) maxX = q[0];
+            if (q[1] < minY) minY = q[1];
+            if (q[1] > maxY) maxY = q[1];
+          });
+        });
+        if (minX > maxX) { minX = 0; maxX = 100; minY = 0; maxY = 100; }
+        var span = Math.max(maxX - minX, maxY - minY, 1);
+        var pad = Math.max(4, span * 0.06);
+        // SVG 좌표는 y가 아래로 향하므로 판 좌표(위가 큰 값)를 100-y 로 뒤집습니다.
+        var vx = minX - pad, vy = (100 - maxY) - pad;
+        var vw = (maxX - minX) + pad * 2, vh = (maxY - minY) + pad * 2;
+        svg.setAttribute('viewBox', [vx, vy, vw, vh].map(function (v) { return v.toFixed(2); }).join(' '));
+        if (bg) {
+          bg.setAttribute('x', vx.toFixed(2)); bg.setAttribute('y', vy.toFixed(2));
+          bg.setAttribute('width', vw.toFixed(2)); bg.setAttribute('height', vh.toFixed(2));
+        }
       }
 
       function evPoint(ev) {

@@ -1649,10 +1649,26 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 @media (max-width: 899px) {
   /* 좁은 화면: 네 놀이의 시작 단추·조각·키패드가 첫 화면에 들어오도록 크기를 조인다 */
   .card--board .cw__board { max-width: min(100%, 17em); }
-  .card--board .tg__stage svg { max-width: min(100%, 282px); }
-  .card--board .tg__stage { padding: .2em; margin: .1em 0 .35em; }
-  .card--board .tg__goal { font-size: .78em; line-height: 1.45; }
-  .card--board .tg__tray { padding: .3em; }
+  /* 칠교: 도형 전체·조각함·조작 단추가 본문 안에서 한 화면에 들어오도록 조인다.
+     viewBox가 도형마다 달라지므로(넓은 배·산은 낮은 판) 높이 상한만 둔다. */
+  .card--board .brain__tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3em; margin: .3em 0 .35em; }
+  .card--board .brain__tab { padding: .45em .25em; font-size: .78em; }
+  .card--board .tg__top { margin: 0 0 .2em; }
+  .card--board .tg__badge { margin: 0 0 .15em; padding: .12em .55em; font-size: .68em; }
+  .card--board .tg__goal { font-size: .74em; line-height: 1.4; }
+  .card--board .tg__stage svg { width: 100%; max-width: 100%; max-height: 212px; height: auto; }
+  .card--board .tg__stage { padding: .15em; margin: .05em 0 .25em; }
+  /* 7조각 문제도 조각함이 한 줄에 들어가도록 같은 폭으로 나눕니다. */
+  .card--board .tg__tray { display: flex; gap: .3em; margin: 0 0 .3em; padding: .25em; }
+  .card--board .tg__icon { flex: 1 1 0; min-width: 0; min-height: 42px; padding: .15em; }
+  .card--board .tg__icon svg { width: 32px; height: 32px; }
+  .card--board .tg__tools { flex-wrap: nowrap; gap: .3em; }
+  .card--board .tg__tools .btn-primary {
+    flex: 1.25 1 0; min-height: 2.8em; padding: .3em .35em; font-size: .8em; white-space: nowrap;
+  }
+  .card--board .tg__btn { min-height: 2.8em; padding: .3em .25em; font-size: .76em; white-space: nowrap; }
+  .card--board .tg__status { margin: .35em 0 0; min-height: 1.3em; font-size: .74em; line-height: 1.4; }
+  .card--board .card__body > .card-hint { margin: .3em 0 0; font-size: .68em; line-height: 1.4; }
   .card--board .keypad button { min-height: 2.55em; }
   .card--board .math__ans { font-size: 1.35em; min-height: 1.1em; margin-bottom: .4em; }
   .card--board .mem__pad { gap: .3em; margin-bottom: .4em; }
@@ -1660,7 +1676,7 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   .card--board .mem__strip { min-height: 2.6em; padding: .3em .4em; margin-bottom: .4em; }
 }
 @media (min-width: 900px) {
-  .card--board .tg__stage svg { max-width: 460px; }
+  .card--board .tg__stage svg { max-width: 460px; max-height: 460px; }
   .card--board .cw__board { max-width: 30em; }
 }
 
