@@ -85,10 +85,13 @@ a { color: var(--coral-d); }
   backdrop-filter: blur(8px);
 }
 .topbar__row {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap; row-gap: 2px;
   padding: 4px 14px 6px;
 }
-.brandwrap { display: flex; flex-direction: column; justify-content: center; line-height: 1.2; min-width: 0; }
+/* 브랜드는 남는 자리를 차지하고, 도구 단추들은 절대 줄어들거나 줄바꿈되지 않게.
+   아주 좁은 화면에서는 브랜드를 깎지 않고 도구 줄을 아래로 내린다. */
+.brandwrap { display: flex; flex-direction: column; justify-content: center; line-height: 1.2; flex: 1 1 auto; min-width: min-content; }
 .brand__tag {
   margin-top: 2px; padding-left: 16px;
   font-family: var(--ui); font-size: .7rem; font-weight: 600;
@@ -106,10 +109,11 @@ a { color: var(--coral-d); }
   background: radial-gradient(circle at 35% 30%, #ff8a6b, #e0563c);
   box-shadow: 0 0 0 3px rgba(224, 86, 60, .14);
 }
-.topbar__tools { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.topbar__tools { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 
 .pill {
   display: inline-flex; align-items: center; gap: .4em;
+  flex: 0 0 auto; white-space: nowrap;
   min-height: 34px; padding: 0 .8em;
   border: 1px solid var(--line-2); border-radius: 999px;
   background: rgba(255, 255, 255, .92);
@@ -976,23 +980,55 @@ a { color: var(--coral-d); }
 }
 .error h2 { font-family: var(--serif); color: var(--coral-d); }
 
+/* ── 좁은 화면: 카드 한 장(그림·본문·공유줄)이 통째로 세로 스크롤된다 ──
+   그림을 화면에 고정해 두면 본문이 1/4밖에 못 쓴다. 그림이 글과 함께
+   위로 올라가면서 읽는 자리가 화면 전체로 넓어진다. 좌우 넘기기는 그대로. */
+@media (max-width: 899px) {
+  .card {
+    display: block;
+    overflow-y: auto; overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+  .card__inner {
+    display: flex; flex-direction: column;
+    height: auto; min-height: 100%; margin: 0 auto;
+  }
+  .card__hero { flex: 0 0 auto; height: clamp(148px, 22vh, 200px); }
+  .card__main { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .card__body { flex: 1 1 auto; min-height: 0; overflow: visible; }
+  .card__foot { margin-top: auto; }
+  /* 조작판(오목·놀이터)은 지금처럼 그림 없이 화면을 꽉 채운다 */
+  .card--board .card__inner { height: 100%; }
+}
+
 /* ── 좁은 화면 ─────────────────────────── */
 @media (max-width: 560px) {
-  .brand { font-size: .92rem; }
+  .topbar { padding: max(6px, env(safe-area-inset-top)) 0 0; }
+  .topbar__row { gap: 6px; padding: 3px 11px 4px; }
+  .brand { font-size: .88rem; }
   .brand__dot { width: 9px; height: 9px; }
   .brand__tag { display: none; }
-  .pill { min-height: 32px; padding: 0 .65em; font-size: .78rem; }
-  .pill--icon { width: 32px; }
+  .pill { min-height: 31px; padding: 0 .55em; font-size: .76rem; gap: .3em; }
+  .pill--lang > span[aria-hidden] { display: none; }   /* 지구본은 깃발과 겹쳐 두지 않는다 */
+  .pill--lang #langNow { font-size: .76rem; }
+  .pill--icon { width: 31px; }
   .pill__hide-sm { display: none; }
-  .chip { min-height: 31px; font-size: .76rem; padding: 0 .7em; }
-  .card { padding: 1px 7px 3px; }
+  .seal { width: 23px; height: 23px; }
+  .seal b { font-size: .78rem; }
+  .seal i { font-size: .38rem; }
+  .chips { padding: 0 11px 7px; gap: 5px; }
+  .chip { min-height: 30px; font-size: .74rem; padding: 0 .65em; }
+  .card { padding: 1px 7px 2px; }
   .card__inner { border-radius: 20px; }
+  .card__badge { left: 10px; top: 10px; }
   .card__head { padding: .7rem .9rem .1rem; }
   .card__title { font-size: 1.3em; }
   .card__body { padding: .5rem .9rem .9rem; }
   .card__foot { padding: .5rem .9rem .7rem; }
   .card__title { font-size: 1.38em; }
-  .navbtn { min-width: 112px; min-height: 3.1rem; font-size: .98rem; }
+  .navbar { gap: 10px; padding: 6px 11px max(8px, env(safe-area-inset-bottom)); }
+  .navbtn { min-width: 108px; min-height: 3rem; font-size: .96rem; }
   .move { grid-template-columns: 74px minmax(0, 1fr); }
   .week li { font-size: .56em; }
   .share__btn { font-size: .76em; }
@@ -1000,6 +1036,17 @@ a { color: var(--coral-d); }
 
 @media (max-height: 640px) {
   .card__inner { grid-template-rows: minmax(0, 32%) minmax(0, 1fr); }
+}
+
+/* 360px(갤럭시 기본 폭)에서도 브랜드와 도구 줄이 한 줄에 들어가도록 조금 더 조인다 */
+@media (max-width: 379px) {
+  .topbar__row { padding-left: 9px; padding-right: 9px; gap: 5px; }
+  .topbar__tools { gap: 4px; }
+  .brand { font-size: .84rem; }
+  .pill { min-height: 30px; padding: 0 .5em; font-size: .72rem; }
+  .pill--lang #langNow { font-size: .72rem; }
+  .pill--icon { width: 30px; }
+  .chips { padding: 0 10px 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1477,7 +1524,7 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 
 /* ── 언어 선택기 ─────────────────────────────── */
 .pill--lang { gap: .35em; }
-.pill--lang #langNow { font-size: .8rem; }
+.pill--lang #langNow { font-size: .8rem; white-space: nowrap; }
 .pop__panel--lang {
   width: min(80vw, 15.5rem); padding: .4rem;
   display: grid; gap: 2px;
@@ -1531,13 +1578,13 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .card--board .omok__status { margin: 0; text-align: center; flex: 1 1 100%; font-size: .86em; color: var(--coral-d); font-weight: 700; }
 .card--board .omok__cta { margin: 0 0 .35em; max-width: 30em; align-self: center; width: 100%; }
 .card--board .omok__boardwrap {
-  flex: 1 1 auto; min-height: 0; max-width: none; margin: 0 auto;
+  flex: 1 1 auto; min-height: 0; width: 100%; min-width: 0; max-width: 100%; margin: 0 auto;
   display: grid; place-items: center;
   border-radius: 16px; overflow: hidden;
   border: 1px solid #d8b57c; background: #e8c98f;
   box-shadow: 0 14px 26px -20px rgba(80, 50, 15, .95);
 }
-.card--board .omok__boardwrap canvas { width: auto; height: auto; display: block; }
+.card--board .omok__boardwrap canvas { width: auto; height: auto; max-width: 100%; max-height: 100%; display: block; }
 
 /* 놀이터 — 판·키패드가 넓게 */
 .card--board .brain { flex: 1 1 auto; min-height: 0; }
