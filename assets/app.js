@@ -3642,7 +3642,7 @@
         id: 'quote', kicker: ui('quoteKicker'), num: '00', title: ui('quoteTitle'),
         sub: uiFill('quoteSub', { author: (q.i18n && q.i18n[LANG] && q.i18n[LANG].author) || q.author || '' }),
         hero: 'images/hero-quote.webp',
-        heroAlt: '웃으며 손을 흔드는 다정한 어르신 캐릭터',
+        heroAlt: '웃으며 손을 흔드는 다정한 30대 여자 선생님 캐릭터',
         body: quoteBody(issue), index: 0, total: total, date: issue.date,
         shareTitle: ui('quoteTitle') + ' — ' + (q.author || ''),
         shareText: '【' + ui('brand1') + ' ' + ui('brand2') + '】 ' + q.text + ' — ' + (q.author || '')
