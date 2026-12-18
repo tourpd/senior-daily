@@ -1,80 +1,52 @@
 #!/usr/bin/env python3
-"""지면에 들어갈 소리(MP3)를 만듭니다. (edge-tts · 무료 인공지능 음성)
-   쓰는 법: python3 tools/make_audio.py 2026-12-17
+"""지면에 들어갈 소리(MP3)를 만듭니다. (성우 — speech CLI · edge-tts)
+
+   코너별 성우 배정 (2026-12-18 대표 지시 — 코너마다 다른 목소리):
+     · 시 낭독 (poem)                 ko-kr-storyteller-9  — 차분한 여성 해설자, 연과 연 사이 0.9초 여백
+     · 고전 낭독 (story / classic)    손녀·손주 두 어린이  — content/_shared/classic.json 의 대화 대본
+                                        (손녀: ko-kr-assistant-3 피치 ×1.15 / 손주: ko-kr-assistant-5 피치 ×1.22)
+     · 고전 영어 명대사 (quote-en)    en-US-GuyNeural — 원어민 남성 (문장은 content/<날짜>/02-learn.html 의 data-quote-say)
+     · 4개국어 한 마디 (hello-*)       ko: ko-kr-assistant-3 (밝은 여성) / en: en-US-JennyNeural /
+                                        zh: zh-CN-XiaoyiNeural / ja: ja-JP-NanamiNeural
+
+   쓰는 법:
+       python3 tools/make_audio.py 2026-12-17            # 그날 소리 전부
+       python3 tools/make_audio.py 2026-12-17 story      # 한 가지만 (poem|story|quote-en|hello-ko|...)
 """
-import asyncio, os, sys, subprocess
+import asyncio, json, os, re, shutil, subprocess, sys, tempfile
 import edge_tts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIO = os.path.join(ROOT, "audio")
+CONTENT = os.path.join(ROOT, "content")
+CLASSIC = os.path.join(CONTENT, "_shared", "classic.json")
 os.makedirs(AUDIO, exist_ok=True)
 
-# 시는 차분한 여성 성우(ko-KR-SunHiNeural)로, 느리게·낮게 읽고 연과 연 사이에 여백을 둡니다.
-POEM = """죽는 날까지 하늘을 우러러,
-한 점 부끄럼이 없기를.
-잎새에 이는 바람에도
-나는 괴로워했다……
-
-
-별을 노래하는 마음으로
-모든 죽어가는 것을 사랑해야지.
-그리고 나한테 주어진 길을
-걸어가야겠다……
-
-
-오늘 밤에도, 별이 바람에 스치운다."""
-
-STORY = """오늘은 옛이야기 한 토막을 들려 드리겠습니다. 콩쥐팥쥐입니다.
-
-옛날 어느 마을에 콩쥐라는 착한 아이가 살았습니다.
-콩쥐가 어릴 적에 어머니가 세상을 떠나자, 아버지는 새어머니를 맞아들였습니다.
-새어머니는 딸 팥쥐를 데리고 왔습니다.
-
-새어머니는 콩쥐에게만 일을 시켰습니다.
-새벽에 일어나 물을 길어 오고, 밭을 매고, 밤늦게까지 베를 짰습니다.
-팥쥐는 새 옷을 입고 놀기만 했습니다.
-
-가을이 되어 마을 잔치가 열렸습니다.
-새어머니는 팥쥐만 데리고 나가면서 콩쥐에게 말했습니다.
-"논두렁을 다 매고, 물동이를 열 번 채우고, 이 구멍 하나에 벼 한 섬을 다 부어라.
-하나라도 어기면 집에 들이지 않겠다."
-
-콩쥐는 논두렁에 앉아 울었습니다.
-그때 어디선가 큰 소 한 마리가 나타났습니다.
-"콩쥐야, 울지 마라."
-소가 논두렁을 단숨에 매 주었습니다.
-참새 떼가 날아와 구멍 속에 벼를 하나씩 물어다 넣었습니다.
-두꺼비가 물동이를 가득 채워 주었습니다.
-
-그래도 콩쥐에게는 신발이 없었습니다.
-하늘에서 내려온 할머니가 나무로 만든 신발 한 켤레를 주셨습니다.
-콩쥐가 잔치에 가다가 다리 위에서 신발 한 짝을 물에 떨어뜨렸습니다.
-마침 그 길로 지나던 고을 원님이 신발을 건져 올렸습니다.
-
-원님은 마을 처녀들을 모두 불러 신발을 신겨 보게 했습니다.
-팥쥐도 신어 보았지만 발에 들어가지 않았습니다.
-마지막으로 콩쥐가 신어 보니 꼭 맞았습니다.
-원님은 콩쥐를 아내로 맞아들였습니다.
-
-새어머니와 팥쥐는 화가 나서 콩쥐를 연못에 밀어 넣었습니다.
-그런데 이듬해 봄, 연못에 예쁜 연꽃이 피어났습니다.
-원님이 그 꽃을 꺾어 방에 두었더니, 꽃잎 사이에서 콩쥐가 다시 나왔습니다.
-
-새어머니와 팥쥐는 부끄러워 마을을 떠났고, 콩쥐는 원님과 오래오래 행복하게 살았습니다.
-착한 마음은 결국 이긴다는 이야기입니다.
-오늘도 좋은 하루 보내십시오."""
-
+# ── 성우 배정표 ──
+POEM_VOICE = "ko-kr-storyteller-9"       # 차분한 여성 해설자 (시 낭독)
+QUOTE_EN_VOICE = "en-US-GuyNeural"       # 원어민 남성 (고전 영어 명대사)
 HELLO = [
-    ("hello-ko", "ko-KR-SunHiNeural", "좋은 하루 보내세요."),
-    ("hello-en", "en-US-AriaNeural", "Have a nice day."),
-    ("hello-zh", "zh-CN-XiaoxiaoNeural", "祝您今天愉快。"),
+    ("hello-ko", "ko-kr-assistant-3", "좋은 하루 보내세요."),
+    ("hello-en", "en-US-JennyNeural", "Have a nice day."),
+    ("hello-zh", "zh-CN-XiaoyiNeural", "祝您今天愉快。"),
     ("hello-ja", "ja-JP-NanamiNeural", "よい一日を。"),
 ]
 
+# 시는 연(聯) 단위로 따로 읽혀 사이에 여백(0.9초)을 둡니다 — 한 번에 읽히면 연 구분이 사라집니다.
+POEM_STANZAS = [
+    "죽는 날까지 하늘을 우러러,\n한 점 부끄럼이 없기를.\n잎새에 이는 바람에도\n나는 괴로워했다.",
+    "별을 노래하는 마음으로\n모든 죽어가는 것을 사랑해야지.\n그리고 나한테 주어진 길을\n걸어가야겠다.",
+    "오늘 밤에도, 별이 바람에 스치운다.",
+]
+POEM_GAP = 0.9
 
-async def gen(path, voice, text, rate="-5%", pitch="+0Hz"):
-    c = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
-    await c.save(path)
+TMPBASE = os.path.join(os.path.dirname(ROOT), ".tmp")
+os.makedirs(TMPBASE, exist_ok=True)
+TMP = tempfile.mkdtemp(prefix="ep_audio_", dir=TMPBASE)
+
+
+def clean():
+    shutil.rmtree(TMP, ignore_errors=True)
 
 
 def dur(path):
@@ -86,67 +58,129 @@ def dur(path):
         return 0.0
 
 
-# 시는 연(聯) 단위로 따로 읽혀 사이에 여백(0.9초)을 둡니다 — 한 번에 읽히면 연 구분이 사라집니다.
-POEM_STANZAS = [
-    "죽는 날까지 하늘을 우러러,\n한 점 부끄럼이 없기를.\n잎새에 이는 바람에도\n나는 괴로워했다.",
-    "별을 노래하는 마음으로\n모든 죽어가는 것을 사랑해야지.\n그리고 나한테 주어진 길을\n걸어가야겠다.",
-    "오늘 밤에도, 별이 바람에 스치운다.",
-]
-POEM_GAP = 0.9  # 연과 연 사이 침묵(초)
+def speak(text, voice, out_mp3):
+    """speech CLI 로 읽습니다(ko-kr-… · en-US-… 등)."""
+    r = subprocess.run(["speech", text, "--voice", voice, "--out", out_mp3],
+                       capture_output=True, text=True)
+    if r.returncode != 0 or not os.path.exists(out_mp3) or os.path.getsize(out_mp3) < 400:
+        raise RuntimeError("speech 실패(%s): %s" % (voice, (r.stderr or r.stdout)[:300]))
 
 
-async def make_poem(path, voice="ko-KR-SunHiNeural", rate="-18%", pitch="-2Hz"):
-    """연 단위로 읽어 침묵을 끼워 붙입니다(ffmpeg)."""
-    tmpdir = os.path.join(AUDIO, ".poem_parts")
-    os.makedirs(tmpdir, exist_ok=True)
-    parts = []
-    for i, text in enumerate(POEM_STANZAS, 1):
-        p = os.path.join(tmpdir, f"part{i}.mp3")
-        await gen(p, voice, text, rate, pitch)
-        parts.append(p)
-    sil = os.path.join(tmpdir, "gap.mp3")
-    subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i",
-                    f"anullsrc=r=24000:cl=mono", "-t", str(POEM_GAP), "-q:a", "9", sil],
-                   capture_output=True)
-    seq = os.path.join(tmpdir, "list.txt")
-    with open(seq, "w") as f:
-        for i, p in enumerate(parts):
-            f.write(f"file '{p}'\n")
-            if i < len(parts) - 1:
-                f.write(f"file '{sil}'\n")
+async def edge_say(text, voice, out_mp3, rate="-8%"):
+    c = edge_tts.Communicate(text, voice, rate=rate)
+    await c.save(out_mp3)
+
+
+def to_wav(src_mp3, dst_wav, pitch=1.0, tempo=1.0):
+    """mp3 → 44.1kHz 모노 wav. pitch>1 이면 목소리를 높입니다(어린아이 목소리 — 속도는 그대로)."""
+    filters = []
+    if abs(pitch - 1.0) > 1e-3:
+        filters += ["asetrate=24000*%.4f" % pitch, "aresample=44100", "atempo=%.4f" % (1.0 / pitch)]
+    if abs(tempo - 1.0) > 1e-3:
+        filters.append("atempo=%.4f" % tempo)
+    cmd = ["ffmpeg", "-y", "-i", src_mp3]
+    if filters:
+        cmd += ["-af", ",".join(filters)]
+    cmd += ["-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", dst_wav]
+    subprocess.run(cmd, check=True, capture_output=True)
+
+
+def make_silence(sec, path):
+    subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+                    "-t", "%.2f" % sec, "-c:a", "pcm_s16le", path], check=True, capture_output=True)
+    return path
+
+
+def concat_wavs(parts, out_mp3):
+    seq = os.path.join(TMP, "seq_%d.txt" % (abs(hash(tuple(parts))) % 100000))
+    with open(seq, "w", encoding="utf-8") as f:
+        for p in parts:
+            f.write("file '%s'\n" % p.replace("'", "'\\''"))
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", seq,
-                    "-c:a", "libmp3lame", "-b:a", "128k", path], capture_output=True)
-    for p in parts + [sil, seq]:
-        try:
-            os.remove(p)
-        except OSError:
-            pass
-    try:
-        os.rmdir(tmpdir)
-    except OSError:
-        pass
+                    "-c:a", "libmp3lame", "-b:a", "128k", out_mp3], check=True, capture_output=True)
+
+
+def make_poem(out_mp3):
+    parts = []
+    gap = make_silence(POEM_GAP, os.path.join(TMP, "poem_gap.wav"))
+    for i, stanza in enumerate(POEM_STANZAS, 1):
+        m = os.path.join(TMP, "poem_%d.mp3" % i)
+        w = os.path.join(TMP, "poem_%d.wav" % i)
+        speak(stanza, POEM_VOICE, m)
+        to_wav(m, w, tempo=0.88)   # 시는 조금 천천히 — 연 사이 0.9초 여백과 함께
+        if i < len(POEM_STANZAS):
+            parts += [w, gap]
+        else:
+            parts.append(w)
+    concat_wavs(parts, out_mp3)
+
+
+def make_classic(out_mp3):
+    """고전 낭독 — 손녀·손주 두 어린이의 대화형 낭독 (상황극 포함)."""
+    with open(CLASSIC, encoding="utf-8") as f:
+        data = json.load(f)
+    speakers = data["speakers"]
+    turns = data["turns"]
+    parts = []
+    gap_short = make_silence(0.30, os.path.join(TMP, "gap_s.wav"))
+    gap_long = make_silence(0.55, os.path.join(TMP, "gap_l.wav"))
+    for i, t in enumerate(turns):
+        who = t["who"]
+        sp = speakers[who]
+        m = os.path.join(TMP, "turn_%02d.mp3" % i)
+        w = os.path.join(TMP, "turn_%02d.wav" % i)
+        speak(t["say"], sp["voice"], m)
+        to_wav(m, w, pitch=sp.get("pitch", 1.0))
+        parts.append(w)
+        if i < len(turns) - 1:
+            parts.append(gap_long if t["say"].rstrip().endswith(("!", "?")) else gap_short)
+    concat_wavs(parts, out_mp3)
+
+
+def quote_text(date_str):
+    p = os.path.join(CONTENT, date_str, "02-learn.html")
+    with open(p, encoding="utf-8") as f:
+        html = f.read()
+    m = re.search(r'data-quote-say="([^"]+)"', html)
+    if not m:
+        raise RuntimeError("data-quote-say 를 찾지 못했습니다: " + p)
+    return m.group(1).replace("&amp;", "&").replace("&quot;", '"').replace("&#39;", "'")
 
 
 async def main(date_str, only=None):
     jobs = [
-        ("poem", os.path.join(AUDIO, f"{date_str}-poem.mp3"), "ko-KR-SunHiNeural", POEM, "-18%", "-2Hz"),
-        ("story", os.path.join(AUDIO, f"{date_str}-story.mp3"), "ko-KR-SunHiNeural", STORY, "-8%", "+0Hz"),
+        ("poem", os.path.join(AUDIO, "%s-poem.mp3" % date_str)),
+        ("story", os.path.join(AUDIO, "%s-story.mp3" % date_str)),
+        ("quote-en", os.path.join(AUDIO, "%s-quote-en.mp3" % date_str)),
     ]
-    for name, voice, text in HELLO:
-        jobs.append((name, os.path.join(AUDIO, f"{date_str}-{name}.mp3"), voice, text, "-8%", "+0Hz"))
+    for name, _voice, _text in HELLO:
+        jobs.append((name, os.path.join(AUDIO, "%s-%s.mp3" % (date_str, name))))
     if only:
         jobs = [j for j in jobs if j[0] == only]
 
-    for _name, path, voice, text, rate, pitch in jobs:
-        if _name == "poem":
-            await make_poem(path, voice, rate, pitch)
+    for name, path in jobs:
+        if name == "poem":
+            make_poem(path)
+        elif name == "story":
+            make_classic(path)
+        elif name == "quote-en":
+            tmpm = os.path.join(TMP, "quote_en.mp3")
+            await edge_say(quote_text(date_str), QUOTE_EN_VOICE, tmpm, rate="-8%")
+            shutil.copyfile(tmpm, path)
         else:
-            await gen(path, voice, text, rate, pitch)
-        print(f"  · {os.path.basename(path)}  {dur(path):.1f}초  ({os.path.getsize(path)/1024:.0f} KB)")
+            voice = dict((h[0], h[1]) for h in HELLO)[name]
+            text = dict((h[0], h[2]) for h in HELLO)[name]
+            if name == "hello-ko":
+                speak(text, voice, path)
+            else:
+                await edge_say(text, voice, path, rate="-8%")
+        print("  · %-28s %6.1f초  (%4.0f KB)" % (os.path.basename(path), dur(path), os.path.getsize(path) / 1024))
 
 
 if __name__ == "__main__":
     date = sys.argv[1] if len(sys.argv) > 1 else "2026-12-17"
-    # 두 번째 인자로 한 가지만 다시 뽑을 수 있습니다: poem · story · hello-ko …
     only = sys.argv[2] if len(sys.argv) > 2 else None
-    asyncio.run(main(date, only))
+    try:
+        asyncio.run(main(date, only))
+    finally:
+        clean()

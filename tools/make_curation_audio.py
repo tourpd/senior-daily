@@ -18,9 +18,9 @@ SHARED = os.path.join(ROOT, "content", "_shared")
 AUDIO = os.path.join(ROOT, "audio")
 os.makedirs(AUDIO, exist_ok=True)
 
-# 큐레이터는 차분한 여성 목소리, 플로리스트는 조금 밝은 목소리로 읽습니다.
-CURATOR = dict(voice="ko-KR-SunHiNeural", rate="-10%", pitch="-2Hz")
-FLORIST = dict(voice="ko-KR-SunHiNeural", rate="-6%", pitch="+4Hz")
+# 코너별 성우 배정 (2026-12-18 대표 지시): 큐레이터는 차분한 남성 해설자, 플로리스트는 밝고 생동감 있는 여성.
+CURATOR = dict(voice="ko-kr-storyteller-1")
+FLORIST = dict(voice="ko-kr-podcaster-4")
 
 
 def load(name):
@@ -49,8 +49,10 @@ def dur(path):
 
 
 async def speak(path, text, style):
-    c = edge_tts.Communicate(text, style["voice"], rate=style["rate"], pitch=style["pitch"])
-    await c.save(path)
+    r = subprocess.run(["speech", text, "--voice", style["voice"], "--out", path],
+                       capture_output=True, text=True)
+    if r.returncode != 0 or not os.path.exists(path) or os.path.getsize(path) < 400:
+        raise RuntimeError("speech 실패(%s): %s" % (style["voice"], (r.stderr or r.stdout)[:300]))
 
 
 async def main(argv):
