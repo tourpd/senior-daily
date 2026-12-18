@@ -1862,3 +1862,122 @@ body.is-lightbox-open { overflow: hidden; }
   .lightbox__btn { min-height: 46px; min-width: 0; padding: 0 .7em; font-size: .92rem; }
   .lightbox__close { min-height: 46px; min-width: 0; font-size: 1rem; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   오목 전용 전체화면 바둑판 — 상·하단 막대까지 덮고 판이 화면 가로 98vw
+   모바일 기본 13×13 큰 판 · 15×15 정식판 전환 · 터치 미리보기 · 1.5배 확대
+   ═══════════════════════════════════════════════════════════ */
+.omok__cta { flex-wrap: wrap; }
+.omok__boardwrap canvas { touch-action: none; }
+
+.omokfs {
+  position: fixed; inset: 0; z-index: 999;
+  display: flex; flex-direction: column;
+  background: #fff8ec;
+  color: var(--ink);
+  font-family: var(--ui);
+  padding: max(4px, env(safe-area-inset-top)) 0 max(4px, env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: contain;
+}
+.omokfs[hidden] { display: none; }
+.omokfs:focus { outline: none; }
+body.is-omok-fs-open { overflow: hidden; }
+
+.omokfs__top {
+  flex: 0 0 auto;
+  display: flex; align-items: stretch; gap: 5px;
+  padding: 0 4px;
+}
+.omokfs__exit,
+.omokfs__btn {
+  flex: 0 0 auto;
+  min-height: 42px; padding: 0 .68em;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  border: 1.5px solid var(--line-2); background: #fff;
+  font-family: var(--ui); font-size: .86rem; font-weight: 800; color: var(--ink);
+  white-space: nowrap; cursor: pointer;
+  box-shadow: 0 4px 10px -8px rgba(60, 40, 15, .6);
+  -webkit-tap-highlight-color: transparent;
+}
+.omokfs__exit { background: #fff0ea; border-color: #f0b9a8; color: var(--coral-d); }
+.omokfs__btn--new { background: linear-gradient(180deg, #f0704f, #dc4c31); border-color: #d9553a; color: #fff; }
+.omokfs__exit:active,
+.omokfs__btn:active,
+.omokfs__size:active,
+.omokfs__zoom:active { transform: translateY(1px); }
+
+.omokfs__info {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; text-align: center; line-height: 1.22;
+  padding: 0 2px;
+}
+.omokfs__status {
+  max-width: 100%;
+  font-size: .8rem; font-weight: 800; color: var(--coral-d);
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.omokfs__rec { font-size: .68rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+
+.omokfs__sizes {
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 4px 4px 3px;
+}
+.omokfs__size,
+.omokfs__zoom {
+  min-height: 32px; padding: 0 .72em;
+  border-radius: 999px; border: 1.5px solid var(--line-2); background: #fff;
+  font-family: var(--ui); font-size: .74rem; font-weight: 800; color: var(--ink-soft);
+  white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.omokfs__size.is-on { background: var(--ink); border-color: var(--ink); color: #fff6e4; }
+.omokfs__zoom[aria-pressed="true"] { background: #fff0ea; border-color: var(--coral); color: var(--coral-d); }
+
+.omokfs__area {
+  flex: 1 1 auto; min-height: 0;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 2px 4px 6px;
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: none;
+}
+.omokfs__area::-webkit-scrollbar { display: none; }
+.omokfs__stagewrap {
+  margin: auto 0;
+  display: flex; flex-direction: column; align-items: center;
+  max-width: 100%;
+}
+.omokfs__stage {
+  flex: 0 0 auto;
+  width: 98vw; height: 98vw;
+  max-width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e8c98f;
+  box-shadow: 0 14px 26px -20px rgba(80, 50, 15, .95);
+  display: flex; align-items: center; justify-content: center;
+  touch-action: none;
+  scrollbar-width: none;
+}
+.omokfs__stage::-webkit-scrollbar { display: none; }
+.omokfs.is-zoom .omokfs__stage {
+  display: block; overflow: auto;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.omokfs__stage canvas {
+  display: block; flex: 0 0 auto;
+  touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-user-drag: none;
+}
+.omokfs.is-zoom .omokfs__stage canvas { touch-action: pan-x pan-y; }
+.omokfs__hint {
+  flex: 0 0 auto;
+  margin: 7px 4px 0; text-align: center;
+  font-size: .72rem; line-height: 1.4; font-weight: 600; color: var(--ink-soft);
+}
+.toast { z-index: 1200; }

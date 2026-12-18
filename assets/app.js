@@ -12,6 +12,9 @@
   var GRAT_KEY = 'seniorDaily.gratitude';
   var COMP_KEY = 'seniorDaily.companion';
   var OMOK_KEY = 'seniorDaily.omok';
+  var OMOK_SIZE_KEY = 'seniorDaily.omokSize';
+  var omokCtl = null;
+  var lastActiveId = null;
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   var SIZES = ['normal', 'large', 'xlarge'];
   function sizeLabel(size) {
@@ -1794,6 +1797,11 @@
   }
 
   /* ═══ 오목 한판 ═══════════════════════════ */
+  /* ═══ 오목 한판 ═══════════════════════════
+     · 모바일 기본은 한 칸이 넓은 13×13 큰 판, 데스크톱 기본은 15×15 정식판
+     · 모바일에서 오목 카드를 열면 상·하단 막대까지 덮는 전용 전체화면 바둑판(position: fixed; inset:0; z-index:999)
+     · 손가락으로 누른 채 끌면 놓일 자리에 반투명 미리보기 돌, 떼면 착수
+     · 1.5배 부분 확대(밀로 옮겨 보기) 토글 */
   function omokGrade(wins) {
     var g = omokText('grade');
     if (!g || !g.length) g = ['18급', '초단'];
@@ -1806,58 +1814,129 @@
     } catch (e) { return { wins: 0, losses: 0 }; }
   }
   function saveOmok(d) { try { localStorage.setItem(OMOK_KEY, JSON.stringify(d)); } catch (e) {} }
+  function isMobileView() {
+    try { return window.matchMedia('(max-width: 640px)').matches; }
+    catch (e) { return window.innerWidth <= 640; }
+  }
+  function loadOmokSize() {
+    var v = 0;
+    try { v = parseInt(localStorage.getItem(OMOK_SIZE_KEY), 10); } catch (e) {}
+    if (v === 13 || v === 15) return v;
+    return isMobileView() ? 13 : 15;
+  }
+  function saveOmokSize(n) { try { localStorage.setItem(OMOK_SIZE_KEY, String(n)); } catch (e) {} }
 
   function initOmok(root) {
     var canvas = root.querySelector('#omokBoard');
     if (!canvas || canvas.dataset.inited) return;
     canvas.dataset.inited = '1';
+    if (omokCtl && omokCtl.destroy) { try { omokCtl.destroy(); } catch (e) {} }
+    omokCtl = null;
+
     var ctx = canvas.getContext('2d');
-    var N = 15, SIZE = 640, PAD = 24, CELL = (SIZE - PAD * 2) / (N - 1);
-    var DPR = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(SIZE * DPR);
-    canvas.height = Math.round(SIZE * DPR);
+    var SIZE = 640, PAD = 24;
+    var N = 15, CELL = (SIZE - PAD * 2) / (N - 1);
+    var DPR = Math.min(3, window.devicePixelRatio || 1);
     var board = new Int8Array(N * N);
     var history = [];
     var over = false, busy = false, wins = 0, losses = 0, lastMove = null;
+    var preview = null, activePtr = null, downX = 0, downY = 0;
+    var fsOpen = false, zoomOn = false;
     var gradeEl = root.querySelector('#omokGrade');
     var recEl = root.querySelector('#omokRecord');
     var rateEl = root.querySelector('#omokRate');
     var statusEl = root.querySelector('#omokStatus');
+    var bigBtn = root.querySelector('#omokBig');
+    var newBtn = root.querySelector('#omokNew');
+    var undoBtn = root.querySelector('#omokUndo');
     var wrapEl = canvas.parentNode;
-
-    /* 판을 쓸 수 있는 칸에 맞춰 정사각형으로 키웁니다(모바일·PC 모두 화면 가득).
-       넓은 판(card--board)에서만 합니다 — 보통 카드는 CSS 가 폭에 맞춥니다. */
     var isBoard = !!(canvas.closest && canvas.closest('.card--board'));
-    function fit() {
-      if (!wrapEl) return;
-      if (!isBoard) { canvas.style.width = ''; canvas.style.height = ''; wrapEl.style.height = ''; return; }
-      // 판 칸(flex:1)이 실제로 받은 크기에 정사각형을 맞춥니다.
-      var w = wrapEl.clientWidth, h = wrapEl.clientHeight;
-      if (!w || !h) return;
-      var side = Math.max(160, Math.floor(Math.min(w, h)));
+
+    /* 전용 전체화면 요소 */
+    var fsEl = null, fsStageEl = null, fsAreaEl = null, fsHintEl = null;
+    var fsStatusEl = null, fsRecEl = null;
+    var fsExitBtn = null, fsUndoBtn = null, fsNewBtn = null, fs13Btn = null, fs15Btn = null, fsZoomBtn = null;
+
+    function applyN(n) { N = n; CELL = (SIZE - PAD * 2) / (N - 1); }
+    applyN(loadOmokSize());
+    board = new Int8Array(N * N);
+
+    var grow = null;
+    var fitTimers = [];
+
+    /* ── 캔버스 크기: 표시 크기 × DPR 로 또렷하게 ── */
+    function resizeCanvas(cssSide) {
+      var side = Math.max(120, Math.round(cssSide));
+      var px = Math.max(120, Math.round(side * DPR));
+      var changed = (canvas.width !== px || canvas.height !== px);
+      if (changed) { canvas.width = px; canvas.height = px; }
       canvas.style.width = side + 'px';
       canvas.style.height = side + 'px';
+      if (changed) draw();   /* 캔버스 크기를 바꾸면 그림이 지워지므로 다시 그립니다 */
+    }
+
+    /* 판을 쓸 수 있는 칸에 맞춰 정사각형으로 키웁니다(모바일·PC 모두).
+       전체화면에서는 화면 가로(98vw)를 꽉 채웁니다. */
+    function fit() {
+      if (fsOpen) {
+        if (!fsStageEl || !fsAreaEl) return;
+        var availW = Math.floor(window.innerWidth - 8);           // 좌우 4px씩 = 98vw
+        var hintH = fsHintEl ? fsHintEl.offsetHeight + 8 : 0;
+        var availH = Math.floor(fsAreaEl.clientHeight - hintH - 16);
+        var side = Math.max(160, Math.min(availW, availH));
+        fsStageEl.style.width = side + 'px';
+        fsStageEl.style.height = side + 'px';
+        resizeCanvas(zoomOn ? Math.round(side * 1.5) : side);
+        if (!zoomOn) { try { fsStageEl.scrollLeft = 0; fsStageEl.scrollTop = 0; } catch (e) {} }
+        return;
+      }
+      if (!wrapEl) return;
+      if (!isBoard) {
+        canvas.style.width = ''; canvas.style.height = '';
+        wrapEl.style.height = '';
+        return;
+      }
+      var w = wrapEl.clientWidth, h = wrapEl.clientHeight;
+      if (!w || !h) return;
+      resizeCanvas(Math.min(w, h));
+    }
+    function fitSoon() {
+      requestAnimationFrame(fit);
+      fitTimers.forEach(clearTimeout);
+      fitTimers = [setTimeout(fit, 60), setTimeout(fit, 220), setTimeout(fit, 420)];
     }
     if (window.ResizeObserver && wrapEl) {
-      new ResizeObserver(function () { fit(); }).observe(wrapEl);
+      grow = new ResizeObserver(function () { fit(); });
+      grow.observe(wrapEl);
     }
     window.addEventListener('resize', fit);
-    setTimeout(fit, 60);
-    setTimeout(fit, 400);
 
     function stats() {
       var d = loadOmok(); wins = d.wins; losses = d.losses;
-      if (gradeEl) gradeEl.textContent = omokGrade(wins);
-      if (recEl) recEl.textContent = wins + omokText('win') + ' ' + losses + omokText('lose');
+      var grade = omokGrade(wins);
+      var recStr = wins + omokText('win') + ' ' + losses + omokText('lose');
+      if (gradeEl) gradeEl.textContent = grade;
+      if (recEl) recEl.textContent = recStr;
       if (rateEl) rateEl.textContent = (wins + losses) ? Math.round(wins / (wins + losses) * 100) + '%' : '–';
+      if (fsRecEl) fsRecEl.textContent = grade + ' · ' + recStr;
     }
-    function status(msg) { if (statusEl) statusEl.textContent = msg; }
+    var lastShortMsg = '';
+    function status(msg, shortMsg) {
+      lastShortMsg = shortMsg || msg;
+      if (statusEl) statusEl.textContent = msg;
+      if (fsStatusEl) fsStatusEl.textContent = lastShortMsg;
+    }
     function idx(r, c) { return r * N + c; }
     function inB(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }
     function cellXY(r, c) { return [PAD + c * CELL, PAD + r * CELL]; }
+    function starPoints() {
+      var e = 3, m = (N - 1) / 2;
+      return [[e, e], [e, N - 1 - e], [N - 1 - e, e], [N - 1 - e, N - 1 - e], [m, m]];
+    }
 
     function draw() {
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var sc = canvas.width / SIZE;
+      ctx.setTransform(sc, 0, 0, sc, 0, 0);
       var g = ctx.createLinearGradient(0, 0, SIZE, SIZE);
       g.addColorStop(0, '#f0d6a5'); g.addColorStop(1, '#e3bd80');
       ctx.clearRect(0, 0, SIZE, SIZE);
@@ -1871,7 +1950,7 @@
         ctx.beginPath(); ctx.moveTo(PAD, p); ctx.lineTo(SIZE - PAD, p); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(p, PAD); ctx.lineTo(p, SIZE - PAD); ctx.stroke();
       }
-      [[3, 3], [3, 11], [11, 3], [11, 11], [7, 7]].forEach(function (s) {
+      starPoints().forEach(function (s) {
         var xy = cellXY(s[0], s[1]);
         ctx.beginPath(); ctx.arc(xy[0], xy[1], 3.4, 0, Math.PI * 2);
         ctx.fillStyle = '#6e4e26'; ctx.fill();
@@ -1879,17 +1958,34 @@
       for (var r = 0; r < N; r++) {
         for (var c = 0; c < N; c++) {
           var v = board[idx(r, c)];
-          if (v) drawStone(r, c, v);
+          if (v) drawStone(r, c, v, 1);
         }
       }
       if (lastMove) {
         var xy2 = cellXY(lastMove[0], lastMove[1]);
-        ctx.beginPath(); ctx.arc(xy2[0], xy2[1], CELL * 0.52, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(xy2[0], xy2[1], CELL * 0.5, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(224,86,60,.85)'; ctx.lineWidth = 3; ctx.stroke();
       }
+      /* 터치 미리보기 — 놓일 교차점에 반투명 돌·십자 안내선·큰 테두리 */
+      if (preview && !over && !busy && !board[idx(preview.r, preview.c)]) {
+        var xy3 = cellXY(preview.r, preview.c);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(199,70,44,.55)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath(); ctx.moveTo(PAD, xy3[1]); ctx.lineTo(SIZE - PAD, xy3[1]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xy3[0], PAD); ctx.lineTo(xy3[0], SIZE - PAD); ctx.stroke();
+        ctx.restore();
+        ctx.save();
+        ctx.globalAlpha = 0.42;
+        drawStone(preview.r, preview.c, 1, 1.16);
+        ctx.restore();
+        ctx.beginPath(); ctx.arc(xy3[0], xy3[1], CELL * 0.53, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(199,70,44,.95)'; ctx.lineWidth = 3.2; ctx.stroke();
+      }
     }
-    function drawStone(r, c, v) {
-      var xy = cellXY(r, c), rad = CELL * 0.43;
+    function drawStone(r, c, v, mul) {
+      var xy = cellXY(r, c), rad = CELL * 0.43 * (mul || 1);
       ctx.save();
       ctx.shadowColor = 'rgba(60,35,10,.35)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
       var g = ctx.createRadialGradient(xy[0] - rad * 0.35, xy[1] - rad * 0.4, rad * 0.15, xy[0], xy[1], rad);
@@ -1951,6 +2047,7 @@
       var best = null, bestS = -1;
       var winsArr = [], blocks = [];
       var stones = history.length;
+      var midC = Math.floor((N - 1) / 2);
       for (var r = 0; r < N; r++) {
         for (var c = 0; c < N; c++) {
           if (board[idx(r, c)]) continue;
@@ -1960,13 +2057,13 @@
           if (atk >= 1e7) winsArr.push([r, c]);
           if (def >= 1e7) blocks.push([r, c]);
           var s = atk * 1.15 + def + Math.random() * 18;
-          if (r === 7 && c === 7) s += 12;
+          if (r === midC && c === midC) s += 12;
           if (s > bestS) { bestS = s; best = [r, c]; }
         }
       }
       if (winsArr.length) return winsArr[Math.floor(Math.random() * winsArr.length)];
       if (blocks.length) return blocks[0];
-      return best || [7, 7];
+      return best || [midC, midC];
     }
     function place(r, c, v) {
       board[idx(r, c)] = v;
@@ -1980,54 +2077,43 @@
       var d = loadOmok();
       if (kind === 'win') {
         d.wins += 1; saveOmok(d); stats();
-        status(omokText('winMsg').replace('{grade}', omokGrade(d.wins)));
+        status(omokText('winMsg').replace('{grade}', omokGrade(d.wins)),
+          (omokText('winShort') || '🎉 이겼습니다! {grade}').replace('{grade}', omokGrade(d.wins)));
         toast(omokText('toastWin').replace('{grade}', omokGrade(d.wins)), 3600);
       } else if (kind === 'lose') {
         d.losses += 1; saveOmok(d); stats();
-        status(omokText('loseMsg'));
+        status(omokText('loseMsg'), omokText('loseShort') || '컴퓨터가 이겼습니다');
       } else {
-        status(omokText('drawMsg'));
+        status(omokText('drawMsg'), omokText('drawShort') || '비겼습니다');
       }
     }
     function reset() {
       board = new Int8Array(N * N);
       history = []; over = false; busy = false; lastMove = null;
+      preview = null; activePtr = null;
       draw();
-      status(omokText('turn'));
+      status(omokText('turn'), omokText('turnShort') || '내 차례');
       stats();
       fit();
     }
     function humanMove(r, c) {
       if (over || busy || board[idx(r, c)]) return;
+      preview = null;
       place(r, c, 1);
       if (countRun(r, c, 1) >= 5) { finish('win'); return; }
       if (full()) { finish('draw'); return; }
       busy = true;
-      status(omokText('thinking'));
+      status(omokText('thinking'), omokText('thinkingShort') || '컴퓨터 차례…');
       setTimeout(function () {
         var m = aiChoose();
         place(m[0], m[1], 2);
         if (countRun(m[0], m[1], 2) >= 5) { busy = false; finish('lose'); return; }
         if (full()) { busy = false; finish('draw'); return; }
         busy = false;
-        status(omokText('turn'));
+        status(omokText('turn'), omokText('turnShort') || '내 차례');
       }, 280);
     }
-
-    canvas.addEventListener('pointerdown', function (e) {
-      e.preventDefault();
-      var rect = canvas.getBoundingClientRect();
-      var x = (e.clientX - rect.left) / rect.width * SIZE;
-      var y = (e.clientY - rect.top) / rect.height * SIZE;
-      var c = Math.round((x - PAD) / CELL), r = Math.round((y - PAD) / CELL);
-      if (!inB(r, c)) return;
-      humanMove(r, c);
-    });
-
-    var newBtn = root.querySelector('#omokNew');
-    var undoBtn = root.querySelector('#omokUndo');
-    if (newBtn) newBtn.addEventListener('click', reset);
-    if (undoBtn) undoBtn.addEventListener('click', function () {
+    function undoMove() {
       if (busy) return;
       if (over) over = false;
       var removed = 0;
@@ -2038,9 +2124,238 @@
         if (history.length && history[history.length - 1].v === 1) break;
       }
       lastMove = history.length ? [history[history.length - 1].r, history[history.length - 1].c] : null;
+      preview = null; activePtr = null;
       draw();
-      status(omokText('undone'));
+      status(omokText('undone'), omokText('undoneShort') || '한 수 물렸습니다');
+    }
+
+    /* ── 판 크기 전환(13×13 큰 판 ↔ 15×15 정식판) ── */
+    function setSize(n) {
+      if (n !== 13 && n !== 15) return;
+      if (n === N) return;
+      saveOmokSize(n);
+      applyN(n);
+      reset();
+      syncFsButtons();
+      toast((omokText('sizeToast') || '{n}×{n} 판으로 바꾸었습니다. 새 판을 시작합니다.').replace(/\{n\}/g, n), 2200);
+    }
+
+    /* ── 터치 정확도: 누른 채 끌면 미리보기, 떼면 착수 ── */
+    function cellFromPoint(clientX, clientY) {
+      var rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      var x = (clientX - rect.left) / rect.width * SIZE;
+      var y = (clientY - rect.top) / rect.height * SIZE;
+      var c = Math.round((x - PAD) / CELL), r = Math.round((y - PAD) / CELL);
+      if (!inB(r, c)) return null;
+      return { r: r, c: c };
+    }
+    function previewAt(clientX, clientY) {
+      var p = cellFromPoint(clientX, clientY);
+      if (!p || over || busy || board[idx(p.r, p.c)]) return null;
+      return p;
+    }
+    function setPreview(p) {
+      if (preview && p && preview.r === p.r && preview.c === p.c) return;
+      if (!preview && !p) return;
+      preview = p; draw();
+    }
+
+    canvas.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (over || busy) return;
+      /* 마우스는 누르는 즉시 착수 */
+      if (e.pointerType === 'mouse') {
+        var mc = previewAt(e.clientX, e.clientY);
+        if (mc) { e.preventDefault(); humanMove(mc.r, mc.c); }
+        return;
+      }
+      /* 손가락·펜: 누르면 미리보기, 끌어서 자리 조정, 떼면 착수 */
+      var p = previewAt(e.clientX, e.clientY);
+      activePtr = p ? e.pointerId : null;
+      downX = e.clientX; downY = e.clientY;
+      setPreview(p);
+      if (p && !zoomOn) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      }
     });
+    canvas.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'mouse') {
+        if (fsOpen) setPreview(previewAt(e.clientX, e.clientY));
+        return;
+      }
+      if (activePtr !== e.pointerId) return;
+      if (zoomOn && (Math.abs(e.clientX - downX) > 6 || Math.abs(e.clientY - downY) > 6)) {
+        /* 확대 상태에서 끌면 화면을 옮깁니다(브라우저 스크롤) */
+        setPreview(null);
+        return;
+      }
+      setPreview(previewAt(e.clientX, e.clientY));
+      if (!zoomOn) e.preventDefault();
+    });
+    canvas.addEventListener('pointerup', function (e) {
+      if (e.pointerType === 'mouse') return;
+      if (activePtr !== e.pointerId) return;
+      var p = preview;
+      activePtr = null;
+      setPreview(null);
+      if (p && !over && !busy && !board[idx(p.r, p.c)]) humanMove(p.r, p.c);
+    });
+    canvas.addEventListener('pointercancel', function (e) {
+      if (e.pointerType === 'mouse') return;
+      if (activePtr !== e.pointerId) return;
+      activePtr = null;
+      setPreview(null);
+    });
+    canvas.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse' && fsOpen && activePtr === null) setPreview(null);
+    });
+
+    /* ── 전용 전체화면 바둑판 ── */
+    function buildFs() {
+      fsEl = document.createElement('div');
+      fsEl.id = 'omokFs';
+      fsEl.className = 'omokfs';
+      fsEl.hidden = true;
+      fsEl.tabIndex = -1;
+      fsEl.setAttribute('role', 'dialog');
+      fsEl.setAttribute('aria-modal', 'true');
+      fsEl.setAttribute('aria-label', omokText('fsAria') || '오목 전용 전체 화면 바둑판');
+      fsEl.innerHTML =
+        '<div class="omokfs__top">' +
+          '<button type="button" class="omokfs__exit" id="omokFsExit">' + escAttr(omokText('exit') || '✕ 나가기') + '</button>' +
+          '<div class="omokfs__info">' +
+            '<b class="omokfs__status" id="omokFsStatus" aria-live="polite"></b>' +
+            '<span class="omokfs__rec" id="omokFsRec"></span>' +
+          '</div>' +
+          '<button type="button" class="omokfs__btn" id="omokFsUndo">' + escAttr(omokText('undoShort') || '↩ 한 수 무르기') + '</button>' +
+          '<button type="button" class="omokfs__btn omokfs__btn--new" id="omokFsNew">' + escAttr(omokText('newShort') || '새 판') + '</button>' +
+        '</div>' +
+        '<div class="omokfs__sizes">' +
+          '<button type="button" class="omokfs__size" id="omokFs13" data-size="13">' + escAttr(omokText('size13') || '13×13 큰 판') + '</button>' +
+          '<button type="button" class="omokfs__size" id="omokFs15" data-size="15">' + escAttr(omokText('size15') || '15×15 정식판') + '</button>' +
+          '<button type="button" class="omokfs__zoom" id="omokFsZoom" aria-pressed="false">' + escAttr(omokText('zoomIn') || '🔍 1.5배 확대') + '</button>' +
+        '</div>' +
+        '<div class="omokfs__area">' +
+          '<div class="omokfs__stagewrap">' +
+            '<div class="omokfs__stage" id="omokFsStage"></div>' +
+            '<p class="omokfs__hint" id="omokFsHint">' + escAttr(omokText('touchHint') || '손가락으로 누른 채 끌어 놓을 자리를 맞추고, 떼면 놓입니다.') + '</p>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(fsEl);
+
+      fsExitBtn = fsEl.querySelector('#omokFsExit');
+      fsUndoBtn = fsEl.querySelector('#omokFsUndo');
+      fsNewBtn = fsEl.querySelector('#omokFsNew');
+      fs13Btn = fsEl.querySelector('#omokFs13');
+      fs15Btn = fsEl.querySelector('#omokFs15');
+      fsZoomBtn = fsEl.querySelector('#omokFsZoom');
+      fsStageEl = fsEl.querySelector('#omokFsStage');
+      fsAreaEl = fsEl.querySelector('.omokfs__area');
+      fsHintEl = fsEl.querySelector('#omokFsHint');
+      fsStatusEl = fsEl.querySelector('#omokFsStatus');
+      fsRecEl = fsEl.querySelector('#omokFsRec');
+
+      fsExitBtn.addEventListener('click', function () { closeFs(); });
+      fsUndoBtn.addEventListener('click', function () { undoMove(); });
+      fsNewBtn.addEventListener('click', function () { reset(); });
+      fs13Btn.addEventListener('click', function () { setSize(13); });
+      fs15Btn.addEventListener('click', function () { setSize(15); });
+      fsZoomBtn.addEventListener('click', function () { setZoom(!zoomOn); });
+    }
+
+    function syncFsButtons() {
+      if (fs13Btn) {
+        fs13Btn.classList.toggle('is-on', N === 13);
+        fs13Btn.setAttribute('aria-pressed', String(N === 13));
+      }
+      if (fs15Btn) {
+        fs15Btn.classList.toggle('is-on', N === 15);
+        fs15Btn.setAttribute('aria-pressed', String(N === 15));
+      }
+      if (fsZoomBtn) {
+        fsZoomBtn.setAttribute('aria-pressed', String(zoomOn));
+        fsZoomBtn.textContent = omokText(zoomOn ? 'zoomOut' : 'zoomIn') || (zoomOn ? '🔍 원래 크기' : '🔍 1.5배 확대');
+      }
+    }
+
+    function setZoom(on) {
+      if (!fsEl) return;
+      zoomOn = !!on;
+      fsEl.classList.toggle('is-zoom', zoomOn);
+      preview = null; activePtr = null;
+      syncFsButtons();
+      fit();
+      if (fsStageEl) {
+        if (zoomOn) {
+          requestAnimationFrame(function () {
+            fsStageEl.scrollLeft = Math.max(0, (fsStageEl.scrollWidth - fsStageEl.clientWidth) / 2);
+            fsStageEl.scrollTop = Math.max(0, (fsStageEl.scrollHeight - fsStageEl.clientHeight) / 2);
+          });
+        } else {
+          fsStageEl.scrollLeft = 0; fsStageEl.scrollTop = 0;
+        }
+      }
+      draw();
+    }
+
+    function openFs() {
+      if (fsOpen) return;
+      if (!fsEl) buildFs();
+      fsOpen = true;
+      preview = null; activePtr = null;
+      fsStageEl.appendChild(canvas);
+      fsEl.hidden = false;
+      document.body.classList.add('is-omok-fs-open');
+      if (fsStatusEl) fsStatusEl.textContent = lastShortMsg || omokText('turnShort') || omokText('turn');
+      stats();
+      syncFsButtons();
+      fit();
+      fitSoon();
+      try { fsEl.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function closeFs() {
+      if (!fsOpen) return;
+      if (zoomOn) {
+        zoomOn = false;
+        if (fsEl) fsEl.classList.remove('is-zoom');
+      }
+      fsOpen = false;
+      preview = null; activePtr = null;
+      if (wrapEl) wrapEl.appendChild(canvas);
+      if (fsEl) fsEl.hidden = true;
+      document.body.classList.remove('is-omok-fs-open');
+      fit();
+      fitSoon();
+    }
+
+    function onKey(e) {
+      if (!fsOpen) return;
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        e.preventDefault(); e.stopPropagation(); closeFs();
+      } else if (e.key !== 'Tab') {
+        e.stopPropagation();
+      }
+    }
+    document.addEventListener('keydown', onKey, true);
+
+    function destroy() {
+      window.removeEventListener('resize', fit);
+      document.removeEventListener('keydown', onKey, true);
+      if (grow) { try { grow.disconnect(); } catch (e) {} }
+      fitTimers.forEach(clearTimeout);
+      if (fsEl && fsEl.parentNode) fsEl.parentNode.removeChild(fsEl);
+      fsOpen = false;
+      document.body.classList.remove('is-omok-fs-open');
+    }
+
+    if (bigBtn) {
+      if (omokText('big')) bigBtn.textContent = omokText('big');
+      bigBtn.addEventListener('click', function () { openFs(); });
+    }
+    if (newBtn) newBtn.addEventListener('click', reset);
+    if (undoBtn) undoBtn.addEventListener('click', undoMove);
 
     var newBtnLbl = omokText('newGame');
     if (newBtn && newBtnLbl) newBtn.textContent = newBtnLbl;
@@ -2048,9 +2363,18 @@
     if (undoBtn && undoBtnLbl) undoBtn.textContent = undoBtnLbl;
     if (canvas && omokText('boardAria')) canvas.setAttribute('aria-label', omokText('boardAria'));
 
+    omokCtl = {
+      isOpen: function () { return fsOpen; },
+      open: openFs,
+      close: closeFs,
+      destroy: destroy
+    };
+
     draw();
     stats();
-    status(omokText('turn'));
+    status(omokText('turn'), omokText('turnShort') || '내 차례');
+    fit();
+    fitSoon();
   }
 
   /* ═══ 가로세로 낱말 퀴즈 ══════════════════ */
@@ -3500,6 +3824,16 @@
     if (cards[i] && cards[i].dataset.id && history.replaceState) {
       history.replaceState(null, '', baseUrl() + '?date=' + (state.issue ? state.issue.date : '') + '#' + cards[i].dataset.id);
     }
+    /* 모바일에서 오목 카드를 열면 전용 전체화면 바둑판으로 바로 들어갑니다 */
+    var activeId = cards[i] ? (cards[i].dataset.id || '') : '';
+    var activeChanged = activeId !== lastActiveId;
+    lastActiveId = activeId;
+    if (activeId === 'omok' && activeChanged && isMobileView() && omokCtl && !omokCtl.isOpen()) {
+      setTimeout(function () {
+        var now = $$('.card:not(.card--ghost)', deck.track)[realIndex()];
+        if (now && now.dataset.id === 'omok' && isMobileView() && omokCtl && !omokCtl.isOpen()) omokCtl.open();
+      }, 240);
+    }
   }
   function goTo(i, animate) {
     if (!deck.n) return;
@@ -3645,6 +3979,7 @@
 
   /* ═══ 지면 그리기 ═════════════════════════ */
   function renderIssue(issue, opts) {
+    lastActiveId = null;
     var keepPos = !!(opts && opts.keepPos);
     var initialHash = (location.hash || '').replace('#', '');
     var stayId = null;
