@@ -13,7 +13,7 @@
        python3 tools/make_audio.py 2026-12-17            # 그날 소리 전부
        python3 tools/make_audio.py 2026-12-17 story      # 한 가지만 (poem|story|quote-en|hello-ko|...)
 """
-import asyncio, json, os, re, shutil, subprocess, sys, tempfile
+import asyncio, html as htmllib, json, os, re, shutil, subprocess, sys, tempfile
 import edge_tts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -137,6 +137,19 @@ def make_classic(out_mp3):
     concat_wavs(parts, out_mp3)
 
 
+def hello_texts(date_str):
+    """그날 02-learn.html 에 적힌 4개국어 한 마디 문장(data-say)을 그대로 읽습니다."""
+    p = os.path.join(CONTENT, date_str, "02-learn.html")
+    with open(p, encoding="utf-8") as f:
+        html = f.read()
+    out = dict((h[0], h[2]) for h in HELLO)
+    for code in ("ko", "en", "zh", "ja"):
+        m = re.search(r'data-audio="audio/[^"]*-hello-%s\.mp3"[^>]*?data-say="([^"]+)"' % code, html)
+        if m:
+            out["hello-" + code] = htmllib.unescape(m.group(1))
+    return out
+
+
 def quote_text(date_str):
     p = os.path.join(CONTENT, date_str, "02-learn.html")
     with open(p, encoding="utf-8") as f:
@@ -169,7 +182,7 @@ async def main(date_str, only=None):
             shutil.copyfile(tmpm, path)
         else:
             voice = dict((h[0], h[1]) for h in HELLO)[name]
-            text = dict((h[0], h[2]) for h in HELLO)[name]
+            text = hello_texts(date_str)[name]
             if name == "hello-ko":
                 speak(text, voice, path)
             else:
