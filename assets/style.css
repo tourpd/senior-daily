@@ -1095,7 +1095,7 @@ html[data-size="xlarge"] .drawrow figcaption { font-size: .7em; }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   v2.1 추가 코너 — 운세 · 만화 · 손금 · 스타일 · 오목 · 낱말
+   v2.1 추가 코너 — 운세 · 역사 · 손금 · 스타일 · 오목 · 낱말
    ═══════════════════════════════════════════════════════════ */
 
 .card--ghost { pointer-events: none; }
@@ -1125,27 +1125,34 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
   background: var(--sage); color: #fff; font-size: .92em;
 }
 
-/* 4컷 만화 */
-.comic { display: grid; grid-template-columns: 1fr 1fr; gap: .4em; margin: .2em 0 .3em; }
-.comic__panel {
-  position: relative; margin: 0; border-radius: 14px; overflow: hidden;
-  background: #f4ece0; border: 1px solid var(--line);
+/* 📜 오늘의 역사 */
+.history { list-style: none; margin: .25em 0 0; padding: 0; display: grid; gap: .65em; }
+.history__item {
+  margin: 0; padding: .7em .85em .75em;
+  background: #fffdf7; border: 1px solid var(--line); border-left: 4px solid var(--coral);
+  border-radius: 6px 18px 18px 6px;
 }
-.comic__panel img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-.comic__n {
-  position: absolute; left: 6px; top: 6px; z-index: 1;
-  width: 1.6em; height: 1.6em; border-radius: 50%;
-  display: grid; place-items: center;
-  background: rgba(255, 253, 248, .94); color: var(--coral-d);
-  font-family: var(--ui); font-size: .7em; font-weight: 800;
+.history__head { display: flex; align-items: center; gap: .4em; flex-wrap: wrap; margin-bottom: .3em; }
+.history__year {
+  display: inline-block; padding: .14em .62em; border-radius: 999px;
+  background: var(--coral); color: #fff;
+  font-family: var(--ui); font-size: .8em; font-weight: 800; letter-spacing: .03em; line-height: 1.45;
 }
-.comic__say {
-  position: absolute; left: 6px; right: 6px; bottom: 6px; margin: 0;
-  padding: .38em .55em; border-radius: 10px;
-  background: rgba(255, 253, 248, .95);
-  font-family: var(--ui); font-size: .72em; line-height: 1.35; font-weight: 700; color: var(--ink);
-  box-shadow: 0 8px 16px -14px rgba(0, 0, 0, .85);
+.history__tag {
+  display: inline-block; padding: .12em .55em; border-radius: 999px;
+  background: var(--sage-soft); color: var(--sage-d);
+  font-family: var(--ui); font-size: .68em; font-weight: 800; line-height: 1.5;
 }
+.card .history__title {
+  flex: 1 1 100%; margin: .1em 0 0; padding-left: 0; border-left: 0;
+  font-family: var(--serif); font-size: 1.07em; line-height: 1.4; color: var(--ink);
+}
+.history__body { margin: 0 0 .45em; font-size: .92em; line-height: 1.68; }
+.history__now {
+  margin: 0; padding: .45em .65em; border-radius: 10px;
+  background: var(--sage-soft); font-size: .85em; line-height: 1.58; color: var(--ink-soft);
+}
+.history__now b { color: var(--sage-d); }
 
 /* 스타일 코디 */
 .stylecard__stage {

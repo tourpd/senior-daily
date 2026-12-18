@@ -28,6 +28,15 @@ case "$body" in
   *'"es"'*) echo "$(printf '%-58s' 'K-컬처 5개 국어')" "OK" ;;
   *) echo "$(printf '%-58s' 'K-컬처 5개 국어')" "MISSING" ;;
 esac
+case "$body" in
+  *'"id": "history"'*) echo "$(printf '%-58s' '오늘의 역사 코너 데이터')" "OK" ;;
+  *'"id":"history"'*) echo "$(printf '%-58s' '오늘의 역사 코너 데이터')" "OK" ;;
+  *) echo "$(printf '%-58s' '오늘의 역사 코너 데이터')" "MISSING" ;;
+esac
+case "$body" in
+  *'history__year'*) echo "$(printf '%-58s' '오늘의 역사 연도 배지')" "OK" ;;
+  *) echo "$(printf '%-58s' '오늘의 역사 연도 배지')" "MISSING" ;;
+esac
 check "$BASE/assets/i18n.js" "5개 국어 사전"
 check "$BASE/assets/inquiry.js" "글로벌 문의 접수처 설정"
 check "$BASE/images/hero-kculture.webp" "K-컬처 카드 그림"
@@ -55,7 +64,7 @@ check "$BASE/images/og.png" "미리보기 그림"
 check "$BASE/images/hero-quote.webp" "명언 카드 그림"
 check "$BASE/images/coach.webp" "AI 체조 강사"
 check "$BASE/images/chef.webp" "AI 셰프"
-check "$BASE/images/comic-p1.webp" "4컷 만화 1칸"
+check "$BASE/images/hero-history.webp" "오늘의 역사 카드 그림"
 check "$BASE/images/hero-gratitude.webp" "감사일기 카드 그림"
 check "$BASE/images/hero-news.webp" "오늘의 소식 카드 그림"
 check "$BASE/images/hero-slang.webp" "손주 신조어 카드 그림"

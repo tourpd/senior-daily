@@ -264,12 +264,12 @@ window.EPI18N = (function () {
       zh: { kicker: 'K文化', title: '🇰🇷 K文化 & K疗愈', sub: '韩国文化 · K医疗·韩方 · 长者健康 · 疗愈路线 · 海外咨询' },
       es: { kicker: 'K-Cultura', title: '🇰🇷 K-Cultura y K-Sanación', sub: 'Cultura coreana · K-medicina · salud sénior · rutas de descanso · consultas' }
     },
-    comic: {
-      ko: { kicker: '만화', title: '추억의 4컷 만화', sub: '사진 한 장 · 오늘 아침 우리 집 이야기' },
-      en: { kicker: 'Comic', title: 'A Four-Panel Memory', sub: 'One photo · this morning’s story at home' },
-      ja: { kicker: 'まんが', title: '思い出の4コマまんが', sub: '写真一枚 · 今朝のわが家の話' },
-      zh: { kicker: '漫画', title: '回忆四格漫画', sub: '一张照片 · 今早我家的故事' },
-      es: { kicker: 'Cómic', title: 'Cómic de cuatro viñetas', sub: 'Una foto · la historia de esta mañana' }
+    history: {
+      ko: { kicker: '역사', title: '📜 오늘의 역사', sub: '국내·해외·인류사 3~4건 · 연도와 사실을 확인한 오늘의 역사' },
+      en: { kicker: 'History', title: '📜 Today in History', sub: '3–4 stories from Korea, the world and human history · dates and facts checked' },
+      ja: { kicker: '歴史', title: '📜 今日は何の日', sub: '国内・海外・人類史の3〜4話 · 年と事実を確かめた今日の歴史' },
+      zh: { kicker: '历史', title: '📜 历史上的今天', sub: '国内·海外·人类史3~4则 · 核对年份与事实的今日历史' },
+      es: { kicker: 'Historia', title: '📜 Hoy en la historia', sub: '3–4 historias de Corea, el mundo y la humanidad · fechas y hechos verificados' }
     },
     art: {
       ko: { kicker: '명화', title: '오늘의 명화 큐레이터', sub: '매일 한 점 · 큐레이터의 삼 분 감상' },
