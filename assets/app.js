@@ -94,7 +94,7 @@
       if (v) el.textContent = v;
     });
     var lg = $('#langNow');
-    if (lg) lg.textContent = langOf(LANG).flag + ' ' + langOf(LANG).short;
+    if (lg) lg.innerHTML = '<span class="lang-flag">' + langOf(LANG).flag + '</span> <span class="lang-word">' + escAttr(langOf(LANG).short) + '</span>';
     $$('#langMenu [data-lang]').forEach(function (b) {
       b.setAttribute('aria-current', String(b.dataset.lang === LANG));
       b.classList.toggle('is-on', b.dataset.lang === LANG);

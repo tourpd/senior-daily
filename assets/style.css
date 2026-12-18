@@ -2055,9 +2055,12 @@ body.is-omok-fs-open { overflow: hidden; }
 }
 .pill--points:hover { background: #fff; border-color: var(--coral); color: var(--coral-d); }
 @media (max-width: 430px) {
-  .pill--lang #langNow { display: none; }
-  .pill--lang { padding: 0 .5em; }
-  .topbar__tools { gap: 4px; }
+  .pill--lang .lang-word { display: none; }
+  .pill--lang, .pill--font, .pill--points { padding: 0 .46em; }
+  .pill--stamp { padding-left: .3em; padding-right: .46em; }
+  .topbar__tools { gap: 3px; }
+  .topbar__row { padding-left: 9px; padding-right: 9px; gap: 5px; }
+  .brand { font-size: .82rem; }
 }
 
 /* 첫 장 출석 배너 */
