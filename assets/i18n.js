@@ -278,13 +278,6 @@ window.EPI18N = (function () {
       zh: { kicker: '名画', title: '今日名画讲解', sub: '每天一幅 · 讲解员的三分钟' },
       es: { kicker: 'Pintura', title: 'El cuadro del día', sub: 'Una obra al día · tres minutos del curador' }
     },
-    flower: {
-      ko: { kicker: '꽃꽂이', title: '오늘의 꽃꽂이', sub: '이번 계절 꽃 네 가지 · 네 단계면 끝' },
-      en: { kicker: 'Flowers', title: 'Today’s Flower Arrangement', sub: 'Four flowers of the season · four steps' },
-      ja: { kicker: '生け花', title: '今日のフラワーアレンジ', sub: '季節の花四種 · 四つの手順で完成' },
-      zh: { kicker: '插花', title: '今日插花', sub: '当季花四种 · 四步完成' },
-      es: { kicker: 'Flores', title: 'Arreglo floral del día', sub: 'Cuatro flores de temporada · cuatro pasos' }
-    },
     exercise: {
       ko: { kicker: '운동', title: '요일별 맞춤 운동', sub: '요일마다 다른 부위 · 30초씩 세 동작' },
       en: { kicker: 'Exercise', title: 'Exercise for the Day', sub: 'A different part each day · three 30-second moves' },

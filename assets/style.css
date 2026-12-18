@@ -1312,10 +1312,10 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .lab__stage { max-width: 24em; margin-left: auto; margin-right: auto; }
 
 /* ═══════════════════════════════════════════════════════════
-   v2.2 추가 코너 — 오늘의 명화 · 오늘의 꽃꽂이
+   v2.2 추가 코너 — 오늘의 명화
    ═══════════════════════════════════════════════════════════ */
 
-/* 사람 얼굴이 있는 안내자 (AI 큐레이터 · 플로리스트) */
+/* 사람 얼굴이 있는 안내자 (AI 큐레이터) */
 .persona {
   display: flex; gap: .6em; align-items: center;
   padding: .55em .7em; margin: 0 0 .6em;
@@ -1332,7 +1332,6 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 /* 명화 */
 .card--art .card__hero { background: #241f19; }
 .card--art .card__hero img { object-fit: contain; }
-.card--flower .card__hero img { object-position: center 38%; }
 
 .art__fig {
   margin: .1em 0 .6em; border: 1px solid var(--line-2);
@@ -1350,16 +1349,8 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .art__points li::marker { color: var(--coral); }
 @media (min-width: 900px) { .art__fig { display: none; } }
 
-/* 꽃꽂이 */
-.matlist { margin: .45em 0 .7em; }
-.matlist li { padding: .3em .75em; font-weight: 700; }
-.matlist li b { font-weight: 800; }
-.mat__note { color: #a97338; font-size: .92em; font-weight: 600; }
-.flower .moves { margin: .5em 0 .7em; }
-.flower .move__art { display: grid; place-items: center; }
-.flower .move__art img { width: 100%; max-width: 88px; }
 
-/* 다른 그림·꽃 고르기 */
+/* 다른 그림 고르기 */
 .pick { display: flex; align-items: center; gap: .5em; margin: .7em 0 .1em; font-size: .8em; }
 .pick label { font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
 .pick select {
@@ -1833,7 +1824,7 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .sheet__box:focus, .sheet__box:focus-visible { outline: none; }
 
 /* ═══════════════════════════════════════════════════════════
-   그림 크게 보기(라이트박스) — 명화 · 꽃꽂이 · 카드 그림
+   그림 크게 보기(라이트박스) — 명화 · 카드 그림
    ═══════════════════════════════════════════════════════════ */
 .art__fig { position: relative; }
 .art__fig.is-zoomable, .card__hero.is-zoomable { cursor: zoom-in; }

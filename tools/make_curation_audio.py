@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""명화 큐레이터·꽃꽂이 코너의 음성 해설(MP3)을 만듭니다. (edge-tts · 무료 인공지능 음성)
+"""명화 큐레이터 코너의 음성 해설(MP3)을 만듭니다. (edge-tts · 무료 인공지능 음성)
 
-   해설 대본은 content/_shared/art.json · content/_shared/flowers.json 의 narration 에 있습니다.
-   파일 이름은 날짜와 무관하게 고정입니다(audio/art-<slug>.mp3, audio/flower-<slug>.mp3).
-   그림과 꽃은 날마다 돌아가며 쓰이므로, 한 번 만들어 두면 새 호마다 다시 만들 필요가 없습니다.
+   해설 대본은 content/_shared/art.json 의 narration 에 있습니다.
+   파일 이름은 날짜와 무관하게 고정입니다(audio/art-<slug>.mp3).
+   그림은 날마다 돌아가며 쓰이므로, 한 번 만들어 두면 새 호마다 다시 만들 필요가 없습니다.
 
    쓰는 법:
        python3 tools/make_curation_audio.py            # 없는 것만 만들기
        python3 tools/make_curation_audio.py --all      # 전부 다시 만들기
        python3 tools/make_curation_audio.py --lead     # 기존 파일 맨 앞에 0.6초 무음만 다시 붙이기
-       python3 tools/make_curation_audio.py --seconds  # 만든 뒤 art.json·flowers.json 의 audioSec 갱신
+       python3 tools/make_curation_audio.py --seconds  # 만든 뒤 art.json 의 audioSec 갱신
 
    모든 오디오는 맨 앞에 0.6초(LEAD_SILENCE) 무음을 붙여 첫 글자가 잘리지 않게 만듭니다.
 """
@@ -21,9 +21,8 @@ SHARED = os.path.join(ROOT, "content", "_shared")
 AUDIO = os.path.join(ROOT, "audio")
 os.makedirs(AUDIO, exist_ok=True)
 
-# 코너별 성우 배정 (2026-12-18 대표 지시): 큐레이터는 차분한 남성 해설자, 플로리스트는 밝고 생동감 있는 여성.
+# 성우 배정 (2026-12-18 대표 지시): 큐레이터는 차분한 남성 해설자.
 CURATOR = dict(voice="ko-kr-storyteller-1")
-FLORIST = dict(voice="ko-kr-podcaster-4")
 
 # 모든 오디오 맨 앞 한 호흡(0.6초) 무음 — 첫 글자가 잘리지 않게 (2026-12-18 대표 지시: "한 호흡 쉬고 들어가")
 LEAD_SILENCE = 0.6
@@ -100,12 +99,6 @@ async def main(argv):
         for p in art.get("paintings", []):
             jobs.append((os.path.join(AUDIO, "art-%s.mp3" % p["slug"]), p.get("narration") or p.get("say", ""),
                          CURATOR, "art.json", p))
-    fl = load("flowers.json")
-    if fl:
-        for a in fl.get("arrangements", []):
-            jobs.append((os.path.join(AUDIO, "flower-%s.mp3" % a["slug"]), a.get("narration", ""),
-                         FLORIST, "flowers.json", a))
-
     for path, text, style, owner, item in jobs:
         if not text:
             print("  ! 대본 없음:", os.path.basename(path))
@@ -124,9 +117,7 @@ async def main(argv):
     if write_sec:
         if art:
             save("art.json", art)
-        if fl:
-            save("flowers.json", fl)
-        print("  · audioSec 를 art.json · flowers.json 에 적었습니다.")
+        print("  · audioSec 를 art.json 에 적었습니다.")
 
 
 if __name__ == "__main__":

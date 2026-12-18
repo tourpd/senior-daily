@@ -37,6 +37,11 @@ case "$body" in
   *'history__year'*) echo "$(printf '%-58s' '오늘의 역사 연도 배지')" "OK" ;;
   *) echo "$(printf '%-58s' '오늘의 역사 연도 배지')" "MISSING" ;;
 esac
+
+case "$body" in
+  *'"id": "flower"'*|*'"id":"flower"'*|*flowerCorner*) echo "$(printf '%-58s' '꽃꽂이 코너 제거됨')" "STILL THERE" ;;
+  *) echo "$(printf '%-58s' '꽃꽂이 코너 제거됨')" "OK" ;;
+esac
 check "$BASE/assets/i18n.js" "5개 국어 사전"
 check "$BASE/assets/inquiry.js" "글로벌 문의 접수처 설정"
 check "$BASE/images/hero-kculture.webp" "K-컬처 카드 그림"
@@ -71,7 +76,6 @@ check "$BASE/images/hero-slang.webp" "손주 신조어 카드 그림"
 check "$BASE/images/hero-companion.webp" "반려동물·식물 카드 그림"
 check "$BASE/images/style-outing.webp" "스타일 룩"
 check "$BASE/images/curator.webp" "명화 큐레이터 얼굴"
-check "$BASE/images/florist.webp" "꽃꽂이 플로리스트 얼굴"
 check "$BASE/images/art-sunflowers.webp" "명화 1 · 해바라기"
 check "$BASE/images/art-starry-night.webp" "명화 2 · 별이 빛나는 밤"
 check "$BASE/images/art-impression-sunrise.webp" "명화 3 · 인상·해돋이"
@@ -80,15 +84,7 @@ check "$BASE/images/art-gleaners.webp" "명화 5 · 이삭 줍는 사람들"
 check "$BASE/images/art-ssireum.webp" "명화 6 · 씨름"
 check "$BASE/images/art-wolha-jeongin.webp" "명화 7 · 월하정인"
 check "$BASE/images/art-two-sisters.webp" "명화 8 · 두 자매"
-check "$BASE/images/flower-winter-camellia.webp" "꽃꽂이 · 겨울 동백"
-check "$BASE/images/flower-winter-narcissus.webp" "꽃꽂이 · 수선화"
-check "$BASE/images/flower-spring-tulip.webp" "꽃꽂이 · 봄 튤립"
-check "$BASE/images/flower-summer-sunflower.webp" "꽃꽂이 · 여름 해바라기"
-check "$BASE/images/flower-autumn-chrysanthemum.webp" "꽃꽂이 · 가을 국화"
-check "$BASE/images/flower-step-1.svg" "꽃꽂이 1단계 도해"
-check "$BASE/images/flower-step-4.svg" "꽃꽂이 4단계 도해"
 check "$BASE/audio/art-sunflowers.mp3" "명화 해설 음성"
-check "$BASE/audio/flower-winter-camellia.mp3" "꽃꽂이 해설 음성"
 
 # 홈 화면 설치(PWA) — 설정 내용과 첫 화면 태그까지 확인
 mf=$(curl -s -L --max-time 25 "$BASE/manifest.webmanifest")

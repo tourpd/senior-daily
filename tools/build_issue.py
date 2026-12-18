@@ -16,7 +16,7 @@ os.makedirs(DATA, exist_ok=True)
 
 
 def load_shared(name):
-    """모든 호가 함께 쓰는 자료(명화첩·꽃꽂이)를 읽습니다. 없으면 None."""
+    """모든 호가 함께 쓰는 자료(명화첩)를 읽습니다. 없으면 None."""
     path = os.path.join(SHARED, name)
     if not os.path.exists(path):
         return None
@@ -47,17 +47,6 @@ def pick_slang(pool, date_str, count=2):
     for i in range(min(count, len(words))):
         out.append(words[(n * count + i) % len(words)])
     return out
-
-
-def pick_flower(corner, date_str):
-    """그날의 꽃꽂이 — 그 달에 어울리는 꽃 가운데에서 날마다 돌아가며 고릅니다."""
-    items = (corner or {}).get("arrangements") or []
-    if not items:
-        return None
-    month = datetime.date.fromisoformat(date_str).month
-    season = [a for a in items if month in (a.get("months") or [])]
-    pool = season or items
-    return pool[day_number(date_str) % len(pool)]
 
 
 def build_one(date_str):
@@ -138,15 +127,13 @@ def build_one(date_str):
         if k not in issue and k != "sections":
             issue[k] = v
 
-    # ── 명화 큐레이터 · 꽃꽂이 (모든 호가 함께 쓰는 자료) ──
+    # ── 명화 큐레이터 (모든 호가 함께 쓰는 자료) ──
     gallery = load_shared("art.json")
-    flowers = load_shared("flowers.json")
     slang = load_shared("slang.json")
     kculture = load_shared("kculture.json")
     if kculture:
         issue["kculture"] = kculture
     today_art = None
-    today_flower = None
     if gallery:
         issue["artGallery"] = gallery
         today_art = pick_art(gallery, date_str)
@@ -158,20 +145,12 @@ def build_one(date_str):
     tangram = load_shared("tangram.json")
     if tangram:
         issue["tangramPuzzles"] = tangram
-    if flowers:
-        issue["flowerCorner"] = flowers
-        today_flower = pick_flower(flowers, date_str)
-        if today_flower:
-            issue["flowerToday"] = today_flower["slug"]
 
-    # 카드 맨 위 그림(hero)은 그날 고른 그림·꽃으로 바꿔 답니다.
+    # 카드 맨 위 그림(hero)은 그날 고른 명화로 바꿔 답니다.
     for sec in sections:
         if sec.get("id") == "art" and today_art:
             sec["hero"] = today_art["image"]
             sec["heroAlt"] = today_art.get("alt", sec.get("heroAlt", ""))
-        elif sec.get("id") == "flower" and today_flower:
-            sec["hero"] = today_flower["image"]
-            sec["heroAlt"] = today_flower.get("alt", sec.get("heroAlt", ""))
 
     out = os.path.join(DATA, date_str + ".json")
     with open(out, "w", encoding="utf-8") as f:

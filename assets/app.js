@@ -1712,90 +1712,6 @@
     render(bySlug[state.issue.artToday] || gallery.paintings[0]);
   }
 
-  /* ═══ 오늘의 꽃꽂이 ═══════════════════════ */
-  function initFlowerCorner(root) {
-    var host = root.querySelector('#flowerCard');
-    if (!host) return;
-    var data = state.issue && state.issue.flowerCorner;
-    if (!data || !data.arrangements || !data.arrangements.length) {
-      host.innerHTML = '<p class="card-lead">오늘의 꽃꽂이는 준비 중입니다. 내일 다시 찾아뵙겠습니다.</p>';
-      return;
-    }
-    var bySlug = {};
-    data.arrangements.forEach(function (a) { bySlug[a.slug] = a; });
-    var steps = data.steps || [];
-    var florist = data.florist || {};
-    var card = host.closest('.card');
-    var options = data.arrangements.map(function (a) {
-      return '<option value="' + escAttr(a.slug) + '">' + a.name + '</option>';
-    }).join('');
-
-    function setHero(a) {
-      markHeroZoom(card, {
-        src: a.image, alt: a.alt || '',
-        title: a.name,
-        meta: [a.season, a.vase].filter(function (x) { return !!x; }).join(' · '),
-        hint: true
-      });
-    }
-
-    function render(a) {
-      setHero(a);
-      var mats = (a.materials || []).map(function (m) {
-        return '<li><b>' + m.name + '</b> ' + (m.count || '') +
-          (m.note ? ' <span class="mat__note">' + m.note + '</span>' : '') + '</li>';
-      }).join('');
-      var stepHtml = steps.map(function (s) {
-        return '<div class="move">' +
-          '<div class="move__art"><img src="' + s.img + '" alt="' + escAttr(s.alt || '') + '" loading="lazy"></div>' +
-          '<div><p class="move__name"><span class="stepbadge">' + s.n + '단계</span>' + s.title + '</p>' +
-          '<p class="move__how">' + s.how + '</p></div>' +
-        '</div>';
-      }).join('');
-      var care = (data.care || []).map(function (t) { return '<li>' + t + '</li>'; }).join('');
-      var pickTips = (data.pickTips || []).map(function (t) { return '<li>' + t + '</li>'; }).join('');
-      host.innerHTML =
-        '<p class="card-lead">' + a.line + '</p>' +
-        '<div class="persona">' +
-          '<img src="' + (florist.image || 'images/florist.webp') + '" alt="AI 플로리스트 ' + escAttr(florist.name || '') + '">' +
-          '<div><p class="persona__name">플로리스트 <b>' + (florist.name || '') + '</b></p>' +
-          '<p class="persona__say">“' + (florist.intro || '') + '”</p></div>' +
-        '</div>' +
-        '<p class="art__title">' + a.name + '</p>' +
-        '<p class="art__meta">' + a.season + ' · ' + a.vase + '</p>' +
-        '<ul class="ingchips matlist">' + mats + '</ul>' +
-        '<div class="moves">' + stepHtml + '</div>' +
-        '<div class="note"><p class="note__title">이 꽃, 오래 두는 법</p><p>' + a.tip + '</p></div>' +
-        '<div class="player player--hero">' +
-          '<p class="player__label">플로리스트의 목소리 · 약 ' + (a.audioSec || '35') + '초</p>' +
-          '<button class="player__big player__big--alt" type="button" data-audio="' + escAttr(a.audio || '') + '"' +
-            ' data-say="' + escAttr(a.narration || '') + '">▶ 꽃꽂이 순서 듣기</button>' +
-        '</div>' +
-        '<details class="more"><summary>자세히 보기 — 꽃 고르는 법과 물 갈기</summary>' +
-          '<div class="more__body">' +
-            '<h3>꽃 고르는 법</h3><ul>' + pickTips + '</ul>' +
-            '<h3>물 갈기와 손질</h3><ul>' + care + '</ul>' +
-            '<p class="small muted">꽃 사진은 이 신문을 위해 새로 그린(인공지능 생성) 그림입니다.</p>' +
-          '</div></details>' +
-        '<div class="pick"><label for="flowerPick">다른 계절 꽃꽂이</label>' +
-          '<select id="flowerPick">' + options + '</select></div>';
-      var pick = host.querySelector('#flowerPick');
-      if (pick) {
-        pick.value = a.slug;
-        pick.addEventListener('change', function () {
-          var next = bySlug[pick.value];
-          if (!next) return;
-          render(next);
-          toast(next.name + '로 바꿨습니다.');
-        });
-      }
-      bindAudio(host);
-      applyI18n(host);
-    }
-
-    render(bySlug[state.issue.flowerToday] || data.arrangements[0]);
-  }
-
   /* ═══ 오목 한판 ═══════════════════════════ */
   /* ═══ 오목 한판 ═══════════════════════════
      · 모바일 기본은 한 칸이 넓은 13×13 큰 판, 데스크톱 기본은 15×15 정식판
@@ -3633,7 +3549,7 @@
   }
 
   /* ═══ 그림 크게 보기(라이트박스) ═════════
-     명화·꽃꽂이·카드 그림을 눌러 어두운 화면에 크게 띄웁니다.
+     명화·카드 그림을 눌러 어두운 화면에 크게 띄웁니다.
      +/−, 두 번 누르기, 손가락 벌리기로 1×~3× 확대하고,
      확대한 뒤에는 밀어서 옮겨 구석구석 볼 수 있습니다. */
   var LB_LEVELS = [1, 2, 3];
@@ -3878,7 +3794,7 @@
   function makeCard(o) {
     var card = document.createElement('article');
     card.className = 'card' + (o.focus ? ' card--focus' : '') +
-      (o.id === 'art' ? ' card--art' : '') + (o.id === 'flower' ? ' card--flower' : '') +
+      (o.id === 'art' ? ' card--art' : '') +
       (o.layout === 'board' ? ' card--board' : '') + (o.layout === 'wide' ? ' card--wide' : '');
     card.dataset.id = o.id;
     card.dataset.chipLabel = o.kicker;
@@ -4202,7 +4118,6 @@
     // 기능 붙이기
     bindShareButtons(track);
     initArtGallery(track);
-    initFlowerCorner(track);
     markZoomableHeroes(track);
     bindAudio(track);
     bindTimers(track);
