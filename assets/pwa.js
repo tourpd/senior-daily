@@ -8,7 +8,7 @@
   'use strict';
 
   var HIDE_KEY = 'seniorDaily.installHide';
-  var HIDE_DAYS = 3;
+  var installedInScreen = false;  // 이 화면에서만 '✕'로 잠시 접어 둡니다(새로 열면 다시 보임)
   var deferred = null;            // beforeinstallprompt 로 잡아 둔 설치 창
   var lastFocus = null;
 
@@ -29,15 +29,17 @@
   }
 
   /* ── 지금 어떤 화면인가 ──────────────────── */
+  /* 이미 홈 화면 앱으로 실행 중일 때만 true — 앱 안 브라우저(WebView)는
+     standalone 으로 잘못 보고되기도 해서 inApp()을 먼저 확인합니다. */
   function isStandalone() {
+    if (inApp()) return false;
     try {
       return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-        (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) ||
         navigator.standalone === true;
     } catch (e) { return false; }
   }
   function inApp() {
-    return /KAKAOTALK|NAVER\(inapp|FBAN|FBAV|Instagram|Line\/|DaumApps|Twitter|musical_ly|Threads/i
+    return /KAKAOTALK|NAVER\(inapp|FBAN|FBAV|Instagram|Line\/|DaumApps|Twitter|musical_ly|Threads|Snapchat|WhatsApp|MicroMessenger|Pinterest|Pickle|; wv\)/i
       .test(navigator.userAgent || '');
   }
   function isIOS() {
@@ -46,28 +48,29 @@
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
   function scene() {
+    var app = inApp();
+    if (app && isIOS()) return 'ios-inapp';
+    if (app) return 'inapp';
     if (isStandalone()) return 'installed';
-    if (inApp()) return 'inapp';
     if (isIOS()) return 'iphone';
     if (/Android/i.test(navigator.userAgent || '')) return 'android';
     return 'desktop';
   }
   function stepsFor(s) {
+    if (s === 'ios-inapp') return t('installIosInApp');
     if (s === 'iphone') return t('installIphone');
     if (s === 'android') return t('installAndroid');
     if (s === 'inapp') return t('installInApp');
     return t('installDesktop');
   }
 
-  /* ── 안내 숨김 기억 ──────────────────────── */
-  function hiddenByUser() {
-    try {
-      var v = parseInt(localStorage.getItem(HIDE_KEY) || '0', 10) || 0;
-      return v > 0 && (Date.now() - v) < HIDE_DAYS * 864e5;
-    } catch (e) { return false; }
-  }
+  /* ── 안내 숨김 기억 ────────────────────────
+     예전에는 ✕를 한 번 누르면 3일 동안 띠가 사라졌습니다. 이제는 이미
+     홈 화면 앱으로 열었을 때만 숨기고, 일반 브라우저·앱 안 브라우저에서는
+     첫 장에 띠가 늘 보이게 합니다(✕는 지금 화면에서만 잠시 접음). */
   function hideForNow() {
-    try { localStorage.setItem(HIDE_KEY, String(Date.now())); } catch (e) {}
+    installedInScreen = true;
+    try { localStorage.removeItem(HIDE_KEY); } catch (e) {}
   }
 
   /* ── 작은 알림 ───────────────────────────── */
@@ -99,7 +102,7 @@
 
   function injectBanner() {
     dropBanner();
-    if (isStandalone() || hiddenByUser()) return;
+    if (isStandalone() || installedInScreen) return;
     var track = document.getElementById('deckTrack');
     if (!track) return;
     var card = track.querySelector('.card:not(.card--ghost)');

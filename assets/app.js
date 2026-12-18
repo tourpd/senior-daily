@@ -1575,6 +1575,35 @@
   }
 
   /* ═══ 오늘의 명화 큐레이터 ═══════════════ */
+  /* 카드 위쪽 그림(.card__hero)을 눌러 크게 볼 수 있게 표시합니다. */
+  function markHeroZoom(card, info) {
+    if (!card) return;
+    var hero = card.querySelector('.card__hero');
+    if (!hero) return;
+    var img = hero.querySelector('img');
+    if (img && info.src) { img.src = info.src; img.alt = info.alt || ''; }
+    hero.classList.add('is-zoomable');
+    hero.dataset.zoom = '1';
+    hero.dataset.zoomSrc = info.src || (img ? (img.getAttribute('src') || img.src) : '');
+    hero.dataset.zoomAlt = info.alt || '';
+    hero.dataset.zoomTitle = info.title || '';
+    hero.dataset.zoomMeta = info.meta || '';
+    hero.setAttribute('role', 'button');
+    hero.setAttribute('tabindex', '0');
+    hero.setAttribute('aria-label', (ui('lbOpen') || '크게 보기') + (info.title ? ': ' + info.title : ''));
+    if (info.hint) {
+      var hint = hero.querySelector('.zoomhint');
+      if (!hint) {
+        hint = document.createElement('span');
+        hint.className = 'zoomhint zoomhint--hero';
+        hint.setAttribute('data-i18n', 'lbBadge');
+        hint.setAttribute('aria-hidden', 'true');
+        hero.appendChild(hint);
+      }
+      hint.textContent = ui('lbBadge') || '🔍 그림 눌러 크게 보기';
+    }
+  }
+
   function initArtGallery(root) {
     var host = root.querySelector('#artCard');
     if (!host) return;
@@ -1595,23 +1624,32 @@
       return [p.artist + (p.life ? ' (' + p.life + ')' : ''), p.year, p.place, p.museum]
         .filter(function (x) { return !!x; }).join(' · ');
     }
+    function metaShort(p) {
+      return [p.year, p.place, p.museum].filter(function (x) { return !!x; }).join(' · ');
+    }
 
     function setHero(p) {
-      if (!card) return;
-      var img = card.querySelector('.card__hero img');
-      if (!img) return;
-      img.src = p.image;
-      img.alt = p.alt || '';
+      markHeroZoom(card, {
+        src: p.image, alt: p.alt || '',
+        title: '《' + p.title + '》 — ' + p.artist,
+        meta: metaShort(p), hint: true
+      });
     }
 
     function render(p) {
+      setHero(p);
       var points = (p.points || []).map(function (t) { return '<li>' + t + '</li>'; }).join('');
       var story = (p.story || []).map(function (s) {
         return '<h3>' + s.h + '</h3><p>' + s.p + '</p>';
       }).join('');
       host.innerHTML =
-        '<figure class="art__fig">' +
+        '<figure class="art__fig is-zoomable" tabindex="0" role="button"' +
+          ' aria-label="' + escAttr((ui('lbOpen') || '크게 보기') + ' — ' + p.title + ' — ' + p.artist) + '"' +
+          ' data-zoom="1" data-zoom-src="' + escAttr(p.image) + '" data-zoom-alt="' + escAttr(p.alt || '') + '"' +
+          ' data-zoom-title="' + escAttr('《' + p.title + '》 — ' + p.artist) + '"' +
+          ' data-zoom-meta="' + escAttr(metaShort(p)) + '">' +
           '<img src="' + p.image + '" alt="' + escAttr(p.alt || '') + '">' +
+          '<span class="zoomhint" data-i18n="lbBadge" aria-hidden="true">🔍 그림 눌러 크게 보기</span>' +
           '<figcaption>' + p.title + ' — ' + p.artist + '</figcaption>' +
         '</figure>' +
         '<p class="art__title">《' + p.title + '》</p>' +
@@ -1641,11 +1679,11 @@
           var next = bySlug[pick.value];
           if (!next) return;
           render(next);
-          setHero(next);
           toast('《' + next.title + '》을(를) 걸었습니다.');
         });
       }
       bindAudio(host);
+      applyI18n(host);
     }
 
     render(bySlug[state.issue.artToday] || gallery.paintings[0]);
@@ -1670,14 +1708,16 @@
     }).join('');
 
     function setHero(a) {
-      if (!card) return;
-      var img = card.querySelector('.card__hero img');
-      if (!img) return;
-      img.src = a.image;
-      img.alt = a.alt || '';
+      markHeroZoom(card, {
+        src: a.image, alt: a.alt || '',
+        title: a.name,
+        meta: [a.season, a.vase].filter(function (x) { return !!x; }).join(' · '),
+        hint: true
+      });
     }
 
     function render(a) {
+      setHero(a);
       var mats = (a.materials || []).map(function (m) {
         return '<li><b>' + m.name + '</b> ' + (m.count || '') +
           (m.note ? ' <span class="mat__note">' + m.note + '</span>' : '') + '</li>';
@@ -1723,11 +1763,11 @@
           var next = bySlug[pick.value];
           if (!next) return;
           render(next);
-          setHero(next);
           toast(next.name + '로 바꿨습니다.');
         });
       }
       bindAudio(host);
+      applyI18n(host);
     }
 
     render(bySlug[state.issue.flowerToday] || data.arrangements[0]);
@@ -3109,10 +3149,253 @@
     });
   }
 
+  /* ═══ 그림 크게 보기(라이트박스) ═════════
+     명화·꽃꽂이·카드 그림을 눌러 어두운 화면에 크게 띄웁니다.
+     +/−, 두 번 누르기, 손가락 벌리기로 1×~3× 확대하고,
+     확대한 뒤에는 밀어서 옮겨 구석구석 볼 수 있습니다. */
+  var LB_LEVELS = [1, 2, 3];
+  var LB_MAX = 3;
+  var lb = null;
+
+  function markZoomableHeroes(root) {
+    $$('.card:not(.card--ghost) .card__hero', root).forEach(function (hero) {
+      if (hero.dataset.zoom) return;
+      var img = hero.querySelector('img');
+      if (!img) return;
+      var card = hero.closest('.card');
+      var titleEl = card ? card.querySelector('.card__title') : null;
+      var title = titleEl ? titleEl.textContent : '';
+      hero.classList.add('is-zoomable');
+      hero.dataset.zoom = '1';
+      hero.dataset.zoomSrc = img.getAttribute('src') || img.src || '';
+      hero.dataset.zoomAlt = img.getAttribute('alt') || '';
+      hero.dataset.zoomTitle = title;
+      hero.dataset.zoomMeta = '';
+      hero.setAttribute('role', 'button');
+      hero.setAttribute('tabindex', '0');
+      hero.setAttribute('aria-label', (ui('lbOpen') || '크게 보기') + (title ? ': ' + title : ''));
+    });
+  }
+
+  function initLightbox() {
+    var root = $('#lightbox');
+    if (!root || lb) return;
+    var stage = $('#lbStage');
+    var img = $('#lbImg');
+    var capTitle = $('#lbCapTitle');
+    var capMeta = $('#lbCapMeta');
+    var zoomEl = $('#lbZoom');
+    var btnIn = $('#lbIn'), btnOut = $('#lbOut'), btnReset = $('#lbReset'), btnClose = $('#lbClose');
+    if (!stage || !img) return;
+
+    var isOpen = false, scale = 1, tx = 0, ty = 0;
+    var pts = {}, drag = null, pinch = null;
+    var lastTap = 0, lastTapX = 0, lastTapY = 0;
+    var lastTrigger = null;
+
+    function dist(a, b) { return Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2)); }
+    function center() {
+      var r = stage.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+    function fmtZoom(z) { return String(Math.round(z * 10) / 10); }
+    function apply() {
+      var sw = stage.clientWidth, sh = stage.clientHeight;
+      var w = img.offsetWidth * scale, h = img.offsetHeight * scale;
+      var mx = Math.max(0, (w - sw) / 2 + 2), my = Math.max(0, (h - sh) / 2 + 2);
+      if (scale <= 1.01) { tx = 0; ty = 0; }
+      if (tx > mx) tx = mx; if (tx < -mx) tx = -mx;
+      if (ty > my) ty = my; if (ty < -my) ty = -my;
+      img.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
+      if (zoomEl) zoomEl.textContent = uiFill('lbZoomFmt', { z: fmtZoom(scale) }) || (fmtZoom(scale) + '×');
+      root.classList.toggle('is-zoomed', scale > 1.01);
+      if (btnIn) btnIn.disabled = scale >= LB_MAX - 0.01;
+      if (btnOut) btnOut.disabled = scale <= 1.01;
+      if (btnReset) btnReset.disabled = scale <= 1.01;
+    }
+    function zoomAt(ns, cx, cy) {
+      ns = Math.max(1, Math.min(LB_MAX, ns));
+      if (ns <= 1.01) { scale = 1; tx = 0; ty = 0; apply(); return; }
+      if (cx != null && cy != null) {
+        var c = center();
+        var px = cx - c.x, py = cy - c.y;
+        var r = ns / scale;
+        tx = px * (1 - r) + tx * r;
+        ty = py * (1 - r) + ty * r;
+      }
+      scale = ns;
+      apply();
+    }
+    function stepZoom(dir) {
+      var i, next;
+      if (dir > 0) {
+        next = LB_MAX;
+        for (i = 0; i < LB_LEVELS.length; i++) {
+          if (LB_LEVELS[i] > scale + 0.05) { next = LB_LEVELS[i]; break; }
+        }
+      } else {
+        next = 1;
+        for (i = LB_LEVELS.length - 1; i >= 0; i--) {
+          if (LB_LEVELS[i] < scale - 0.05) { next = LB_LEVELS[i]; break; }
+        }
+      }
+      zoomAt(next, null, null);
+    }
+    function open(src, alt, title, meta, trigger) {
+      if (!src) return;
+      lastTrigger = trigger || null;
+      scale = 1; tx = 0; ty = 0; pts = {}; drag = null; pinch = null; lastTap = 0;
+      img.src = src;
+      img.alt = alt || '';
+      if (capTitle) capTitle.textContent = title || '';
+      if (capMeta) capMeta.textContent = meta || '';
+      root.hidden = false;
+      document.body.classList.add('is-lightbox-open');
+      isOpen = true;
+      apply();
+      if (img.complete && img.naturalWidth) requestAnimationFrame(apply);
+      img.onload = function () { if (isOpen) requestAnimationFrame(apply); };
+      if (btnClose) { try { btnClose.focus({ preventScroll: true }); } catch (e) { try { btnClose.focus(); } catch (e2) {} } }
+    }
+    function close() {
+      if (!isOpen) return;
+      isOpen = false;
+      root.hidden = true;
+      document.body.classList.remove('is-lightbox-open');
+      scale = 1; tx = 0; ty = 0; pts = {}; drag = null; pinch = null;
+      img.style.transform = '';
+      var t = lastTrigger; lastTrigger = null;
+      if (t && t.focus && document.contains(t)) { try { t.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function openFrom(el) {
+      if (!el) return;
+      var src = el.getAttribute('data-zoom-src');
+      if (!src) {
+        var im = el.querySelector('img');
+        if (im) src = im.getAttribute('src') || im.src;
+      }
+      if (!src) return;
+      open(src, el.getAttribute('data-zoom-alt') || '', el.getAttribute('data-zoom-title') || '',
+        el.getAttribute('data-zoom-meta') || '', el);
+    }
+    lb = { open: open, close: close, openFrom: openFrom, isOpen: function () { return isOpen; } };
+
+    if (btnClose) btnClose.addEventListener('click', close);
+    if (btnIn) btnIn.addEventListener('click', function () { stepZoom(1); });
+    if (btnOut) btnOut.addEventListener('click', function () { stepZoom(-1); });
+    if (btnReset) btnReset.addEventListener('click', function () { zoomAt(1); });
+
+    stage.addEventListener('pointerdown', function (e) {
+      if (!isOpen) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      var ids = Object.keys(pts);
+      if (ids.length === 2) {
+        var a = pts[ids[0]], b = pts[ids[1]];
+        pinch = { d0: Math.max(1, dist(a, b)), s0: scale, tx0: tx, ty0: ty };
+        drag = null;
+        e.preventDefault();
+      } else if (ids.length === 1) {
+        drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, tx0: tx, ty0: ty,
+          moved: false, target: e.target, type: e.pointerType || 'mouse' };
+        e.preventDefault();
+      }
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!isOpen || !pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pts);
+      if (pinch && ids.length >= 2) {
+        var a = pts[ids[0]], b = pts[ids[1]];
+        var d = Math.max(1, dist(a, b));
+        var ns = Math.max(1, Math.min(LB_MAX, pinch.s0 * d / pinch.d0));
+        var c = center();
+        var mx = (a.x + b.x) / 2 - c.x, my = (a.y + b.y) / 2 - c.y;
+        var r = ns / pinch.s0;
+        scale = ns;
+        tx = mx * (1 - r) + r * pinch.tx0;
+        ty = my * (1 - r) + r * pinch.ty0;
+        apply();
+        return;
+      }
+      if (drag && drag.id === e.pointerId) {
+        var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+        if (Math.abs(dx) > 7 || Math.abs(dy) > 7) drag.moved = true;
+        if (scale > 1.01) { tx = drag.tx0 + dx; ty = drag.ty0 + dy; apply(); }
+      }
+    });
+    function endPointer(e) {
+      if (!isOpen || !pts[e.pointerId]) return;
+      delete pts[e.pointerId];
+      var left = Object.keys(pts).length;
+      if (pinch) {
+        if (left < 2) { pinch = null; drag = null; }
+        return;
+      }
+      if (!drag || drag.id !== e.pointerId) return;
+      var d = drag; drag = null;
+      if (d.moved) return;
+      if (d.target !== img) {
+        if (d.target === stage) close();
+        return;
+      }
+      if (d.type === 'mouse') {
+        zoomAt(scale > 1.01 ? 1 : 2, e.clientX, e.clientY);
+      } else {
+        var now = Date.now();
+        if (now - lastTap < 340 && Math.abs(e.clientX - lastTapX) < 44 && Math.abs(e.clientY - lastTapY) < 44) {
+          lastTap = 0;
+          zoomAt(scale > 1.01 ? 1 : 2, e.clientX, e.clientY);
+        } else {
+          lastTap = now; lastTapX = e.clientX; lastTapY = e.clientY;
+        }
+      }
+    }
+    stage.addEventListener('pointerup', endPointer);
+    stage.addEventListener('pointercancel', function (e) {
+      if (!pts[e.pointerId]) return;
+      delete pts[e.pointerId];
+      if (pinch && Object.keys(pts).length < 2) { pinch = null; drag = null; }
+      else if (drag && drag.id === e.pointerId) drag = null;
+    });
+    stage.addEventListener('wheel', function (e) {
+      if (!isOpen) return;
+      e.preventDefault();
+      var ns = Math.round(scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15) * 10) / 10;
+      zoomAt(ns, e.clientX, e.clientY);
+    }, { passive: false });
+    window.addEventListener('resize', function () { if (isOpen) apply(); });
+
+    // 여는 문: [data-zoom] 이 붙은 그림(명화 그림판·카드 그림)
+    document.addEventListener('click', function (e) {
+      if (isOpen) return;
+      var el = e.target && e.target.closest ? e.target.closest('[data-zoom]') : null;
+      if (!el || el.closest('.card--ghost')) return;
+      e.preventDefault();
+      openFrom(el);
+    });
+    // 키보드: Enter/Space 로 열고, ESC 로 닫고, + − 0 으로 확대·축소
+    document.addEventListener('keydown', function (e) {
+      if (isOpen) {
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); close(); }
+        else if (e.key === '+' || e.key === '=') { e.preventDefault(); e.stopPropagation(); stepZoom(1); }
+        else if (e.key === '-' || e.key === '_') { e.preventDefault(); e.stopPropagation(); stepZoom(-1); }
+        else if (e.key === '0') { e.preventDefault(); e.stopPropagation(); zoomAt(1); }
+        else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+          e.preventDefault(); e.stopPropagation();
+        }
+      } else if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest) {
+        var el = e.target.closest('[data-zoom]');
+        if (el && !el.closest('.card--ghost')) { e.preventDefault(); openFrom(el); }
+      }
+    }, true);
+  }
+
   /* ═══ 카드 만들기 ═════════════════════════ */
   function makeCard(o) {
     var card = document.createElement('article');
     card.className = 'card' + (o.focus ? ' card--focus' : '') +
+      (o.id === 'art' ? ' card--art' : '') + (o.id === 'flower' ? ' card--flower' : '') +
       (o.layout === 'board' ? ' card--board' : '') + (o.layout === 'wide' ? ' card--wide' : '');
     card.dataset.id = o.id;
     card.dataset.chipLabel = o.kicker;
@@ -3253,6 +3536,7 @@
     if (brandLink) brandLink.addEventListener('click', function (e) { e.preventDefault(); goHome(); });
 
     document.addEventListener('keydown', function (e) {
+      if (document.body.classList.contains('is-lightbox-open')) return;
       var t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
@@ -3425,6 +3709,7 @@
     bindShareButtons(track);
     initArtGallery(track);
     initFlowerCorner(track);
+    markZoomableHeroes(track);
     bindAudio(track);
     bindTimers(track);
     bindQuiz(track);
@@ -3535,6 +3820,7 @@
     initFont();
     initStamp();
     initPops();
+    initLightbox();
     fetch('data/issues.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {

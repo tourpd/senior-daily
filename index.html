@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="에브리데이 포스트">
 <link rel="preload" as="image" href="images/hero-quote.webp">
-<link rel="stylesheet" href="assets/style.css?v=20261218b3">
+<link rel="stylesheet" href="assets/style.css?v=20261218b4">
 </head>
 <body>
 <a class="skip" href="#deck">본문 바로가기</a>
@@ -115,9 +115,31 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/i18n.js?v=20261218b1"></script>
+<!-- ── 그림 크게 보기(라이트박스) ── -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="그림 크게 보기" data-i18n-aria="lbTitle" hidden>
+  <div class="lightbox__top">
+    <span class="lightbox__zoom" id="lbZoom" aria-live="polite">1배</span>
+    <button class="lightbox__close" id="lbClose" type="button">
+      <span aria-hidden="true">✕</span> <span data-i18n="lbClose">닫기</span>
+    </button>
+  </div>
+  <div class="lightbox__stage" id="lbStage">
+    <img class="lightbox__img" id="lbImg" alt="" draggable="false">
+  </div>
+  <div class="lightbox__bar">
+    <p class="lightbox__cap" id="lbCap"><b id="lbCapTitle"></b><span class="lightbox__meta" id="lbCapMeta"></span></p>
+    <div class="lightbox__tools" role="group" aria-label="그림 확대와 축소" data-i18n-aria="lbTools">
+      <button class="lightbox__btn" id="lbOut" type="button"><span aria-hidden="true">−</span> <span data-i18n="lbOut">축소</span></button>
+      <button class="lightbox__btn lightbox__btn--main" id="lbIn" type="button"><span aria-hidden="true">+</span> <span data-i18n="lbIn">확대</span></button>
+      <button class="lightbox__btn" id="lbReset" type="button" data-i18n="lbReset">원래대로</button>
+    </div>
+    <p class="lightbox__hint" data-i18n="lbHint">두 번 눌러 확대 · 손가락으로 밀어 옆으로 옮기기</p>
+  </div>
+</div>
+
+<script src="assets/i18n.js?v=20261218b2"></script>
 <script src="assets/inquiry.js?v=20261218a2"></script>
-<script src="assets/app.js?v=20261218b2"></script>
-<script src="assets/pwa.js?v=20261218b2"></script>
+<script src="assets/app.js?v=20261218b3"></script>
+<script src="assets/pwa.js?v=20261218b3"></script>
 </body>
 </html>
