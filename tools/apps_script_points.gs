@@ -1,6 +1,13 @@
 /**
- * 에브리데이 포스트 — 포인트 지갑 · 자사몰 교환 · 독자 사연 마당 서버 (Google Apps Script · 0원)
+ * 에브리데이 포스트 + KAF뉴스 — 공용 포인트 지갑 · 자사몰 교환 · 독자 사연 마당 서버 (Google Apps Script · 0원)
  * ──────────────────────────────────────────────────────────────────────────────
+ * KAF뉴스(kafnews.co.kr)도 같은 시트·같은 웹앱 주소를 써서, 한 휴대폰 번호로
+ * 에브리데이 포스트 · KAF 라디오 · KAF뉴스 포인트가 한 지갑에 합산됩니다.
+ *   · KAF뉴스 추가 탭: 현장제보 · 농민투표 · 투표참여 · 투표의견 · 농사퀴즈 · 농사퀴즈응모 · 맞춤구독
+ *   · KAF뉴스 추가 API: kafSubscribe | kafReport | kafPoll | kafVote | kafVoteComment |
+ *                      kafRead | kafQuiz | kafQuizAnswer  (GET ?action=kafPoll|kafQuiz)
+ *   · 채택 보너스: Apps Script 편집기에서 adoptKafReport('R-20261218-XXXX') 실행 → +1,000P
+ *
  * 저장처: 구글 시트 「에브리데이포스트_포인트_DB」
  *   · 회원DB   : A phone | B name | C consent | D points | E streak | F best_streak
  *                G last_attend_date | H welcome_paid | I total_earned | J created_at | K updated_at
@@ -39,7 +46,14 @@ var TABS = {
   stories: '사연마당',
   likes: '사연공감',
   quiz: '라디오퀴즈',
-  quizEntries: '퀴즈응모'
+  quizEntries: '퀴즈응모',
+  report: '현장제보',
+  poll: '농민투표',
+  pollVotes: '투표참여',
+  pollOpinions: '투표의견',
+  agriQuiz: '농사퀴즈',
+  agriQuizEntries: '농사퀴즈응모',
+  kafSubs: '맞춤구독'
 };
 var HEADERS = {
   members: ['phone', 'name', 'consent', 'points', 'streak', 'best_streak', 'last_attend_date',
@@ -51,6 +65,14 @@ var HEADERS = {
   quiz: ['quiz_id', 'question', 'answer', 'reward', 'max_winners', 'winners_count'],
   quizEntries: ['quiz_id', 'phone', 'nickname', 'submitted_answer', 'is_correct', 'won', 'created_at']
 };
+/* KAF뉴스 탭 — sheet_(탭이름) 이 이름 그대로 찾으므로 탭 이름으로도 넣어 둡니다. */
+HEADERS['현장제보'] = ['id', 'created_at', 'date', 'name', 'phone', 'region', 'crops', 'body', 'photo_note', 'photo_url', 'status', 'awarded', 'adopted_at'];
+HEADERS['농민투표'] = ['poll_key', 'question', 'options', 'active', 'created_at'];
+HEADERS['투표참여'] = ['vote_id', 'date', 'phone', 'choice', 'created_at'];
+HEADERS['투표의견'] = ['id', 'vote_id', 'date', 'phone', 'name', 'region', 'text', 'created_at'];
+HEADERS['농사퀴즈'] = ['quiz_key', 'question', 'answer', 'explain', 'reward', 'active'];
+HEADERS['농사퀴즈응모'] = ['quiz_id', 'date', 'phone', 'answer', 'correct', 'awarded', 'created_at'];
+HEADERS['맞춤구독'] = ['phone', 'name', 'region', 'crops', 'topics', 'created_at', 'updated_at'];
 
 /* ── 포인트 규칙 (적자 방지) ─────────────────────────────── */
 var POINTS = {
@@ -61,7 +83,15 @@ var POINTS = {
   omok_win: 100,          // 오목 승리 (하루 1회 · 참여 30P 를 이미 받았으면 70P 더해 하루 오목 100P)
   brain_3: 100,           // 두뇌 놀이터 오늘 도장 3/3
   story_submit: 100,      // 따뜻한 사연 올리기 (하루 1회)
-  radio_quiz: 500         // 라디오 퀴즈 선착순 정답 (기본값 — 시트의 reward 칸을 씁니다)
+  radio_quiz: 500,        // 라디오 퀴즈 선착순 정답 (기본값 — 시트의 reward 칸을 씁니다)
+  /* ── KAF뉴스 포인트 참여 ── */
+  kaf_subscribe: 500,     // 내 지역·작물 맞춤 뉴스 구독 (1번호 1회)
+  kaf_report: 200,        // 현장 제보·농사 사진 (하루 1회)
+  kaf_report_adopt: 1000, // 제보가 기사에 채택 (건당 1회 · 편집기 adoptKafReport 실행)
+  kaf_vote: 30,           // 오늘의 농민 투표 (하루 1회)
+  kaf_vote_comment: 50,   // 투표 한 줄 의견 (하루 1회)
+  kaf_read: 30,           // 기사 완독 도장 (하루 1회)
+  kaf_quiz: 50            // 오늘의 농사 O/X 퀴즈 정답 (하루 1회)
 };
 var EARN_REASONS = ['attend', 'omok_play', 'omok_win', 'brain_3'];
 var PENDING_REASONS = ['attend', 'attend_streak7', 'omok_play', 'omok_win', 'brain_3'];
@@ -91,7 +121,12 @@ function doGet(e) {
         stories: Math.max(0, sheet_(TABS.stories).getLastRow() - 1),
         likes: Math.max(0, sheet_(TABS.likes).getLastRow() - 1),
         quizzes: Math.max(0, sheet_(TABS.quiz).getLastRow() - 1),
-        quizEntries: Math.max(0, sheet_(TABS.quizEntries).getLastRow() - 1)
+        quizEntries: Math.max(0, sheet_(TABS.quizEntries).getLastRow() - 1),
+        reports: Math.max(0, sheet_(TABS.report).getLastRow() - 1),
+        pollVotes: Math.max(0, sheet_(TABS.pollVotes).getLastRow() - 1),
+        pollOpinions: Math.max(0, sheet_(TABS.pollOpinions).getLastRow() - 1),
+        agriQuizEntries: Math.max(0, sheet_(TABS.agriQuizEntries).getLastRow() - 1),
+        kafSubs: Math.max(0, sheet_(TABS.kafSubs).getLastRow() - 1)
       });
     } catch (err) {
       return out({ ok: false, error: 'server', detail: String(err && err.message || err) });
@@ -109,7 +144,15 @@ function doGet(e) {
     try { return out(getQuiz_(p)); }
     catch (err) { return out({ ok: false, error: 'server', detail: String(err && err.message || err) }); }
   }
-  return out({ ok: true, service: 'everyday-post-points', hint: 'POST JSON {action: register|state|earn|redeem|submitStory|listStories|likeStory|getQuiz|submitQuiz}' });
+  if (p.action === 'kafPoll') {
+    try { return out(kafPoll_(p)); }
+    catch (err) { return out({ ok: false, error: 'server', detail: String(err && err.message || err) }); }
+  }
+  if (p.action === 'kafQuiz') {
+    try { return out(kafQuiz_(p)); }
+    catch (err) { return out({ ok: false, error: 'server', detail: String(err && err.message || err) }); }
+  }
+  return out({ ok: true, service: 'everyday-post-points', hint: 'POST JSON {action: register|state|earn|redeem|submitStory|listStories|likeStory|getQuiz|submitQuiz|kafSubscribe|kafReport|kafPoll|kafVote|kafVoteComment|kafRead|kafQuiz|kafQuizAnswer}' });
 }
 
 function doPost(e) {
@@ -132,6 +175,15 @@ function doPost(e) {
     if (action === 'likeStory') return out(likeStory_(d));
     if (action === 'getQuiz') return out(getQuiz_(d));
     if (action === 'submitQuiz') return out(submitQuiz_(d));
+    /* ── KAF뉴스 포인트 참여 ── */
+    if (action === 'kafSubscribe') return out(kafSubscribe_(d));
+    if (action === 'kafReport') return out(kafReport_(d));
+    if (action === 'kafPoll') return out(kafPoll_(d));
+    if (action === 'kafVote') return out(kafVote_(d));
+    if (action === 'kafVoteComment') return out(kafVoteComment_(d));
+    if (action === 'kafRead') return out(kafRead_(d));
+    if (action === 'kafQuiz') return out(kafQuiz_(d));
+    if (action === 'kafQuizAnswer') return out(kafQuizAnswer_(d));
     if (action === 'health') return doGet({ parameter: { health: 1 } });
     return out({ ok: false, error: 'unknown_action' });
   } catch (err) {
@@ -221,13 +273,16 @@ function state_(d) {
 
 function stateFrom_(member, lsh, msh) {
   var today = today_();
-  var flags = { attend: false, omok_play: false, omok_win: false, brain_3: false, story_submit: false };
+  var flags = { attend: false, omok_play: false, omok_win: false, brain_3: false, story_submit: false,
+    kaf_report: false, kaf_vote: false, kaf_vote_comment: false, kaf_read: false, kaf_quiz: false,
+    kaf_subscribe: false };
   var history = [];
   var redemptions = [];
   var lrows = ledgerRows_(lsh);
   for (var i = lrows.length - 1; i >= 0; i--) {
     var r = lrows[i];
     if (r.phone !== member.phone) continue;
+    if (r.reason === 'kaf_subscribe') flags.kaf_subscribe = true; // 1번호 1회(평생)
     if (r.date === today && flags.hasOwnProperty(r.reason)) flags[r.reason] = true;
     if (history.length < 25) {
       history.push({ date: r.date, reason: r.reason, points: r.points, note: r.note, at: r.created_at });
@@ -831,7 +886,7 @@ function sheet_(name) {
   if (!sh) {
     sh = ss.insertSheet(name);
   }
-  if (sh.getLastRow() === 0) {
+  if (sh.getLastRow() === 0 && HEADERS[name]) {
     sh.getRange(1, 1, 1, HEADERS[name].length).setValues([HEADERS[name]]);
     sh.setFrozenRows(1);
   }
@@ -981,4 +1036,656 @@ function notifyStory_(nickname, phone, title, body, status, awarded, at) {
     ];
     MailApp.sendEmail(NOTIFY_TO, subject, lines.join('\n'));
   } catch (err) { /* 메일 권한이 없어도 접수는 그대로 둡니다 */ }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * KAF뉴스(kafnews.co.kr) 포인트 참여 — 같은 지갑(회원DB·적립내역)을 그대로 씁니다.
+ *   1) ⭐ 내 지역·작물 맞춤 뉴스 구독 +500P (1번호 1회)   → kafSubscribe
+ *   2) 📸 현장 제보 & 농사 사진 (+200P 하루 1회 · 채택 +1,000P) → kafReport / adoptKafReport()
+ *   3) 🗳️ 오늘의 농민 투표 (+30P 하루 1회) · 한 줄 의견 (+50P 하루 1회) → kafPoll / kafVote / kafVoteComment
+ *   4) 📖 기사 완독 도장 (+30P 하루 1회) · ✅ 오늘의 농사 O/X 퀴즈 (+50P 하루 1회) → kafRead / kafQuiz / kafQuizAnswer
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+/* 시트가 비어 있을 때를 대비한 기본 투표·퀴즈(시트의 농민투표·농사퀴즈 탭이 있으면 그 내용을 씁니다) */
+var KAF_FALLBACK_POLLS = [
+  { key: 'winter-cost', question: '올겨울 한파 대비, 가장 걱정되는 비용은?',
+    options: ['난방·전기요금', '비닐·보온자재', '동파·설비 수리', '사료·급수 관리'] },
+  { key: 'first-job', question: '내년 영농, 가장 먼저 손대고 싶은 곳은?',
+    options: ['하우스·시설 개선', '농기계 교체·수리', '품종·재배법 바꾸기', '판로·직거래 넓히기'] }
+];
+var KAF_FALLBACK_QUIZZES = [
+  { key: 'humid-spray', question: '하우스 습도가 90%를 넘어 오래 머물 때, 물에 타서 뿌리는 약을 치면 병을 키운다.', answer: 'O',
+    explain: '잿빛곰팡이병은 저온다습(20도 전후, 상대습도 90% 이상)에서 번집니다. 물에 타 뿌리는 약은 잎을 적시고 습도를 더 올려 병을 키우므로, 등록된 과립훈연제를 해 진 뒤 처리하고 다음 날 아침 일찍 환기해야 합니다.', reward: 50 },
+  { key: 'silver-snow', question: '20일 동해안에 내리는 눈은 물기를 머금은 습설이라, 같은 양이어도 지붕에 더 무겁게 얹힌다.', answer: 'O',
+    explain: '동해안으로 들어오는 눈은 습설이어서 하우스·축사 지붕에 무겁게 얹힙니다. 눈 오기 전에 골조 연결부와 비닐을 점검하고 보강 지주를 세우는 것이 우선입니다.', reward: 50 }
+];
+
+function kafYmd_() { return today_().replace(/-/g, ''); }
+function kafDayIndex_() {
+  var p = today_().split('-');
+  return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+}
+
+/* ── 시트 목록 읽기 ─────────────────────────────────────────── */
+function kafPollDefs_() {
+  var sh = sheet_(TABS.poll);
+  var n = sh.getLastRow();
+  var list = [];
+  if (n > 1) {
+    var v = sh.getRange(2, 1, n - 1, 5).getValues();
+    for (var i = 0; i < v.length; i++) {
+      var key = String(v[i][0] || '').trim();
+      if (!key) continue;
+      if (String(v[i][3] || 'Y').trim().toUpperCase() === 'N') continue;
+      var opts = String(v[i][2] || '').split('|').map(function (s) { return s.trim(); }).filter(function (s) { return !!s; });
+      if (opts.length < 2) continue;
+      list.push({ key: key, question: String(v[i][1] || ''), options: opts });
+    }
+  }
+  return list.length ? list : KAF_FALLBACK_POLLS;
+}
+function kafTodayPoll_() {
+  var list = kafPollDefs_();
+  var idx = kafDayIndex_() % list.length;
+  var p = list[idx];
+  return { voteId: p.key + '-' + kafYmd_(), key: p.key, date: today_(), question: p.question, options: p.options };
+}
+function kafQuizDefs_() {
+  var sh = sheet_(TABS.agriQuiz);
+  var n = sh.getLastRow();
+  var list = [];
+  if (n > 1) {
+    var v = sh.getRange(2, 1, n - 1, 6).getValues();
+    for (var i = 0; i < v.length; i++) {
+      var key = String(v[i][0] || '').trim();
+      if (!key) continue;
+      if (String(v[i][5] || 'Y').trim().toUpperCase() === 'N') continue;
+      var ans = String(v[i][2] || '').trim().toUpperCase();
+      if (ans !== 'O' && ans !== 'X') continue;
+      list.push({ key: key, question: String(v[i][1] || ''), answer: ans,
+        explain: String(v[i][3] || ''), reward: Number(v[i][4]) || POINTS.kaf_quiz });
+    }
+  }
+  return list.length ? list : KAF_FALLBACK_QUIZZES;
+}
+function kafTodayQuiz_() {
+  var list = kafQuizDefs_();
+  var q = list[kafDayIndex_() % list.length];
+  return { quizId: q.key + '-' + kafYmd_(), key: q.key, date: today_(), question: q.question,
+    answer: q.answer, explain: q.explain || '', reward: Number(q.reward) || POINTS.kaf_quiz };
+}
+
+/* ── 적립내역 확인 도우미 ───────────────────────────────────── */
+function kafHasLedger_(lsh, phone, date, reason) {
+  var rows = ledgerRows_(lsh);
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].phone === phone && rows[i].date === date && rows[i].reason === reason) return true;
+  }
+  return false;
+}
+function kafHasLedgerEver_(lsh, phone, reason) {
+  var rows = ledgerRows_(lsh);
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].phone === phone && rows[i].reason === reason) return true;
+  }
+  return false;
+}
+function kafHasLedgerNote_(lsh, phone, reason, needle) {
+  var rows = ledgerRows_(lsh);
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].phone === phone && rows[i].reason === reason && rows[i].note.indexOf(needle) >= 0) return true;
+  }
+  return false;
+}
+function kafNewCode_(sh, prefix, today) {
+  var alpha = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var ymd = String(today).replace(/-/g, '');
+  var used = {};
+  var n = sh.getLastRow();
+  if (n > 1) {
+    var v = sh.getRange(2, 1, n - 1, 1).getValues();
+    for (var i = 0; i < v.length; i++) used[String(v[i][0])] = 1;
+  }
+  for (var tries = 0; tries < 30; tries++) {
+    var s = '';
+    for (var k = 0; k < 4; k++) s += alpha.charAt(Math.floor(Math.random() * alpha.length));
+    var code = prefix + '-' + ymd + '-' + s;
+    if (!used[code]) return code;
+  }
+  return prefix + '-' + ymd + '-' + String(Date.now()).slice(-4);
+}
+
+/* ── 1) ⭐ 내 지역·작물 맞춤 뉴스 구독 (+500P · 1번호 1회) ── */
+function kafSubscribe_(d) {
+  var phone = normPhone_(d.phone);
+  if (!phone) return { ok: false, error: 'phone_invalid' };
+  var name = cut_(d.name, 20);
+  var region = cut_(d.region, 60);
+  var crops = cut_(d.crops, 80);
+  var topics = cut_(d.topics, 60);
+
+  return withLock_(function () {
+    var msh = sheet_(TABS.members);
+    var lsh = sheet_(TABS.ledger);
+    var row = findMemberRow_(msh, phone);
+    if (!row) return { ok: false, error: 'not_registered' };
+    var member = memberFromRow_(msh.getRange(row, 1, 1, HEADERS.members.length).getValues()[0]);
+    if (name) member.name = name;
+    var at = now_();
+    var today = today_();
+
+    // 맞춤구독 탭 — 전화번호 기준 upsert
+    var ssh = sheet_(TABS.kafSubs);
+    var sn = ssh.getLastRow();
+    var srow = 0, created = at;
+    if (sn > 1) {
+      var sv = ssh.getRange(2, 1, sn - 1, HEADERS['맞춤구독'].length).getValues();
+      for (var i = 0; i < sv.length; i++) {
+        if (String(sv[i][0]).replace(/[^0-9]/g, '') === phone) {
+          srow = i + 2; created = String(sv[i][5] || at);
+          // 이번에 비워 보낸 칸은 앞서 저장한 값을 그대로 둡니다.
+          if (!region) region = String(sv[i][2] || '');
+          if (!crops) crops = String(sv[i][3] || '');
+          if (!topics) topics = String(sv[i][4] || '');
+          break;
+        }
+      }
+    }
+    var vals = [[phone, member.name, region, crops, topics, created, at]];
+    if (srow) {
+      ssh.getRange(srow, 1, 1, HEADERS['맞춤구독'].length).setNumberFormat('@');
+      ssh.getRange(srow, 1, 1, HEADERS['맞춤구독'].length).setValues(vals);
+    } else {
+      var nr = ssh.getLastRow() + 1;
+      ssh.getRange(nr, 1, 1, HEADERS['맞춤구독'].length).setNumberFormat('@');
+      ssh.getRange(nr, 1, 1, HEADERS['맞춤구독'].length).setValues(vals);
+    }
+
+    var awarded = 0, already = false;
+    if (!kafHasLedgerEver_(lsh, phone, 'kaf_subscribe')) {
+      awarded = POINTS.kaf_subscribe;
+      addLedger_(lsh, phone, today, 'kaf_subscribe', awarded,
+        '⭐ KAF뉴스 내 지역·작물 맞춤 뉴스 구독', member);
+    } else {
+      already = true;
+    }
+    member.updated_at = at;
+    msh.getRange(row, 1, 1, HEADERS.members.length).setValues([memberRow_(member)]);
+
+    var res = stateFrom_(member, lsh, msh);
+    res.awarded = awarded;
+    res.already = already;
+    res.subscription = { region: region, crops: crops, topics: topics };
+    return res;
+  });
+}
+
+/* ── 2) 📸 현장 제보 & 농사 사진 (+200P 하루 1회 · 채택 +1,000P) ── */
+function kafReport_(d) {
+  var phone = normPhone_(d.phone);
+  if (!phone) return { ok: false, error: 'phone_invalid' };
+  var body = cut_(d.body, 1000);
+  if (body.length < 5) return { ok: false, error: 'body_short' };
+  if (!truthy_(d.consent)) return { ok: false, error: 'consent_required' };
+  var name = cut_(d.name, 20);
+  var region = cut_(d.region, 40);
+  var crops = cut_(d.crops, 60);
+  var photoNote = cut_(d.photoNote, 200);
+  var photo = (d.photo && typeof d.photo === 'object' && d.photo.data) ? d.photo : null;
+
+  return withLock_(function () {
+    var msh = sheet_(TABS.members);
+    var lsh = sheet_(TABS.ledger);
+    var row = findMemberRow_(msh, phone);
+    if (!row) return { ok: false, error: 'not_registered' };
+    var member = memberFromRow_(msh.getRange(row, 1, 1, HEADERS.members.length).getValues()[0]);
+    if (name) member.name = name;
+    var at = now_();
+    var today = today_();
+    var rsh = sheet_(TABS.report);
+    var id = kafNewCode_(rsh, 'R', today);
+
+    var photoUrl = '';
+    if (photo) photoUrl = kafSaveReportPhoto_(id, photo);
+
+    var awarded = 0;
+    if (!kafHasLedger_(lsh, phone, today, 'kaf_report')) {
+      awarded = POINTS.kaf_report;
+      addLedger_(lsh, phone, today, 'kaf_report', awarded, '📸 현장 제보 접수 (' + id + ')', member);
+    }
+    member.updated_at = at;
+    msh.getRange(row, 1, 1, HEADERS.members.length).setValues([memberRow_(member)]);
+
+    var nr = rsh.getLastRow() + 1;
+    rsh.getRange(nr, 1, 1, HEADERS['현장제보'].length).setNumberFormat('@');
+    rsh.getRange(nr, 1, 1, HEADERS['현장제보'].length).setValues([[
+      id, at, today, member.name, phone, region, crops, body, photoNote, photoUrl,
+      '접수', awarded, ''
+    ]]);
+
+    kafNotifyReport_({ id: id, at: at, name: member.name, phone: phone, region: region, crops: crops,
+      body: body, photoNote: photoNote, photoUrl: photoUrl, awarded: awarded }, photo);
+
+    var res = stateFrom_(member, lsh, msh);
+    res.awarded = awarded;
+    res.reportId = id;
+    res.photoUrl = photoUrl;
+    return res;
+  });
+}
+
+function kafSaveReportPhoto_(id, photo) {
+  try {
+    var b64 = String(photo.data || '').replace(/^data:[^,]+,/, '');
+    if (!b64) return '';
+    var bytes = Utilities.base64Decode(b64);
+    if (!bytes || bytes.length > 6 * 1024 * 1024) return '';
+    var mime = String(photo.type || 'image/jpeg').slice(0, 60);
+    var ext = mime.indexOf('png') >= 0 ? '.png' : (mime.indexOf('webp') >= 0 ? '.webp' : '.jpg');
+    var folder;
+    var it = DriveApp.getFoldersByName('KAF뉴스_현장제보_사진');
+    if (it.hasNext()) folder = it.next(); else folder = DriveApp.createFolder('KAF뉴스_현장제보_사진');
+    var file = folder.createFile(Utilities.newBlob(bytes, mime, id + ext));
+    try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+    return file.getUrl();
+  } catch (err) { return ''; }
+}
+
+function kafNotifyReport_(rep, photo) {
+  if (!NOTIFY_TO) return;
+  try {
+    var subject = '[KAF뉴스] 📸 현장 제보 — ' + rep.name + ' · ' + (rep.region || '지역 미입력') + ' (' + rep.id + ')';
+    var lines = [
+      'KAF뉴스 현장 제보 창구로 새 제보가 들어왔습니다.',
+      '',
+      '접수번호: ' + rep.id,
+      '시각: ' + rep.at + ' (KST)',
+      '이름: ' + rep.name,
+      '전화번호: ' + rep.phone,
+      '지역: ' + (rep.region || '-'),
+      '작물·품목: ' + (rep.crops || '-'),
+      '제보 내용: ' + rep.body,
+      '사진 설명: ' + (rep.photoNote || '-'),
+      '사진 파일: ' + (rep.photoUrl || (photo ? '메일 첨부' : '없음')),
+      '지급 포인트: ' + rep.awarded + 'P (하루 1회)',
+      '',
+      '기사로 채택하면 Apps Script 편집기에서 adoptKafReport(\'' + rep.id + '\') 를 실행해 +1,000P를 지급하세요.',
+      '시트: https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit'
+    ];
+    var opts = {};
+    if (photo && photo.data) {
+      var b64 = String(photo.data).replace(/^data:[^,]+,/, '');
+      opts.attachments = [{
+        fileName: String(photo.name || (rep.id + '.jpg')).slice(0, 60),
+        content: b64,
+        mimeType: String(photo.type || 'image/jpeg')
+      }];
+      opts.name = 'KAF뉴스 현장제보';
+    }
+    MailApp.sendEmail(NOTIFY_TO, subject, lines.join('\n'), opts);
+  } catch (err) { /* 사진 첨부·메일 권한이 없어도 접수는 그대로 */ }
+}
+
+/* 제보 기사 채택 보너스 +1,000P — Apps Script 편집기에서 직접 실행합니다.
+   예) adoptKafReport('R-20261218-ABCD') → 그 제보자에게 +1,000P, 상태 '채택' */
+function adoptKafReport(reportId) {
+  return withLock_(function () {
+    var rsh = sheet_(TABS.report);
+    var n = rsh.getLastRow();
+    if (n < 2) return { ok: false, error: 'not_found' };
+    var v = rsh.getRange(2, 1, n - 1, HEADERS['현장제보'].length).getValues();
+    var row = 0, rep = null;
+    for (var i = 0; i < v.length; i++) {
+      if (String(v[i][0]) === String(reportId)) { row = i + 2; rep = v[i]; break; }
+    }
+    if (!rep) return { ok: false, error: 'not_found' };
+    var phone = String(rep[4]).replace(/[^0-9]/g, '');
+    var msh = sheet_(TABS.members);
+    var mrow = findMemberRow_(msh, phone);
+    if (!mrow) return { ok: false, error: 'not_registered', phone: phone };
+    var member = memberFromRow_(msh.getRange(mrow, 1, 1, HEADERS.members.length).getValues()[0]);
+    var lsh = sheet_(TABS.ledger);
+    if (kafHasLedgerNote_(lsh, phone, 'kaf_report_adopt', String(reportId))) {
+      return { ok: true, already: true, phone: phone, points: member.points };
+    }
+    var at = now_();
+    addLedger_(lsh, phone, today_(), 'kaf_report_adopt', POINTS.kaf_report_adopt,
+      '📸 현장 제보 기사 채택 (' + reportId + ')', member);
+    member.updated_at = at;
+    msh.getRange(mrow, 1, 1, HEADERS.members.length).setValues([memberRow_(member)]);
+    rsh.getRange(row, 11).setValue('채택');
+    rsh.getRange(row, 13).setValue(at);
+    return { ok: true, already: false, phone: phone, points: member.points, awarded: POINTS.kaf_report_adopt };
+  });
+}
+
+/* ── 3) 🗳️ 오늘의 농민 투표 & 한 줄 의견 ─────────────────── */
+function kafPollCounts_(voteId, nOpts) {
+  var counts = [];
+  for (var k = 0; k < nOpts; k++) counts.push(0);
+  var sh = sheet_(TABS.pollVotes);
+  var n = sh.getLastRow();
+  if (n > 1) {
+    var v = sh.getRange(2, 1, n - 1, 4).getValues();
+    for (var i = 0; i < v.length; i++) {
+      if (String(v[i][0]) !== voteId) continue;
+      var c = Number(v[i][3]);
+      if (c >= 1 && c <= nOpts) counts[c - 1]++;
+    }
+  }
+  return counts;
+}
+function kafPercents_(counts) {
+  var total = 0;
+  counts.forEach(function (c) { total += c; });
+  return counts.map(function (c) { return total ? Math.round(c * 100 / total) : 0; });
+}
+function kafMyVote_(voteId, phone) {
+  if (!phone) return 0;
+  var sh = sheet_(TABS.pollVotes);
+  var n = sh.getLastRow();
+  if (n < 2) return 0;
+  var v = sh.getRange(2, 1, n - 1, 4).getValues();
+  for (var i = v.length - 1; i >= 0; i--) {
+    if (String(v[i][0]) === voteId && String(v[i][2]).replace(/[^0-9]/g, '') === phone) return Number(v[i][3]) || 0;
+  }
+  return 0;
+}
+function kafHasOpinion_(voteId, phone) {
+  var sh = sheet_(TABS.pollOpinions);
+  var n = sh.getLastRow();
+  if (n < 2) return false;
+  var v = sh.getRange(2, 1, n - 1, 4).getValues();
+  for (var i = v.length - 1; i >= 0; i--) {
+    if (String(v[i][1]) === voteId && String(v[i][3]).replace(/[^0-9]/g, '') === phone) return true;
+  }
+  return false;
+}
+function kafRecentOpinions_(voteId, limit) {
+  var out = [];
+  var sh = sheet_(TABS.pollOpinions);
+  var n = sh.getLastRow();
+  if (n > 1) {
+    var v = sh.getRange(2, 1, n - 1, HEADERS['투표의견'].length).getValues();
+    for (var i = v.length - 1; i >= 0 && out.length < limit; i--) {
+      if (String(v[i][1]) !== voteId) continue;
+      out.push({ id: String(v[i][0]), name: String(v[i][4] || '농민'), region: String(v[i][5] || ''),
+        text: String(v[i][6] || ''), at: String(v[i][7] || '') });
+    }
+  }
+  return out;
+}
+function kafPoll_(d) {
+  var p = kafTodayPoll_();
+  var counts = kafPollCounts_(p.voteId, p.options.length);
+  var total = 0; counts.forEach(function (c) { total += c; });
+  var phone = normPhone_(d.phone || '');
+  var myChoice = kafMyVote_(p.voteId, phone);
+  return {
+    ok: true, today: p.date,
+    poll: {
+      voteId: p.voteId, question: p.question, options: p.options,
+      counts: counts, percents: kafPercents_(counts), total: total,
+      myChoice: myChoice, myComment: phone ? kafHasOpinion_(p.voteId, phone) : false,
+      comments: kafRecentOpinions_(p.voteId, 8)
+    }
+  };
+}
+function kafVote_(d) {
+  var phone = normPhone_(d.phone);
+  if (!phone) return { ok: false, error: 'phone_invalid' };
+  var p = kafTodayPoll_();
+  var voteId = String(d.voteId || p.voteId);
+  if (voteId !== p.voteId) return { ok: false, error: 'poll_expired', voteId: p.voteId };
+  var choice = parseInt(d.choice, 10);
+  if (!(choice >= 1 && choice <= p.options.length)) return { ok: false, error: 'choice_invalid' };
+  var comment = cut_(d.comment, 100);
+  var region = cut_(d.region, 30);
+
+  return withLock_(function () {
+    var msh = sheet_(TABS.members);
+    var lsh = sheet_(TABS.ledger);
+    var mrow = findMemberRow_(msh, phone);
+    if (!mrow) return { ok: false, error: 'not_registered' };
+    var member = memberFromRow_(msh.getRange(mrow, 1, 1, HEADERS.members.length).getValues()[0]);
+    var at = now_();
+    var today = today_();
+    var awarded = 0;
+    var duplicate = kafMyVote_(voteId, phone) > 0;
+
+    if (!duplicate) {
+      var vsh = sheet_(TABS.pollVotes);
+      var vr = vsh.getLastRow() + 1;
+      vsh.getRange(vr, 1, 1, HEADERS['투표참여'].length).setNumberFormat('@');
+      vsh.getRange(vr, 1, 1, HEADERS['투표참여'].length).setValues([[voteId, today, phone, choice, at]]);
+      if (!kafHasLedger_(lsh, phone, today, 'kaf_vote')) {
+        addLedger_(lsh, phone, today, 'kaf_vote', POINTS.kaf_vote, '🗳️ 오늘의 농민 투표 참여', member);
+        awarded += POINTS.kaf_vote;
+      }
+    }
+
+    var commentAwarded = 0;
+    if (comment && comment.length >= 2 && !kafHasOpinion_(voteId, phone)) {
+      var osh = sheet_(TABS.pollOpinions);
+      var or = osh.getLastRow() + 1;
+      osh.getRange(or, 1, 1, HEADERS['투표의견'].length).setNumberFormat('@');
+      osh.getRange(or, 1, 1, HEADERS['투표의견'].length).setValues([[
+        kafNewCode_(osh, 'O', today), voteId, today, phone, member.name, region, comment, at
+      ]]);
+      if (!kafHasLedger_(lsh, phone, today, 'kaf_vote_comment')) {
+        addLedger_(lsh, phone, today, 'kaf_vote_comment', POINTS.kaf_vote_comment, '🗳️ 투표 한 줄 의견', member);
+        awarded += POINTS.kaf_vote_comment;
+        commentAwarded = POINTS.kaf_vote_comment;
+      }
+    }
+
+    member.updated_at = at;
+    msh.getRange(mrow, 1, 1, HEADERS.members.length).setValues([memberRow_(member)]);
+
+    var counts = kafPollCounts_(voteId, p.options.length);
+    var total = 0; counts.forEach(function (c) { total += c; });
+    var res = stateFrom_(member, lsh, msh);
+    res.duplicate = duplicate;
+    res.awarded = awarded;
+    res.commentAwarded = commentAwarded;
+    res.poll = {
+      voteId: voteId, question: p.question, options: p.options,
+      counts: counts, percents: kafPercents_(counts), total: total,
+      myChoice: choice, myComment: kafHasOpinion_(voteId, phone),
+      comments: kafRecentOpinions_(voteId, 8)
+    };
+    return res;
+  });
+}
+function kafVoteComment_(d) {
+  var phone = normPhone_(d.phone);
+  if (!phone) return { ok: false, error: 'phone_invalid' };
+  var text = cut_(d.text || d.comment, 100);
+  if (text.length < 2) return { ok: false, error: 'text_short' };
+  var p = kafTodayPoll_();
+  var voteId = String(d.voteId || p.voteId);
+  if (voteId !== p.voteId) return { ok: false, error: 'poll_expired', voteId: p.voteId };
+  var region = cut_(d.region, 30);
+
+  return withLock_(function () {
+    var msh = sheet_(TABS.members);
+    var lsh = sheet_(TABS.ledger);
+    var mrow = findMemberRow_(msh, phone);
+    if (!mrow) return { ok: false, error: 'not_registered' };
+    var member = memberFromRow_(msh.getRange(mrow, 1, 1, HEADERS.members.length).getValues()[0]);
+    var at = now_();
+    var today = today_();
+    var awarded = 0, already = false;
+
+    if (kafHasOpinion_(voteId, phone)) {
+      already = true;
+    } else {
+      var osh = sheet_(TABS.pollOpinions);
+      var or = osh.getLastRow() + 1;
+      osh.getRange(or, 1, 1, HEADERS['투표의견'].length).setNumberFormat('@');
+      osh.getRange(or, 1, 1, HEADERS['투표의견'].length).setValues([[
+        kafNewCode_(osh, 'O', today), voteId, today, phone, member.name, region, text, at
+      ]]);
+      if (!kafHasLedger_(lsh, phone, today, 'kaf_vote_comment')) {
+        awarded = POINTS.kaf_vote_comment;
+        addLedger_(lsh, phone, today, 'kaf_vote_comment', awarded, '🗳️ 투표 한 줄 의견', member);
+      }
+      member.updated_at = at;
+      msh.getRange(mrow, 1, 1, HEADERS.members.length).setValues([memberRow_(member)]);
+    }
+
+    var counts = kafPollCounts_(voteId, p.options.length);
+    var total = 0; counts.forEach(function (c) { total += c; });
+    var res = stateFrom_(member, lsh, msh);
+    res.already = already;
+    res.awarded = awarded;
+    res.poll = {
+      voteId: voteId, question: p.question, options: p.options,
+      counts: counts, percents: kafPercents_(counts), total: total,
+      myChoice: kafMyVote_(voteId, phone), myComment: true,
+      comments: kafRecentOpinions_(voteId, 8)
+    };
+    return res;
+  });
+}
+
+/* ── 4a) 📖 기사 완독 도장 (+30P 하루 1회) ─────────────────── */
+function kafRead_(d) {
+  var phone = normPhone_(d.phone);
+  if (!phone) return { ok: false, error: 'phone_invalid' };
+  var articleId = cut_(d.articleId, 40);
+  if (!articleId) return { ok: false, error: 'article_required' };
+
+  return withLock_(function () {
+    var msh = sheet_(TABS.members);
+    var lsh = sheet_(TABS.ledger);
+    var mrow = findMemberRow_(msh, phone);
+    if (!mrow) return { ok: false, error: 'not_registered' };
+    var member = memberFromRow_(msh.getRange(mrow, 1, 1, HEADERS.members.length).getValues()[0]);
+    var at = now_();
+    var today = today_();
+    var awarded = 0, duplicate = false;
+    if (kafHasLedger_(lsh, phone, today, 'kaf_read')) {
+      duplicate = true;
+    } else {
+      awarded = POINTS.kaf_read;
+      addLedger_(lsh, phone, today, 'kaf_read', awarded, '📖 기사 완독 도장 (' + articleId + ')', member);
+      member.updated_at = at;
+      msh.getRange(mrow, 1, 1, HEADERS.members.length).setValues([memberRow_(member)]);
+    }
+    var res = stateFrom_(member, lsh, msh);
+    res.duplicate = duplicate;
+    res.awarded = awarded;
+    res.articleId = articleId;
+    return res;
+  });
+}
+
+/* ── 4b) ✅ 오늘의 농사 O/X 퀴즈 (+50P 하루 1회) ──────────── */
+function kafQuizMy_(quizId, phone) {
+  if (!phone) return null;
+  var sh = sheet_(TABS.agriQuizEntries);
+  var n = sh.getLastRow();
+  if (n < 2) return null;
+  var v = sh.getRange(2, 1, n - 1, HEADERS['농사퀴즈응모'].length).getValues();
+  for (var i = v.length - 1; i >= 0; i--) {
+    if (String(v[i][0]) === quizId && String(v[i][2]).replace(/[^0-9]/g, '') === phone) {
+      return { answer: String(v[i][3] || '').toUpperCase(), correct: String(v[i][4]) === 'Y',
+        awarded: Number(v[i][5]) || 0, at: String(v[i][6] || '') };
+    }
+  }
+  return null;
+}
+function kafQuiz_(d) {
+  var q = kafTodayQuiz_();
+  var phone = normPhone_(d.phone || '');
+  var my = kafQuizMy_(q.quizId, phone);
+  var res = {
+    ok: true, today: q.date,
+    quiz: { quizId: q.quizId, question: q.question, reward: q.reward }
+  };
+  if (my) {
+    res.my = { answered: true, answer: my.answer, correct: my.correct, awarded: my.awarded };
+    res.answer = q.answer;
+    res.explain = q.explain;
+  }
+  return res;
+}
+function kafQuizAnswer_(d) {
+  var phone = normPhone_(d.phone);
+  if (!phone) return { ok: false, error: 'phone_invalid' };
+  var ans = String(d.answer || '').toUpperCase().replace(/[^OX]/g, '').charAt(0);
+  if (ans !== 'O' && ans !== 'X') return { ok: false, error: 'answer_invalid' };
+  var q = kafTodayQuiz_();
+  var quizId = String(d.quizId || q.quizId);
+  if (quizId !== q.quizId) return { ok: false, error: 'quiz_expired', quizId: q.quizId };
+
+  return withLock_(function () {
+    var msh = sheet_(TABS.members);
+    var lsh = sheet_(TABS.ledger);
+    var mrow = findMemberRow_(msh, phone);
+    if (!mrow) return { ok: false, error: 'not_registered' };
+    var member = memberFromRow_(msh.getRange(mrow, 1, 1, HEADERS.members.length).getValues()[0]);
+    var at = now_();
+    var today = today_();
+
+    var mine = kafQuizMy_(quizId, phone);
+    if (mine) {
+      var prev = stateFrom_(member, lsh, msh);
+      prev.already = true;
+      prev.correct = mine.correct;
+      prev.myAnswer = mine.answer;
+      prev.answer = q.answer;
+      prev.explain = q.explain;
+      prev.awarded = 0;
+      prev.quizId = quizId;
+      return prev;
+    }
+
+    var correct = (ans === q.answer);
+    var awarded = 0;
+    if (correct && !kafHasLedger_(lsh, phone, today, 'kaf_quiz')) {
+      awarded = q.reward;
+      addLedger_(lsh, phone, today, 'kaf_quiz', awarded, '✅ 오늘의 농사 O/X 퀴즈 정답', member);
+    }
+    member.updated_at = at;
+    msh.getRange(mrow, 1, 1, HEADERS.members.length).setValues([memberRow_(member)]);
+
+    var esh = sheet_(TABS.agriQuizEntries);
+    var er = esh.getLastRow() + 1;
+    esh.getRange(er, 1, 1, HEADERS['농사퀴즈응모'].length).setNumberFormat('@');
+    esh.getRange(er, 1, 1, HEADERS['농사퀴즈응모'].length).setValues([[
+      quizId, today, phone, ans, correct ? 'Y' : 'N', awarded, at
+    ]]);
+
+    var res = stateFrom_(member, lsh, msh);
+    res.already = false;
+    res.correct = correct;
+    res.myAnswer = ans;
+    res.answer = q.answer;
+    res.explain = q.explain;
+    res.awarded = awarded;
+    res.quizId = quizId;
+    return res;
+  });
+}
+
+/* Drive 권한 확인·승인용 — Apps Script 편집기에서 kafDriveCheck 를 한 번 실행하면
+   현장 제보 사진 폴더(KAF뉴스_현장제보_사진)를 만들고 Drive 권한을 승인합니다.
+   (웹앱 배포본은 '나'로 실행되므로 이 승인이 있으면 현장 제보 사진이 Drive에 저장됩니다.) */
+function kafDriveCheck() {
+  try {
+    var it = DriveApp.getFoldersByName('KAF뉴스_현장제보_사진');
+    var folder = it.hasNext() ? it.next() : DriveApp.createFolder('KAF뉴스_현장제보_사진');
+    var bytes = Utilities.base64Decode('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=');
+    var file = folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', 'kaf-drive-check-' + Date.now() + '.jpg'));
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    var okMsg = 'OK ' + file.getUrl();
+    Logger.log(okMsg);
+    return okMsg;
+  } catch (err) {
+    var errMsg = 'ERR ' + (err && err.stack || err);
+    Logger.log(errMsg);
+    return errMsg;
+  }
 }
