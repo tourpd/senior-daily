@@ -1671,6 +1671,7 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 /* 첫 장 위의 띠 — 어르신 눈에도 바로 보이게 크고 따뜻하게 */
 .installbar {
   display: flex; align-items: stretch; gap: 6px;
+  max-width: 34rem;
   margin: 0 0 .75em;
   padding: 6px 6px 6px 0;
   border: 1px solid #f3c9b6;
