@@ -130,7 +130,7 @@
     lastFocus = document.activeElement;
     el.innerHTML =
       '<div class="sheet__bg" data-sheet-close></div>' +
-      '<div class="sheet__box" role="dialog" aria-modal="true" aria-labelledby="pwaSheetTitle">' +
+      '<div class="sheet__box" role="dialog" aria-modal="true" aria-labelledby="pwaSheetTitle" tabindex="-1">' +
         '<p class="sheet__ico" aria-hidden="true">📲</p>' +
         '<h2 class="sheet__title" id="pwaSheetTitle">' + esc(t('install')) + '</h2>' +
         '<p class="sheet__lead">' + esc(t('installLead')) + '</p>' +
@@ -139,8 +139,8 @@
       '</div>';
     el.hidden = false;
     document.documentElement.classList.add('sheet-open');
-    var ok = el.querySelector('.sheet__ok');
-    if (ok) ok.focus();
+    var box = el.querySelector('.sheet__box');
+    if (box) box.focus();
   }
 
   function closeSheet() {

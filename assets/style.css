@@ -207,7 +207,7 @@ a { color: var(--coral-d); }
   box-shadow: 0 4px 12px -9px rgba(200, 70, 40, .9);
 }
 .chip--home:hover, .chip--home:active { background: var(--coral); color: #fff; border-color: var(--coral-d); }
-.chip--home[aria-current="true"] { background: var(--coral); color: #fff; border-color: var(--coral-d); }
+.chip.chip--home[aria-current="true"] { background: var(--coral); color: #fff; border-color: var(--coral-d); }
 .chip[aria-current="true"] {
   background: var(--ink); color: #fff6e4; border-color: var(--ink);
 }
@@ -1753,3 +1753,4 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
   .sheet { place-items: center; }
   .sheet__box { border-radius: 26px; padding-bottom: 1.2rem; }
 }
+.sheet__box:focus, .sheet__box:focus-visible { outline: none; }

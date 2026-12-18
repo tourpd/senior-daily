@@ -69,6 +69,18 @@
 - 알림 메일을 끄려면 `apps_script_inquiry.gs` 의 `NOTIFY_TO` 를 빈 문자열로 두고 다시 배포합니다.
 - 문의는 **정보 안내**일 뿐 진료 예약 대행이 아니라는 문구가 폼 아래에 늘 붙습니다.
 
+## 📲 홈 화면에 깔기 (PWA)
+
+휴대폰 홈 화면에 신문 아이콘을 놓고 앱처럼 여는 기능입니다. 설치비·회원가입 없이 됩니다.
+
+- **어디서 깔리나** — 안드로이드 크롬에서 `beforeinstallprompt` 를 잡으면 첫 장의 **‘📲 홈 화면에 깔기’** 단추 한 번으로 설치 창이 뜹니다.
+  아이폰 사파리·카카오톡 같은 앱 안 브라우저·컴퓨터에서는 같은 단추가 **차례 안내 판**을 띄웁니다(`assets/pwa.js` 의 `stepsFor`).
+- **단추가 있는 곳** — 첫 장(00 번) 본문 위 띠 · ⓘ 안내 판 맨 위 · 크롬 주소창의 설치 아이콘. 이미 깔았으면(`display-mode: standalone`) 설치 단추는 감춥니다.
+- **아이콘** — `python3 tools/make_pwa_icons.py --final` 로 다시 그립니다(산호 원 + 크림색 ‘포’). maskable 판은 안전영역(가운데 80%) 안에 심볼만 들어가게 따로 그립니다.
+- **Service Worker 는 network-first** — 화면·자료·CSS·JS를 늘 그물에서 먼저 받아 새 호가 바로 보이고, 그물이 끊겼을 때만 마지막으로 받아 둔 것을 내놓습니다.
+  소리 파일(`/audio/`)과 2MB 넘는 파일은 담지 않고, 캐시 이름(`ep-v1-…`)이 바뀌면 지난 판 캐시는 지웁니다. **새 호를 올려도 캐시를 손댈 필요가 없습니다.**
+- `tools/verify.sh` 가 `manifest.webmanifest`·`sw.js`·아이콘 5종·첫 화면의 설치 태그를 함께 확인합니다.
+
 ## 폴더
 
 ```
@@ -77,6 +89,10 @@ assets/style.css      디자인 (카드 덱, 코너별 컴포넌트, K-컬처·�
 assets/app.js         덱·언어·글자크기·출석·타이머·퀴즈·감사일기·신조어·반려·스타일·오목·낱말·사진·K-컬처
 assets/i18n.js        다섯 개 국어 사전 (UI·코너 이름·오목·놀이터)
 assets/inquiry.js     글로벌 문의 웹앱 주소
+assets/pwa.js         홈 화면 설치 도우미 (설치 창·안내 판·Service Worker 등록)
+manifest.webmanifest  홈 화면 설치 설정 (이름·아이콘·standalone)
+sw.js                 Service Worker (network-first · 오프라인 대비)
+icons/                홈 화면 아이콘 (192·512 · maskable · apple-touch 180)
 content/_shared/kculture.json · .html   K-컬처 네 탭 본문(5개 국어)과 틀
 data/issues.json      지난 호 목록
 data/YYYY-MM-DD.json  한 호의 데이터 (코너 HTML 포함, build_issue.py가 만듦)
