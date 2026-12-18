@@ -58,7 +58,7 @@ var POINTS = {
   attend: 50,             // 매일 출석 1회
   attend_streak7: 300,    // 7일 연속 출석 보너스
   omok_play: 30,          // 오목 하루 첫 대국
-  omok_win: 100,          // 오목 승리 (하루 1회)
+  omok_win: 100,          // 오목 승리 (하루 1회 · 참여 30P 를 이미 받았으면 70P 더해 하루 오목 100P)
   brain_3: 100,           // 두뇌 놀이터 오늘 도장 3/3
   story_submit: 100,      // 따뜻한 사연 올리기 (하루 1회)
   radio_quiz: 500         // 라디오 퀴즈 선착순 정답 (기본값 — 시트의 reward 칸을 씁니다)
@@ -295,9 +295,14 @@ function applyPending_(member, lsh, items, phone, at) {
 
   clean.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
 
+  // 같은 날 오목 승리(100P)가 있으면 참여 30P 는 따로 주지 않습니다 (하루 오목 최대 100P).
+  var winDates = {};
+  clean.forEach(function (it) { if (it.reason === 'omok_win') winDates[it.date] = 1; });
+
   clean.forEach(function (it) {
     var key = it.date + '|' + it.reason;
     if (existing[key]) return;
+    if (it.reason === 'omok_play' && winDates[it.date]) return;
     if (it.reason === 'attend_streak7') {
       // 7일 연속(7·14·21…)인 날만 인정
       var run = 0;
@@ -373,13 +378,13 @@ function earn_(d) {
       }
     }
 
-    if (reason === 'omok_win') {
-      // 오늘 첫 대국(omok_play)을 거쳐야 승리 보너스를 줍니다.
-      var played = false;
-      for (var j = 0; j < lrows.length; j++) {
-        if (lrows[j].phone === phone && lrows[j].date === today && lrows[j].reason === 'omok_play') { played = true; break; }
-      }
-      if (!played) return { ok: false, error: 'play_first' };
+    // 오늘 오목 기록 — 하루 오목 보상은 최대 100P 로 묶습니다.
+    //   승리 없이 첫 판을 마치면 참여 30P · 이기면 승리 100P(이미 참여 30P를 받았으면 70P 더)
+    var omokPlayedToday = false, omokWonToday = false;
+    for (var j = 0; j < lrows.length; j++) {
+      if (lrows[j].phone !== phone || lrows[j].date !== today) continue;
+      if (lrows[j].reason === 'omok_play') omokPlayedToday = true;
+      if (lrows[j].reason === 'omok_win') omokWonToday = true;
     }
 
     var awarded = 0;
@@ -406,12 +411,16 @@ function earn_(d) {
         note = member.streak + '일 연속 출석';
       }
     } else if (reason === 'omok_play') {
-      awarded = POINTS.omok_play;
-      addLedger_(lsh, phone, today, 'omok_play', awarded, '오목 하루 첫 대국', member);
-      note = '오목 첫 대국';
+      if (omokWonToday) { awarded = 0; note = ''; }
+      else {
+        awarded = POINTS.omok_play;
+        addLedger_(lsh, phone, today, 'omok_play', awarded, '오목 하루 첫 대국', member);
+        note = '오목 첫 대국';
+      }
     } else if (reason === 'omok_win') {
-      awarded = POINTS.omok_win;
-      addLedger_(lsh, phone, today, 'omok_win', awarded, '오목 승리', member);
+      awarded = omokPlayedToday ? (POINTS.omok_win - POINTS.omok_play) : POINTS.omok_win;
+      addLedger_(lsh, phone, today, 'omok_win', awarded,
+        omokPlayedToday ? '오목 승리 보너스 (오늘 오목 합계 100P)' : '오목 승리', member);
       note = '오목 승리';
     } else if (reason === 'brain_3') {
       awarded = POINTS.brain_3;

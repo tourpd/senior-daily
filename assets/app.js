@@ -231,6 +231,828 @@
     }
   }
 
+  /* ═══ 🎁 포인트 지갑 · 출석 · 자사몰 교환 · 사연 마당 · 라디오 퀴즈 ════════
+     - 무로그인 체험: 출석·오목·두뇌 놀이터로 모은 포인트는 브라우저(pending)에
+       쌓였다가, 처음 이름·전화번호를 등록할 때 웰컴 3,000P와 함께 서버로 합산됩니다.
+     - 등록 뒤에는 모든 적립·교환을 Apps Script 웹앱(에브리데이포스트_포인트_DB)이 처리합니다. */
+  var PTS_KEY = 'seniorDaily.points';
+  var PTS_CFG = window.EP_POINTS || {};
+  var PTS_RULES = { attend: 50, attend_streak7: 300, omok_play: 30, omok_win: 100, brain_3: 100, story_submit: 100 };
+  var PTS_ITEMS = [
+    { id: 'p3000', cost: 3000, nameKey: 'item1', descKey: 'item1Desc' },
+    { id: 'p5000', cost: 5000, nameKey: 'item2', descKey: 'item2Desc' },
+    { id: 'p10000', cost: 10000, nameKey: 'item3', descKey: 'item3Desc' }
+  ];
+  var PTS_REASON_KEY = {
+    welcome: 'reasonWelcome', attend: 'reasonAttend', attend_streak7: 'reasonAttend7',
+    omok_play: 'reasonOmokPlay', omok_win: 'reasonOmokWin', brain_3: 'reasonBrain3',
+    story_submit: 'reasonStory', radio_quiz: 'reasonQuiz', redeem: 'reasonRedeem',
+    story_popular: 'reasonStory', pending_merge: 'reasonPending'
+  };
+  var ptsState = null;
+  var ptsView = {
+    tab: 'wallet', sort: 'popular', stories: [], storyTotal: 0, storyLimit: 10,
+    quiz: null, quizLoaded: false, quizLoading: false, quizResult: '', quizResultKind: '',
+    busy: false, sbBusy: false
+  };
+  var ptsBootHash = '';
+  var ptsModalOpen = false;
+
+  function pt(key) { var v = dict(I18N.POINTS, key); return v === undefined ? '' : v; }
+  function ptFill(key, vars) {
+    var s = pt(key);
+    Object.keys(vars || {}).forEach(function (k) { s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]); });
+    return s;
+  }
+  function ptsNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function ptsToday() {
+    var d = new Date();
+    var t = new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 9 * 3600000);
+    return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
+  }
+  function ptsNormPhone(v) {
+    var s = String(v === undefined || v === null ? '' : v).replace(/[^0-9]/g, '');
+    if (s.indexOf('82') === 0 && s.length >= 11 && s.charAt(2) === '1' && s.charAt(3) === '0') s = '0' + s.slice(2);
+    if (/^10\d{8}$/.test(s)) s = '0' + s;
+    return /^01[016789]\d{7,8}$/.test(s) ? s : '';
+  }
+  function ptsFmtPhone(p) {
+    p = String(p || '');
+    return p.length === 11 ? p.slice(0, 3) + '-' + p.slice(3, 7) + '-' + p.slice(7) : p;
+  }
+  function ptsLoad() {
+    var d = {
+      phone: '', name: '', balance: 0, streak: 0, best: 0, lastAttend: '',
+      today: {}, history: [], redemptions: [], pending: [], viewer: '', syncedAt: 0
+    };
+    try {
+      var raw = localStorage.getItem(PTS_KEY);
+      if (raw) {
+        var o = JSON.parse(raw) || {};
+        Object.keys(d).forEach(function (k) { if (o[k] !== undefined) d[k] = o[k]; });
+      }
+    } catch (e) {}
+    if (!Array.isArray(d.pending)) d.pending = [];
+    if (!Array.isArray(d.history)) d.history = [];
+    if (!Array.isArray(d.redemptions)) d.redemptions = [];
+    if (!d.today || typeof d.today !== 'object') d.today = {};
+    if (!d.viewer) d.viewer = 'b-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    return d;
+  }
+  function ptsSave() { try { localStorage.setItem(PTS_KEY, JSON.stringify(ptsState)); } catch (e) {} }
+  function ptsPendingTotal() {
+    var r = 0;
+    (ptsState.pending || []).forEach(function (it) { r += (PTS_RULES[it.reason] || 0); });
+    return r;
+  }
+  function ptsHasPending(date, reason) {
+    return (ptsState.pending || []).some(function (it) { return it.date === date && it.reason === reason; });
+  }
+  function ptsAddPending(date, reason) {
+    if (ptsHasPending(date, reason)) return false;
+    ptsState.pending.push({ date: date, reason: reason });
+    ptsSave();
+    return true;
+  }
+  function ptsBalance() { return ptsState.phone ? (Number(ptsState.balance) || 0) : ptsPendingTotal(); }
+
+  function ptsApi(payload) {
+    var ep = (PTS_CFG.endpoint || '');
+    if (!ep) return Promise.reject(new Error('no_endpoint'));
+    return fetch(ep, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      var j = null;
+      try { j = JSON.parse(t); } catch (e) {}
+      if (!j) throw new Error('bad_response');
+      return j;
+    });
+  }
+
+  function ptsApplyState(res) {
+    if (!res || !res.ok) return;
+    if (typeof res.points === 'number') ptsState.balance = res.points;
+    if (typeof res.streak === 'number') ptsState.streak = res.streak;
+    if (typeof res.best_streak === 'number') ptsState.best = res.best_streak;
+    if (typeof res.last_attend_date === 'string') ptsState.lastAttend = res.last_attend_date;
+    if (res.member && res.member.name) ptsState.name = res.member.name;
+    if (res.today) ptsState.today = res.today;
+    if (res.history) ptsState.history = res.history;
+    if (res.redemptions) ptsState.redemptions = res.redemptions;
+    ptsState.syncedAt = Date.now();
+    ptsSave();
+    ptsUpdateUI();
+  }
+
+  function ptsRefresh(silent) {
+    if (!ptsState || !ptsState.phone) return Promise.resolve();
+    var phone = ptsState.phone;
+    return ptsApi({ action: 'state', phone: phone }).then(function (res) {
+      if (res && res.ok && res.found) ptsApplyState(res);
+      else if (res && res.ok && res.found === false) {
+        ptsState.phone = ''; ptsState.balance = 0; ptsState.today = {}; ptsState.history = []; ptsState.redemptions = [];
+        ptsSave(); ptsUpdateUI();
+      }
+    }).catch(function () { if (!silent) toast(pt('syncErr')); });
+  }
+
+  function ptsUpdatePill() {
+    if (!ptsState) return;
+    var pill = $('#pointsPill');
+    if (pill) pill.textContent = ptsBalance() + 'P';
+    var btn = $('#pointsBtn');
+    if (btn) btn.setAttribute('aria-label', pt('aria'));
+    renderPointsBanner();
+  }
+  function ptsUpdateUI() {
+    ptsUpdatePill();
+    if (ptsModalOpen) renderPointsModal();
+  }
+
+  /* ── 첫 장(표지) 출석 배너 ─────────────────── */
+  function renderPointsBanner() {
+    var host = document.querySelector('.card:not(.card--ghost) [data-pts-banner]');
+    if (!host || !ptsState) return;
+    var today = ptsToday();
+    var reg = !!ptsState.phone;
+    var done = reg ? !!(ptsState.today && ptsState.today.attend) : ptsHasPending(today, 'attend');
+    var n = ptsBalance();
+    var sub = '';
+    var btn = '';
+    if (reg) {
+      sub = done ? ptFill('bannerSubDone', { n: ptsNum(n) }) : pt('bannerSub');
+      btn = done ? pt('bannerBtnDone') : pt('bannerBtn');
+    } else {
+      sub = pt('bannerSub');
+      if (ptsPendingTotal() > 0) sub += ' · ' + ptFill('bannerGuestFmt', { n: ptsNum(ptsPendingTotal()) });
+      btn = done ? pt('bannerBtnGuestDone') : pt('bannerBtn');
+    }
+    host.innerHTML =
+      '<div class="ptsbanner__top">' +
+        '<span class="ptsbanner__kicker">' + escAttr(pt('bannerKicker')) + '</span>' +
+        '<span class="ptsbanner__bal">' + escAttr(ptsNum(n) + 'P') + '</span>' +
+      '</div>' +
+      '<p class="ptsbanner__title">' + escAttr(pt('bannerTitle')) + '</p>' +
+      '<p class="ptsbanner__sub">' + escAttr(sub) + '</p>' +
+      '<div class="ptsbanner__btns">' +
+        '<button type="button" class="ptsbanner__go' + (done ? ' is-done' : '') + '" data-pts-attend' + (done ? ' data-done="1"' : '') + '>' + escAttr(btn) + '</button>' +
+        '<button type="button" class="ptsbanner__wallet" data-pts-open>' + escAttr(pt('bannerWallet')) + '</button>' +
+      '</div>';
+  }
+
+  /* ── 적립 (출석·오목·두뇌 놀이터) ─────────────── */
+  function ptsAttend() {
+    if (!ptsState) ptsState = ptsLoad();
+    var today = ptsToday();
+    if (!ptsState.phone) {
+      if (ptsHasPending(today, 'attend')) {
+        toast(pt('attendAlready'), 3200);
+        ptsOpenModal('wallet');
+        return Promise.resolve({ ok: true, duplicate: true, awarded: 0 });
+      }
+      ptsAddPending(today, 'attend');
+      var st = streakOf(loadAtt().dates);
+      var got7 = false;
+      if (st > 0 && st % 7 === 0 && !ptsHasPending(today, 'attend_streak7')) {
+        ptsAddPending(today, 'attend_streak7');
+        got7 = true;
+      }
+      toast(got7 ? pt('attendToastGuest7') : pt('attendToastGuest'), 3600);
+      ptsUpdateUI();
+      return Promise.resolve({ ok: true, guest: true, awarded: 50 + (got7 ? 300 : 0) });
+    }
+    if (ptsView.busy) return Promise.resolve();
+    ptsView.busy = true;
+    return ptsApi({ action: 'earn', phone: ptsState.phone, date: today, reason: 'attend' }).then(function (res) {
+      ptsView.busy = false;
+      if (res && res.ok) {
+        ptsApplyState(res);
+        if (res.awarded > 0) toast(res.bonus > 0 ? pt('attendToast7') : pt('attendToast'), 3600);
+        else if (res.duplicate) toast(pt('attendAlready'), 3200);
+      } else if (res && res.error === 'not_registered') {
+        ptsState.phone = ''; ptsSave(); toast(pt('goRegister'), 3600); ptsUpdateUI();
+      } else {
+        toast(pt('syncErr'), 3200);
+      }
+      renderPointsBanner();
+      if (ptsModalOpen) renderPointsModal();
+      return res;
+    }).catch(function () {
+      ptsView.busy = false; toast(pt('syncErr'), 3200);
+      return { ok: false, error: 'network' };
+    });
+  }
+
+  function ptsEarn(reason, opts) {
+    opts = opts || {};
+    if (!ptsState) ptsState = ptsLoad();
+    if (PTS_RULES[reason] == null) return Promise.resolve({ ok: false });
+    var today = ptsToday();
+    if (!ptsState.phone) {
+      if (ptsHasPending(today, reason)) return Promise.resolve({ ok: true, guest: true, duplicate: true, awarded: 0 });
+      ptsAddPending(today, reason);
+      ptsUpdateUI();
+      if (!opts.silent) toast(reason === 'omok_win' ? ptFill('omokWinToast', { n: PTS_RULES.omok_win })
+        : (reason === 'brain_3' ? pt('brainToast') : ptFill('toastPtsFmt', { n: PTS_RULES[reason] })), 3200);
+      return Promise.resolve({ ok: true, guest: true, awarded: PTS_RULES[reason] });
+    }
+    return ptsApi({ action: 'earn', phone: ptsState.phone, date: today, reason: reason }).then(function (res) {
+      if (res && res.ok) {
+        ptsApplyState(res);
+        if (res.awarded > 0 && !opts.silent) {
+          toast(reason === 'omok_win' ? ptFill('omokWinToast', { n: res.awarded })
+            : (reason === 'brain_3' ? pt('brainToast') : ptFill('toastPtsFmt', { n: res.awarded })), 3200);
+        }
+      } else if (res && res.error === 'not_registered') {
+        ptsState.phone = ''; ptsSave(); ptsUpdateUI();
+      }
+      return res;
+    }).catch(function () { return { ok: false, error: 'network' }; });
+  }
+
+  /* ── 포인트 등록 ───────────────────────────── */
+  function ptsMsg(text, kind) {
+    var el = document.querySelector('#pointsModal [data-pts-msg]');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'pts-msg' + (kind ? ' is-' + kind : '');
+    el.hidden = !text;
+  }
+  function ptsRegisterFormHtml() {
+    return '<form class="pts-form" data-pts-register novalidate>' +
+      '<label class="pts-field"><span>' + escAttr(pt('name')) + '</span>' +
+        '<input type="text" name="name" maxlength="20" autocomplete="name" placeholder="' + escAttr(pt('namePh')) + '" value="' + escAttr(ptsState.name || '') + '"></label>' +
+      '<label class="pts-field"><span>' + escAttr(pt('phone')) + '</span>' +
+        '<input type="tel" name="phone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="' + escAttr(pt('phonePh')) + '" value="' + escAttr(ptsState.phone ? ptsFmtPhone(ptsState.phone) : '') + '"></label>' +
+      '<label class="pts-check"><input type="checkbox" name="consent" checked> <span>' + escAttr(pt('consent')) + '</span></label>' +
+      '<p class="pts-fine">' + escAttr(pt('consentNote')) + '</p>' +
+      '<button type="submit" class="btn-primary pts-submit"' + (ptsView.busy ? ' disabled' : '') + '>' + escAttr(ptsView.busy ? pt('registering') : pt('register')) + '</button>' +
+      '<p class="pts-msg" data-pts-msg hidden></p>' +
+    '</form>';
+  }
+  function regErrText(err) {
+    if (err === 'consent_required') return pt('needConsent');
+    if (err === 'phone_invalid' || err === 'name_required') return pt('needNamePhone');
+    return pt('syncErr');
+  }
+  function ptsRegister(form) {
+    var nm = form.querySelector('[name="name"]');
+    var ph = form.querySelector('[name="phone"]');
+    var cs = form.querySelector('[name="consent"]');
+    var name = String(nm && nm.value || '').trim().slice(0, 20);
+    var phone = ptsNormPhone(ph && ph.value);
+    var consent = !!(cs && cs.checked);
+    if (!name || !phone) { ptsMsg(pt('needNamePhone'), 'err'); return; }
+    if (!consent) { ptsMsg(pt('needConsent'), 'err'); return; }
+    if (ptsView.busy) return;
+    ptsView.busy = true;
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = pt('registering'); }
+    ptsMsg(pt('registering'), '');
+    ptsApi({ action: 'register', name: name, phone: phone, consent: true, pendingItems: ptsState.pending || [] })
+      .then(function (res) {
+        ptsView.busy = false;
+        if (res && res.ok) {
+          ptsState.phone = phone;
+          ptsState.name = name;
+          ptsState.pending = [];
+          ptsSave();
+          ptsApplyState(res);
+          var got = Number(res.awarded) || 0;
+          toast(ptFill('regDone', { n: ptsNum(got) }), 3800);
+          var sbPhone = document.querySelector('.card:not(.card--ghost) [data-sb-form] [name="phone"]');
+          if (sbPhone && !sbPhone.value) sbPhone.value = ptsFmtPhone(phone);
+          var sbNick = document.querySelector('.card:not(.card--ghost) [data-sb-form] [name="nickname"]');
+          if (sbNick && !sbNick.value) sbNick.value = name;
+          renderPointsModal();
+        } else {
+          ptsMsg(regErrText(res && res.error), 'err');
+          if (btn) { btn.disabled = false; btn.textContent = pt('register'); }
+        }
+      })
+      .catch(function () {
+        ptsView.busy = false;
+        ptsMsg(pt('syncErr'), 'err');
+        if (btn) { btn.disabled = false; btn.textContent = pt('register'); }
+      });
+  }
+
+  /* ── 자사몰 혜택 교환 ───────────────────────── */
+  function ptsRedeem(itemId) {
+    if (!ptsState) ptsState = ptsLoad();
+    var item = null;
+    PTS_ITEMS.forEach(function (x) { if (x.id === itemId) item = x; });
+    if (!item) return;
+    if (!ptsState.phone) { toast(pt('goRegister'), 3600); ptsOpenModal('wallet'); return; }
+    var bal = Number(ptsState.balance) || 0;
+    if (bal < item.cost) { toast(ptFill('insufficient', { need: ptsNum(item.cost), have: ptsNum(bal) }), 3600); return; }
+    if (ptsView.busy) return;
+    ptsView.busy = true;
+    ptsApi({ action: 'redeem', phone: ptsState.phone, itemId: item.id }).then(function (res) {
+      ptsView.busy = false;
+      if (res && res.ok) {
+        ptsApplyState(res);
+        toast(ptFill('redeemDone', { code: res.code || '' }), 4400);
+        renderPointsModal();
+      } else if (res && res.error === 'insufficient') {
+        toast(ptFill('insufficient', { need: ptsNum(res.need || item.cost), have: ptsNum(res.points != null ? res.points : bal) }), 3600);
+      } else if (res && res.error === 'not_registered') {
+        ptsState.phone = ''; ptsSave(); toast(pt('goRegister'), 3600); ptsUpdateUI();
+      } else {
+        toast(pt('redeemErr'), 3600);
+      }
+    }).catch(function () { ptsView.busy = false; toast(pt('syncErr'), 3200); });
+  }
+
+  /* ── 7일 출석부 ─────────────────────────────── */
+  function ptsWeekHtml() {
+    var dates = {};
+    if (ptsState.phone) {
+      (ptsState.history || []).forEach(function (h) { if (h.reason === 'attend') dates[h.date] = 1; });
+      if (ptsState.lastAttend) dates[ptsState.lastAttend] = 1;
+    } else {
+      loadAtt().dates.forEach(function (d) { dates[d] = 1; });
+    }
+    var today = ptsToday();
+    var cells = '';
+    for (var i = 6; i >= 0; i--) {
+      var d = parseYmd(today);
+      d.setDate(d.getDate() - i);
+      var s = ymd(d);
+      var on = !!dates[s];
+      cells += '<span class="ptsweek__day' + (on ? ' is-on' : '') + (s === today ? ' is-today' : '') + '">' +
+        '<i>' + WEEK[d.getDay()] + '</i><b>' + (d.getMonth() + 1) + '/' + d.getDate() + '</b>' +
+        (on ? '<em aria-hidden="true">✓</em>' : '') + '</span>';
+    }
+    return '<div class="ptsweek">' + cells + '</div>';
+  }
+
+  /* ── 지갑 탭 HTML ──────────────────────────── */
+  function ptsWalletHtml() {
+    var h = '';
+    var today = ptsToday();
+    var reg = !!ptsState.phone;
+    var bal = ptsBalance();
+    var attended = reg ? !!(ptsState.today && ptsState.today.attend) : ptsHasPending(today, 'attend');
+
+    if (!reg) {
+      h += '<section class="pts-card pts-card--guest">' +
+        '<h3 class="pts-card__h">' + escAttr(pt('guestTitle')) + '</h3>' +
+        '<p class="pts-card__lead">' + escAttr(pt('guestLead')) + '</p>' +
+        (ptsPendingTotal() > 0 ? '<p class="pts-pending">' + escAttr(ptFill('pendingLabel', { n: ptsNum(ptsPendingTotal()) })) + '</p>' : '') +
+        ptsRegisterFormHtml() +
+      '</section>';
+    } else {
+      h += '<section class="pts-card pts-card--me">' +
+        '<p class="pts-card__kicker">' + escAttr(pt('balanceLabel')) + '</p>' +
+        '<p class="pts-balance"><b>' + ptsNum(bal) + '</b>P</p>' +
+        '<p class="pts-hello">' + escAttr(ptFill('hello', { name: ptsState.name || '', n: ptsNum(bal) })) + '</p>' +
+        '<p class="pts-streak">' + escAttr(ptsState.streak > 0 ? ptFill('streakFmt', { n: ptsState.streak }) : pt('streakNone')) +
+          (ptsState.best > 1 ? ' · ' + escAttr(ptFill('bestFmt', { n: ptsState.best })) : '') + '</p>' +
+        '<button type="button" class="btn-primary pts-attend' + (attended ? ' is-done' : '') + '" data-pts-attend' + (attended ? ' data-done="1"' : '') + '>' +
+          escAttr(attended ? pt('attendDone') : pt('attendBtn')) + '</button>' +
+      '</section>';
+    }
+
+    h += '<button type="button" class="pts-quizlink" data-pts-tab-go="quiz">' + escAttr(pt('qTitle')) + ' →</button>';
+
+    h += '<section class="pts-sec"><h3 class="pts-sec__h">' + escAttr(pt('weekTitle')) + '</h3>' + ptsWeekHtml() + '</section>';
+
+    h += '<section class="pts-sec"><h3 class="pts-sec__h">' + escAttr(pt('earnTitle')) + '</h3><ul class="pts-rules">' +
+      ['earn1', 'earn2', 'earn3', 'earn4', 'earn5'].map(function (k) { return '<li>' + escAttr(pt(k)) + '</li>'; }).join('') +
+      '</ul></section>';
+
+    h += '<section class="pts-sec"><h3 class="pts-sec__h">' + escAttr(pt('exchangeTitle')) + '</h3>' +
+      '<p class="pts-sec__lead">' + escAttr(pt('exchangeLead')) + '</p>';
+
+    var red = reg ? (ptsState.redemptions || [])[0] : null;
+    if (red) {
+      h += '<div class="pts-code">' +
+        '<p class="pts-code__label">' + escAttr(pt('codeTitle')) + '</p>' +
+        '<p class="pts-code__num">' + escAttr(red.code) + '</p>' +
+        '<p class="pts-code__item">' + escAttr(red.itemName || '') + ' · ' + ptsNum(Number(red.points) || 0) + 'P</p>' +
+        '<p class="pts-code__hint">' + escAttr(pt('codeHint')) + '</p>' +
+        '<a class="pts-code__mall" href="' + escAttr(PTS_CFG.mallUrl || 'https://kaftv24.cafe24.com') + '" target="_blank" rel="noopener">' + escAttr(pt('mallBtn')) + '</a>' +
+      '</div>';
+    }
+
+    h += '<div class="pts-items">';
+    PTS_ITEMS.forEach(function (it) {
+      var can = reg && bal >= it.cost;
+      var dis = reg && !can;
+      var label = !reg ? pt('redeem') : (can ? pt('redeem') : ptFill('needFmt', { n: ptsNum(it.cost - bal) }));
+      h += '<div class="pts-item' + (can ? ' is-can' : '') + '">' +
+        '<div class="pts-item__main">' +
+          '<p class="pts-item__name">' + escAttr(pt(it.nameKey)) + '</p>' +
+          '<p class="pts-item__desc">' + escAttr(pt(it.descKey)) + '</p>' +
+          '<p class="pts-item__cost">' + escAttr(ptFill('costFmt', { n: ptsNum(it.cost) })) + '</p>' +
+        '</div>' +
+        '<button type="button" class="pts-item__btn" data-pts-redeem="' + escAttr(it.id) + '"' + (dis ? ' disabled' : '') + '>' + escAttr(label) + '</button>' +
+      '</div>';
+    });
+    h += '</div></section>';
+
+    h += '<section class="pts-sec"><h3 class="pts-sec__h">' + escAttr(pt('historyTitle')) + '</h3>';
+    var hist = reg ? (ptsState.history || []) : [];
+    if (!hist.length) {
+      h += '<p class="pts-empty">' + escAttr(pt('historyEmpty')) + '</p>';
+    } else {
+      h += '<ul class="pts-hist">';
+      hist.slice(0, 14).forEach(function (row) {
+        var rk = PTS_REASON_KEY[row.reason] || 'reasonOther';
+        var num = Number(row.points) || 0;
+        h += '<li class="pts-hist__row' + (num < 0 ? ' is-minus' : '') + '">' +
+          '<span class="pts-hist__date">' + escAttr(String(row.date || '').slice(5)) + '</span>' +
+          '<span class="pts-hist__txt">' + escAttr(pt(rk)) + (row.reason === 'redeem' && row.note ? ' · ' + escAttr(String(row.note)) : '') + '</span>' +
+          '<b class="pts-hist__pts">' + (num > 0 ? '+' : '') + ptsNum(num) + 'P</b></li>';
+      });
+      h += '</ul>';
+    }
+    h += '</section>';
+
+    return h;
+  }
+
+  /* ── 라디오 퀴즈 탭 HTML ───────────────────── */
+  function loadQuiz(force) {
+    if (ptsView.quizLoading) return Promise.resolve();
+    if (ptsView.quizLoaded && !force) return Promise.resolve();
+    ptsView.quizLoading = true;
+    return ptsApi({ action: 'getQuiz' }).then(function (res) {
+      ptsView.quizLoading = false;
+      ptsView.quizLoaded = true;
+      ptsView.quiz = (res && res.ok && res.found) ? res.quiz : null;
+      if (ptsModalOpen && ptsView.tab === 'quiz') renderPointsModal();
+    }).catch(function () {
+      ptsView.quizLoading = false;
+      ptsView.quizLoaded = true;
+      ptsView.quiz = null;
+      if (ptsModalOpen && ptsView.tab === 'quiz') renderPointsModal();
+    });
+  }
+  function quizMsg(text, kind) {
+    var el = document.querySelector('#pointsModal [data-quiz-msg]');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'pts-msg' + (kind ? ' is-' + kind : '');
+    el.hidden = !text;
+  }
+  function ptsQuizHtml() {
+    var h = '<section class="pts-quiz">' +
+      '<h3 class="pts-sec__h">' + escAttr(pt('qTitle')) + '</h3>' +
+      '<p class="pts-sec__lead">' + escAttr(pt('qLead')) + '</p>';
+    if (!ptsView.quizLoaded) {
+      return h + '<p class="pts-empty">' + escAttr(pt('loading')) + '</p></section>';
+    }
+    if (!ptsView.quiz) {
+      return h + '<p class="pts-empty">' + escAttr(pt('qNoQuiz')) + '</p>' +
+        '<button type="button" class="pts-quizlink" data-pts-tab-go="wallet">' + escAttr(pt('tabWallet')) + ' →</button></section>';
+    }
+    var q = ptsView.quiz;
+    var reg = !!ptsState.phone;
+    h += '<div class="pts-quiz__box">' +
+      '<p class="pts-quiz__meta"><span>' + escAttr(pt('qQuestion')) + '</span>' +
+        (q.closed ? '<b class="is-closed">' + escAttr(pt('qClosed')) + '</b>'
+                  : '<b>' + escAttr(ptFill('qLeft', { n: q.remaining, max: q.maxWinners })) + '</b>') + '</p>' +
+      '<p class="pts-quiz__q">' + escAttr(q.question) + '</p>' +
+      '<p class="pts-quiz__reward">' + escAttr(ptFill('qReward', { n: q.reward })) + '</p>' +
+      '</div>';
+    if (!reg) {
+      h += '<p class="pts-note">' + escAttr(pt('qNeedReg')) + '</p>' + ptsRegisterFormHtml();
+    } else if (q.closed) {
+      h += '<p class="pts-empty">' + escAttr(pt('qClosed')) + '</p>';
+    } else {
+      h += '<form class="pts-form pts-quizform" data-quiz-form novalidate>' +
+        '<label class="pts-field"><span>' + escAttr(pt('qAnswer')) + '</span>' +
+          '<input type="text" name="answer" maxlength="60" autocomplete="off" placeholder="' + escAttr(pt('qAnswerPh')) + '"></label>' +
+        '<p class="pts-fine">' + escAttr((ptsState.name ? ptsState.name + ' · ' : '') + ptsFmtPhone(ptsState.phone)) + '</p>' +
+        '<button type="submit" class="btn-primary pts-submit">' + escAttr(pt('qSubmit')) + '</button>' +
+        '<p class="pts-msg" data-quiz-msg hidden></p>' +
+      '</form>';
+    }
+    if (ptsView.quizResult) {
+      h += '<div class="pts-quiz__result' + (ptsView.quizResultKind === 'ok' ? ' is-ok' : '') + '" data-quiz-result>' + escAttr(ptsView.quizResult) + '</div>';
+    }
+    h += '<button type="button" class="pts-quizlink" data-pts-tab-go="wallet">🎁 ' + escAttr(pt('bannerWallet')) + ' →</button>';
+    h += '</section>';
+    return h;
+  }
+  function submitQuiz(form) {
+    var inp = form.querySelector('[name="answer"]');
+    var ans = String(inp && inp.value || '').trim();
+    if (!ans) { quizMsg(pt('qAnswerRequired'), 'err'); return; }
+    if (!ptsState.phone) { quizMsg(pt('qNeedReg'), 'err'); return; }
+    if (ptsView.busy) return;
+    ptsView.busy = true;
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = pt('qSubmitting'); }
+    quizMsg('', '');
+    ptsApi({ action: 'submitQuiz', quizId: (ptsView.quiz && ptsView.quiz.quizId) || '', phone: ptsState.phone, answer: ans, nickname: ptsState.name || '' })
+      .then(function (res) {
+        ptsView.busy = false;
+        if (res && res.ok) {
+          if (res.quiz) { ptsView.quiz = res.quiz; ptsView.quizLoaded = true; }
+          ptsView.quizResult = res.message || '';
+          ptsView.quizResultKind = res.won ? 'ok' : '';
+          ptsApplyState(res);
+          if (res.won && res.awarded) toast(res.message, 4400);
+          renderPointsModal();
+        } else {
+          var em = (res && res.message) || (res && res.error === 'already_entered' ? pt('qAlready')
+            : res && res.error === 'not_registered' ? pt('qNeedReg') : pt('qErr'));
+          quizMsg(em, 'err');
+          if (btn) { btn.disabled = false; btn.textContent = pt('qSubmit'); }
+        }
+      })
+      .catch(function () {
+        ptsView.busy = false; quizMsg(pt('qErr'), 'err');
+        if (btn) { btn.disabled = false; btn.textContent = pt('qSubmit'); }
+      });
+  }
+
+  /* ── 모달 열기 · 닫기 · 그리기 ───────────────── */
+  function renderPointsModal() {
+    var el = $('#pointsModal');
+    if (!el || el.hidden) return;
+    if (!ptsState) ptsState = ptsLoad();
+    var tEl = el.querySelector('#ptsTitleText');
+    if (tEl) tEl.textContent = pt('title');
+    var cl = el.querySelector('[data-pts-close-label]');
+    if (cl) cl.textContent = pt('close');
+    $$('.pts__tab', el).forEach(function (b) {
+      var on = b.dataset.ptsTab === ptsView.tab;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.textContent = pt(b.dataset.ptsTab === 'quiz' ? 'tabQuiz' : 'tabWallet');
+    });
+    var body = el.querySelector('#ptsBody');
+    if (!body) return;
+    body.innerHTML = ptsView.tab === 'quiz' ? ptsQuizHtml() : ptsWalletHtml();
+    body.scrollTop = 0;
+  }
+  function ptsOpenModal(tab) {
+    var el = $('#pointsModal');
+    if (!el) return;
+    if (!ptsState) ptsState = ptsLoad();
+    ptsView.tab = (tab === 'quiz') ? 'quiz' : 'wallet';
+    if (ptsView.tab === 'quiz') { ptsView.quizResult = ''; ptsView.quizResultKind = ''; }
+    el.hidden = false;
+    ptsModalOpen = true;
+    document.body.classList.add('is-pts-open');
+    renderPointsModal();
+    var sheet = el.querySelector('.pts__sheet');
+    if (sheet) { try { sheet.focus(); } catch (e) {} }
+    if (ptsState.phone) ptsRefresh(true);
+    if (ptsView.tab === 'quiz') loadQuiz(true);
+  }
+  function ptsCloseModal() {
+    var el = $('#pointsModal');
+    if (!el || el.hidden) return;
+    el.hidden = true;
+    ptsModalOpen = false;
+    document.body.classList.remove('is-pts-open');
+    if (ptsBootHash === 'points' || ptsBootHash === 'quiz') {
+      ptsBootHash = '';
+      try {
+        var cards = $$('.card:not(.card--ghost)', deck.track || document);
+        var i = realIndex();
+        if (cards[i] && cards[i].dataset.id && history.replaceState && state.issue) {
+          history.replaceState(null, '', baseUrl() + '?date=' + state.issue.date + '#' + cards[i].dataset.id);
+        }
+      } catch (e) {}
+    }
+  }
+  function ptsSwitchTab(tab) {
+    if (tab !== 'wallet' && tab !== 'quiz') return;
+    ptsView.tab = tab;
+    if (tab === 'quiz') { ptsView.quizResult = ''; ptsView.quizResultKind = ''; loadQuiz(false); }
+    renderPointsModal();
+  }
+
+  /* ── 💌 독자 따뜻한 사연 마당 (02 오늘의 소식 아래) ── */
+  function sbHost() { return document.querySelector('.card:not(.card--ghost) [data-storyboard]'); }
+  function sbMsg(text, kind) {
+    var el = document.querySelector('.card:not(.card--ghost) [data-sb-msg]');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'storyboard__msg' + (kind ? ' is-' + kind : '');
+    el.hidden = !text;
+  }
+  function initStoryBoard(root) {
+    var host = root.querySelector('.card:not(.card--ghost) [data-storyboard]');
+    if (!host) return;
+    if (!host.dataset.built) {
+      host.dataset.built = '1';
+      host.innerHTML =
+        '<h3 class="storyboard__title">' + escAttr(pt('sbTitle')) + '</h3>' +
+        '<p class="storyboard__lead">' + escAttr(pt('sbLead')) + '</p>' +
+        '<button type="button" class="storyboard__open" data-sb-toggle aria-expanded="false">' + escAttr(pt('sbOpen')) + '</button>' +
+        '<form class="storyboard__form" data-sb-form hidden novalidate>' +
+          '<label class="pts-field"><span>' + escAttr(pt('sbNick')) + '</span>' +
+            '<input type="text" name="nickname" maxlength="20" placeholder="' + escAttr(pt('sbNickPh')) + '" value="' + escAttr(ptsState.name || '') + '"></label>' +
+          '<label class="pts-field"><span>' + escAttr(pt('sbPhone')) + '</span>' +
+            '<input type="tel" name="phone" maxlength="20" inputmode="tel" placeholder="' + escAttr(pt('sbPhonePh')) + '" value="' + escAttr(ptsState.phone ? ptsFmtPhone(ptsState.phone) : '') + '"></label>' +
+          '<label class="pts-field"><span>' + escAttr(pt('sbTitleLabel')) + '</span>' +
+            '<input type="text" name="title" maxlength="40" placeholder="' + escAttr(pt('sbTitlePh')) + '"></label>' +
+          '<label class="pts-field"><span>' + escAttr(pt('sbBodyLabel')) + '</span>' +
+            '<textarea name="body" rows="4" maxlength="400" placeholder="' + escAttr(pt('sbBodyPh')) + '"></textarea></label>' +
+          '<input type="text" name="hp" class="storyboard__hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+          '<button type="submit" class="btn-primary storyboard__submit">' + escAttr(pt('sbSubmit')) + '</button>' +
+          '<p class="storyboard__msg" data-sb-msg hidden></p>' +
+          '<p class="storyboard__fine">' + escAttr(pt('sbDisclaimer')) + '</p>' +
+        '</form>' +
+        '<div class="storyboard__sorts" role="tablist">' +
+          '<button type="button" class="storyboard__sort is-on" data-sb-sort="popular">' + escAttr(pt('sbSortPopular')) + '</button>' +
+          '<button type="button" class="storyboard__sort" data-sb-sort="recent">' + escAttr(pt('sbSortRecent')) + '</button>' +
+        '</div>' +
+        '<div class="storyboard__list" data-sb-list></div>' +
+        '<button type="button" class="storyboard__more" data-sb-more hidden>' + escAttr(pt('sbMore')) + '</button>';
+    }
+    sbLoad();
+  }
+  function sbLoad() {
+    var host = sbHost();
+    if (!host) return;
+    var listEl = host.querySelector('[data-sb-list]');
+    if (listEl && !ptsView.stories.length) listEl.innerHTML = '<p class="storyboard__empty">' + escAttr(pt('loading')) + '</p>';
+    var viewer = ptsState.phone || ptsState.viewer;
+    ptsApi({ action: 'listStories', sort: ptsView.sort, limit: ptsView.storyLimit, viewer: viewer })
+      .then(function (res) {
+        if (res && res.ok && Array.isArray(res.stories)) {
+          ptsView.stories = res.stories;
+          ptsView.storyTotal = Number(res.total) || res.stories.length;
+        } else {
+          ptsView.stories = []; ptsView.storyTotal = 0;
+        }
+        sbRender();
+      })
+      .catch(function () { ptsView.stories = []; ptsView.storyTotal = 0; sbRender(); });
+  }
+  function sbRender() {
+    var host = sbHost();
+    if (!host) return;
+    var listEl = host.querySelector('[data-sb-list]');
+    if (!listEl) return;
+    if (!ptsView.stories.length) {
+      listEl.innerHTML = '<p class="storyboard__empty">' + escAttr(pt('sbEmpty')) + '</p>';
+    } else {
+      listEl.innerHTML = ptsView.stories.map(function (s) {
+        var body = escAttr(s.body || '').replace(/\n/g, '<br>');
+        var date = String(s.created_at || '').slice(5, 10).replace('-', '.');
+        return '<article class="storycard" data-story-id="' + escAttr(s.id) + '">' +
+          '<h4 class="storycard__title">' + escAttr(s.title) + '</h4>' +
+          '<p class="storycard__meta"><b>' + escAttr(s.nickname) + '</b> · ' + escAttr(date) + '</p>' +
+          '<p class="storycard__body">' + body + '</p>' +
+          '<button type="button" class="storycard__like' + (s.liked ? ' is-liked' : '') + '" data-sb-like="' + escAttr(s.id) + '"' + (s.liked ? ' disabled' : '') + ' aria-pressed="' + (s.liked ? 'true' : 'false') + '">' +
+            escAttr(s.liked ? pt('sbLiked') : pt('sbLike')) + ' (' + (Number(s.likes) || 0) + ')</button>' +
+        '</article>';
+      }).join('');
+    }
+    var more = host.querySelector('[data-sb-more]');
+    if (more) more.hidden = ptsView.stories.length >= ptsView.storyTotal || ptsView.stories.length >= 60;
+    $$('[data-sb-sort]', host).forEach(function (b) { b.classList.toggle('is-on', b.dataset.sbSort === ptsView.sort); });
+  }
+  function sbToggle(btn) {
+    var host = btn.closest('[data-storyboard]');
+    if (!host) return;
+    var form = host.querySelector('[data-sb-form]');
+    if (!form) return;
+    var open = form.hidden;
+    form.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? pt('sbClose') : pt('sbOpen');
+    if (open) {
+      if (ptsState.phone) {
+        var ph = form.querySelector('[name="phone"]');
+        if (ph && !ph.value) ph.value = ptsFmtPhone(ptsState.phone);
+        var nk = form.querySelector('[name="nickname"]');
+        if (nk && !nk.value && ptsState.name) nk.value = ptsState.name;
+      }
+      var f = form.querySelector('[name="nickname"]');
+      if (f) { try { f.focus(); } catch (e) {} }
+    }
+  }
+  function sbSubmit(form) {
+    if (!ptsState) ptsState = ptsLoad();
+    var g = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? String(el.value || '').trim() : ''; };
+    var nickname = g('nickname').slice(0, 20);
+    var phoneRaw = g('phone');
+    var phone = ptsNormPhone(phoneRaw);
+    var title = g('title').slice(0, 40);
+    var body = g('body').slice(0, 400);
+    var hp = g('hp');
+    if (!phoneRaw) { sbMsg(pt('sbRequired'), 'err'); return; }
+    if (!phone) { sbMsg(pt('sbPhoneInvalid'), 'err'); return; }
+    if (!nickname || title.length < 2 || body.length < 10) { sbMsg(pt('sbRequired'), 'err'); return; }
+    if (ptsView.sbBusy) return;
+    ptsView.sbBusy = true;
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = pt('sbSubmitting'); }
+    sbMsg('', '');
+    ptsApi({ action: 'submitStory', nickname: nickname, phone: phone, title: title, body: body, hp: hp })
+      .then(function (res) {
+        ptsView.sbBusy = false;
+        if (btn) { btn.disabled = false; btn.textContent = pt('sbSubmit'); }
+        if (res && res.ok) {
+          if (res.blocked) { sbMsg(pt('sbBlocked'), 'err'); return; }
+          if (typeof res.points === 'number') ptsApplyState(res);
+          else if (ptsState.phone && ptsState.phone === phone) ptsRefresh(true);
+          var ti = form.querySelector('[name="title"]'); if (ti) ti.value = '';
+          var bo = form.querySelector('[name="body"]'); if (bo) bo.value = '';
+          var msg = res.awarded > 0 ? pt('sbThanks') : pt('sbThanksNoPts');
+          sbMsg(msg, 'ok');
+          toast(msg, 3600);
+          ptsView.sort = 'recent';
+          ptsView.storyLimit = 10;
+          sbLoad();
+        } else {
+          sbMsg(pt('sbErr'), 'err');
+        }
+      })
+      .catch(function () {
+        ptsView.sbBusy = false;
+        if (btn) { btn.disabled = false; btn.textContent = pt('sbSubmit'); }
+        sbMsg(pt('sbErr'), 'err');
+      });
+  }
+  function sbLike(id, btn) {
+    if (!id || !btn || btn.disabled) return;
+    var liker = ptsState.phone || ptsState.viewer;
+    btn.disabled = true;
+    ptsApi({ action: 'likeStory', storyId: id, liker: liker }).then(function (res) {
+      if (res && res.ok) {
+        ptsView.stories.forEach(function (s) {
+          if (s.id === id) { s.likes = Number(res.likes) || s.likes; s.liked = true; }
+        });
+        sbRender();
+      } else {
+        btn.disabled = false; toast(pt('sbErr'), 3000);
+      }
+    }).catch(function () { btn.disabled = false; toast(pt('sbErr'), 3000); });
+  }
+
+  /* ── 한 곳에서 이벤트 받기 ───────────────────── */
+  function initPointsUI() {
+    if (document.body.dataset.ptsUi) return;
+    document.body.dataset.ptsUi = '1';
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var el;
+      if (t.closest('#pointsBtn') || (el = t.closest('[data-pts-open]'))) { e.preventDefault(); ptsOpenModal('wallet'); return; }
+      if (t.closest('[data-pts-close]')) { e.preventDefault(); ptsCloseModal(); return; }
+      if ((el = t.closest('[data-pts-tab]'))) { e.preventDefault(); ptsSwitchTab(el.dataset.ptsTab); return; }
+      if ((el = t.closest('[data-pts-tab-go]'))) { e.preventDefault(); ptsSwitchTab(el.dataset.ptsTabGo); return; }
+      if ((el = t.closest('[data-pts-attend]'))) {
+        e.preventDefault();
+        if (el.dataset.done === '1') { ptsOpenModal('wallet'); return; }
+        ptsAttend(); return;
+      }
+      if ((el = t.closest('[data-pts-redeem]'))) { e.preventDefault(); ptsRedeem(el.dataset.ptsRedeem); return; }
+      if ((el = t.closest('[data-sb-toggle]'))) { e.preventDefault(); sbToggle(el); return; }
+      if ((el = t.closest('[data-sb-sort]'))) { e.preventDefault(); ptsView.sort = el.dataset.sbSort === 'recent' ? 'recent' : 'popular'; sbLoad(); return; }
+      if ((el = t.closest('[data-sb-like]'))) { e.preventDefault(); sbLike(el.dataset.sbLike, el); return; }
+      if (t.closest('[data-sb-more]')) { e.preventDefault(); ptsView.storyLimit = Math.min(60, ptsView.storyLimit + 20); sbLoad(); return; }
+    });
+
+    document.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (!f || !f.matches) return;
+      if (f.matches('form[data-pts-register]')) { e.preventDefault(); ptsRegister(f); }
+      else if (f.matches('form[data-quiz-form]')) { e.preventDefault(); submitQuiz(f); }
+      else if (f.matches('form[data-sb-form]')) { e.preventDefault(); sbSubmit(f); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && ptsModalOpen) { e.preventDefault(); e.stopPropagation(); ptsCloseModal(); }
+    }, true);
+
+    window.addEventListener('hashchange', function () {
+      var h = (location.hash || '').replace('#', '');
+      if (h === 'points' || h === 'quiz') { ptsBootHash = h; ptsOpenModal('quiz'); }
+    });
+  }
+
+  function ptsBoot() {
+    ptsState = ptsLoad();
+    ptsSave();
+    ptsUpdatePill();
+    if (ptsState.phone) ptsRefresh(true);
+    if (ptsBootHash === 'points' || ptsBootHash === 'quiz') {
+      setTimeout(function () { if (!ptsModalOpen) ptsOpenModal('quiz'); }, 80);
+    }
+  }
+
+  function initPointsView(root) {
+    renderPointsBanner();
+    initStoryBoard(root);
+  }
+
   /* ═══ 나눠 보내기 ═════════════════════════ */
   function shareBarHtml(url, title, text) {
     return '<div class="share">' +
@@ -1996,11 +2818,16 @@
         status(omokText('winMsg').replace('{grade}', omokGrade(d.wins)),
           (omokText('winShort') || '🎉 이겼습니다! {grade}').replace('{grade}', omokGrade(d.wins)));
         toast(omokText('toastWin').replace('{grade}', omokGrade(d.wins)), 3600);
+        /* 🎁 오목 승리 — 하루 오목 보상은 최대 100P (먼저 참여 30P를 받았으면 +70P) */
+        ptsEarn('omok_win');
       } else if (kind === 'lose') {
         d.losses += 1; saveOmok(d); stats();
         status(omokText('loseMsg'), omokText('loseShort') || '컴퓨터가 이겼습니다');
+        /* 🎁 하루 첫 대국 참여 +30P (승리하지 못한 판에서 한 번) */
+        ptsEarn('omok_play');
       } else {
         status(omokText('drawMsg'), omokText('drawShort') || '비겼습니다');
+        ptsEarn('omok_play');
       }
     }
     function reset() {
@@ -2650,7 +3477,10 @@
       else day[key] = true;
       save();
       updateStamp();
-      if (stampCount() >= 3) toast('⭐ 오늘 도장을 받았습니다. 세 가지를 모두 마쳤습니다!');
+      if (stampCount() >= 3) {
+        toast('⭐ 오늘 도장을 받았습니다. 세 가지를 모두 마쳤습니다!');
+        ptsEarn('brain_3', { toastKey: 'brainToast' });
+      }
     }
     function isDailyKey() { return true; }
 
@@ -3828,7 +4658,8 @@
     var note = (t && t.note) || q.note;
     var author = (t && t.author) || q.author || '';
     var source = (t && t.source) || q.source;
-    var html = '<blockquote class="quote-big">' + text + '</blockquote>' +
+    var html = '<div class="ptsbanner" data-pts-banner></div>' +
+      '<blockquote class="quote-big">' + text + '</blockquote>' +
       '<p class="quote-author">— ' + author + '</p>';
     if (note) html += '<p class="card-hint">' + note + '</p>';
     if (source) html += '<p class="quote-source">※ ' + source + '</p>';
@@ -3876,7 +4707,7 @@
     var hb = $('#homeBtn');
     if (hb) hb.setAttribute('aria-current', String(i === 0));
     var cards = $$('.card:not(.card--ghost)', deck.track);
-    if (cards[i] && cards[i].dataset.id && history.replaceState) {
+    if (cards[i] && cards[i].dataset.id && history.replaceState && !ptsModalOpen && ptsBootHash !== 'points' && ptsBootHash !== 'quiz') {
       history.replaceState(null, '', baseUrl() + '?date=' + (state.issue ? state.issue.date : '') + '#' + cards[i].dataset.id);
     }
     /* 모바일에서 오목 카드를 열면 전용 전체화면 바둑판으로 바로 들어갑니다 */
@@ -4132,6 +4963,7 @@
     initCrossword(track);
     initBrain(track);
     initKculture(track, issue);
+    initPointsView(track);
     (issue.sections || []).forEach(function (s) {
       if (s.id === 'exercise') hydrateCoach(track, s);
     });
@@ -4223,11 +5055,14 @@
   }
 
   function init() {
+    ptsBootHash = (location.hash || '').replace('#', '');
     LANG = detectLang();
     initLang();
     applyI18n(document);
     initFont();
     initStamp();
+    initPointsUI();
+    ptsBoot();
     initPops();
     initLightbox();
     fetch('data/issues.json', { cache: 'no-cache' })

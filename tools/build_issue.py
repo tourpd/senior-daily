@@ -105,6 +105,10 @@ def build_one(date_str):
             raise SystemExit("  ! 코너 파일이 없습니다: " + s["file"] + " (meta.json 의 id: " + str(s.get("id")) + ")")
         with open(path, encoding="utf-8") as f:
             html = f.read().strip()
+        # ── 💌 독자 따뜻한 사연 마당 — 소식(02 news) 카드 끝에 늘 붙습니다 ──
+        # (새 호 14-news.html 에 컨테이너를 빼먹어도 자동으로 붙고, 앱의 initStoryBoard 가 채웁니다.)
+        if str(s.get("id")) == "news" and "data-storyboard" not in html:
+            html += '\n<section class="storyboard" data-storyboard aria-label="독자 따뜻한 사연 마당"></section>'
         # meta.json 의 코너 항목을 그대로 옮깁니다(file 은 뺍니다).
         # kicker·hero·heroAlt·color 같은 카드용 값이 있으면 함께 실립니다.
         sec = {k: v for k, v in s.items() if k not in ("file", "_inject")}
