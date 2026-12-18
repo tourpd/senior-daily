@@ -998,8 +998,10 @@ a { color: var(--coral-d); }
   .card__main { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
   .card__body { flex: 1 1 auto; min-height: 0; overflow: visible; }
   .card__foot { margin-top: auto; }
-  /* 조작판(오목·놀이터)은 지금처럼 그림 없이 화면을 꽉 채운다 */
+  /* 조작판(오목·놀이터)은 지금처럼 그림 없이 화면을 꽉 채운다.
+     판이 길면(가로세로 낱말 등) 카드가 아니라 판 안에서만 움직인다. */
   .card--board .card__inner { height: 100%; }
+  .card--board .card__body { overflow-y: auto; }
 }
 
 /* ── 좁은 화면 ─────────────────────────── */
