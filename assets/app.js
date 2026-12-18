@@ -523,7 +523,8 @@
           ptsSave();
           ptsApplyState(res);
           var got = Number(res.awarded) || 0;
-          toast(ptFill('regDone', { n: ptsNum(got) }), 3800);
+          if (!res.isNew && got === 0) toast(ptFill('regBack', { name: name, n: ptsNum(Number(res.points) || 0) }), 3800);
+          else toast(ptFill('regDone', { n: ptsNum(got) }), 3800);
           var sbPhone = document.querySelector('.card:not(.card--ghost) [data-sb-form] [name="phone"]');
           if (sbPhone && !sbPhone.value) sbPhone.value = ptsFmtPhone(phone);
           var sbNick = document.querySelector('.card:not(.card--ghost) [data-sb-form] [name="nickname"]');
@@ -558,6 +559,9 @@
         ptsApplyState(res);
         toast(ptFill('redeemDone', { code: res.code || '' }), 4400);
         renderPointsModal();
+        var bodyEl = document.querySelector('#ptsBody');
+        var codeEl = document.querySelector('#pointsModal .pts-code');
+        if (bodyEl && codeEl) bodyEl.scrollTop = bodyEl.scrollTop + (codeEl.getBoundingClientRect().top - bodyEl.getBoundingClientRect().top) - 8;
       } else if (res && res.error === 'insufficient') {
         toast(ptFill('insufficient', { need: ptsNum(res.need || item.cost), have: ptsNum(res.points != null ? res.points : bal) }), 3600);
       } else if (res && res.error === 'not_registered') {
@@ -706,7 +710,7 @@
       '<h3 class="pts-sec__h">' + escAttr(pt('qTitle')) + '</h3>' +
       '<p class="pts-sec__lead">' + escAttr(pt('qLead')) + '</p>';
     if (!ptsView.quizLoaded) {
-      return h + '<p class="pts-empty">' + escAttr(pt('loading')) + '</p></section>';
+      return h + '<p class="pts-empty">' + escAttr(ui('loading')) + '</p></section>';
     }
     if (!ptsView.quiz) {
       return h + '<p class="pts-empty">' + escAttr(pt('qNoQuiz')) + '</p>' +
@@ -878,7 +882,7 @@
     var host = sbHost();
     if (!host) return;
     var listEl = host.querySelector('[data-sb-list]');
-    if (listEl && !ptsView.stories.length) listEl.innerHTML = '<p class="storyboard__empty">' + escAttr(pt('loading')) + '</p>';
+    if (listEl && !ptsView.stories.length) listEl.innerHTML = '<p class="storyboard__empty">' + escAttr(ui('loading')) + '</p>';
     var viewer = ptsState.phone || ptsState.viewer;
     ptsApi({ action: 'listStories', sort: ptsView.sort, limit: ptsView.storyLimit, viewer: viewer })
       .then(function (res) {
