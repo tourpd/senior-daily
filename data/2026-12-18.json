@@ -85,8 +85,8 @@
    "sub": "사진 한 장 · 오늘 아침 우리 집 이야기",
    "shareText": "추억의 4컷 만화 — 사진 한 장",
    "hero": "images/comic-p1.webp",
-   "heroAlt": "할아버지가 휴대폰을 멀리 들고 셀카를 찍으려는 만화 첫 칸",
-   "html": "<p class=\"card-lead\">오늘 아침 우리 집에서도 있을 법한 이야기입니다. 네 칸을 차례로 보시고, 마지막 칸에서 한번 웃으시면 성공입니다.</p>\n\n<div class=\"comic\" aria-label=\"네 칸 만화 — 사진 한 장\">\n  <figure class=\"comic__panel\">\n    <span class=\"comic__n\">1</span>\n    <img src=\"images/comic-p1.webp\" alt=\"할아버지가 휴대폰을 멀리 들고 눈을 찡그린 채 셀카를 찍으려는 모습\" width=\"512\" height=\"512\" loading=\"lazy\">\n    <figcaption class=\"comic__say\">“자, 이제 찍는다… 눌렀나?”</figcaption>\n  </figure>\n  <figure class=\"comic__panel\">\n    <span class=\"comic__n\">2</span>\n    <img src=\"images/comic-p2.webp\" alt=\"휴대폰 화면에 온 가족 얼굴이 한꺼번에 뜨고, 할아버지가 깜짝 놀라는 모습\" width=\"512\" height=\"512\" loading=\"lazy\">\n    <figcaption class=\"comic__say\">“어? 화면에 아들·딸이 다 나오네?”</figcaption>\n  </figure>\n  <figure class=\"comic__panel\">\n    <span class=\"comic__n\">3</span>\n    <img src=\"images/comic-p3.webp\" alt=\"할머니가 휴대폰을 받아 들고 능숙하게 카메라를 바꾸는 모습\" width=\"512\" height=\"512\" loading=\"lazy\">\n    <figcaption class=\"comic__say\">“여보, 이건 이렇게 하는 거예요.”</figcaption>\n  </figure>\n  <figure class=\"comic__panel\">\n    <span class=\"comic__n\">4</span>\n    <img src=\"images/comic-p4.webp\" alt=\"소파에 나란히 앉은 두 분이 휴대폰을 보며 함께 웃는 모습\" width=\"512\" height=\"512\" loading=\"lazy\">\n    <figcaption class=\"comic__say\">“이 한 장이 오늘 제일 좋은 사진이네.”</figcaption>\n  </figure>\n</div>\n\n<p class=\"card-hint\">사진 한 장 찍는 일도, 둘이 하면 웃음이 됩니다. 오늘 옆 사람에게 한 장 찍어 드려 보십시오.</p>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 오늘의 웃음 한 조각</summary>\n  <div class=\"more__body\">\n    <p>휴대폰으로 사진을 찍을 때는 화면 가운데의 <strong>동그란 단추</strong>를 누르면 됩니다. 소리로도 찍을 수 있습니다.</p>\n    <ul>\n      <li><strong>사진이 흔들릴 때</strong> — 두 손으로 잡고 팔꿈치를 몸에 붙입니다. 숨을 한 번 내쉬고 누르면 덜 흔들립니다.</li>\n      <li><strong>자기가 안 나올 때</strong> — 화면을 손가락으로 밀거나 위쪽의 <strong>돌리기</strong> 표시를 누르면 앞쪽 카메라로 바뀝니다. 이 만화 속 할아버지가 헷갈린 것이 바로 이것입니다.</li>\n      <li><strong>가족에게 보낼 때</strong> — 사진을 고른 뒤 <strong>보내기</strong>를 눌러 카카오톡을 고르면 됩니다.</li>\n    </ul>\n    <p class=\"muted\">사진은 많이 찍을수록 잘 나옵니다. 오늘은 한 장, 내일은 또 한 장. 지우지 않아도 됩니다.</p>\n  </div>\n</details>"
+   "heroAlt": "안경 쓴 30대 남자 선생님이 휴대폰을 멀리 들고 셀카를 찍으려는 만화 첫 칸",
+   "html": "<p class=\"card-lead\">오늘 아침 우리 집에서도 있을 법한 이야기입니다. 네 칸을 차례로 보시고, 마지막 칸에서 한번 웃으시면 성공입니다.</p>\n\n<div class=\"comic\" aria-label=\"네 칸 만화 — 사진 한 장\">\n  <figure class=\"comic__panel\">\n    <span class=\"comic__n\">1</span>\n    <img src=\"images/comic-p1.webp\" alt=\"안경 쓴 30대 남자 선생님이 휴대폰을 멀리 들고 눈을 찡그린 채 셀카를 찍으려는 모습\" width=\"512\" height=\"512\" loading=\"lazy\">\n    <figcaption class=\"comic__say\">“자, 이제 찍는다… 눌렀나?”</figcaption>\n  </figure>\n  <figure class=\"comic__panel\">\n    <span class=\"comic__n\">2</span>\n    <img src=\"images/comic-p2.webp\" alt=\"휴대폰 화면에 온 가족 얼굴이 한꺼번에 뜨고, 30대 남자 선생님이 깜짝 놀라는 모습\" width=\"512\" height=\"512\" loading=\"lazy\">\n    <figcaption class=\"comic__say\">“어? 화면에 가족 얼굴이 다 나오네?”</figcaption>\n  </figure>\n  <figure class=\"comic__panel\">\n    <span class=\"comic__n\">3</span>\n    <img src=\"images/comic-p3.webp\" alt=\"30대 여자 선생님이 휴대폰을 받아 들고 능숙하게 카메라를 바꾸는 모습\" width=\"512\" height=\"512\" loading=\"lazy\">\n    <figcaption class=\"comic__say\">“여보, 이건 이렇게 하는 거예요.”</figcaption>\n  </figure>\n  <figure class=\"comic__panel\">\n    <span class=\"comic__n\">4</span>\n    <img src=\"images/comic-p4.webp\" alt=\"소파에 나란히 앉은 30대 젊은 두 사람이 휴대폰을 보며 함께 웃는 모습\" width=\"512\" height=\"512\" loading=\"lazy\">\n    <figcaption class=\"comic__say\">“이 한 장이 오늘 제일 좋은 사진이네.”</figcaption>\n  </figure>\n</div>\n\n<p class=\"card-hint\">사진 한 장 찍는 일도, 둘이 하면 웃음이 됩니다. 오늘 옆 사람과 한 장 같이 찍어 보십시오.</p>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 오늘의 웃음 한 조각</summary>\n  <div class=\"more__body\">\n    <p>휴대폰으로 사진을 찍을 때는 화면 가운데의 <strong>동그란 단추</strong>를 누르면 됩니다. 소리로도 찍을 수 있습니다.</p>\n    <ul>\n      <li><strong>사진이 흔들릴 때</strong> — 두 손으로 잡고 팔꿈치를 몸에 붙입니다. 숨을 한 번 내쉬고 누르면 덜 흔들립니다.</li>\n      <li><strong>자기가 안 나올 때</strong> — 화면을 손가락으로 밀거나 위쪽의 <strong>돌리기</strong> 표시를 누르면 앞쪽 카메라로 바뀝니다. 이 만화 속 남자 선생님이 헷갈린 것이 바로 이것입니다.</li>\n      <li><strong>가족에게 보낼 때</strong> — 사진을 고른 뒤 <strong>보내기</strong>를 눌러 카카오톡을 고르면 됩니다.</li>\n    </ul>\n    <p class=\"muted\">사진은 많이 찍을수록 잘 나옵니다. 오늘은 한 장, 내일은 또 한 장. 지우지 않아도 됩니다.</p>\n  </div>\n</details>"
   },
   {
    "id": "art",
@@ -119,7 +119,7 @@
    "sub": "금요일 — 의자에 앉아 하는 다리·무릎 운동",
    "shareText": "앉아서 하는 다리·무릎 운동 3동작",
    "hero": "images/hero-exercise-legs.webp",
-   "heroAlt": "의자에 앉아 한쪽 다리를 쭉 뻗어 올리며 다리 운동을 하는 밝은 표정의 어르신",
+   "heroAlt": "의자에 앉아 한쪽 다리를 쭉 뻗어 올리며 다리 운동을 하는 밝은 표정의 30대 여자 체조 선생님",
    "youtubeId": "",
    "html": "<div class=\"coach\">\n  <div class=\"coach__head\">\n    <img src=\"images/coach.webp\" alt=\"민트색 트랙수트를 입고 웃으며 엄지척하는 AI 체조 강사\" width=\"96\" height=\"96\">\n    <div>\n      <p class=\"coach__name\">오늘의 AI 체조 강사 <b>순이</b></p>\n      <p class=\"coach__say\">“금요일은 다리 날입니다. 의자에 앉아 1분 30초만 해요.”</p>\n    </div>\n  </div>\n  <div class=\"coach__video\" data-youtube-id=\"\">\n    <div class=\"coach__ph\">\n      <span class=\"coach__play\" aria-hidden=\"true\">▶</span>\n      <span><b>AI 체조 강사 영상 준비 중</b><br>지금은 아래 동작 가이드와 30초 타이머로 따라 하세요.</span>\n    </div>\n  </div>\n</div>\n\n<p class=\"card-lead\">오늘은 <b>금요일</b>. 등받이 있는 의자 하나에 앉아 <b>다리와 무릎</b>을 풀어 봅니다. 한 동작 30초, 세 동작이면 1분 30초입니다. 무릎이 아프신 날에는 <b>움직이는 폭을 절반으로</b> 줄이십시오.</p>\n\n<div class=\"timer timer--hero\">\n  <p class=\"timer__what\"><span class=\"stepbadge\">1동작</span> 앉아서 한쪽 다리 쭉 펴기</p>\n  <div class=\"timer__row\">\n    <button class=\"btn-timer\" type=\"button\" data-seconds=\"30\">▶ 30초 시작</button>\n    <span class=\"timer__clock\">30초</span>\n  </div>\n  <div class=\"timer__bar\"><div class=\"timer__fill\"></div></div>\n</div>\n\n<p class=\"card-hint\">의자에 깊숙이 앉아 등을 붙입니다. 한쪽 다리를 <b>무릎에서 쭉 펴</b> 발끝을 몸 쪽으로 당겼다가, 천천히 내려놓습니다. 허벅지 앞이 <b>당기는 느낌</b>이 오면 제대로 한 것입니다.</p>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 2·3동작과 이번 주 운동표</summary>\n  <div class=\"more__body\">\n    <h3>이번 주 운동 시간표</h3>\n    <ul class=\"week\">\n      <li><b>월</b>소근육<br>손·손목</li>\n      <li><b>화</b>대근육<br>허벅지·엉덩이</li>\n      <li><b>수</b>뇌 운동<br>계산·기억</li>\n      <li><b>목</b>팔 운동<br>어깨·팔</li>\n      <li class=\"is-today\"><b>금</b>다리 운동<br>무릎·발목</li>\n      <li><b>토</b>가벼운<br>스트레칭</li>\n      <li><b>일</b>가벼운<br>스트레칭</li>\n    </ul>\n    <p class=\"muted\">날마다 하는 운동을 달리하면 같은 곳만 쓰지 않아 좋습니다. 다리 운동은 <b>이틀에 한 번</b>이면 넉넉합니다.</p>\n\n    <h3>준비 — 의자 하나와 벽 한쪽</h3>\n    <ul>\n      <li><strong>등받이가 있는 의자</strong>에 엉덩이를 깊숙이 붙이고 앉습니다. 소파보다 단단한 의자가 좋습니다.</li>\n      <li>발바닥은 바닥에 붙이고, 무릎은 구십 도쯤으로 둡니다. 발이 뜨면 발밑에 방석을 받쳐 주십시오.</li>\n      <li>의자를 <strong>벽 쪽에 바짝</strong> 붙여 두십시오. 몸이 뒤로 밀리지 않아 무릎에 힘이 덜 들어갑니다.</li>\n      <li>무릎이 부은 날, 계단에서 아픈 날에는 오늘 운동을 <strong>거르십시오.</strong> 쉬는 것도 운동입니다.</li>\n    </ul>\n\n    <div class=\"moves\">\n      <article class=\"move\">\n        <div class=\"move__art\"><img src=\"images/exercise-leg-1.svg\" alt=\"의자에 앉아 한쪽 다리를 무릎에서 쭉 펴 올리는 모습\" width=\"160\" height=\"180\"></div>\n        <div class=\"move__body\">\n          <h4 class=\"move__name\"><span class=\"stepbadge\">1동작</span>앉아서 한쪽 다리 쭉 펴기</h4>\n          <p class=\"move__how\">한쪽 다리를 <em>천천히</em> 펴서 바닥과 나란히 만들고, 발끝을 몸 쪽으로 당겨 <em>3초</em> 멈춥니다. 이어서 천천히 내려놓습니다. 다리마다 <em>열 번</em>, 양쪽을 번갈아 합니다. 무릎이 완전히 펴지지 않아도 괜찮습니다.</p>\n          <div class=\"timer\">\n            <button class=\"btn-timer\" type=\"button\" data-seconds=\"30\">30초 시작</button>\n            <span class=\"timer__clock\">30초</span>\n            <div class=\"timer__bar\"><div class=\"timer__fill\"></div></div>\n          </div>\n        </div>\n      </article>\n\n      <article class=\"move\">\n        <div class=\"move__art\"><img src=\"images/exercise-leg-2.svg\" alt=\"의자에 앉아 두 발의 발끝을 위로 젖혔다가 아래로 밀며 발목을 움직이는 모습\" width=\"160\" height=\"180\"></div>\n        <div class=\"move__body\">\n          <h4 class=\"move__name\"><span class=\"stepbadge\">2동작</span>발목 당겼다 밀기</h4>\n          <p class=\"move__how\">두 발을 바닥에 두고, 발끝을 <em>위로 젖혔다가</em> 이어서 <em>아래로 힘껏 밀어</em> 줍니다. 한 번에 2초쯤, 열다섯 번 되풀이합니다. 발목이 시리면 양말을 신으시고 하십시오. 오래 앉아 부은 다리에 특히 좋습니다.</p>\n          <div class=\"timer\">\n            <button class=\"btn-timer\" type=\"button\" data-seconds=\"30\">30초 시작</button>\n            <span class=\"timer__clock\">30초</span>\n            <div class=\"timer__bar\"><div class=\"timer__fill\"></div></div>\n          </div>\n        </div>\n      </article>\n\n      <article class=\"move\">\n        <div class=\"move__art\"><img src=\"images/exercise-leg-3.svg\" alt=\"의자에 앉아 두 다리를 옆으로 벌렸다가 다시 모으는 모습\" width=\"160\" height=\"180\"></div>\n        <div class=\"move__body\">\n          <h4 class=\"move__name\"><span class=\"stepbadge\">3동작</span>앉아서 다리 벌렸다 모으기</h4>\n          <p class=\"move__how\">무릎을 구십 도로 굽힌 채, 두 다리를 <em>옆으로 조금씩</em> 벌렸다가 다시 모읍니다. 옆으로 벌릴 때는 <em>무릎이 안쪽으로 꺾이지 않게</em> 발끝과 무릎을 같은 방향으로 두십시오. 천천히 열 번.</p>\n          <div class=\"timer\">\n            <button class=\"btn-timer\" type=\"button\" data-seconds=\"30\">30초 시작</button>\n            <span class=\"timer__clock\">30초</span>\n            <div class=\"timer__bar\"><div class=\"timer__fill\"></div></div>\n          </div>\n        </div>\n      </article>\n    </div>\n\n    <div class=\"note note--warn\">\n      <p class=\"note__title\">꼭 지켜 주세요</p>\n      <ul>\n        <li>무릎에 <strong>찌릿한 통증</strong>이 생기면 바로 멈추고 앉아서 쉬십시오. ‘참고 하는’ 운동은 무릎을 더 상하게 합니다.</li>\n        <li>운동할 때 <strong>숨을 참지 마십시오.</strong> 다리를 펼 때 내쉬고, 내려놓을 때 들이마십니다.</li>\n        <li>한쪽 무릎만 붓거나 열이 나면 <strong>그날은 운동을 쉬고</strong> 병원에 가 보십시오.</li>\n        <li>일어설 때는 <strong>팔걸이나 식탁을 짚고</strong> 천천히. 어지러우면 다시 앉으십시오.</li>\n      </ul>\n    </div>\n\n    <p class=\"muted\">내일은 토요일, 가벼운 스트레칭으로 찾아옵니다. 오늘 세 동작을 마치셨다면, 의자에서 일어나 <strong>방 안을 두 바퀴</strong> 걸어 보십시오. 다리 운동은 걷기로 마무리할 때 가장 좋습니다.</p>\n  </div>\n</details>"
   },
@@ -131,7 +131,7 @@
    "sub": "동백꽃 따라 그리기 · 오늘의 고전 영어 명대사 · 4개국어 한 마디",
    "shareText": "동백꽃 그리기, 오늘의 영어 명대사, 4개국어 한 마디",
    "hero": "images/hero-learn.webp",
-   "heroAlt": "따뜻한 식탁에서 색연필로 동백꽃을 함께 그리는 두 사람",
+   "heroAlt": "따뜻한 식탁에서 색연필로 동백꽃을 함께 그리는 젊은 선생님 두 사람",
    "html": "<section class=\"qten\" id=\"dailyQuote\" data-quote-audio=\"audio/2026-12-18-quote-en.mp3\" data-quote-say=\"I will honour Christmas in my heart, and try to keep it all the year.\">\n  <p class=\"qten__kicker\">🎬 오늘의 고전 영어 명대사 한 줄</p>\n  <blockquote class=\"qten__en\">“I will honour Christmas in my heart, and try to keep it all the year.”</blockquote>\n  <p class=\"qten__ko\">“나는 크리스마스를 마음속에 새기고, 일 년 내내 그 마음을 간직하겠습니다.”</p>\n  <p class=\"qten__say\">아이 윌 아너 크리스마스 인 마이 하트, 앤드 트라이 투 키프 잇 올 더 이어</p>\n  <p class=\"qten__from\">《크리스마스 캐럴》(1843) — 마지막 장, 다시 사람이 된 스크루지의 말</p>\n\n  <div class=\"qten__btns\">\n    <button class=\"btn-play\" type=\"button\" id=\"quoteEnPlay\">🔊 원어민 발음 듣기</button>\n    <button class=\"btn-play btn-play--slow\" type=\"button\" id=\"quoteEnSlow\">🐢 천천히 듣기</button>\n  </div>\n  <p class=\"qten__status\" id=\"quoteEnStatus\" aria-live=\"polite\">단추를 누르면 원어민 발음으로 들려 드립니다. 천천히 단추는 조금 느리게 들려 드립니다.</p>\n\n  <div class=\"qten__rec\">\n    <button class=\"btn-rec\" type=\"button\" id=\"quoteEnRec\">🎙️ 나 혼자 따라 말해보기</button>\n    <button class=\"btn-rec btn-rec--mine\" type=\"button\" id=\"quoteEnMine\" hidden>▶ 내 목소리 다시 듣기</button>\n    <span class=\"qten__rect\" id=\"quoteEnRecT\">녹음은 최대 6초입니다</span>\n  </div>\n  <audio id=\"quoteEnAudio\" preload=\"metadata\" hidden></audio>\n  <audio id=\"quoteEnMineA\" preload=\"none\" hidden></audio>\n  <p class=\"card-hint\">녹음하신 목소리는 <b>저장하지도, 어디로 보내지도 않습니다.</b> 이 화면에서 내 귀로만 듣는 연습입니다.</p>\n</section>\n\n<p class=\"card-lead\">눈이 와도 잎이 푸르고 한겨울에 꽃을 피우는 <b>동백</b>. 오늘은 한 송이를 네 번에 나누어 그려 봅니다. 잘 그리려 애쓰지 마시고, 연필이 종이 위를 지나가는 것만 즐기십시오.</p>\n\n<div class=\"stepstrip\" role=\"list\" aria-label=\"동백꽃 그리기 네 단계\">\n  <figure role=\"listitem\">\n    <img src=\"images/draw-camellia-1.svg\" alt=\"1단계 — 가운데 작은 동그라미를 그리고 그 둘레에 꽃잎 다섯 자리를 옅게 잡습니다\" width=\"120\" height=\"120\">\n    <figcaption><b>1</b>동그라미</figcaption>\n  </figure>\n  <figure role=\"listitem\">\n    <img src=\"images/draw-camellia-2.svg\" alt=\"2단계 — 꽃잎 다섯 장을 겹치듯 그립니다\" width=\"120\" height=\"120\">\n    <figcaption><b>2</b>꽃잎 다섯</figcaption>\n  </figure>\n  <figure role=\"listitem\">\n    <img src=\"images/draw-camellia-3.svg\" alt=\"3단계 — 꽃 가운데에 꽃술을 그립니다\" width=\"120\" height=\"120\">\n    <figcaption><b>3</b>꽃술</figcaption>\n  </figure>\n  <figure role=\"listitem\">\n    <img src=\"images/draw-camellia-4.svg\" alt=\"4단계 — 잎과 가지를 더해 동백꽃을 완성합니다\" width=\"120\" height=\"120\">\n    <figcaption><b>4</b>잎과 가지</figcaption>\n  </figure>\n</div>\n\n<div class=\"actionrow\">\n  <button class=\"btn-primary\" type=\"button\" data-audio=\"audio/2026-12-18-hello-ko.mp3\" data-say=\"좋은 하루 보내세요\" data-lang=\"ko-KR\">▶ 오늘의 한 마디 듣기</button>\n</div>\n<p class=\"card-hint\">“좋은 하루 보내세요” — 영어·중국어·일본어로는 <b>자세히 보기</b>에 있습니다.</p>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 그리는 법과 4개국어</summary>\n  <div class=\"more__body\">\n    <h3>그림 따라 그리기 — 겨울꽃, 동백 한 송이</h3>\n    <p>동백은 눈이 와도 잎이 푸르고, 한겨울에 꽃을 피웁니다. 그래서 옛사람은 동백을 <strong>‘겨울의 벗’</strong>이라 불렀습니다.</p>\n    <p class=\"muted\">준비물 — 연필 한 자루, 지우개, 도화지(없으면 공책 뒤장), 있으면 빨강·초록 색연필.</p>\n\n    <div class=\"drawrow\">\n      <figure>\n        <img src=\"images/draw-camellia-1.svg\" alt=\"1단계 — 가운데 작은 동그라미를 그리고 그 둘레에 꽃잎 다섯 자리를 옅게 잡습니다\" width=\"160\" height=\"160\">\n        <figcaption><b>1단계</b>가운데에 작은 동그라미 하나. 그 둘레에 꽃잎 다섯 자리를 <em>연하게</em> 잡습니다.</figcaption>\n      </figure>\n      <figure>\n        <img src=\"images/draw-camellia-2.svg\" alt=\"2단계 — 꽃잎 다섯 장을 겹치듯 그립니다\" width=\"160\" height=\"160\">\n        <figcaption><b>2단계</b>꽃잎 다섯 장을 서로 조금씩 겹치게 그립니다. 끝은 둥글게.</figcaption>\n      </figure>\n      <figure>\n        <img src=\"images/draw-camellia-3.svg\" alt=\"3단계 — 꽃 가운데에 꽃술을 그립니다\" width=\"160\" height=\"160\">\n        <figcaption><b>3단계</b>가운데에 꽃술을 그립니다. 짧은 선을 여러 개 뻗치고 끝에 점을 찍습니다.</figcaption>\n      </figure>\n      <figure>\n        <img src=\"images/draw-camellia-4.svg\" alt=\"4단계 — 잎과 가지를 더해 동백꽃을 완성합니다\" width=\"160\" height=\"160\">\n        <figcaption><b>4단계</b>잎 두세 장과 가지를 더하면 완성. 잎맥을 한 줄 그어 주면 살아납니다.</figcaption>\n      </figure>\n    </div>\n\n    <div class=\"note\">\n      <p class=\"note__title\">이렇게 해 보세요</p>\n      <ul>\n        <li>1단계의 동그라미는 <strong>손목을 돌려</strong> 그리지 말고, 종이를 조금씩 돌려 가며 그리면 동그랗게 나옵니다.</li>\n        <li>꽃잎은 다섯 장이지만 <strong>똑같이 그리지 않는 것</strong>이 진짜 꽃입니다. 크기를 조금씩 다르게 해 보십시오.</li>\n        <li>색연필이 있으면 꽃잎은 빨강, 잎은 진초록으로. 꽃술만 노랑으로 찍으면 금방 겨울꽃이 됩니다.</li>\n      </ul>\n    </div>\n    <p class=\"muted\">그린 그림은 냉장고 문에 붙여 두십시오. 손으로 그린 그림은 사진보다 오래 마음을 데웁니다.</p>\n\n    <h3>오늘의 명대사 — 《크리스마스 캐럴》</h3>\n    <p>찰스 디킨스가 1843년에 낸 이야기입니다. 구두쇠 스크루지는 크리스마스를 ‘돈 안 되는 날’이라며 싫어했습니다. 그런 그가 어느 겨울 밤, 지난날과 오늘과 앞날을 차례로 보여 주는 유령들을 만나 <strong>사람이 됩니다.</strong> 마지막 장에서 그가 하는 말이 오늘의 한 줄입니다.</p>\n    <p>“크리스마스를 마음속에 새기고, <strong>일 년 내내</strong> 그 마음을 간직하겠다” — 하루의 착한 마음을 364일 동안 이어 가겠다는 다짐입니다. 우리도 오늘 한 번 마음을 먹어 두면 좋겠습니다.</p>\n    <p class=\"small muted\">원문은 “I will honour Christmas in my heart, and try to keep it all the year.”입니다. honour는 ‘아너’(영국식) 또는 ‘어너’(미국식)로 읽습니다.</p>\n\n    <h3>4개국어 하루 한 마디 — “좋은 하루 보내세요”</h3>\n    <p>단추를 누르면 소리로 들려 드립니다. 따라 말해 보시면 머리에도 좋습니다. 큰 소리로 세 번만 읽어 보십시오.</p>\n\n    <div class=\"lang-grid\">\n      <div class=\"lang\">\n        <span class=\"lang__flag\">한국어</span>\n        <div class=\"lang__phrase\">\n          <strong>좋은 하루 보내세요.</strong>\n          <span>joeun haru bonaeseyo</span>\n        </div>\n        <button class=\"btn-play\" type=\"button\" data-audio=\"audio/2026-12-18-hello-ko.mp3\" data-say=\"좋은 하루 보내세요\" data-lang=\"ko-KR\">▶ 듣기</button>\n      </div>\n      <div class=\"lang\">\n        <span class=\"lang__flag\">English</span>\n        <div class=\"lang__phrase\">\n          <strong>Have a nice day.</strong>\n          <span>해브 어 나이스 데이</span>\n        </div>\n        <button class=\"btn-play\" type=\"button\" data-audio=\"audio/2026-12-18-hello-en.mp3\" data-say=\"Have a nice day.\" data-lang=\"en-US\">▶ 듣기</button>\n      </div>\n      <div class=\"lang\">\n        <span class=\"lang__flag\">中文</span>\n        <div class=\"lang__phrase\">\n          <strong>祝您今天愉快。</strong>\n          <span>주 닌 진티엔 위콰이</span>\n        </div>\n        <button class=\"btn-play\" type=\"button\" data-audio=\"audio/2026-12-18-hello-zh.mp3\" data-say=\"祝您今天愉快。\" data-lang=\"zh-CN\">▶ 듣기</button>\n      </div>\n      <div class=\"lang\">\n        <span class=\"lang__flag\">日本語</span>\n        <div class=\"lang__phrase\">\n          <strong>よい一日を。</strong>\n          <span>요이 이치니치오</span>\n        </div>\n        <button class=\"btn-play\" type=\"button\" data-audio=\"audio/2026-12-18-hello-ja.mp3\" data-say=\"よい一日を。\" data-lang=\"ja-JP\">▶ 듣기</button>\n      </div>\n    </div>\n\n    <p class=\"small muted\">영어 ‘나이스’의 ‘스’는 혀를 살짝 물고 내는 소리입니다. 중국어 ‘위콰이’는 ‘위’를 길게 끌지 말고 짧게, 일본어 ‘이치니치오’는 ‘오’를 살짝 길게 내면 자연스럽습니다.</p>\n  </div>\n</details>"
   },
   {
@@ -141,9 +141,9 @@
    "sub": "요즘 노는 법·유행 + 오늘의 신조어",
    "shareText": "요즘 젊은이들은 이렇게 놀아요 + 오늘의 신조어",
    "hero": "images/hero-slang.webp",
-   "heroAlt": "손녀가 할머니께 휴대폰 화면을 보여 주며 웃고 이야기하는 따뜻한 그림",
+   "heroAlt": "30대 젊은 여자 선생님 두 명이 휴대폰 화면을 함께 보며 웃고 이야기하는 따뜻한 그림",
    "num": "09",
-   "html": "<p class=\"card-lead\">손주들이 요즘 무엇을 하며 노는지, 왜 그런지 알면 <b>대화가 한결 쉬워집니다.</b> 오늘은 세 가지만 알아 보겠습니다.</p>\n\n<section class=\"culture\">\n  <h3 class=\"culture__title\">요즘 젊은이들은 이렇게 놀아요</h3>\n\n  <div class=\"culture__item\">\n    <p class=\"culture__head\"><span class=\"culture__n\">1</span>빵지순례 — 빵집을 찾아 떠나는 나들이</p>\n    <p class=\"culture__body\">요즘 젊은이들은 주말이면 <b>소문난 빵집 몇 곳을 골라 차례로 찾아갑니다.</b> 사찰 순례하듯 빵집을 돈다고 해서 ‘빵지순례’라고 부릅니다. 줄이 긴 집은 문 열기 전에 가서 서고, 산 빵은 사진을 찍어 나눠 봅니다. <b>빵 한 봉지 들고 동네를 걷는 것</b>이 그들의 나들이입니다.</p>\n    <p class=\"culture__say\"><b>이렇게 말 걸어 보세요</b> “이번 주말엔 어디 빵집 다녀왔니? 할머니도 갈 만한 데 있으면 알려 다오.”</p>\n  </div>\n\n  <div class=\"culture__item\">\n    <p class=\"culture__head\"><span class=\"culture__n\">2</span>숏폼 챌린지 — 30초 영상으로 같이 따라 하기</p>\n    <p class=\"culture__body\">휴대폰으로 <b>30초짜리 짧은 영상</b>을 찍어 올리는 놀이가 흔해졌습니다. 같은 동작이나 노래를 여러 사람이 따라 찍으면 ‘챌린지’라고 부릅니다. 잘 만든 영상이 아니어도, <b>같이 했다는 것</b>이 재미입니다. 요즘은 효도 챌린지처럼 <b>부모님·조부모와 함께 찍는 영상</b>도 늘었습니다.</p>\n    <p class=\"culture__say\"><b>이렇게 말 걸어 보세요</b> “그 영상, 할머니도 한번 같이 찍어 볼까? 내가 못하면 네가 가르쳐 다오.”</p>\n  </div>\n\n  <div class=\"culture__item\">\n    <p class=\"culture__head\"><span class=\"culture__n\">3</span>동네 나눔 — 안 쓰는 물건을 이웃에게</p>\n    <p class=\"culture__body\">동네 사람끼리 <b>안 쓰는 물건을 나누고 필요한 것을 받아 가는 앱</b>이 자리 잡았습니다(‘당근’으로 널리 알려졌습니다). 젊은이들은 창고에 두던 화분, 안 쓰는 전기장판, 남은 벽돌까지 사진을 찍어 올리고 <b>“필요한 분 가져가세요”</b> 하고 나눕니다. 버리기 아까운 것을 <b>이웃에게 건네는 일</b>이 놀이가 된 셈입니다.</p>\n    <p class=\"culture__say\"><b>이렇게 말 걸어 보세요</b> “창고에 안 쓰는 물건이 있는데, 이런 앱에 올리면 누가 가져가니? 손주가 좀 도와 다오.”</p>\n  </div>\n</section>\n\n<div class=\"slang\" id=\"slangCard\">\n  <p class=\"muted\">오늘의 신조어를 불러오고 있습니다…</p>\n</div>\n\n<div class=\"slangquiz\">\n  <h3 class=\"slangquiz__title\">오늘 배운 것, 가볍게 맞히기</h3>\n  <p class=\"muted\">두 문제입니다. 틀려도 괜찮습니다.</p>\n  <div id=\"slangQuizHost\"></div>\n\n  <div class=\"quiz\" data-quiz\n       data-question=\"손주가 주말에 ‘빵지순례 다녀왔다’고 합니다. 무슨 뜻일까요?\"\n       data-answer=\"1\"\n       data-explain=\"빵집 여러 곳을 차례로 찾아다니며 빵을 사 모으는 나들이를 말합니다. 사찰을 도는 순례에 빗대어 붙인 말입니다.\">\n    <p class=\"quiz__q\"><b>2.</b> 손주가 주말에 <b>‘빵지순례 다녀왔다’</b>고 합니다. 무슨 뜻일까요?</p>\n    <ul class=\"quiz__opts\">\n      <li><button class=\"quiz__opt\" type=\"button\" data-key=\"1\"><span class=\"mark\">1</span><span>빵집 여러 곳을 찾아다니며 빵을 사 모으는 나들이</span></button></li>\n      <li><button class=\"quiz__opt\" type=\"button\" data-key=\"2\"><span class=\"mark\">2</span><span>빵을 굽는 자격증 시험을 본 것</span></button></li>\n      <li><button class=\"quiz__opt\" type=\"button\" data-key=\"3\"><span class=\"mark\">3</span><span>빵 값이 올라서 슬퍼한 것</span></button></li>\n    </ul>\n    <div class=\"quiz__result\" aria-live=\"polite\"></div>\n  </div>\n</div>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 더 많은 신조어 사전</summary>\n  <div class=\"more__body\" id=\"slangMore\">\n    <p class=\"muted\">신조어 사전을 불러오고 있습니다…</p>\n  </div>\n</details>\n\n<p class=\"card-hint\">오늘 배운 말을 손주에게 한 번 써 보시면, 그 대화가 오래 기억에 남습니다. 신조어는 <b>매일 두 개씩</b> 바뀝니다.</p>\n<p class=\"qten__from\">참고 — 이 코너는 요즘 젊은이들이 쓰는 말과 노는 방식을 어른의 눈높이로 풀어 쓰는 자리입니다. 같은 놀이도 동네와 또래에 따라 이름이 다를 수 있습니다.</p>"
+   "html": "<p class=\"card-lead\">손주들이 요즘 무엇을 하며 노는지, 왜 그런지 알면 <b>대화가 한결 쉬워집니다.</b> 오늘은 세 가지만 알아 보겠습니다.</p>\n\n<section class=\"culture\">\n  <h3 class=\"culture__title\">요즘 젊은이들은 이렇게 놀아요</h3>\n\n  <div class=\"culture__item\">\n    <p class=\"culture__head\"><span class=\"culture__n\">1</span>빵지순례 — 빵집을 찾아 떠나는 나들이</p>\n    <p class=\"culture__body\">요즘 젊은이들은 주말이면 <b>소문난 빵집 몇 곳을 골라 차례로 찾아갑니다.</b> 사찰 순례하듯 빵집을 돈다고 해서 ‘빵지순례’라고 부릅니다. 줄이 긴 집은 문 열기 전에 가서 서고, 산 빵은 사진을 찍어 나눠 봅니다. <b>빵 한 봉지 들고 동네를 걷는 것</b>이 그들의 나들이입니다.</p>\n    <p class=\"culture__say\"><b>이렇게 말 걸어 보세요</b> “이번 주말엔 어디 빵집 다녀왔니? 나도 갈 만한 데 있으면 알려 다오.”</p>\n  </div>\n\n  <div class=\"culture__item\">\n    <p class=\"culture__head\"><span class=\"culture__n\">2</span>숏폼 챌린지 — 30초 영상으로 같이 따라 하기</p>\n    <p class=\"culture__body\">휴대폰으로 <b>30초짜리 짧은 영상</b>을 찍어 올리는 놀이가 흔해졌습니다. 같은 동작이나 노래를 여러 사람이 따라 찍으면 ‘챌린지’라고 부릅니다. 잘 만든 영상이 아니어도, <b>같이 했다는 것</b>이 재미입니다. 요즘은 효도 챌린지처럼 <b>부모님·조부모와 함께 찍는 영상</b>도 늘었습니다.</p>\n    <p class=\"culture__say\"><b>이렇게 말 걸어 보세요</b> “그 영상, 나도 한번 같이 찍어 볼까? 내가 못하면 네가 가르쳐 다오.”</p>\n  </div>\n\n  <div class=\"culture__item\">\n    <p class=\"culture__head\"><span class=\"culture__n\">3</span>동네 나눔 — 안 쓰는 물건을 이웃에게</p>\n    <p class=\"culture__body\">동네 사람끼리 <b>안 쓰는 물건을 나누고 필요한 것을 받아 가는 앱</b>이 자리 잡았습니다(‘당근’으로 널리 알려졌습니다). 젊은이들은 창고에 두던 화분, 안 쓰는 전기장판, 남은 벽돌까지 사진을 찍어 올리고 <b>“필요한 분 가져가세요”</b> 하고 나눕니다. 버리기 아까운 것을 <b>이웃에게 건네는 일</b>이 놀이가 된 셈입니다.</p>\n    <p class=\"culture__say\"><b>이렇게 말 걸어 보세요</b> “창고에 안 쓰는 물건이 있는데, 이런 앱에 올리면 누가 가져가니? 손주가 좀 도와 다오.”</p>\n  </div>\n</section>\n\n<div class=\"slang\" id=\"slangCard\">\n  <p class=\"muted\">오늘의 신조어를 불러오고 있습니다…</p>\n</div>\n\n<div class=\"slangquiz\">\n  <h3 class=\"slangquiz__title\">오늘 배운 것, 가볍게 맞히기</h3>\n  <p class=\"muted\">두 문제입니다. 틀려도 괜찮습니다.</p>\n  <div id=\"slangQuizHost\"></div>\n\n  <div class=\"quiz\" data-quiz\n       data-question=\"손주가 주말에 ‘빵지순례 다녀왔다’고 합니다. 무슨 뜻일까요?\"\n       data-answer=\"1\"\n       data-explain=\"빵집 여러 곳을 차례로 찾아다니며 빵을 사 모으는 나들이를 말합니다. 사찰을 도는 순례에 빗대어 붙인 말입니다.\">\n    <p class=\"quiz__q\"><b>2.</b> 손주가 주말에 <b>‘빵지순례 다녀왔다’</b>고 합니다. 무슨 뜻일까요?</p>\n    <ul class=\"quiz__opts\">\n      <li><button class=\"quiz__opt\" type=\"button\" data-key=\"1\"><span class=\"mark\">1</span><span>빵집 여러 곳을 찾아다니며 빵을 사 모으는 나들이</span></button></li>\n      <li><button class=\"quiz__opt\" type=\"button\" data-key=\"2\"><span class=\"mark\">2</span><span>빵을 굽는 자격증 시험을 본 것</span></button></li>\n      <li><button class=\"quiz__opt\" type=\"button\" data-key=\"3\"><span class=\"mark\">3</span><span>빵 값이 올라서 슬퍼한 것</span></button></li>\n    </ul>\n    <div class=\"quiz__result\" aria-live=\"polite\"></div>\n  </div>\n</div>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 더 많은 신조어 사전</summary>\n  <div class=\"more__body\" id=\"slangMore\">\n    <p class=\"muted\">신조어 사전을 불러오고 있습니다…</p>\n  </div>\n</details>\n\n<p class=\"card-hint\">오늘 배운 말을 손주에게 한 번 써 보시면, 그 대화가 오래 기억에 남습니다. 신조어는 <b>매일 두 개씩</b> 바뀝니다.</p>\n<p class=\"qten__from\">참고 — 이 코너는 요즘 젊은이들이 쓰는 말과 노는 방식을 어른의 눈높이로 풀어 쓰는 자리입니다. 같은 놀이도 동네와 또래에 따라 이름이 다를 수 있습니다.</p>"
   },
   {
    "id": "listen",
@@ -153,7 +153,7 @@
    "sub": "윤동주 「서시」 · 옛이야기 「콩쥐팥쥐」",
    "shareText": "소리로 듣는 시와 옛이야기",
    "hero": "images/hero-listen.webp",
-   "heroAlt": "창가 안락의자에 앉아 차를 곁에 두고 눈을 감은 채 이야기를 듣는 어르신",
+   "heroAlt": "창가 안락의자에 앉아 차를 곁에 두고 눈을 감은 채 이야기를 듣는 30대 남자 선생님",
    "html": "<p class=\"card-lead\">눈이 침침해도 괜찮습니다. 오늘은 <b>윤동주 「서시」</b>와 옛이야기 <b>「콩쥐팥쥐」</b>를 소리로 들려 드립니다. 그냥 들으시면 됩니다.</p>\n\n<div class=\"player player--hero\">\n  <p class=\"player__label\">오늘의 시 · 약 30초</p>\n  <button class=\"player__big\" type=\"button\" data-audio=\"audio/2026-12-18-poem.mp3\" data-say=\"죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를. 잎새에 이는 바람에도 나는 괴로워했다. 별을 노래하는 마음으로 모든 죽어가는 것을 사랑해야지. 그리고 나한테 주어진 길을 걸어가야겠다. 오늘 밤에도 별이 바람에 스치운다.\" data-lang=\"ko-KR\">\n    <span class=\"ico\">▶</span> 서시 낭독 듣기\n  </button>\n  <p class=\"player__status\">단추를 누르면 낭독이 시작됩니다. 한 번 더 누르면 멈춥니다.</p>\n  <p class=\"player__verse\">죽는 날까지 하늘을 우러러<br>한 점 부끄럼이 없기를 …</p>\n</div>\n\n<div class=\"player\">\n  <p class=\"player__label\">옛이야기 · 약 2분 30초</p>\n  <button class=\"player__big player__big--alt\" type=\"button\" data-audio=\"audio/2026-12-18-story.mp3\" data-lang=\"ko-KR\">\n    <span class=\"ico\">▶</span> 콩쥐팥쥐 듣기\n  </button>\n  <p class=\"player__status\">단추를 누르면 이야기가 시작됩니다. 한 번 더 누르면 멈춥니다.</p>\n</div>\n<p class=\"card-hint\">시 전문과 시인 이야기, 옛이야기 전문은 <b>자세히 보기</b>에 있습니다.</p>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 시 전문과 시인의 이야기</summary>\n  <div class=\"more__body\">\n    <h3>오늘의 시 — 윤동주, 「서시」</h3>\n    <div class=\"verse\">죽는 날까지 하늘을 우러러\n한 점 부끄럼이 없기를,\n잎새에 이는 바람에도\n나는 괴로워했다.\n\n별을 노래하는 마음으로\n모든 죽어가는 것을 사랑해야지\n그리고 나한테 주어진 길을\n걸어가야겠다.\n\n오늘 밤에도 별이 바람에 스치운다.</div>\n\n    <h4>이 시를 쓴 사람</h4>\n    <p>윤동주는 1917년, 지금의 중국 북간도 땅에서 태어났습니다. 우리말과 한글을 배우며 자랐고, 서울의 연희전문학교를 다니던 1941년에 이 시를 썼습니다. 스물네 살이었습니다. 그는 시집 한 권을 내려 했지만 뜻대로 되지 않았고, 일본으로 유학을 떠났다가 1943년에 붙잡혀 이듬해 스물일곱의 나이로 세상을 떠났습니다. 그가 남긴 시들은 친구들의 손에 의해 1948년에야 <strong>『하늘과 바람과 별과 시』</strong>라는 책으로 세상에 나왔습니다.</p>\n    <p><strong>「서시」는 책의 첫머리에 놓는 시</strong>입니다. 책을 펼친 사람이 가장 먼저 만나는 시, 그러니 이 시는 그의 다짐이자 인사말입니다.</p>\n\n    <div class=\"note\">\n      <p class=\"note__title\">오늘의 한 줄 — 마음에 담아 두기</p>\n      <p>“별을 노래하는 마음으로 / 모든 죽어가는 것을 사랑해야지”</p>\n      <p class=\"small\">겨울에도 별은 뜹니다. 오늘 저녁, 창밖을 한 번 올려다보십시오.</p>\n    </div>\n\n    <h3>옛이야기 — 「콩쥐팥쥐」 전문</h3>\n    <div class=\"verse\">옛날 어느 마을에 콩쥐라는 착한 아이가 살았습니다. 콩쥐가 어릴 적에 어머니가 세상을 떠나자, 아버지는 새어머니를 맞아들였습니다. 새어머니는 딸 팥쥐를 데리고 왔습니다.\n\n새어머니는 콩쥐에게만 일을 시켰습니다. 새벽에 일어나 물을 길어 오고, 밭을 매고, 밤늦게까지 베를 짰습니다. 팥쥐는 새 옷을 입고 놀기만 했습니다.\n\n가을이 되어 마을 잔치가 열렸습니다. 새어머니는 팥쥐만 데리고 나가면서 콩쥐에게 말했습니다. “논두렁을 다 매고, 물동이를 열 번 채우고, 이 구멍 하나에 벼 한 섬을 다 부어라. 하나라도 어기면 집에 들이지 않겠다.”\n\n콩쥐는 논두렁에 앉아 울었습니다. 그때 어디선가 큰 소 한 마리가 나타났습니다. “콩쥐야, 울지 마라.” 소가 논두렁을 단숨에 매 주었습니다. 참새 떼가 날아와 구멍 속에 벼를 하나씩 물어다 넣었습니다. 두꺼비가 물동이를 가득 채워 주었습니다.\n\n그래도 콩쥐에게는 신발이 없었습니다. 하늘에서 내려온 할머니가 나무로 만든 신발 한 켤레를 주셨습니다. 콩쥐가 잔치에 가다가 다리 위에서 신발 한 짝을 물에 떨어뜨렸습니다. 마침 그 길로 지나던 고을 원님이 신발을 건져 올렸습니다.\n\n원님은 마을 처녀들을 모두 불러 신발을 신겨 보게 했습니다. 팥쥐도 신어 보았지만 발에 들어가지 않았습니다. 마지막으로 콩쥐가 신어 보니 꼭 맞았습니다. 원님은 콩쥐를 아내로 맞아들였습니다.\n\n새어머니와 팥쥐는 화가 나서 콩쥐를 연못에 밀어 넣었습니다. 그런데 이듬해 봄, 연못에 예쁜 연꽃이 피어났습니다. 원님이 그 꽃을 꺾어 방에 두었더니, 꽃잎 사이에서 콩쥐가 다시 나왔습니다.\n\n새어머니와 팥쥐는 부끄러워 마을을 떠났고, 콩쥐는 원님과 오래오래 행복하게 살았습니다. 착한 마음은 결국 이긴다는 이야기입니다.</div>\n\n    <div class=\"note\">\n      <p class=\"note__title\">이야기 속 옛말</p>\n      <ul>\n        <li><strong>논두렁</strong> — 논의 둘레에 흙을 쌓아 만든 둑. 물이 새지 않게 합니다.</li>\n        <li><strong>길쌈</strong> — 실을 뽑아 베를 짜는 일. 옛 여성들의 가장 큰 손일이었습니다.</li>\n        <li><strong>고을 원님</strong> — 지금의 시장·군수에 해당하는 옛 벼슬아치.</li>\n      </ul>\n    </div>\n  </div>\n</details>"
   },
   {
@@ -175,7 +175,7 @@
    "sub": "내 사진에 나들이·모임·겨울 룩을 입혀 봅니다",
    "shareText": "오늘의 스타일 코디",
    "hero": "images/style-winter.webp",
-   "heroAlt": "겨울 외출 차림의 어르신 전신 그림",
+   "heroAlt": "겨울 외출 차림의 30대 남자 선생님 전신 그림",
    "focus": true,
    "html": "<p class=\"card-lead\">전신이나 상반신 사진을 한 장 올려 보세요. 오늘 나들이·모임·겨울 외출에 맞는 <b>코디 세 가지</b>를 골라 드립니다. 사진은 <b>이 기기 안에서만</b> 쓰이고 어디에도 올라가지 않습니다.</p>\n\n<div class=\"stylecard\">\n  <div class=\"stylecard__stage\">\n    <canvas id=\"styleCanvas\" width=\"900\" height=\"1200\" aria-label=\"스타일 코디 미리보기\"></canvas>\n    <div class=\"stylecard__empty\" id=\"styleEmpty\">\n      <b>사진을 올리면</b>\n      <span>여기에 오늘의 코디가 입혀집니다.</span>\n    </div>\n  </div>\n\n  <div class=\"stylecard__cta\">\n    <label class=\"file-btn\" for=\"styleFile\">📷 내 사진 올리기\n      <input type=\"file\" id=\"styleFile\" accept=\"image/*\">\n    </label>\n    <button class=\"save-btn\" type=\"button\" id=\"styleSave\" disabled>💾 저장</button>\n  </div>\n\n  <div class=\"stylepick\" id=\"stylePick\" role=\"group\" aria-label=\"오늘의 스타일 고르기\"></div>\n\n  <div class=\"stylelook\" id=\"styleLook\" aria-live=\"polite\"></div>\n\n  <p class=\"card-hint\">아래 추천은 <b>지금은 스타일 예시</b>입니다. 실제 쿠팡 파트너스 실속 최저가 상품 링크 연동 예정이며, 상품명·가격은 그때 실제 상품으로만 채웁니다.</p>\n</div>"
   },
@@ -1244,8 +1244,8 @@
    "word": "알잘딱깔센",
    "origin": "‘알아서 잘 딱 깔끔하고 센스 있게’의 첫 글자를 딴 말",
    "meaning": "누가 시키지 않아도 눈치껏, 빈틈없이 잘 처리한다는 뜻입니다. 일을 척척 해내는 사람에게 이렇게 말합니다.",
-   "example": "할머니, 이번 제사 준비 알잘딱깔센하게 끝냈네!",
-   "reply": "“그래, 할머니는 예전부터 알잘딱깔센했단다.”",
+   "example": "이번 제사 준비 알잘딱깔센하게 끝냈네!",
+   "reply": "“그래, 나도 예전부터 알잘딱깔센했단다.”",
    "quiz": {
     "q": "‘알잘딱깔센’은 어떤 사람을 두고 하는 말일까요?",
     "opts": [
@@ -1263,7 +1263,7 @@
    "origin": "‘중요한 건 꺾이지 않는 마음’의 첫 글자를 딴 말",
    "meaning": "결과가 안 좋아도 포기하지 않는 마음이 가장 중요하다는 뜻입니다. 운동 경기나 시험을 앞둔 사람에게 힘을 주려고 씁니다.",
    "example": "이번 시험 망했어도 중꺾마야. 다음에 또 하면 되지!",
-   "reply": "“맞다. 중꺾마지. 할머니도 젊을 때 그 마음으로 살았단다.”",
+   "reply": "“맞다. 중꺾마지. 나도 젊을 때 그 마음으로 살았단다.”",
    "quiz": {
     "q": "‘중꺾마’의 뜻으로 알맞은 것은?",
     "opts": [
@@ -1281,7 +1281,7 @@
    "origin": "영어 ‘럭키(lucky)’에 ‘비키’를 붙여 만든 말. 아이돌이 밝게 웃으며 쓴 데서 퍼졌습니다",
    "meaning": "어떤 일이 생겨도 ‘나는 운이 좋다’고 긍정적으로 받아들이는 태도를 말합니다.",
    "example": "버스 놓쳤는데 다음 버스가 바로 왔어. 완전 럭키비키잖아?",
-   "reply": "“그래, 그렇게 생각하면 하루가 다 좋아진다. 할머니도 럭키비키다.”",
+   "reply": "“그래, 그렇게 생각하면 하루가 다 좋아진다. 나도 럭키비키다.”",
    "quiz": {
     "q": "손주가 ‘완전 럭키비키잖아’라고 하면 무슨 뜻일까요?",
     "opts": [
@@ -1299,7 +1299,7 @@
    "origin": "아이돌 장원영 씨가 어떤 상황도 좋게 해석하는 모습에서 생긴 말",
    "meaning": "안 좋은 일을 겪어도 ‘이 또한 다 좋은 일이 될 것’이라고 뒤집어 생각하는 것을 말합니다.",
    "example": "지갑을 잃어버렸는데 원영적 사고로 ‘새 지갑 살 기회’라고 생각했어.",
-   "reply": "“그 마음씨가 참 좋구나. 원영적 사고, 할머니도 배워야겠다.”",
+   "reply": "“그 마음씨가 참 좋구나. 원영적 사고, 나도 배워야겠다.”",
    "quiz": {
     "q": "‘원영적 사고’와 가장 가까운 말은?",
     "opts": [
@@ -1316,8 +1316,8 @@
    "word": "갓생",
    "origin": "‘갓(God)’과 ‘인생’을 줄여 만든 말",
    "meaning": "부지런하고 알차게, 계획대로 하루를 사는 삶을 말합니다. 아침에 일찍 일어나 운동하고 할 일을 해내면 ‘갓생 살았다’고 합니다.",
-   "example": "할머니, 나 오늘 아침 여섯 시에 일어나서 운동하고 갓생 살았어!",
-   "reply": "“그래, 아침부터 부지런하네. 할머니도 오늘 갓생 살아 볼까?”",
+   "example": "나 오늘 아침 여섯 시에 일어나서 운동하고 갓생 살았어!",
+   "reply": "“그래, 아침부터 부지런하네. 나도 오늘 갓생 살아 볼까?”",
    "quiz": {
     "q": "‘갓생’은 어떤 하루를 두고 하는 말일까요?",
     "opts": [
@@ -1334,8 +1334,8 @@
    "word": "스불재",
    "origin": "‘스스로 불러온 재앙’의 첫 글자를 딴 말",
    "meaning": "내가 한 일 때문에 생긴 곤란을 스스로 웃으며 이르는 말입니다. 미리 잔소리해도 듣지 않고 일을 벌이다가 탈이 났을 때 씁니다.",
-   "example": "할머니가 밤에 라면 끓이지 말라고 했잖아. 스불재다, 나.",
-   "reply": "“그래도 스스로 웃을 줄 아니까 괜찮다. 다음엔 할머니 말 들으렴.”",
+   "example": "밤에 라면 끓이지 말라고 했잖아. 스불재다, 나.",
+   "reply": "“그래도 스스로 웃을 줄 아니까 괜찮다. 다음엔 말 좀 들으렴.”",
    "quiz": {
     "q": "‘스불재’는 어떤 경우에 쓰는 말일까요?",
     "opts": [
@@ -1352,7 +1352,7 @@
    "word": "느좋",
    "origin": "‘느낌 좋다’를 줄여 만든 말",
    "meaning": "분위기가 마음에 든다는 뜻입니다. 옷이나 카페, 노래처럼 ‘왠지 기분 좋은 것’에 씁니다.",
-   "example": "이 카페 음악 완전 느좋~ 할머니도 들어 보실래요?",
+   "example": "이 카페 음악 완전 느좋~ 이 노래 같이 들어 보실래요?",
    "reply": "“그러네, 참 조용하고 좋구나. 느좋, 이 말 알아 두어야겠다.”",
    "quiz": {
     "q": "‘느좋’을 줄이기 전의 말은 무엇일까요?",
@@ -1371,7 +1371,7 @@
    "origin": "‘완전 내 스타일’의 첫 글자를 딴 말",
    "meaning": "아주 마음에 든다는 뜻입니다. 옷이나 물건이 딱 내 취향일 때 이렇게 말합니다.",
    "example": "이 코트 어때? 나는 완내스인데.",
-   "reply": "“그래? 할머니도 한 벌 맞춰 볼까. 완내스, 참 좋은 말이네.”",
+   "reply": "“그래? 나도 한 벌 맞춰 볼까. 완내스, 참 좋은 말이네.”",
    "quiz": {
     "q": "‘완내스’의 뜻으로 알맞은 것은?",
     "opts": [
@@ -1424,7 +1424,7 @@
    "word": "오저치고",
    "origin": "‘오늘 저녁은 치킨 고’(고르세요)의 첫 글자를 딴 말",
    "meaning": "오늘 저녁 메뉴를 어디로 할지 물을 때 쓰는 말입니다. ‘오늘 저녁은 치킨 고쓰’처럼 길게 쓰기도 합니다.",
-   "example": "할머니, 오늘 저녁 오저치고? 나는 치킨 먹고 싶어.",
+   "example": "오늘 저녁 오저치고? 나는 치킨 먹고 싶어.",
    "reply": "“치킨은 어제 먹지 않았니? 오늘 저녁은 국수로 하자. 오저치고!”",
    "quiz": {
     "q": "‘오저치고’는 어떤 상황에서 쓰는 말일까요?",
@@ -1462,7 +1462,7 @@
    "word": "느좋",
    "origin": "‘느낌 좋다’를 줄여 만든 말",
    "meaning": "분위기가 마음에 든다는 뜻입니다. 옷이나 카페, 노래처럼 ‘왠지 기분 좋은 것’에 씁니다.",
-   "example": "이 카페 음악 완전 느좋~ 할머니도 들어 보실래요?",
+   "example": "이 카페 음악 완전 느좋~ 이 노래 같이 들어 보실래요?",
    "reply": "“그러네, 참 조용하고 좋구나. 느좋, 이 말 알아 두어야겠다.”",
    "quiz": {
     "q": "‘느좋’을 줄이기 전의 말은 무엇일까요?",
@@ -1481,7 +1481,7 @@
    "origin": "‘완전 내 스타일’의 첫 글자를 딴 말",
    "meaning": "아주 마음에 든다는 뜻입니다. 옷이나 물건이 딱 내 취향일 때 이렇게 말합니다.",
    "example": "이 코트 어때? 나는 완내스인데.",
-   "reply": "“그래? 할머니도 한 벌 맞춰 볼까. 완내스, 참 좋은 말이네.”",
+   "reply": "“그래? 나도 한 벌 맞춰 볼까. 완내스, 참 좋은 말이네.”",
    "quiz": {
     "q": "‘완내스’의 뜻으로 알맞은 것은?",
     "opts": [
