@@ -762,7 +762,7 @@
 
     // ── 내 목소리 녹음(이 화면에서만, 저장하지 않음) ──
     var rec = null, chunks = [], recTimer = null, recUrl = null;
-    var REC_SEC = 6;
+    var REC_SEC = 20;   // 최대 20초 — 말씀 도중에 끊기지 않게 늘렸습니다. 녹음 중 버튼을 다시 누르면 언제든 바로 끝낼 수 있습니다.
     function stopRec() {
       if (rec && rec.state && rec.state !== 'inactive') { try { rec.stop(); } catch (e) {} }
     }
@@ -777,14 +777,34 @@
         if (recT) recT.textContent = '이 브라우저에서는 녹음이 어렵습니다. 소리 내어 세 번 따라 읽어 보세요.';
         return;
       }
-      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      // 고음질 설정(48kHz·모노·잡음 억제) — 기기가 받아 주지 않으면 기본 설정으로 폴백
+      var hqAudio = { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, sampleRate: 48000, channelCount: 1 } };
+      navigator.mediaDevices.getUserMedia(hqAudio).catch(function () {
+        return navigator.mediaDevices.getUserMedia({ audio: true });
+      }).then(function (stream) {
         chunks = [];
-        var opts = {};
+        // 지원하는 코덱을 audio/webm;codecs=opus → audio/mp4 → audio/webm 순으로 고르고, 128kbps로 녹음
+        var codecs = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'];
+        var micType = '';
         try {
-          if (window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm')) opts.mimeType = 'audio/webm';
+          if (window.MediaRecorder.isTypeSupported) {
+            for (var ci = 0; ci < codecs.length; ci++) {
+              if (MediaRecorder.isTypeSupported(codecs[ci])) { micType = codecs[ci]; break; }
+            }
+          }
         } catch (e) {}
-        try { rec = opts.mimeType ? new MediaRecorder(stream, opts) : new MediaRecorder(stream); }
-        catch (e) { rec = null; }
+        function makeRec(withBitrate) {
+          var opts = {};
+          if (micType) opts.mimeType = micType;
+          if (withBitrate) opts.audioBitsPerSecond = 128000;
+          try {
+            return (opts.mimeType || withBitrate) ? new MediaRecorder(stream, opts) : new MediaRecorder(stream);
+          } catch (e) {
+            if (withBitrate) return makeRec(false);   // audioBitsPerSecond 를 받아 주지 않으면 빼고 다시
+            return null;
+          }
+        }
+        rec = makeRec(true);
         if (!rec) {
           stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
           if (recT) recT.textContent = '이 브라우저에서는 녹음이 어렵습니다. 소리 내어 세 번 따라 읽어 보세요.';
