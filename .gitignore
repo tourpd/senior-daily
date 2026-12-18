@@ -1,0 +1,6 @@
+# 점검용 임시 파일·파이썬 캐시는 올리지 않습니다.
+qa-tmp/
+tools/__pycache__/
+__pycache__/
+*.pyc
+.DS_Store

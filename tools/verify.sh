@@ -34,6 +34,14 @@ check "$BASE/images/hero-kculture.webp" "K-컬처 카드 그림"
 check "$BASE/audio/$DATE-poem.mp3" "시 낭독 MP3"
 check "$BASE/assets/style.css" "스타일"
 check "$BASE/assets/app.js" "스크립트"
+check "$BASE/assets/pwa.js" "홈 화면 설치 도우미 스크립트"
+check "$BASE/manifest.webmanifest" "홈 화면 설치 설정(manifest)"
+check "$BASE/sw.js" "오프라인 도우미(Service Worker)"
+check "$BASE/icons/icon-192.png" "홈 화면 아이콘 192"
+check "$BASE/icons/icon-512.png" "홈 화면 아이콘 512"
+check "$BASE/icons/icon-192-maskable.png" "홈 화면 아이콘 192(마스커블)"
+check "$BASE/icons/icon-512-maskable.png" "홈 화면 아이콘 512(마스커블)"
+check "$BASE/icons/apple-touch-icon-180.png" "아이폰 홈 화면 아이콘"
 check "$BASE/audio/$DATE-story.mp3" "옛이야기 낭독 MP3"
 check "$BASE/audio/$DATE-hello-ko.mp3" "한국어 한 마디"
 check "$BASE/audio/$DATE-hello-en.mp3" "영어 한 마디"
@@ -72,5 +80,24 @@ check "$BASE/images/flower-step-1.svg" "꽃꽂이 1단계 도해"
 check "$BASE/images/flower-step-4.svg" "꽃꽂이 4단계 도해"
 check "$BASE/audio/art-sunflowers.mp3" "명화 해설 음성"
 check "$BASE/audio/flower-winter-camellia.mp3" "꽃꽂이 해설 음성"
+
+# 홈 화면 설치(PWA) — 설정 내용과 첫 화면 태그까지 확인
+mf=$(curl -s -L --max-time 25 "$BASE/manifest.webmanifest")
+for pair in '"name": "에브리데이 포스트"|설치 이름' '"start_url": "/senior-daily/"|시작 주소' '"scope": "/senior-daily/"|설치 범위' '"display": "standalone"|앱처럼 열기' 'icon-192-maskable.png|마스커블 아이콘 연결' 'icon-512.png|큰 아이콘 연결'; do
+  pat=${pair%%|*}; label=${pair##*|}
+  case "$mf" in
+    *"$pat"*) echo "$(printf '%-52s' "manifest · $label")" "OK" ;;
+    *) echo "$(printf '%-52s' "manifest · $label")" "MISSING" ;;
+  esac
+done
+html=$(curl -s -L --max-time 25 "$BASE/")
+for pair in 'rel="manifest"|manifest 연결' 'apple-touch-icon-180.png|아이폰 아이콘' 'apple-mobile-web-app-capable|아이폰 앱 모드' 'name="theme-color"|테마 색' 'id="homeBtn"|🏠 홈 단추' 'data-install|홈 화면에 깔기 단추' 'assets/pwa.js|설치 도우미 스크립트 연결'; do
+  pat=${pair%%|*}; label=${pair##*|}
+  case "$html" in
+    *"$pat"*) echo "$(printf '%-52s' "첫 화면 · $label")" "OK" ;;
+    *) echo "$(printf '%-52s' "첫 화면 · $label")" "MISSING" ;;
+  esac
+done
+
 echo
 echo "· 오늘 호 주소: $BASE/?date=$DATE"

@@ -181,11 +181,16 @@ a { color: var(--coral-d); }
 .chips {
   display: flex; align-items: center; gap: 6px;
   padding: 0 12px 10px;
+}
+/* 코너 칩은 옆으로 밀려도, 🏠 홈은 늘 제자리에 남습니다. */
+.chips__scroll {
+  display: flex; align-items: center; gap: inherit;
+  flex: 1 1 auto; min-width: 0;
   overflow-x: auto; overflow-y: hidden;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
-.chips::-webkit-scrollbar { display: none; }
+.chips::-webkit-scrollbar, .chips__scroll::-webkit-scrollbar { display: none; }
 .chip {
   flex: 0 0 auto;
   min-height: 33px; padding: 0 .85em;
@@ -196,6 +201,13 @@ a { color: var(--coral-d); }
   color: var(--ink-soft); cursor: pointer; white-space: nowrap;
 }
 .chip:hover { border-color: var(--coral); color: var(--coral-d); }
+/* 🏠 홈 — 맨 앞에 또렷하게 */
+.chip--home {
+  background: #fff2ea; border-color: var(--coral); color: var(--coral-d);
+  box-shadow: 0 4px 12px -9px rgba(200, 70, 40, .9);
+}
+.chip--home:hover, .chip--home:active { background: var(--coral); color: #fff; border-color: var(--coral-d); }
+.chip--home[aria-current="true"] { background: var(--coral); color: #fff; border-color: var(--coral-d); }
 .chip[aria-current="true"] {
   background: var(--ink); color: #fff6e4; border-color: var(--ink);
 }
@@ -1653,4 +1665,91 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 @media (max-width: 560px) {
   .kc__form { grid-template-columns: 1fr; }
   .kc__field { grid-column: 1 / -1; }
+}
+
+/* ═══ 📲 홈 화면에 깔기 (PWA) ═══════════════ */
+/* 첫 장 위의 띠 — 어르신 눈에도 바로 보이게 크고 따뜻하게 */
+.installbar {
+  display: flex; align-items: stretch; gap: 6px;
+  margin: 0 0 .75em;
+  padding: 6px 6px 6px 0;
+  border: 1px solid #f3c9b6;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff6ee, #ffeade);
+  box-shadow: 0 10px 24px -22px rgba(140, 60, 30, .9);
+}
+.installbar__go {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; gap: .6em;
+  padding: .5em .7em;
+  border: 0; border-radius: 14px; background: transparent;
+  font-family: var(--ui); color: var(--ink); text-align: left; cursor: pointer;
+}
+.installbar__go:hover { background: rgba(255, 255, 255, .7); }
+.installbar__ico { font-size: 1.5em; line-height: 1; flex: 0 0 auto; }
+.installbar__word { display: flex; flex-direction: column; gap: .1em; min-width: 0; }
+.installbar__word b { font-size: .98em; font-weight: 800; color: var(--coral-d); letter-spacing: -.01em; }
+.installbar__word i {
+  font-style: normal; font-size: .76em; font-weight: 600; color: var(--ink-soft); line-height: 1.35;
+}
+.installbar__arrow { margin-left: auto; color: var(--coral); font-size: 1.25em; font-weight: 700; line-height: 1; }
+.installbar__x {
+  flex: 0 0 auto; width: 2.1em; border: 0; border-radius: 12px;
+  background: transparent; color: var(--ink-faint); font-size: .9em; cursor: pointer;
+}
+.installbar__x:hover { background: rgba(255, 255, 255, .8); color: var(--ink); }
+
+/* ⓘ 안내 판 안의 설치 단추 */
+.about__install {
+  width: 100%; display: flex; align-items: center; gap: .6em;
+  margin: .2em 0 .9em; padding: .7em .8em;
+  border: 1px solid var(--coral); border-radius: 16px;
+  background: linear-gradient(180deg, #fff6ee, #ffeade);
+  font-family: var(--ui); text-align: left; cursor: pointer;
+}
+.about__install:hover { background: #fff1e7; }
+.about__install-ico { font-size: 1.4em; line-height: 1; }
+.about__install-word { display: flex; flex-direction: column; gap: .1em; min-width: 0; }
+.about__install-word b { font-size: .92em; font-weight: 800; color: var(--coral-d); }
+.about__install-word i { font-style: normal; font-size: .74em; font-weight: 600; color: var(--ink-soft); }
+
+/* 이미 깔았으면 설치 단추는 감춥니다 */
+html.is-installed [data-install] { display: none !important; }
+
+/* 설치 안내 판 (아이폰·앱 안 브라우저·컴퓨터) */
+.sheet { position: fixed; inset: 0; z-index: 200; display: grid; place-items: end center; }
+.sheet[hidden] { display: none; }
+html.sheet-open, html.sheet-open body { overflow: hidden; }
+.sheet__bg { position: absolute; inset: 0; background: rgba(42, 35, 27, .45); backdrop-filter: blur(2px); }
+.sheet__box {
+  position: relative; z-index: 1;
+  width: min(100%, 30rem); max-height: 88dvh; overflow: auto;
+  margin: 0 auto; padding: 1.2rem 1.15rem calc(1.1rem + env(safe-area-inset-bottom));
+  background: var(--cream);
+  border-radius: 24px 24px 0 0;
+  border: 1px solid var(--line);
+  box-shadow: 0 -20px 44px -24px rgba(60, 40, 15, .55);
+  animation: sheetUp .22s ease-out;
+}
+@keyframes sheetUp { from { transform: translateY(14px); opacity: .6; } to { transform: none; opacity: 1; } }
+.sheet__ico { margin: 0; font-size: 2rem; line-height: 1; text-align: center; }
+.sheet__title {
+  margin: .35rem 0 .5rem; font-family: var(--serif); font-size: 1.3rem; text-align: center; color: var(--ink);
+}
+.sheet__lead { margin: 0 0 .8rem; font-size: .95rem; line-height: 1.65; color: var(--ink-soft); text-align: center; }
+.sheet__steps {
+  margin: 0 0 1rem; padding: .85em .9em;
+  background: #fff8ec; border: 1px solid var(--line); border-radius: 16px;
+  font-size: 1rem; line-height: 2; color: var(--ink);
+}
+.sheet__steps b { color: var(--coral-d); }
+.sheet__ok {
+  width: 100%; min-height: 3.1rem; border: 0; border-radius: 16px;
+  background: var(--coral); color: #fff; font-family: var(--ui); font-size: 1.05rem; font-weight: 800;
+  cursor: pointer; box-shadow: 0 10px 20px -14px rgba(180, 60, 30, .9);
+}
+.sheet__ok:hover { background: var(--coral-d); }
+@media (min-width: 640px) {
+  .sheet { place-items: center; }
+  .sheet__box { border-radius: 26px; padding-bottom: 1.2rem; }
 }

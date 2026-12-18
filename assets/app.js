@@ -3191,6 +3191,8 @@
     $$('#deckChips .chip[data-go]').forEach(function (b) {
       b.setAttribute('aria-current', String(parseInt(b.dataset.go, 10) === i));
     });
+    var hb = $('#homeBtn');
+    if (hb) hb.setAttribute('aria-current', String(i === 0));
     var cards = $$('.card:not(.card--ghost)', deck.track);
     if (cards[i] && cards[i].dataset.id && history.replaceState) {
       history.replaceState(null, '', baseUrl() + '?date=' + (state.issue ? state.issue.date : '') + '#' + cards[i].dataset.id);
@@ -3200,6 +3202,13 @@
     if (!deck.n) return;
     i = ((i % deck.n) + deck.n) % deck.n;
     setPos(i + 1, animate !== false);
+  }
+  /* 🏠 홈 — 어느 장을 보다가도 첫 장(00번 오늘의 마음 한 줄)으로 */
+  function goHome() {
+    if (!deck.n) return;
+    $$('.card:not(.card--ghost)', deck.track).forEach(function (c) { c.scrollTop = 0; });
+    goTo(0);
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
   function step(dir) {
     if (deck.busy) return;
@@ -3236,6 +3245,12 @@
     var prev = $('#prevCard'), next = $('#nextCard');
     if (prev) prev.addEventListener('click', function () { step(-1); });
     if (next) next.addEventListener('click', function () { step(1); });
+
+    // 🏠 홈 단추와 신문 이름 — 누르면 첫 장으로
+    var homeBtn = $('#homeBtn');
+    if (homeBtn) homeBtn.addEventListener('click', function (e) { e.preventDefault(); goHome(); });
+    var brandLink = $('#brandHome');
+    if (brandLink) brandLink.addEventListener('click', function (e) { e.preventDefault(); goHome(); });
 
     document.addEventListener('keydown', function (e) {
       var t = e.target;
@@ -3446,6 +3461,9 @@
       : 'No.' + issue.no + ' ' + issueLabel) + ' · ' + ui('brand1') + ' ' + ui('brand2');
     var fd = $('#footDate');
     if (fd) fd.textContent = issue.date;
+
+    // 지면이 다 그려졌음을 알립니다(홈 화면 설치 띠를 붙이는 자리).
+    try { document.dispatchEvent(new CustomEvent('ep:rendered')); } catch (e) {}
   }
 
   function renderError(msg) {
