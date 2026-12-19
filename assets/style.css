@@ -2337,3 +2337,75 @@ body.is-pts-open { overflow: hidden; }
 @media print {
   .pts, .ptsbanner, .storyboard, .ep-cnt { display: none !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   2026-12-19 시각 보강 — 코너 인포그래픽 그림 · 비교 도표 · 역사 사진
+   · 그림을 누르면 기존 그림 크게 보기(라이트박스, data-zoom)로 열립니다.
+   ═══════════════════════════════════════════════════════════ */
+.card .epfig { margin: .7em 0 .85em; }
+.card .epfig img {
+  display: block; width: 100%; height: auto;
+  border-radius: 16px; border: 1px solid var(--line);
+  box-shadow: 0 12px 26px -20px rgba(70, 45, 12, .55);
+  background: #fffaf0;
+  cursor: zoom-in;
+}
+.card .epfig figcaption {
+  margin: .42em 0 0; font-size: .74em; line-height: 1.5; color: var(--ink-soft); text-align: center;
+}
+
+.card .histfig { margin: .35em 0 .65em; text-align: center; }
+.card .histfig img {
+  display: block; width: auto; max-width: 100%; max-height: 300px; height: auto; margin: 0 auto;
+  border-radius: 14px; border: 1px solid var(--line);
+  box-shadow: 0 12px 26px -20px rgba(70, 45, 12, .55);
+  background: #fff; cursor: zoom-in;
+}
+.card .histfig--yun img { max-height: 340px; }
+.card .histfig--apollo img { max-height: 320px; }
+.card .histfig figcaption { margin: .4em 0 0; font-size: .72em; line-height: 1.5; color: var(--ink-faint); }
+
+.card .btable-wrap {
+  margin: .2em 0 .9em; border: 1.5px solid #e8d8bc; border-radius: 16px;
+  overflow: hidden; background: #fffdf8;
+}
+.card .btable { width: 100%; border-collapse: collapse; font-size: .78em; line-height: 1.5; }
+.card .btable caption {
+  caption-side: top; text-align: left; padding: .55em .75em .45em;
+  font-family: var(--serif); font-size: 1.08em; font-weight: 800; color: var(--sage-d);
+  background: var(--sage-soft);
+}
+.card .btable th, .card .btable td {
+  padding: .5em .55em; text-align: left; vertical-align: top;
+  border-top: 1px solid #efe3cd;
+}
+.card .btable thead th {
+  background: #f8f2e4; color: var(--ink-soft); font-size: .92em; font-weight: 800;
+  border-top: 0; white-space: nowrap;
+}
+.card .btable tbody th { color: var(--coral-d); font-weight: 800; white-space: nowrap; }
+.card .btable tbody tr:nth-child(even) td,
+.card .btable tbody tr:nth-child(even) th { background: #fffaf1; }
+
+@media (max-width: 640px) {
+  .card .btable-wrap { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+  .card .btable { display: block; font-size: .8em; }
+  .card .btable caption {
+    display: block; border-radius: 14px 14px 0 0;
+    border: 1.5px solid #e8d8bc; border-bottom: 0;
+  }
+  .card .btable thead { display: none; }
+  .card .btable tbody { display: block; }
+  .card .btable tr {
+    display: block; border: 1.5px solid #e8d8bc; border-top: 1px solid #efe3cd;
+    background: #fffdf8; padding: .35em 0 .45em;
+  }
+  .card .btable tbody tr:last-child { border-radius: 0 0 14px 14px; }
+  .card .btable th, .card .btable td {
+    display: block; width: auto; border-top: 0; padding: .18em .8em; white-space: normal !important;
+  }
+  .card .btable tbody th { font-size: 1.06em; padding-top: .4em; background: transparent !important; }
+  .card .btable tbody tr:nth-child(even) td,
+  .card .btable tbody tr:nth-child(even) th { background: transparent; }
+  .card .btable td::before { content: attr(data-label) " · "; color: var(--ink-faint); font-weight: 700; }
+}
