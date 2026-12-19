@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-20",
+  "weekday": "일",
+  "no": 4,
+  "label": "제4호",
+  "quote": {
+    "text": "천 리 길도 발밑에서부터 시작된다.",
+    "author": "노자(老子)",
+    "note": "한 해가 저물어 가는 일요일 아침입니다. 아무리 먼 길도 첫걸음 한 걸음에서 시작된다는 이 말은, 새해 계획을 세우기 전에 오늘 한 걸음을 떼는 일이 더 중요하다는 것을 알려 줍니다. 오늘 작은 일 하나를 골라 기분 좋게 시작해 보시면 좋겠습니다.",
+    "source": "노자(老子)의 《도덕경》 제64장에 실린 구절 ‘천 리의 길도 발밑에서 시작된다(千里之行 始於足下)’를 옮긴 것입니다.",
+    "i18n": {
+      "en": {
+        "text": "A journey of a thousand miles begins with a single step.",
+        "note": "This Sunday morning comes as the year draws to a close. Even the longest road starts with one step beneath your feet. Before making plans for the new year, begin something small today and start it well.",
+        "source": "From chapter 64 of the Tao Te Ching by Laozi: “A journey of a thousand miles begins with a single step.”",
+        "author": "Laozi"
+      },
+      "ja": {
+        "text": "千里の行も足下に始まる。",
+        "note": "一年の終わりが近づいた日曜日の朝です。どんなに長い道も、足元の一歩から始まります。新年の計画を立てる前に、今日小さなことを一つ、気持ちよく始めてみてください。",
+        "source": "老子『道徳経』第六十四章の「千里の行も足下に始まる（千里之行、始於足下）」より。",
+        "author": "老子"
+      },
+      "zh": {
+        "text": "千里之行，始于足下。",
+        "note": "岁末将至的这个星期天早晨，再远的路也是从脚下第一步开始的。在为新的一年做计划之前，不妨今天先从小事做起，愉快地迈出第一步。",
+        "source": "出自老子《道德经》第六十四章：“千里之行，始于足下。”",
+        "author": "老子"
+      },
+      "es": {
+        "text": "Un viaje de mil millas comienza con un solo paso.",
+        "note": "Es un domingo de diciembre, cuando el año ya se acerca a su final. El camino más largo empieza con un solo paso bajo sus pies. Antes de hacer planes para el año nuevo, empiece hoy con algo pequeño y hágalo bien.",
+        "source": "Del capítulo 64 del Tao Te Ching de Laozi: «Un viaje de mil millas comienza con un solo paso».",
+        "author": "Laozi"
+      }
+    }
+  },
+  "lead": {
+    "label": "창간사 · 편집장의 말",
+    "paragraphs": [
+      "2026년 12월 17일, 어른을 위한 신문 한 장이 처음 여러분께 찾아갔습니다. 이름은 <strong>「에브리데이 포스트」</strong>입니다. 뉴스도 있고 급한 소식도 있지만, 이 신문은 조금 다릅니다. 읽고 나면 몸이 조금 가벼워지고, 손이 조금 근질거리고, 오늘 하루가 조금 기다려지는 그런 신문입니다.",
+      "길게 내리지 않습니다. <strong>한 화면에 한 가지씩</strong>, 모두 열여섯 장입니다. 화면을 손가락으로 좌우로 밀거나, 아래의 <strong>‘다음’</strong> 단추를 누르면 다음 장이 넘어옵니다. 마지막 장에서 한 번 더 누르면 다시 첫 장으로 돌아옵니다. 위의 코너 이름(명언·감사일기·소식·역사…)을 누르면 그 장으로 바로 갑니다.",
+      "글씨가 작으면 위의 <strong>‘글자 크게’</strong>를 눌러 주십시오. 혼자 보기 아까운 날에는 각 장 아래의 <strong>‘친구에게 보내기’</strong>로 한 장 보내 주십시오. 아침마다 <strong>세 줄 감사 일기</strong>를 먼저 적어 보시고, 그날그날 챙기실 <strong>소식 세 가지</strong>도 함께 보십시오. 오늘도 건강하십시오."
+    ]
+  },
+  "sections": [
+    {
+      "id": "gratitude",
+      "kicker": "감사일기",
+      "file": "13-gratitude.html",
+      "title": "세 줄 미리 감사 일기",
+      "sub": "아침에 먼저 감사 세 줄 · 말로 써도 됩니다",
+      "shareText": "오늘의 세 줄 감사 일기",
+      "hero": "images/hero-gratitude.webp",
+      "heroAlt": "아침 햇살이 드는 나무 책상 위에 펼친 일기장과 따뜻한 차 한 잔, 붉은 동백꽃 한 송이",
+      "num": "01"
+    },
+    {
+      "id": "news",
+      "kicker": "소식",
+      "file": "14-news.html",
+      "title": "오늘의 소식 — 일요일 챙길 것 네 가지",
+      "sub": "익산 유기농업자재 12/22 · 노인일자리 12/24 · 한파·수도 동파 대비 · 용문천년시장 5·10일장",
+      "shareText": "오늘 챙겨야 할 소식 네 가지",
+      "hero": "images/hero-news.webp",
+      "heroAlt": "큰 활자를 펼친 신문과 돋보기, 따뜻한 차가 놓인 나무 식탁",
+      "num": "02"
+    },
+    {
+      "id": "kculture",
+      "kicker": "K-컬처",
+      "file": "17-kculture.html",
+      "title": "🇰🇷 K-컬처 & K-힐링",
+      "sub": "한국 문화 · K-의료·한의학 · 시니어 건강·피부 · 힐링 코스 · 글로벌 문의",
+      "shareText": "K-컬처 & K-힐링 — 한국 문화·건강·힐링 코스와 글로벌 문의",
+      "hero": "images/hero-kculture.webp",
+      "heroAlt": "따뜻한 한옥 마루에 놓인 차 한 잔과 온천 김이 피어오르는 한국 전통 웰니스 그림",
+      "num": "03"
+    },
+    {
+      "id": "history",
+      "num": "04",
+      "kicker": "역사",
+      "file": "03-history.html",
+      "title": "📜 오늘의 역사",
+      "sub": "국내·해외·인류사 4건 · 연도와 사실을 확인한 오늘의 역사",
+      "shareText": "오늘의 역사 — 12월 20일, 세계와 우리가 함께 걸어온 길",
+      "hero": "images/hero-history.webp",
+      "heroAlt": "지구본과 역사책, 연표가 있는 따뜻한 서재에서 손짓하며 이야기하는 안경 쓴 30대 남자 역사 선생님"
+    },
+    {
+      "id": "art",
+      "num": "05",
+      "kicker": "명화",
+      "file": "11-art.html",
+      "title": "오늘의 명화 큐레이터",
+      "sub": "매일 한 점 · 큐레이터의 삼 분 감상",
+      "shareText": "오늘의 명화 한 점과 큐레이터의 해설",
+      "hero": "images/art-sunflowers.webp",
+      "heroAlt": "노란 벽 앞 노란 화병에 해바라기를 꽂은 유화",
+      "focus": true
+    },
+    {
+      "id": "exercise",
+      "num": "06",
+      "kicker": "운동",
+      "file": "01-exercise.html",
+      "title": "요일별 맞춤 운동",
+      "sub": "일요일 — 방 안에서 하는 가벼운 스트레칭",
+      "shareText": "일요일 가벼운 스트레칭 3동작",
+      "hero": "images/hero-exercise.webp",
+      "heroAlt": "의자에 앉아 양팔을 옆으로 활짝 벌리고 스트레칭하는 밝은 표정의 30대 여자 체조 선생님",
+      "youtubeId": ""
+    },
+    {
+      "id": "learn",
+      "num": "07",
+      "kicker": "배움",
+      "file": "02-learn.html",
+      "title": "배워보세요",
+      "sub": "오늘의 고전 영어 명대사 · 4개국어 한 마디 · 동백꽃 따라 그리기",
+      "shareText": "오늘의 영어 명대사, 4개국어 한 마디, 동백꽃 그리기",
+      "hero": "images/hero-learn.webp",
+      "heroAlt": "따뜻한 식탁에서 색연필로 동백꽃을 함께 그리는 젊은 선생님 두 사람"
+    },
+    {
+      "id": "slang",
+      "kicker": "세대이해",
+      "file": "15-slang.html",
+      "title": "젊은 세대 이해하기",
+      "sub": "요즘 노는 법·유행 + 오늘의 신조어",
+      "shareText": "요즘 젊은이들은 이렇게 놀아요 + 오늘의 신조어",
+      "hero": "images/hero-slang.webp",
+      "heroAlt": "30대 젊은 여자 선생님 두 명이 휴대폰 화면을 함께 보며 웃고 이야기하는 따뜻한 그림",
+      "num": "08"
+    },
+    {
+      "id": "listen",
+      "num": "09",
+      "kicker": "책",
+      "file": "03-listen.html",
+      "title": "귀로 듣는 책 · 오늘의 시",
+      "sub": "윤동주 「서시」 · 고전 낭독 「콩쥐팥쥐」(손녀·손주 대화)",
+      "shareText": "소리로 듣는 시와 옛이야기",
+      "hero": "images/hero-listen.webp",
+      "heroAlt": "창가 안락의자에 앉아 차를 곁에 두고 눈을 감은 채 이야기를 듣는 30대 남자 선생님"
+    },
+    {
+      "id": "food",
+      "num": "10",
+      "kicker": "밥상",
+      "file": "04-food.html",
+      "title": "오늘은 뭐 먹을까?",
+      "sub": "12월 제철 — 굴과 두부로 끓이는 10분 국",
+      "shareText": "12월 따뜻한 굴 두부국 1인분",
+      "hero": "images/hero-food.webp",
+      "heroAlt": "뚝배기에 끓는 굴 두부국 — 굴과 두부, 무, 대파가 보이고 김이 모락모락 나는 한 그릇"
+    },
+    {
+      "id": "style",
+      "num": "11",
+      "kicker": "스타일",
+      "file": "09-style.html",
+      "title": "오늘의 스타일 코디",
+      "sub": "내 사진에 나들이·모임·겨울 룩을 입혀 봅니다",
+      "shareText": "오늘의 스타일 코디",
+      "hero": "images/style-winter.webp",
+      "heroAlt": "겨울 외출 차림의 30대 남자 선생님 전신 그림",
+      "focus": true
+    },
+    {
+      "id": "photo",
+      "num": "12",
+      "kicker": "추억사진",
+      "file": "05-photo.html",
+      "title": "내 사진, 그 시절로 한 장",
+      "sub": "혼자 한 장, 둘이 두 장 · 이 기기 안에서만",
+      "shareText": "내 사진으로 만드는 추억 사진",
+      "hero": "images/hero-photo.webp",
+      "heroAlt": "오래된 사진첩과 옛 가족사진을 들여다보는 모습",
+      "focus": true
+    },
+    {
+      "id": "omok",
+      "num": "13",
+      "kicker": "오목",
+      "file": "10-omok.html",
+      "title": "오목 한판",
+      "sub": "컴퓨터와 한판 · 이기면 급수가 오릅니다",
+      "shareText": "컴퓨터와 오목 한판",
+      "hero": "images/hero-omok.webp",
+      "heroAlt": "바둑판과 흑백 돌, 돌을 놓는 손",
+      "focus": true,
+      "layout": "board"
+    },
+    {
+      "id": "playground",
+      "num": "14",
+      "kicker": "놀이터",
+      "file": "06-playground.html",
+      "title": "두뇌 놀이터",
+      "sub": "가로세로 · 칠교놀이 · 산수 · 기억력 꼬리물기",
+      "shareText": "오늘의 두뇌 놀이터 — 칠교·산수·기억력",
+      "hero": "images/hero-quiz.webp",
+      "heroAlt": "알록달록한 칠교 조각과 색종이 놀이",
+      "focus": true,
+      "layout": "board"
+    },
+    {
+      "id": "companion",
+      "num": "15",
+      "kicker": "반려·식물",
+      "file": "16-companion.html",
+      "title": "반려동물 · 반려식물",
+      "sub": "일요일은 반려식물 날 — 겨울 화분 돌보기와 내 집에 맞는 식물",
+      "shareText": "겨울 반려식물 돌보기와 내 집에 맞는 식물 찾기",
+      "hero": "images/hero-companion.webp",
+      "heroAlt": "햇살 드는 거실 마루에 나란히 앉은 강아지와 고양이, 옆에 놓인 산세베리아·스파티필름·몬스테라 화분"
+    }
+  ],
+  "crossword": {
+    "title": "겨울 아침 낱말 퀴즈",
+    "size": 5,
+    "grid": [
+      "겨울.눈길",
+      "자음.물가"
+    ],
+    "clues": {
+      "겨울": "한 해의 마지막 계절. 눈과 추위가 함께 옵니다.",
+      "눈길": "눈이 쌓여 덮인 길. 미끄러우니 조심해서 걷습니다.",
+      "자음": "ㄱ, ㄴ, ㄷ처럼 홀로 소리 나지 않는 글자. 모음과 만나 소리가 납니다.",
+      "물가": "장에서 파는 물건의 값. ‘물가가 올랐다’처럼 씁니다.",
+      "겨자": "톡 쏘는 맛이 나는 노란 양념. 냉면이나 회에 곁들입니다.",
+      "울음": "슬프거나 아플 때 눈물을 흘리며 내는 소리.",
+      "눈물": "눈에서 흘러나오는 맑은 물방울.",
+      "길가": "길의 가장자리. ‘길가에 앉다’처럼 씁니다."
+    }
+  },
+  "styleLooks": [
+    {
+      "id": "winter",
+      "name": "겨울 따뜻 보온 룩",
+      "emoji": "❄️",
+      "image": "images/style-winter.webp",
+      "colors": [
+        "#E8A33D",
+        "#F6EEDC",
+        "#3D4C5C"
+      ],
+      "when": "눈 오는 날, 아침 병원 가는 날, 찬 바람 부는 외출",
+      "hair": "귀를 덮는 니트 모자. 머리가 눌리지 않게 조금 헐렁한 사이즈가 좋습니다.",
+      "outer": "무릎 위까지 오는 가벼운 패딩. 색은 겨자를 고르면 얼굴이 화사해집니다.",
+      "top": "목이 긴 기모 니트 위에 크림색 울 머플러를 한 번 감고, 앞은 푹 여밉니다.",
+      "acc": "손잡이 가방보다 가벼운 크로스백. 장갑은 손끝이 잘 움직이는 니트 장갑으로.",
+      "shoes": "미끄럽지 않은 밑창의 방한 부츠. 발목을 덮으면 시린 바람을 막아 줍니다.",
+      "tip": "겉옷은 한 겹, 속은 얇게 두 겹. 실내에 들어가서 벗기 쉬운 구성이 가장 좋습니다."
+    },
+    {
+      "id": "outing",
+      "name": "산뜻한 나들이 룩",
+      "emoji": "🌿",
+      "image": "images/style-outing.webp",
+      "colors": [
+        "#E7D8BE",
+        "#8FA98B",
+        "#FFFDF8"
+      ],
+      "when": "공원 산책, 시장 보기, 약속이 있는 오전",
+      "hair": "짧게 다듬은 웨이브에 옆으로 살짝 넘긴 가르마. 모자는 챙 넓은 밀짚모자.",
+      "outer": "가벼운 베이지 카디건이나 얇은 트렌치. 단추는 하나만 잠가도 단정합니다.",
+      "top": "아이보리 면 셔츠나 부드러운 니트. 목이 답답하면 브이넥으로.",
+      "acc": "세이지빛 실크 스카프를 목에 한 번만 둘러 주세요. 손목에는 가벼운 시계 하나면 충분합니다.",
+      "shoes": "쿠션 좋은 흰색 운동화. 발등이 높으면 벨크로(찍찍이) 신발이 편합니다.",
+      "tip": "색은 세 가지까지만. 크림·세이지·베이지로 맞추면 어떤 옷장에서도 어색하지 않습니다."
+    },
+    {
+      "id": "meeting",
+      "name": "모임·외식 단정 룩",
+      "emoji": "🍽️",
+      "image": "images/style-meeting.webp",
+      "colors": [
+        "#2C3E5C",
+        "#A9C3DA",
+        "#8A6A45"
+      ],
+      "when": "친구 모임, 식당 외식, 경조사",
+      "hair": "깔끔하게 빗어 넘기고, 옆머리는 짧게 정돈합니다. 흰머리는 그대로 두어도 좋습니다.",
+      "outer": "남색 재킷 한 벌. 어깨선이 살아 있으면 등이 곧아 보입니다.",
+      "top": "옅은 하늘색 셔츠에 단추 두 개만 열고, 속에 흰 러닝셔츠를 받칩니다.",
+      "acc": "손목의 시계와 어두운 색 허리띠. 안경은 깨끗이 닦아 주세요. 넥타이는 없어도 됩니다.",
+      "shoes": "가벼운 갈색 로퍼나 깔끔한 단화. 굽이 2cm 이하인 것이 오래 서 있어도 편합니다.",
+      "tip": "외식 자리에서는 밝은 색 셔츠가 얼굴을 환하게 보이게 합니다. 주머니에는 손수건 한 장."
+    }
+  ]
+}

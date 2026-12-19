@@ -1,0 +1,2847 @@
+{
+ "date": "2026-12-20",
+ "weekday": "일",
+ "no": 4,
+ "label": "제4호",
+ "quote": {
+  "text": "천 리 길도 발밑에서부터 시작된다.",
+  "author": "노자(老子)",
+  "note": "한 해가 저물어 가는 일요일 아침입니다. 아무리 먼 길도 첫걸음 한 걸음에서 시작된다는 이 말은, 새해 계획을 세우기 전에 오늘 한 걸음을 떼는 일이 더 중요하다는 것을 알려 줍니다. 오늘 작은 일 하나를 골라 기분 좋게 시작해 보시면 좋겠습니다.",
+  "source": "노자(老子)의 《도덕경》 제64장에 실린 구절 ‘천 리의 길도 발밑에서 시작된다(千里之行 始於足下)’를 옮긴 것입니다.",
+  "i18n": {
+   "en": {
+    "text": "A journey of a thousand miles begins with a single step.",
+    "note": "This Sunday morning comes as the year draws to a close. Even the longest road starts with one step beneath your feet. Before making plans for the new year, begin something small today and start it well.",
+    "source": "From chapter 64 of the Tao Te Ching by Laozi: “A journey of a thousand miles begins with a single step.”",
+    "author": "Laozi"
+   },
+   "ja": {
+    "text": "千里の行も足下に始まる。",
+    "note": "一年の終わりが近づいた日曜日の朝です。どんなに長い道も、足元の一歩から始まります。新年の計画を立てる前に、今日小さなことを一つ、気持ちよく始めてみてください。",
+    "source": "老子『道徳経』第六十四章の「千里の行も足下に始まる（千里之行、始於足下）」より。",
+    "author": "老子"
+   },
+   "zh": {
+    "text": "千里之行，始于足下。",
+    "note": "岁末将至的这个星期天早晨，再远的路也是从脚下第一步开始的。在为新的一年做计划之前，不妨今天先从小事做起，愉快地迈出第一步。",
+    "source": "出自老子《道德经》第六十四章：“千里之行，始于足下。”",
+    "author": "老子"
+   },
+   "es": {
+    "text": "Un viaje de mil millas comienza con un solo paso.",
+    "note": "Es un domingo de diciembre, cuando el año ya se acerca a su final. El camino más largo empieza con un solo paso bajo sus pies. Antes de hacer planes para el año nuevo, empiece hoy con algo pequeño y hágalo bien.",
+    "source": "Del capítulo 64 del Tao Te Ching de Laozi: «Un viaje de mil millas comienza con un solo paso».",
+    "author": "Laozi"
+   }
+  }
+ },
+ "lead": {
+  "label": "창간사 · 편집장의 말",
+  "paragraphs": [
+   "2026년 12월 17일, 어른을 위한 신문 한 장이 처음 여러분께 찾아갔습니다. 이름은 <strong>「에브리데이 포스트」</strong>입니다. 뉴스도 있고 급한 소식도 있지만, 이 신문은 조금 다릅니다. 읽고 나면 몸이 조금 가벼워지고, 손이 조금 근질거리고, 오늘 하루가 조금 기다려지는 그런 신문입니다.",
+   "길게 내리지 않습니다. <strong>한 화면에 한 가지씩</strong>, 모두 열여섯 장입니다. 화면을 손가락으로 좌우로 밀거나, 아래의 <strong>‘다음’</strong> 단추를 누르면 다음 장이 넘어옵니다. 마지막 장에서 한 번 더 누르면 다시 첫 장으로 돌아옵니다. 위의 코너 이름(명언·감사일기·소식·역사…)을 누르면 그 장으로 바로 갑니다.",
+   "글씨가 작으면 위의 <strong>‘글자 크게’</strong>를 눌러 주십시오. 혼자 보기 아까운 날에는 각 장 아래의 <strong>‘친구에게 보내기’</strong>로 한 장 보내 주십시오. 아침마다 <strong>세 줄 감사 일기</strong>를 먼저 적어 보시고, 그날그날 챙기실 <strong>소식 세 가지</strong>도 함께 보십시오. 오늘도 건강하십시오."
+  ]
+ },
+ "sections": [
+  {
+   "id": "gratitude",
+   "kicker": "감사일기",
+   "title": "세 줄 미리 감사 일기",
+   "sub": "아침에 먼저 감사 세 줄 · 말로 써도 됩니다",
+   "shareText": "오늘의 세 줄 감사 일기",
+   "hero": "images/hero-gratitude.webp",
+   "heroAlt": "아침 햇살이 드는 나무 책상 위에 펼친 일기장과 따뜻한 차 한 잔, 붉은 동백꽃 한 송이",
+   "num": "01",
+   "html": "<p class=\"card-lead\">하루가 시작되기 전에, <b>오늘 미리 감사한 일 세 가지</b>를 적어 보십시오. 손으로 적어도 좋고, <b>말로 하면 글이 됩니다.</b> 세 줄이면 충분합니다.</p>\n\n<figure class=\"epfig\" data-zoom=\"1\" data-zoom-title=\"세 줄 미리 감사 일기, 이렇게 씁니다\" data-zoom-alt=\"세 줄 감사 일기 쓰는 방법을 세 단계로 정리한 도표\" data-zoom-meta=\"에브리데이 포스트 · 감사일기 · 2026-12-20\">\n  <img src=\"images/gratitude-20261220-guide.png\" alt=\"세 줄 미리 감사 일기 쓰는 법 — 1 일요일 아침에 먼저, 2 세 줄이면 충분, 3 말로 써도 됩니다\" width=\"1080\" height=\"420\" loading=\"lazy\">\n  <figcaption>세 줄 미리 감사 일기 안내 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n</figure>\n\n<div class=\"grat\" id=\"gratDiary\">\n  <p class=\"grat__date\" id=\"gratDate\">오늘의 세 줄</p>\n\n  <div class=\"grat__rows\">\n    <div class=\"grat__row\">\n      <span class=\"grat__no\" aria-hidden=\"true\">1</span>\n      <div class=\"grat__field\">\n        <label class=\"grat__label\" for=\"gratLine1\">첫째 줄 — 감사한 일 하나</label>\n        <textarea class=\"grat__input\" id=\"gratLine1\" rows=\"2\" placeholder=\"일요일 아침을 별탈 없이 맞이할 수 있어서 감사합니다.\"></textarea>\n        <button class=\"grat__mic\" type=\"button\" data-line=\"1\" aria-label=\"첫째 줄을 말로 쓰기\">🎙️ 말로 쓰기</button>\n      </div>\n    </div>\n\n    <div class=\"grat__row\">\n      <span class=\"grat__no\" aria-hidden=\"true\">2</span>\n      <div class=\"grat__field\">\n        <label class=\"grat__label\" for=\"gratLine2\">둘째 줄 — 감사한 일 하나</label>\n        <textarea class=\"grat__input\" id=\"gratLine2\" rows=\"2\" placeholder=\"집 안이 따뜻하고 가족과 이웃이 모두 건강해서 감사합니다.\"></textarea>\n        <button class=\"grat__mic\" type=\"button\" data-line=\"2\" aria-label=\"둘째 줄을 말로 쓰기\">🎙️ 말로 쓰기</button>\n      </div>\n    </div>\n\n    <div class=\"grat__row\">\n      <span class=\"grat__no\" aria-hidden=\"true\">3</span>\n      <div class=\"grat__field\">\n        <label class=\"grat__label\" for=\"gratLine3\">셋째 줄 — 감사한 일 하나</label>\n        <textarea class=\"grat__input\" id=\"gratLine3\" rows=\"2\" placeholder=\"오늘 한 끼는 따뜻한 국 한 그릇과 함께 먹을 수 있어서 감사합니다.\"></textarea>\n        <button class=\"grat__mic\" type=\"button\" data-line=\"3\" aria-label=\"셋째 줄을 말로 쓰기\">🎙️ 말로 쓰기</button>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"grat__examples\">\n    <p class=\"grat__exlabel\">오늘의 예시 세 줄</p>\n    <ol class=\"grat__exlist\">\n      <li>“일요일 아침을 별탈 없이 맞이할 수 있어서 감사합니다.”</li>\n      <li>“집 안이 따뜻하고 가족과 이웃이 모두 건강해서 감사합니다.”</li>\n      <li>“오늘 한 끼는 따뜻한 국 한 그릇과 함께 먹을 수 있어서 감사합니다.”</li>\n    </ol>\n    <div class=\"grat__exbtns\">\n      <button class=\"grat__fill\" type=\"button\" id=\"gratFillExample\">🪄 예시 그대로 채우기</button>\n      <button class=\"grat__clear\" type=\"button\" id=\"gratClear\">지우기</button>\n    </div>\n  </div>\n\n  <div class=\"grat__actions\">\n    <button class=\"btn-primary btn-primary--sage\" type=\"button\" id=\"gratSave\">💾 오늘 감사 일기 저장</button>\n  </div>\n  <div class=\"grat__actions grat__actions--two\">\n    <button class=\"save-btn\" type=\"button\" id=\"gratCard\">🖼️ 감사 카드 저장</button>\n    <button class=\"save-btn save-btn--share\" type=\"button\" id=\"gratShare\">📱 친구에게 보내기</button>\n  </div>\n\n  <p class=\"grat__status\" id=\"gratStatus\" aria-live=\"polite\">아직 저장하지 않았습니다. 세 줄을 적으시고 저장을 눌러 주십시오.</p>\n\n  <details class=\"more\" id=\"gratArchiveWrap\">\n    <summary>내가 쓴 감사 일기 모아보기 — <span id=\"gratDays\">0일</span> 모았습니다</summary>\n    <div class=\"more__body\" id=\"gratArchive\">\n      <p class=\"muted\">아직 쌓인 일기가 없습니다. 오늘 세 줄을 저장하시면 여기에 하나씩 쌓입니다.</p>\n    </div>\n  </details>\n\n  <p class=\"card-hint\">적으신 일기는 <b>이 기기 안에만</b> 남고 어디로도 보내지 않습니다. 말로 쓰기는 휴대폰이 알아듣는 대로 받아 적으며, 잘못 알아들으면 그 자리에서 고쳐 쓰시면 됩니다.</p>\n</div>\n\n<canvas id=\"gratCanvas\" width=\"1080\" height=\"1350\" class=\"grat__canvas\" aria-hidden=\"true\"></canvas>"
+  },
+  {
+   "id": "news",
+   "kicker": "소식",
+   "title": "오늘의 소식 — 일요일 챙길 것 네 가지",
+   "sub": "익산 유기농업자재 12/22 · 노인일자리 12/24 · 한파·수도 동파 대비 · 용문천년시장 5·10일장",
+   "shareText": "오늘 챙겨야 할 소식 네 가지",
+   "hero": "images/hero-news.webp",
+   "heroAlt": "큰 활자를 펼친 신문과 돋보기, 따뜻한 차가 놓인 나무 식탁",
+   "num": "02",
+   "html": "<p class=\"card-lead\">오늘은 <b>12월 20일 일요일</b>, 일산 아침이 <b>영하 6도(체감 영하 8도)</b>까지 내려가고 낮에는 <b>3도</b>까지 오릅니다. 해는 오후 <b>5시 17분</b>에 집니다. 오늘은 <b>연말이 다가오기 전에 챙겨야 할 것 네 가지</b>를 정리했습니다. 신청은 가까운 <b>읍·면·동 행정복지센터</b>에서 하시면 됩니다.</p>\n\n<figure class=\"epfig\" data-zoom=\"1\" data-zoom-title=\"12월 20일 챙길 것 한눈에\" data-zoom-alt=\"12월 20일 기준 마감이 가까운 네 가지를 한눈에 정리한 도표\" data-zoom-meta=\"에브리데이 포스트 · 오늘의 소식 · 2026-12-20\">\n  <img src=\"images/news-20261220-summary.png\" alt=\"12월 20일 챙길 것 한눈에 — ① 2027년 유기농업자재 지원(익산) 12월 22일(화)까지, 자부담 50% 정도, 문의 063-859-5751 ② 2027년 노인일자리 12월 24일(목)까지, 130만 개, 문의 1544-3388 ③ 에너지바우처 신청 12월 31일(목)까지, 최대 70만 1,300원, 문의 1600-3190 ④ 한파·수도 동파 대비, 계량기함 보온, 동파 신고 120\" width=\"1080\" height=\"1066\" loading=\"lazy\">\n  <figcaption>한눈에 보는 12월 20일 챙길 것 네 가지 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n</figure>\n\n<div class=\"btable-wrap\">\n  <table class=\"btable\">\n    <caption>한눈에 비교 — 이번 주에 챙길 것</caption>\n    <thead>\n      <tr><th scope=\"col\">할 일</th><th scope=\"col\">언제까지</th><th scope=\"col\">누가</th><th scope=\"col\">무엇을</th><th scope=\"col\">신청·문의</th></tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"row\">2027년 유기농업자재 지원</th>\n        <td data-label=\"언제까지\">12월 22일(화)</td>\n        <td data-label=\"누가\">농업경영체 등록 농업인·농업법인 (익산)</td>\n        <td data-label=\"무엇을\">유기농업자재·녹비작물 종자 구입비, 토양검정 컨설팅 (자부담 50% 정도)</td>\n        <td data-label=\"신청·문의\">농지소재지 행정복지센터 · 063-859-5751</td>\n      </tr>\n      <tr>\n        <th scope=\"row\">2027년 노인일자리</th>\n        <td data-label=\"언제까지\">12월 24일(목)</td>\n        <td data-label=\"누가\">65세 이상 (일부 사업 60세 이상)</td>\n        <td data-label=\"무엇을\">월 29만~77만 원 · 130만 개 (점수 순 선발)</td>\n        <td data-label=\"신청·문의\">행정복지센터 · 1544-3388</td>\n      </tr>\n      <tr>\n        <th scope=\"row\">에너지바우처</th>\n        <td data-label=\"언제까지\">12월 31일(목)</td>\n        <td data-label=\"누가\">수급가구 중 1961년 이전 출생 세대 등</td>\n        <td data-label=\"무엇을\">1인 29만 5,200원 ~ 4인 이상 70만 1,300원</td>\n        <td data-label=\"신청·문의\">행정복지센터 · 1600-3190</td>\n      </tr>\n      <tr>\n        <th scope=\"row\">한파 · 수도 동파 대비</th>\n        <td data-label=\"언제까지\">오늘부터 바로</td>\n        <td data-label=\"누가\">모든 가정</td>\n        <td data-label=\"무엇을\">계량기함 보온재 채우기 · 영하 10도 이하 이틀이면 물 흘리기</td>\n        <td data-label=\"신청·문의\">동파 신고 120(서울) · 지자체 상수도</td>\n      </tr>\n    </tbody>\n  </table>\n</div>\n\n<ol class=\"newslist\">\n  <li class=\"newsitem\">\n    <p class=\"newsitem__when\">12월 22일(화)까지 · 지자체마다 일정이 다릅니다</p>\n    <p class=\"newsitem__title\">2027년 유기농업자재 지원 — 익산은 12월 22일까지 신청</p>\n    <p class=\"newsitem__body\">익산시가 <b>2027년 유기농업자재 지원사업</b> 신청을 <b>12월 22일(화)</b>까지 받습니다. <b>농업경영체를 등록한 농업인과 농업법인</b>이 대상으로, <b>녹비작물 종자·유기농업자재·자재원료 구입비</b>와 <b>토양검정·시비처방 컨설팅 비용</b>을 지원합니다(자부담 50% 정도). 친환경 인증농가와 관행농가는 지원 내용이 다르므로 신청 전에 먼저 문의하십시오.</p>\n    <p class=\"newsitem__how\"><b>어디서</b> 농지 소재지 읍·면·동 행정복지센터 방문 / <b>준비</b> 신청서·서약서·견적서(신청 품목·제품명·포장단위 기재)·친환경인증서·토양검정 결과 / <b>문의</b> 익산시 063-859-5751</p>\n    <details class=\"more\">\n      <summary>자세히 보기 — 다른 지자체도 비슷한 사업을 받고 있습니다</summary>\n      <div class=\"more__body\">\n        <h3>내 고장에도 있는지 확인해 보세요</h3>\n        <p>유기농업자재 지원은 나라와 지자체가 함께 하는 사업이라 <b>지역마다 이름과 마감일이 조금씩 다릅니다.</b> 같은 시기에 인천 강화군, 경북 포항시 등 여러 지자체가 2027년 유기농업자재 지원사업 신청 공고를 내고 있습니다. 사는 지역의 읍·면·동 행정복지센터나 시·군 농업기술센터에 전화해 <b>“2027년 유기농업자재 지원사업 신청 기간이 언제까지인지”</b> 물어보시면 가장 정확합니다.</p>\n        <h3>신청할 때 놓치기 쉬운 것</h3>\n        <ul>\n          <li><b>견적서</b>에 신청 품목, 제품명, 포장단위를 적어 가야 합니다. 사전에 농자재 판매점에서 받아 두십시오.</li>\n          <li><b>유기질비료 지원사업 등록농지</b>는 유기질비료·부숙유기질비료를 유기농업자재로 신청하면 지원 대상에서 빠집니다.</li>\n          <li><b>토양개량제 지원사업 등록농지</b>도 석회질비료·규산질비료를 유기농업자재로 신청하면 빠집니다.</li>\n          <li>논·밭·과수원 위치가 곧 신청 창구이므로, 다른 동에 있는 농지는 그 동 행정복지센터에 문의하십시오.</li>\n        </ul>\n        <p class=\"muted\">지원 내용은 친환경 인증 여부와 작물에 따라 달라질 수 있으니 반드시 사전에 담당자에게 확인하십시오.</p>\n      </div>\n    </details>\n    <p class=\"newsitem__src\">출처 — 익산시 읍면동 공지사항 「2027년 유기농업자재 지원사업 신청 안내」(2026. 12. 10.) · 기업마당 지자체 공고 목록(2026. 12. 19. 기준)</p>\n  </li>\n\n  <li class=\"newsitem\">\n    <p class=\"newsitem__when\">오늘 아침 영하 6도 · 체감 영하 8도 → 낮 3도</p>\n    <p class=\"newsitem__title\">한파·영하권 건강 — 저체온증과 동상, 이렇게 막으십시오</p>\n    <p class=\"newsitem__body\">오늘(12월 20일) 일산은 아침 <b>영하 6도(체감 영하 8도)</b>에서 낮 <b>3도</b>까지 오르겠습니다. 대체로 맑고 미세먼지는 <b>좋음</b>입니다. 기상청은 한파가 이어질 때 <b>저체온증·동상·동창</b> 같은 한랭질환과 <b>심뇌혈관·호흡기 질환</b>이 악화될 수 있다고 알립니다.</p>\n    <p class=\"newsitem__how\"><b>외출할 때</b> 내복·목도리·모자·장갑으로 피부를 덮고, 한낮에도 icy 길을 피해 천천히 걸으십시오 / <b>집에서</b> 보일러와 난방기구를 미리 살피고, 전열기 옆에 인화물질은 두지 마십시오 / <b>이웃</b> 홀로 사는 어르신이나 건강이 걱정되는 분께 안부 전화 한 통 하십시오</p>\n    <details class=\"more\">\n      <summary>자세히 보기 — 이상 신호가 오면 바로 멈추고 병원으로</summary>\n      <div class=\"more__body\">\n        <h3>저체온증 — 이런 증상이 있으면 바로 병원</h3>\n        <p>심한 한기, 기억력 저하, 방향감각 상실, 발음이 분명하지 않음, 심한 피로가 나타나면 <b>저체온증</b>을 의심해야 합니다. 몸을 따뜻하게 하고 <b>바로 병원으로</b> 가십시오. 어르신과 심뇌혈관질환자는 추위에 특히 약하니 야외활동을 되도록 줄이십시오.</p>\n        <h3>동상 — 비비거나 불에 쬐지 마십시오</h3>\n        <ul>\n          <li>동상에 걸리면 <b>비비거나 갑자기 불에 쬐지 말고</b>, 따뜻한 물로 씻은 뒤 보온을 유지한 채 즉시 병원으로 가십시오.</li>\n          <li>귀, 코, 손끝, 발끝이 가장 먼저 얼어붙습니다. 장갑과 귀 덮개를 꼭 챙기십시오.</li>\n          <li>한파에는 술을 마시지 마십시오. 몸이 따뜻해 보여도 실제 체온은 더 빨리 떨어집니다.</li>\n        </ul>\n        <h3>오늘 집 안에서 할 수 있는 것</h3>\n        <ul>\n          <li>아침에 <b>사우나·목욕 후</b> 밖으로 나올 때는 몸을 충분히 말리고 옷을 꼼꼼히 입으십시오.</li>\n          <li>난방을 오래 켜 두면 공기가 건조해집니다. 물그릇을 두고 <b>하루 두세 번 짧게 환기</b>하십시오.</li>\n          <li>어지럽거나 가슴이 답답하면 운동을 바로 멈추고 앉아서 쉬십시오.</li>\n        </ul>\n      </div>\n    </details>\n    <p class=\"newsitem__src\">출처 — 기상청 날씨누리 「한파 국민행동요령」 · 행정안전부 자연재난행동요령 · Apple Weather·AirKorea 12월 20일 07시 관측(일산3동)</p>\n  </li>\n\n  <li class=\"newsitem\">\n    <p class=\"newsitem__when\">한파가 오기 전에 — 오늘 바로 확인하세요</p>\n    <p class=\"newsitem__title\">수도 동파 예방 — 계량기함 보온·물 흘리기·서서히 녹이기</p>\n    <p class=\"newsitem__body\">기상청과 서울시는 겨울철 수도시설 동파의 <b>80% 이상이 보온조치 미비</b>에서 비롯된다고 알립니다. 영하권 추위가 이어지는 오늘, <b>수도계량기함</b>과 <b>노출된 수도관</b>부터 살펴보십시오. 기상청은 기온이 <b>영하 5도 이하</b>면 ‘관심’, <b>영하 10도 이하</b>가 이틀 이어지면 ‘경계’ 단계로 봅니다.</p>\n    <p class=\"newsitem__how\"><b>① 보온하기</b> 계량기함 안을 마른 헌 옷·수건·보온재로 채우고 뚜껑 틈새를 비닐·테이프로 막으십시오 / <b>② 물 흘리기</b> 영하 10도 이하가 이틀 이상 이어지면 수돗물을 가늘게 흘려 두십시오 / <b>③ 서서히 녹이기</b> 얼면 미지근한 물·헤어드라이어로 천천히 — 끓는 물과 불은 금지합니다</p>\n    <details class=\"more\">\n      <summary>자세히 보기 — 젖은 보온재는 오히려 독입니다</summary>\n      <div class=\"more__body\">\n        <h3>보온 — ‘채우고, 막고, 감싼다’</h3>\n        <ul>\n          <li>계량기함 안은 <b>마른</b> 헌 옷이나 수건, 솜, 뽁뽁이로 가득 채웁니다. <b>젖은 보온재는 얼어붙어 동파의 원인</b>이 되니 마른 것으로 바꿔 주십시오.</li>\n          <li>계량기함 뚜껑은 비닐로 덮거나 테이프로 붙여 찬 공기가 들어가지 않게 합니다.</li>\n          <li>마당·화장실·보일러에 드러난 수도관은 보온재로 감싸 주십시오.</li>\n          <li>서울시에 따르면 계량기 보호통을 훼손하거나 관리하지 않아 동파되면 교체 비용을 사용자가 내야 합니다.</li>\n        </ul>\n        <h3>물 흘리기 — 얼지 않게 조금씩</h3>\n        <ul>\n          <li>서울시는 영하 10도 미만이 이틀 이상 이어지면 <b>수도꼭지를 약하게 틀어</b> 물을 흘리라고 안내합니다. 흐르는 물은 잘 얼지 않습니다.</li>\n          <li>서울시는 물을 10시간 흘려도 가정용 요금이 하루 <b>100원 미만</b>이라고 밝혔습니다. 아끼다 계량기가 깨지는 편이 손해입니다.</li>\n          <li>장시간 외출하거나 밤에 물을 쓰지 않을 때에도 조금씩 흐르게 해 두십시오.</li>\n        </ul>\n        <h3>얼었을 때 — 뜨거운 물 금지</h3>\n        <ul>\n          <li>수도꼭지에서 물이 나오지 않으면 <b>미지근한 물</b>부터 시작해 서서히 따뜻하게 녹이십시오. <b>50도 이상 뜨거운 물</b>이나 토치는 계량기를 깨뜨리거나 화재를 부릅니다.</li>\n          <li>계량기 유리부분이 깨지거나 부풀었다면 동파를 의심하고 <b>관할 수도사업소</b>에 신고하십시오. 서울은 <b>120</b>(다산콜센터) 또는 관할 수도사업소입니다.</li>\n          <li>다른 지역은 시·군·구 상수도 부서나 수도사업소에 전화해 안내를 받으십시오.</li>\n        </ul>\n      </div>\n    </details>\n    <p class=\"newsitem__src\">출처 — 기상청·정책브리핑 「수도관도 겨울옷이 필요해요!」(2026. 12. 15.) · 서울시 겨울철 안전대책(동파 예보제) · 경상북도 「동파 대응 상황실 가동」(2026. 12. 7.)</p>\n  </li>\n\n  <li class=\"newsitem\">\n    <p class=\"newsitem__when\">잊으셨다면 이번 주가 마지막입니다</p>\n    <p class=\"newsitem__title\">연말 마감 다시 알림 — 노인일자리 12/24 · 에너지바우처·문화누리카드 12/31</p>\n    <p class=\"newsitem__body\">어제 지면에서 알려드린 연말 혜택 가운데 <b>아직 신청하지 않으신 것</b>이 있으면 이번 주에 마무리하십시오. <b>2027년 노인일자리</b>는 <b>12월 24일(목)</b> 마감이고, <b>에너지바우처</b>와 <b>문화누리카드 잔액 사용</b>, <b>국가건강검진</b>은 모두 <b>12월 31일(목)</b>까지입니다.</p>\n    <p class=\"newsitem__how\"><b>노인일자리</b> 1544-3388 / <b>에너지바우처</b> 1600-3190 — 12월 말 <b>2~3일은 접수가 멈출 수</b> 있으니 미리 신청하십시오 / <b>문화누리카드</b> 잔액 확인 1544-3412 / <b>국가건강검진</b> 1577-1000 — 2026년은 <b>짝수 해 출생자</b>가 대상입니다</p>\n    <details class=\"more\">\n      <summary>자세히 보기 — 마감이 지나면 어떻게 되나요</summary>\n      <div class=\"more__body\">\n        <ul>\n          <li><b>에너지바우처</b>는 신청만 12월 31일에 닫히고, 이미 받은 바우처는 <b>2027년 5월 31일</b>까지 사용할 수 있습니다.</li>\n          <li><b>문화누리카드</b>의 남은 잔액은 12월 31일이 지나면 다음 해로 넘어가지 않고 국고로 돌아갑니다.</li>\n          <li><b>국가건강검진</b>을 올해 받지 못하면 지역가입자·피부양자는 2년 뒤 기회를 기다려야 하고, 다음 해 1월부터 ‘전년도 미수검자 추가신청’으로 받을 수 있습니다.</li>\n          <li><b>스케일링</b>(만 19세 이상, 1년에 한 번)과 <b>독감 무료 예방접종</b>(65세 이상, 2027년 4월 30일까지)도 함께 확인해 보십시오.</li>\n        </ul>\n        <p class=\"muted\">연말에는 검진 예약이 몰립니다. 오늘 전화로 날짜부터 잡아 두시면 편합니다.</p>\n      </div>\n    </details>\n    <p class=\"newsitem__src\">출처 — 보건복지부 「2027년 노인일자리 및 사회활동 지원사업 참여자 모집」 · 한국에너지공단 에너지바우처 안내 · 문화체육관광부 문화누리카드 안내 · 국민건강보험공단 건강검진 안내(2026)</p>\n  </li>\n</ol>\n\n<section class=\"market\">\n  <h3 class=\"market__title\">🏪 오늘의 전통시장 1일 나들이 — 양평 용문천년시장 (5·10일장)</h3>\n  <p class=\"market__lead\">오늘(12월 20일, 일요일)은 날짜 끝자리가 5나 0인 날에 서는 <b>5·10일장 날</b>입니다. 전국 70여 곳에서 5일장이 섭니다. 오늘은 <b>경의중앙선 용문역 1번 출구 앞</b>에서 장이 서는 <b>양평 용문천년시장</b>으로 가 봅니다. 장날이면 <b>500여 개 상점</b>이 들어서고, 평소에도 <b>상설 점포 153곳</b>이 문을 엽니다.</p>\n\n  <figure class=\"epfig\" data-zoom=\"1\" data-zoom-title=\"양평 용문천년시장 1일 나들이 코스\" data-zoom-alt=\"양평 용문천년시장 5·10일장 1일 나들이 코스를 시간 순서로 그린 도표\" data-zoom-meta=\"에브리데이 포스트 · 오늘의 소식 · 2026-12-20\">\n    <img src=\"images/news-20261220-market.png\" alt=\"양평 용문천년시장 1일 코스 — 10:00 용문역 도착 → 10:20 오일장 구경(산나물·버섯·과일) → 11:30 버섯국밥 점심 → 13:00 천년카페·장보기 → 14:00 용문산 은행나무(버스 15분+도보 20분)\" width=\"1080\" height=\"560\" loading=\"lazy\">\n    <figcaption>양평 용문천년시장 5·10일장 나들이 코스 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n  </figure>\n\n  <div class=\"market__item\">\n    <p class=\"market__head\">① 시장에서 먹을 것 — 버섯국밥과 장터 먹거리</p>\n    <p class=\"market__body\">시장 안쪽 <b>상생형 공유마켓 거리(버섯국밥거리)</b>에는 <b>능이버섯국밥·전골·더덕구이</b>를 파는 식당들이 모여 있습니다. 천장이 덮인 실내라 추운 날 천천히 앉아 드시기 좋습니다. 장날 먹거리 골목에서는 <b>국밥(6,000~7,000원) · 선지국밥 · 족발 · 수수부꾸미 · 빈대떡 · 모둠전 · 호떡 · 꽈배기</b>를 즉석에서 만들어 팝니다. 시장 안 <b>천년카페</b>의 아메리카노는 2,500원입니다.</p>\n    <p class=\"market__how\"><b>시장 정보</b> 경기 양평군 용문면 용문시장2길 11 (용문역 1번 출구 앞) · 장날 <b>매달 5·10·15·20·25·30일</b> · 상설 153점포, 장날 500여 상점 · 주차·화장실 있음 · 문의 0507-1310-6172</p>\n    <p class=\"market__src\">출처 — 소상공인시장진흥공단 전국전통시장표준데이터 기반 시장 안내(2026) · 경기관광플랫폼 여행이야기(용문오일장) · 경기G뉴스(2024. 4. 3.)</p>\n  </div>\n\n  <div class=\"market__item\">\n    <p class=\"market__head\">② 같이 들를 곳 — 용문산 은행나무 (차 14분 · 버스 15분 + 도보 20분)</p>\n    <p class=\"market__body\">용문역에서 <b>차로 14분(9.1km)</b>이면 용문산관광지입니다. 관광지에서 <b>용문사 은행나무</b>까지는 <b>1.2km, 완만한 오르막을 20분 남짓</b> 걷습니다. 대중교통은 용문역에서 <b>7-4번·7-8번·33-2번</b> 버스를 타고 종점(약 15분)에서 내리면 됩니다. 배차 간격이 길어 출발 전에 버스 시간을 확인하십시오. 오늘처럼 추운 날에는 숲길이 얼어 있을 수 있으니 <b>어르신은 차로 관광지 주차장까지</b> 가시는 편이 좋습니다.</p>\n    <p class=\"market__how\"><b>추천 순서</b> 10:00 용문역 도착 → 10:20~11:20 오일장 구경(산나물·표고버섯·양평 농산물) → 11:30~12:40 버섯국밥 점심 → 13:00~13:40 천년카페·장보기 → 14:00 용문산 은행나무 → 15:30 귀가 / <b>주차</b> 용문산관광지 주차장 소형차 3,000원 · 용문사 관람료 없음 / <b>문의</b> 용문산관광지 031-773-0088</p>\n    <p class=\"market__src\">출처 — 양평군 관광 안내(용문산관광지·용문사 은행나무) · 양평군청 시내버스 운행시간표(2025. 6. 23. 기준) · 길찾기 실측(2026. 10. 기준)</p>\n  </div>\n\n  <div class=\"market__item\">\n    <p class=\"market__head\">③ 이번 주 시장 달력 — 다음 5·10일장은 성탄절 12월 25일</p>\n    <p class=\"market__body\">오늘 5·10일장이 서는 곳은 용문천년시장(양평) 말고도 <b>가평잣고을시장, 여주한글시장, 평창전통시장, 당진전통시장, 부여시장, 예산시장</b> 등 70여 곳입니다. 다음 5·10일장은 <b>12월 25일(금)</b>입니다. <b>1·6일장</b>은 <b>12월 21일(월)</b>과 <b>26일(토)</b>에 주문진종합시장(강릉) 등에서 섭니다.</p>\n    <p class=\"market__how\"><b>오늘 날씨</b> 일산 아침 최저 <b>영하 6도(체감 영하 8도)</b>, 낮 최고 <b>3도</b>, 대체로 맑음. 미세먼지 좋음. 일몰 <b>17:17</b> — 어두워지기 전에 돌아오십시오. 장날과 가게 영업은 사정에 따라 달라질 수 있으니 출발 전에 <b>시장 상인회에 한 번 전화</b>하시면 헛걸음하지 않습니다.</p>\n    <p class=\"market__src\">출처 — 소상공인시장진흥공단 「전국 오일장 장날」 데이터(2026. 12. 20. 기준) · Apple Weather·AirKorea 12월 20일 예보(일산3동)</p>\n  </div>\n\n  <p class=\"card-hint\">장날과 가게 영업시간은 사정에 따라 바뀝니다. 멀리 가시기 전에 <b>시장 상인회에 한 번 전화</b>하시면 헛걸음하지 않습니다.</p>\n</section>\n\n<section class=\"warm\">\n  <h3 class=\"warm__title\">💝 오늘의 따뜻한 소식</h3>\n  <p class=\"warm__lead\">한파가 이어지는 아침, 이웃의 겨울을 먼저 챙기는 손길들이 이어지고 있습니다.</p>\n\n  <figure class=\"epfig\" data-zoom=\"1\" data-zoom-title=\"오늘의 따뜻한 소식 세 가지\" data-zoom-alt=\"대전 연탄나눔·이름 없는 동전 봉투·16년째 끝전기부를 그림과 숫자로 정리한 카드\" data-zoom-meta=\"에브리데이 포스트 · 오늘의 소식 · 2026-12-20\">\n    <img src=\"images/news-20261220-warm.png\" alt=\"오늘의 따뜻한 소식 세 가지 — 대전 연탄나눔 연탄 1,200장, 이름 없이 두고 간 정성 5년 200만 원, 16년째 끝전기부 250가구 난방\" width=\"1080\" height=\"430\" loading=\"lazy\">\n    <figcaption>오늘의 따뜻한 소식 세 가지 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n  </figure>\n\n  <div class=\"warm__item\">\n    <p class=\"warm__head\">대전 곳곳에서 <b>연탄 1,200장</b>이 어르신 집에 배달되었습니다</p>\n    <p class=\"warm__body\">대전에서 19일 취약계층을 위한 연탄나눔 봉사가 이어졌습니다. <b>한마음포럼 희망드림 봉사단원 20여 명</b>은 동구 홍도동의 어르신 가구에 <b>연탄 300장</b>을 직접 배달했고, 허태정 대전시장도 함께했습니다. 올해 <b>30주년</b>을 맞은 대전소방본부 헌혈동호회 <b>‘나누리’</b>(회원 43명)도 동구 대동 일원 독거노인 등 취약계층 3가구에 <b>연탄 300장씩</b>을 전했습니다. 박성순 동호회장은 “연탄 한 장의 무게는 가볍지만, 그 온기가 외로운 이웃의 겨울을 따뜻하게 녹여 주길 바란다”고 했습니다.</p>\n    <p class=\"warm__src\">연합뉴스, 2026. 12. 19.</p>\n  </div>\n\n  <div class=\"warm__item\">\n    <p class=\"warm__head\">동전 담긴 봉투 두고 떠난 <b>80대 주민</b>… 5년째 이어지는 부부의 성금</p>\n    <p class=\"warm__body\">서울 동대문구 장안2동 주민센터에 80대 주민이 음식물쓰레기 종량제봉투를 들고 찾아왔습니다. 성금함에 넣으려다 봉투가 들어가지 않자 직원에게 건넸는데, 안에는 10원·50원·500원짜리 동전이 든 <b>2만 원가량</b>이 들어 있었습니다. 이름도 연락처도 남기지 않고 자리를 떠났습니다. 전농1동에서는 기초생활보장 수급자인 고령 부부가 해마다 생활비를 아껴 성금을 내 <b>2022년부터 5년간 200만 원</b>을 기탁했습니다. 영수증도 요청하지 않았습니다.</p>\n    <p class=\"warm__src\">중앙일보, 2026. 12. 18.</p>\n  </div>\n\n  <div class=\"warm__item\">\n    <p class=\"warm__head\">롯데마트 <b>16년째 ‘끝전기부’</b>… 250가구에 난방키트</p>\n    <p class=\"warm__body\">롯데마트 임직원들이 매월 급여에서 <b>1,000원 미만의 자투리 금액</b>을 모아 회사가 같은 금액을 더하는 ‘매칭 그랜트’ 방식으로 2010년부터 <b>16년째</b> 이웃을 돕고 있습니다. 지난 18일 서울 송파구 삼전종합사회복지관에서 나눔 행사를 열고, 차우철 대표와 임직원 47명이 참여해 에너지 취약계층 <b>250가구</b>에 문풍지 시공과 극세사 이불·패드 난방키트를 전했습니다. 셰프들은 도시락을 만들어 어르신들께 전하고 과일 찹쌀떡 쿠킹클래스도 열었습니다.</p>\n    <p class=\"warm__src\">뉴시스, 2026. 12. 20.</p>\n  </div>\n\n  <p class=\"card-hint\">오늘 소식은 나라와 지자체, 지방 신문이 실제로 알린 내용만 실었습니다. 자세한 내용이나 신청은 <b>가까운 읍·면·동 행정복지센터</b>에 물으시면 가장 정확합니다.</p>\n</section>\n<section class=\"storyboard\" data-storyboard aria-label=\"독자 따뜻한 사연 마당\"></section>"
+  },
+  {
+   "id": "kculture",
+   "kicker": "K-컬처",
+   "title": "🇰🇷 K-컬처 & K-힐링",
+   "sub": "한국 문화 · K-의료·한의학 · 시니어 건강·피부 · 힐링 코스 · 글로벌 문의",
+   "shareText": "K-컬처 & K-힐링 — 한국 문화·건강·힐링 코스와 글로벌 문의",
+   "hero": "images/hero-kculture.webp",
+   "heroAlt": "따뜻한 한옥 마루에 놓인 차 한 잔과 온천 김이 피어오르는 한국 전통 웰니스 그림",
+   "num": "03",
+   "html": "<figure class=\"epfig kcfig\" data-zoom=\"1\" data-zoom-title=\"K-컬처 &amp; K-힐링, 네 가지 이야기\" data-zoom-alt=\"K-컬처 네 가지 주제를 정리한 안내 도표\" data-zoom-meta=\"에브리데이 포스트 · K-컬처 · 2026-12-20\">\n  <img src=\"images/kculture-20261220-overview.png\" alt=\"K-컬처 &amp; K-힐링 네 가지 이야기 — 1 왜 지금 한국인가(K-의료·한의학), 2 건강·피부, 3 힐링 코스, 4 문의 창구\" width=\"1080\" height=\"390\" loading=\"lazy\">\n  <figcaption>K-컬처 &amp; K-힐링 네 가지 이야기 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n</figure>\n\n<div class=\"kc\" id=\"kculture\">\n  <p class=\"card-lead\">한국의 문화와 건강 이야기를 다섯 개 국어로 전합니다. 잠시 뒤 이 자리에 <b>K-컬처 &amp; K-힐링</b>이 펼쳐집니다.</p>\n  <noscript>이 코너는 자바스크립트가 켜져 있어야 보입니다. 브라우저 설정에서 자바스크립트를 켜 주십시오.</noscript>\n</div>"
+  },
+  {
+   "id": "history",
+   "num": "04",
+   "kicker": "역사",
+   "title": "📜 오늘의 역사",
+   "sub": "국내·해외·인류사 4건 · 연도와 사실을 확인한 오늘의 역사",
+   "shareText": "오늘의 역사 — 12월 20일, 세계와 우리가 함께 걸어온 길",
+   "hero": "images/hero-history.webp",
+   "heroAlt": "지구본과 역사책, 연표가 있는 따뜻한 서재에서 손짓하며 이야기하는 안경 쓴 30대 남자 역사 선생님",
+   "html": "<p class=\"card-lead\">오늘은 <b>12월 20일</b>입니다. 충칭의 임시정부가 안익태의 「한국 애국가」에 사용을 허가한 날이고, 전쟁고아 1,000여 명이 수송기를 타고 제주로 향한 날이며, 세계 첫 웹사이트가 세상에 모습을 드러낸 날입니다. 그리고 마카오가 442년 포르투갈 통치를 끝낸 날이기도 합니다.</p>\n\n<figure class=\"epfig\" data-zoom=\"1\" data-zoom-title=\"12월 20일, 오늘의 역사\" data-zoom-alt=\"1940 애국가 사용 허가부터 1999 마카오 반환까지 네 사건을 연도 순서로 그린 타임라인\" data-zoom-meta=\"에브리데이 포스트 · 오늘의 역사 · 2026-12-20\">\n  <img src=\"images/history-20261220-timeline.png\" alt=\"12월 20일 오늘의 역사 타임라인 — 1940 임시정부, 애국가 사용 허가 → 1950 유모차 공수작전 → 1990 세계 첫 웹사이트 → 1999 마카오 반환\" width=\"1080\" height=\"540\" loading=\"lazy\">\n  <figcaption>한눈에 보는 오늘의 역사 4대 사건 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n</figure>\n\n<ol class=\"history\">\n  <li class=\"history__item\">\n    <div class=\"history__head\">\n      <span class=\"history__year\">1940</span>\n      <span class=\"history__tag\">대한민국</span>\n      <h3 class=\"history__title\">임시정부, 안익태 「한국 애국가」 사용을 허가하다</h3>\n    </div>\n    <figure class=\"histfig\" data-zoom=\"1\" data-zoom-title=\"1940년 12월 20일, 안익태 「한국 애국가」 사용 허가\" data-zoom-alt=\"태극기와 한국 애국가 악보를 그린 기념 삽화\" data-zoom-meta=\"에브리데이 포스트 · 오늘의 역사 · 2026-12-20\">\n      <img src=\"images/history-20261220-anthem.png\" alt=\"태극기와 ‘한국 애국가’ 악보가 놓인 삽화 — 1940년 12월 20일 국무회의, 안익태 작곡 한국 애국가 사용 허가\" width=\"600\" height=\"360\" loading=\"lazy\">\n      <figcaption>1940년 12월 20일, 임시정부 국무회의 — 삽화: 에브리데이 포스트</figcaption>\n    </figure>\n    <p class=\"history__body\">1940년 오늘, 충칭의 <b>대한민국 임시정부</b>가 국무회의를 열어 <b>안익태가 작곡한 신곡조 ‘한국 애국가’</b>의 사용을 허가하기로 의결했습니다. 북미 대한인국민회가 “올드 랭 사인 곡조 대신 새 애국가를 부르게 해 달라”고 요청한 것을 받아들인 것입니다. 이듬해 <b>2월 1일 《대한민국임시정부공보》 제69호</b>에 이 결정이 공포되었습니다. 안익태는 1935년 가락을 완성해 이듬해 시카고 한인교회에서 처음 발표했고, 임시정부는 공식 <b>‘국가’</b>로 따로 결의하지는 않았지만 공식 행사에서 ‘국가’처럼 쓰다가 광복군 부대까지 퍼뜨렸습니다. 1945년 11월 12일에는 김구 주석이 한국어·중국어·영어로 된 「한국 애국가」 악보를 펴냈습니다.</p>\n    <p class=\"history__now\"><b>오늘 우리에게</b> — 오늘 아침에도 어디선가 울리는 애국가의 가락은, 나라 잃은 사람들이 먼 타향의 회의실에서 ‘다시 일어서자’고 마음을 모은 노래에서 시작되었습니다. 노래 한 곡에도 한 민족의 긴 세월이 담겨 있습니다.</p>\n  </li>\n\n  <li class=\"history__item\">\n    <div class=\"history__head\">\n      <span class=\"history__year\">1950</span>\n      <span class=\"history__tag\">대한민국</span>\n      <h3 class=\"history__title\">유모차 공수작전 — 전쟁고아 1,000여 명을 제주로</h3>\n    </div>\n    <figure class=\"histfig\" data-zoom=\"1\" data-zoom-title=\"1950년 12월 20일, 유모차 공수작전\" data-zoom-alt=\"눈 내리는 하늘을 나는 C-54 수송기와 손을 잡고 서 있는 아이들을 그린 삽화\" data-zoom-meta=\"에브리데이 포스트 · 오늘의 역사 · 2026-12-20\">\n      <img src=\"images/history-20261220-kiddiecar.png\" alt=\"눈 내리는 하늘의 C-54 수송기와 아이들 줄 — 1950년 12월 20일 유모차 공수작전\" width=\"600\" height=\"360\" loading=\"lazy\">\n      <figcaption>1950년 12월 20일, 김포공항에서 제주로 — 삽화: 에브리데이 포스트</figcaption>\n    </figure>\n    <p class=\"history__body\">1950년 오늘, 미 제5공군의 군목 <b>러셀 블레이즈델 중령</b>이 이끄는 <b>‘유모차 공수작전(The Kiddy Car Airlift)’</b>으로 전쟁고아 <b>1,000여 명</b>(연합뉴스는 1,059명으로 전함)이 <b>C-54 수송기 16대</b>를 타고 김포공항에서 제주로 건너갔습니다. 중공군의 서울 재점령이 코앞이던 <b>1·4후퇴</b> 직전이었습니다. 인천항에 배를 구하지 못하자 블레이즈델은 미 공군 작전참모를 설득해 수송기를 확보했고, 해병대 트럭 14대를 빌려 아이들을 김포로 옮겼습니다. 이들은 제주에서 크리스마스를 보냈습니다. 블레이즈델은 명령을 어겼다는 이유로 조사를 받았지만 처벌받지 않았고, 훗날 ‘한국판 쉰들러’라 불렸습니다.</p>\n    <p class=\"history__now\"><b>오늘 우리에게</b> — 전쟁의 가장 추운 겨울, 한 사람의 고집이 아이 천 명의 생명을 지켰습니다. 그 아이들은 자라서 오늘 우리 사회의 부모와 조부모가 되었습니다.</p>\n  </li>\n\n  <li class=\"history__item\">\n    <div class=\"history__head\">\n      <span class=\"history__year\">1990</span>\n      <span class=\"history__tag\">인류·과학</span>\n      <h3 class=\"history__title\">팀 버너스리, 세계 첫 웹사이트를 열다</h3>\n    </div>\n    <figure class=\"histfig\" data-zoom=\"1\" data-zoom-title=\"1990년 12월 20일, 세계 첫 웹사이트 info.cern.ch\" data-zoom-alt=\"옛 컴퓨터 모니터에 세계 첫 웹사이트 화면이 떠 있는 삽화\" data-zoom-meta=\"에브리데이 포스트 · 오늘의 역사 · 2026-12-20\">\n      <img src=\"images/history-20261220-web.png\" alt=\"옛 컴퓨터 모니터에 ‘WorldWideWeb — TheProject.html’과 http://info.cern.ch가 보이는 삽화\" width=\"600\" height=\"360\" loading=\"lazy\">\n      <figcaption>1990년 12월 20일, CERN — 세계 첫 웹사이트 — 삽화: 에브리데이 포스트</figcaption>\n    </figure>\n    <p class=\"history__body\">1990년 오늘, 스위스 제네바의 <b>CERN</b>에서 영국 과학자 <b>팀 버너스리</b>가 세계 첫 웹사이트 <b>info.cern.ch</b>(http://info.cern.ch/hypertext/WWW/TheProject.html)를 세상에 올렸습니다. 그가 1989년 3월 처음 내놓은 ‘월드 와이드 웹’ 제안을 로버트 카이요와 함께 다듬어 실제로 작동하게 만든 것이었습니다. 첫 서버와 브라우저는 그의 사무실에 있던 <b>NeXT 컴퓨터</b>에서 돌아갔습니다. 1993년 4월 30일 CERN이 웹 소프트웨어를 누구나 쓸 수 있도록 공개하면서 웹은 전 세계로 퍼졌습니다.</p>\n    <p class=\"history__now\"><b>오늘 우리에게</b> — 연구자들이 자료를 주고받으려고 만든 작은 페이지 하나에서 오늘의 인터넷이 자랐습니다. 지금 이 신문을 휴대폰으로 보시는 것도 그날의 한 페이지에서 이어진 길입니다.</p>\n  </li>\n\n  <li class=\"history__item\">\n    <div class=\"history__head\">\n      <span class=\"history__year\">1999</span>\n      <span class=\"history__tag\">세계</span>\n      <h3 class=\"history__title\">마카오, 442년 만에 중국으로 돌아가다</h3>\n    </div>\n    <figure class=\"histfig\" data-zoom=\"1\" data-zoom-title=\"1999년 12월 20일, 마카오 반환\" data-zoom-alt=\"포르투갈 국기에서 중국 국기로 바뀌는 마카오 반환을 그린 삽화\" data-zoom-meta=\"에브리데이 포스트 · 오늘의 역사 · 2026-12-20\">\n      <img src=\"images/history-20261220-macau.png\" alt=\"포르투갈 국기에서 중국 국기로 화살표가 향하는 삽화 — 1999년 12월 20일 마카오 반환, 442년 만의 주권 이양\" width=\"600\" height=\"360\" loading=\"lazy\">\n      <figcaption>1999년 12월 20일 0시, 마카오 주권 이양 — 삽화: 에브리데이 포스트</figcaption>\n    </figure>\n    <p class=\"history__body\">1999년 오늘 0시, 포르투갈이 <b>1557년부터 다스려 온 마카오</b>의 주권을 중국에 돌려주었습니다. <b>442년</b> 만이었습니다. 주권 이양식은 19일 밤 11시 35분에 시작해 20일 0시 16분에 끝났고, 장쩌민 중국 국가주석과 조르제 삼파이우 포르투갈 대통령이 지켜보는 가운데 포르투갈 국기가 내려가고 중국 국기가 올라갔습니다. 마카오는 <b>‘일국양제’</b> 원칙에 따라 <b>50년 동안</b> 외교·국방을 뺀 자치권을 행사하게 되었습니다. 1997년 홍콩에 이어 서구 열강의 아시아 식민 통치에 마침표를 찍은 날이었습니다.</p>\n    <p class=\"history__now\"><b>오늘 우리에게</b> — 442년 만의 귀환이었습니다. 한 도시의 운명이 국기의 오르내림으로 정해지는 것을 세계가 지켜보았고, 오래된 약속이 지켜지는지 살피는 일은 그 뒤에도 계속되고 있습니다.</p>\n  </li>\n</ol>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 이날의 다른 기록</summary>\n  <div class=\"more__body\">\n    <ul>\n      <li><b>1927년</b> — 김영삼 전 대통령(1927~2015)이 태어났습니다.</li>\n      <li><b>1951년</b> — 미국 아이다호주 <b>EBR-1</b> 원자로가 세계 처음으로 원자력으로 전기를 만들어 <b>200와트 전구 4개</b>에 불을 밝혔습니다. 이튿날에는 건물 전체에 전력을 공급했습니다.</li>\n      <li><b>1960년</b> — 남베트남 민족해방전선(베트콩)이 결성되었습니다.</li>\n      <li><b>1979년</b> — 계엄사령부 보통군법회의가 박정희 전 대통령 암살 혐의로 <b>김재규 등 7명에게 사형</b>을 선고했습니다.</li>\n      <li><b>1980년</b> — 한국 첫 프로축구 구단 <b>‘할렐루야’</b>가 창단되었습니다.</li>\n      <li><b>1989년</b> — 미국이 <b>파나마</b>를 침공해 군부 독재자 마누엘 노리에가를 체포했습니다.</li>\n      <li><b>1997년</b> — 김영삼 대통령이 김대중 차기 대통령과 만나 노태우·전두환 전 대통령의 <b>특별사면·복권</b>에 합의했습니다.</li>\n      <li><b>2011년</b> — 박찬호 선수가 국내 프로야구 <b>한화 이글스</b>에 입단했습니다.</li>\n    </ul>\n    <p class=\"muted\">사실 확인 — 국립대한민국임시정부기념관·연합뉴스·서울신문·월간조선(1940), 연합뉴스·YTN·국민일보·대한민국 공군 전우회(1950), CERN·deutschland.de·Centr(1990), 연합뉴스·문화일보·경향신문·위키백과(1999), 미국 에너지부·ASME·스미스소니언 매거진·아르곤국립연구소(1951), 연합뉴스 「오늘의 역사」·위키백과 「12월 20일」.</p>\n  </div>\n</details>"
+  },
+  {
+   "id": "art",
+   "num": "05",
+   "kicker": "명화",
+   "title": "오늘의 명화 큐레이터",
+   "sub": "매일 한 점 · 큐레이터의 삼 분 감상",
+   "shareText": "오늘의 명화 한 점과 큐레이터의 해설",
+   "hero": "images/art-two-sisters.webp",
+   "heroAlt": "테라스에서 붉은 모자를 쓴 소녀와 꽃모자를 쓴 어린아이가 마주 앉은 유화",
+   "focus": true,
+   "html": "<div id=\"artCard\" class=\"art\">\n  <p class=\"card-lead\">오늘의 그림 한 점을 걸어 두었습니다. 큐레이터의 짧은 해설과 함께, 삼 분만 천천히 보십시오.</p>\n  <p class=\"muted small\">그림을 불러오고 있습니다…</p>\n</div>"
+  },
+  {
+   "id": "exercise",
+   "num": "06",
+   "kicker": "운동",
+   "title": "요일별 맞춤 운동",
+   "sub": "일요일 — 방 안에서 하는 가벼운 스트레칭",
+   "shareText": "일요일 가벼운 스트레칭 3동작",
+   "hero": "images/hero-exercise.webp",
+   "heroAlt": "의자에 앉아 양팔을 옆으로 활짝 벌리고 스트레칭하는 밝은 표정의 30대 여자 체조 선생님",
+   "youtubeId": "",
+   "html": "<div class=\"coach\">\n  <div class=\"coach__head\">\n    <img src=\"images/coach.webp\" alt=\"민트색 트랙수트를 입고 웃으며 엄지척하는 AI 체조 강사\" width=\"96\" height=\"96\">\n    <div>\n      <p class=\"coach__name\">오늘의 AI 체조 강사 <b>순이</b></p>\n      <p class=\"coach__say\">“일요일은 한 주를 마무리하는 날입니다. 의자에 앉아 1분 30초만 천천히 늘여 보세요.”</p>\n    </div>\n  </div>\n  <div class=\"coach__video\" data-youtube-id=\"\">\n    <div class=\"coach__ph\">\n      <span class=\"coach__play\" aria-hidden=\"true\">▶</span>\n      <span><b>AI 체조 강사 영상 준비 중</b><br>지금은 아래 동작 가이드와 30초 타이머로 따라 하세요.</span>\n    </div>\n  </div>\n</div>\n\n<p class=\"card-lead\">오늘은 <b>일요일</b>. 한 주 동안 수고한 몸을 쉬게 해 주려고 <b>가벼운 스트레칭</b> 세 동작만 준비했습니다. 어제와 같은 동작이어도 좋으니, 오늘은 <b>절반의 힘으로 더 천천히</b> 늘여 보십시오. 한 동작 30초, 세 동작이면 1분 30초입니다. <b>통증이 오는 곳은 참지 말고</b> 멈추십시오. 스트레칭은 ‘조금 당기다’에서 멈추는 것이 제대로 하는 것입니다.</p>\n\n<div class=\"timer timer--hero\">\n  <p class=\"timer__what\"><span class=\"stepbadge\">1동작</span> 의자에 앉아 팔·어깨 크게 돌리기</p>\n  <div class=\"timer__row\">\n    <button class=\"btn-timer\" type=\"button\" data-seconds=\"30\">▶ 30초 시작</button>\n    <span class=\"timer__clock\">30초</span>\n  </div>\n  <div class=\"timer__bar\"><div class=\"timer__fill\"></div></div>\n</div>\n\n<p class=\"card-hint\">등을 의자에 붙이고 양팔을 어깨 높이로 <b>옆으로 쭉</b> 뻗습니다. 손끝으로 작은 동그라미를 그리듯 <b>앞으로 다섯 번, 뒤로 다섯 번</b> 천천히 돌리십시오. 숨은 참지 말고 내쉬며 하십시오.</p>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 2·3동작과 이번 주 운동표</summary>\n  <div class=\"more__body\">\n    <h3>이번 주 운동 시간표</h3>\n    <ul class=\"week\">\n      <li><b>월</b>소근육<br>손·손목</li>\n      <li><b>화</b>대근육<br>허벅지·엉덩이</li>\n      <li><b>수</b>뇌 운동<br>계산·기억</li>\n      <li><b>목</b>팔 운동<br>어깨·팔</li>\n      <li><b>금</b>다리 운동<br>무릎·발목</li>\n      <li><b>토</b>가벼운<br>스트레칭</li>\n      <li class=\"is-today\"><b>일</b>가벼운<br>스트레칭</li>\n    </ul>\n    <p class=\"muted\">일요일은 토요일에 이어 같은 스트레칭으로 한 주를 마무리합니다. 날마다 같은 곳만 쓰지 않도록, 월요일부터는 손·손목 소근육 운동으로 돌아갑니다.</p>\n\n    <h3>준비 — 의자 하나면 됩니다</h3>\n    <ul>\n      <li><strong>등받이가 있는 의자</strong>에 엉덩이를 깊숙이 붙이고 앉습니다. 소파보다 단단한 의자가 좋습니다.</li>\n      <li>발바닥은 바닥에 붙이고, 무릎은 구십 도쯤으로 둡니다. 발이 뜨면 발밑에 방석을 받쳐 주십시오.</li>\n      <li>방이 조금 서늘하면 <strong>목과 어깨에 수건</strong>을 하나 걸치고 하십시오. 몸이 굳으면 스트레칭이 더 아픕니다.</li>\n      <li>오늘처럼 추운 날은 <strong>방 안에서</strong> 하십시오. 창문을 조금 열고 하면 찬 바람으로 목이 굳습니다.</li>\n    </ul>\n\n    <div class=\"moves\">\n      <article class=\"move\">\n        <div class=\"move__art\"><img src=\"images/exercise-1.svg\" alt=\"의자에 앉아 양팔을 옆으로 벌리고 앞뒤로 크게 돌리는 모습\" width=\"160\" height=\"180\"></div>\n        <div class=\"move__body\">\n          <h4 class=\"move__name\"><span class=\"stepbadge\">1동작</span>의자에 앉아 팔·어깨 크게 돌리기</h4>\n          <p class=\"move__how\">등을 의자에 붙이고 양팔을 <em>어깨 높이</em>로 옆으로 뻗습니다. 손끝으로 작은 동그라미를 그리듯 <em>앞으로 다섯 번</em>, 이어서 <em>뒤로 다섯 번</em> 천천히 돌립니다. 어깨뼈가 함께 움직이는 것이 느껴지면 제대로 한 것입니다. 크게 돌리지 않아도 됩니다.</p>\n          <div class=\"timer\">\n            <button class=\"btn-timer\" type=\"button\" data-seconds=\"30\">30초 시작</button>\n            <span class=\"timer__clock\">30초</span>\n            <div class=\"timer__bar\"><div class=\"timer__fill\"></div></div>\n          </div>\n        </div>\n      </article>\n\n      <article class=\"move\">\n        <div class=\"move__art\"><img src=\"images/exercise-leg-1.svg\" alt=\"의자에 앉아 한쪽 다리를 무릎에서 쭉 펴 올리는 모습\" width=\"160\" height=\"180\"></div>\n        <div class=\"move__body\">\n          <h4 class=\"move__name\"><span class=\"stepbadge\">2동작</span>앉아서 한쪽 다리 쭉 펴기</h4>\n          <p class=\"move__how\">한쪽 다리를 <em>천천히</em> 펴서 바닥과 나란히 만들고, 발끝을 몸 쪽으로 당겨 <em>십오 초</em> 머뭅니다. 허벅지 뒤가 당기는 느낌이 오면 거기서 멈추십시오. 반대쪽 다리도 같게 합니다. 무릎이 완전히 펴지지 않아도 괜찮습니다.</p>\n          <div class=\"timer\">\n            <button class=\"btn-timer\" type=\"button\" data-seconds=\"30\">30초 시작</button>\n            <span class=\"timer__clock\">30초</span>\n            <div class=\"timer__bar\"><div class=\"timer__fill\"></div></div>\n          </div>\n        </div>\n      </article>\n\n      <article class=\"move\">\n        <div class=\"move__art\"><img src=\"images/exercise-3.svg\" alt=\"의자에 앉아 팔꿈치를 굽혀 가슴 앞에서 모았다가 옆으로 펴는 모습\" width=\"160\" height=\"180\"></div>\n        <div class=\"move__body\">\n          <h4 class=\"move__name\"><span class=\"stepbadge\">3동작</span>가슴 앞에서 모았다 옆으로 펴기</h4>\n          <p class=\"move__how\">팔꿈치를 구십 도로 굽혀 손을 가슴 앞에 모읍니다. 팔꿈치를 옆구리에 붙인 채 <em>양손을 옆으로 천천히 벌려</em> 가슴을 활짝 엽니다. 벌린 자리에서 <em>숨을 세 번</em> 내쉬며 머문 뒤, 다시 모읍니다. 다섯 번 반복합니다.</p>\n          <div class=\"timer\">\n            <button class=\"btn-timer\" type=\"button\" data-seconds=\"30\">30초 시작</button>\n            <span class=\"timer__clock\">30초</span>\n            <div class=\"timer__bar\"><div class=\"timer__fill\"></div></div>\n          </div>\n        </div>\n      </article>\n    </div>\n\n    <div class=\"note note--warn\">\n      <p class=\"note__title\">꼭 지켜 주세요</p>\n      <ul>\n        <li>어지럽거나 <strong>찌릿한 통증</strong>이 생기면 <strong>바로 멈추고</strong> 앉아서 쉬십시오. 스트레칭은 아프게 하는 운동이 아닙니다.</li>\n        <li>운동할 때 <strong>숨을 참지 마십시오.</strong> 늘일 때 내쉬고, 풀 때 들이마십니다.</li>\n        <li>몸이 굳은 아침에는 <strong>절반의 힘</strong>으로 시작하십시오. 몸은 하루아침에 늘지 않습니다.</li>\n        <li>일어설 때는 <strong>팔걸이나 식탁을 짚고</strong> 천천히. 어지러우면 다시 앉으십시오.</li>\n      </ul>\n    </div>\n\n    <p class=\"muted\">내일은 월요일, 손과 손목을 풀어 주는 소근육 운동으로 돌아갑니다. 오늘 세 동작을 마치셨다면, 따뜻한 물 한 잔을 천천히 드십시오.</p>\n  </div>\n</details>"
+  },
+  {
+   "id": "learn",
+   "num": "07",
+   "kicker": "배움",
+   "title": "배워보세요",
+   "sub": "오늘의 고전 영어 명대사 · 4개국어 한 마디 · 동백꽃 따라 그리기",
+   "shareText": "오늘의 영어 명대사, 4개국어 한 마디, 동백꽃 그리기",
+   "hero": "images/hero-learn.webp",
+   "heroAlt": "따뜻한 식탁에서 색연필로 동백꽃을 함께 그리는 젊은 선생님 두 사람",
+   "html": "<section class=\"qten\" id=\"dailyQuote\" data-quote-audio=\"audio/2026-12-20-quote-en.mp3\" data-quote-say=\"If Winter comes, can Spring be far behind?\">\n  <p class=\"qten__kicker\">🎬 오늘의 고전 영어 명대사 한 줄</p>\n  <blockquote class=\"qten__en\">“If Winter comes, can Spring be far behind?”</blockquote>\n  <p class=\"qten__ko\">“겨울이 오면 봄이 그리 멀리 있으랴.”</p>\n  <p class=\"qten__say\">이프 윈터 컴즈, 캔 스프링 비 파 비하인드?</p>\n  <p class=\"qten__from\">《서풍의 노래》(Ode to the West Wind, 1819) 마지막 연 — 퍼시 비시 셸리</p>\n\n  <div class=\"qten__btns\">\n    <button class=\"btn-play\" type=\"button\" id=\"quoteEnPlay\">🔊 원어민 발음 듣기</button>\n    <button class=\"btn-play btn-play--slow\" type=\"button\" id=\"quoteEnSlow\">🐢 천천히 듣기</button>\n  </div>\n  <p class=\"qten__status\" id=\"quoteEnStatus\" aria-live=\"polite\">단추를 누르면 원어민 발음으로 들려 드립니다. 천천히 단추는 조금 느리게 들려 드립니다.</p>\n\n  <div class=\"qten__rec\">\n    <button class=\"btn-rec\" type=\"button\" id=\"quoteEnRec\">🎙️ 나 혼자 따라 말해보기</button>\n    <button class=\"btn-rec btn-rec--mine\" type=\"button\" id=\"quoteEnMine\" hidden>▶ 내 목소리 다시 듣기</button>\n    <span class=\"qten__rect\" id=\"quoteEnRecT\">녹음은 최대 20초입니다 (다 말씀하시면 버튼을 다시 누르세요)</span>\n  </div>\n  <audio id=\"quoteEnAudio\" preload=\"metadata\" hidden></audio>\n  <audio id=\"quoteEnMineA\" preload=\"none\" hidden></audio>\n  <p class=\"card-hint\">녹음하신 목소리는 <b>저장하지도, 어디로 보내지도 않습니다.</b> 이 화면에서 내 귀로만 듣는 연습입니다.</p>\n</section>\n\n<figure class=\"epfig\" data-zoom=\"1\" data-zoom-title=\"오늘의 고전 영어 명대사 — 겨울이 오면 봄이\" data-zoom-alt=\"눈 덮인 언덕과 앙상한 나무, 작은 새싹과 겨울 해가 그려지고 영어 명대사와 한국어 번역이 적힌 삽화\" data-zoom-meta=\"에브리데이 포스트 · 배워보세요 · 2026-12-20\">\n  <img src=\"images/learn-20261220-shelley.png\" alt=\"눈 덮인 언덕 위 앙상한 나무와 작은 새싹, 겨울 해 — ‘If Winter comes, can Spring be far behind?’와 ‘겨울이 오면 봄이 그리 멀리 있으랴.’가 적힌 삽화\" width=\"1080\" height=\"460\" loading=\"lazy\">\n  <figcaption>오늘의 고전 영어 명대사 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n</figure>\n\n<p class=\"card-lead\">눈이 와도 잎이 푸르고 한겨울에 꽃을 피우는 <b>동백</b>. 오늘은 한 송이를 네 번에 나누어 그려 봅니다. 잘 그리려 애쓰지 마시고, 연필이 종이 위를 지나가는 것만 즐기십시오.</p>\n\n<div class=\"stepstrip\" role=\"list\" aria-label=\"동백꽃 그리기 네 단계\">\n  <figure role=\"listitem\">\n    <img src=\"images/draw-camellia-1.svg\" alt=\"1단계 — 가운데 작은 동그라미를 그리고 그 둘레에 꽃잎 다섯 자리를 옅게 잡습니다\" width=\"120\" height=\"120\">\n    <figcaption><b>1</b>동그라미</figcaption>\n  </figure>\n  <figure role=\"listitem\">\n    <img src=\"images/draw-camellia-2.svg\" alt=\"2단계 — 꽃잎 다섯 장을 겹치듯 그립니다\" width=\"120\" height=\"120\">\n    <figcaption><b>2</b>꽃잎 다섯</figcaption>\n  </figure>\n  <figure role=\"listitem\">\n    <img src=\"images/draw-camellia-3.svg\" alt=\"3단계 — 꽃 가운데에 꽃술을 그립니다\" width=\"120\" height=\"120\">\n    <figcaption><b>3</b>꽃술</figcaption>\n  </figure>\n  <figure role=\"listitem\">\n    <img src=\"images/draw-camellia-4.svg\" alt=\"4단계 — 잎과 가지를 더해 동백꽃을 완성합니다\" width=\"120\" height=\"120\">\n    <figcaption><b>4</b>잎과 가지</figcaption>\n  </figure>\n</div>\n\n<div class=\"actionrow\">\n  <button class=\"btn-primary\" type=\"button\" data-audio=\"audio/2026-12-20-hello-ko.mp3\" data-say=\"오늘은 정말 추워요\" data-lang=\"ko-KR\">▶ 오늘의 한 마디 듣기</button>\n</div>\n<p class=\"card-hint\">“오늘은 정말 추워요” — 영어·중국어·일본어로는 <b>자세히 보기</b>에 있습니다.</p>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 그리는 법과 4개국어</summary>\n  <div class=\"more__body\">\n    <h3>그림 따라 그리기 — 겨울꽃, 동백 한 송이</h3>\n    <p>동백은 눈이 와도 잎이 푸르고, 한겨울에 꽃을 피웁니다. 그래서 옛사람은 동백을 <strong>‘겨울의 벗’</strong>이라 불렀습니다.</p>\n    <p class=\"muted\">준비물 — 연필 한 자루, 지우개, 도화지(없으면 공책 뒤장), 있으면 빨강·초록 색연필.</p>\n\n    <div class=\"drawrow\">\n      <figure>\n        <img src=\"images/draw-camellia-1.svg\" alt=\"1단계 — 가운데 작은 동그라미를 그리고 그 둘레에 꽃잎 다섯 자리를 옅게 잡습니다\" width=\"160\" height=\"160\">\n        <figcaption><b>1단계</b>가운데에 작은 동그라미 하나. 그 둘레에 꽃잎 다섯 자리를 <em>연하게</em> 잡습니다.</figcaption>\n      </figure>\n      <figure>\n        <img src=\"images/draw-camellia-2.svg\" alt=\"2단계 — 꽃잎 다섯 장을 겹치듯 그립니다\" width=\"160\" height=\"160\">\n        <figcaption><b>2단계</b>꽃잎 다섯 장을 서로 조금씩 겹치게 그립니다. 끝은 둥글게.</figcaption>\n      </figure>\n      <figure>\n        <img src=\"images/draw-camellia-3.svg\" alt=\"3단계 — 꽃 가운데에 꽃술을 그립니다\" width=\"160\" height=\"160\">\n        <figcaption><b>3단계</b>가운데에 꽃술을 그립니다. 짧은 선을 여러 개 뻗치고 끝에 점을 찍습니다.</figcaption>\n      </figure>\n      <figure>\n        <img src=\"images/draw-camellia-4.svg\" alt=\"4단계 — 잎과 가지를 더해 동백꽃을 완성합니다\" width=\"160\" height=\"160\">\n        <figcaption><b>4단계</b>잎 두세 장과 가지를 더하면 완성. 잎맥을 한 줄 그어 주면 살아납니다.</figcaption>\n      </figure>\n    </div>\n\n    <div class=\"note\">\n      <p class=\"note__title\">이렇게 해 보세요</p>\n      <ul>\n        <li>1단계의 동그라미는 <strong>손목을 돌려</strong> 그리지 말고, 종이를 조금씩 돌려 가며 그리면 동그랗게 나옵니다.</li>\n        <li>꽃잎은 다섯 장이지만 <strong>똑같이 그리지 않는 것</strong>이 진짜 꽃입니다. 크기를 조금씩 다르게 해 보십시오.</li>\n        <li>색연필이 있으면 꽃잎은 빨강, 잎은 진초록으로. 꽃술만 노랑으로 찍으면 금방 겨울꽃이 됩니다.</li>\n      </ul>\n    </div>\n    <p class=\"muted\">그린 그림은 냉장고 문에 붙여 두십시오. 손으로 그린 그림은 사진보다 오래 마음을 데웁니다.</p>\n\n    <h3>오늘의 명대사 — 《서풍의 노래》</h3>\n    <p>영국 낭만주의 시인 <strong>퍼시 비시 셸리</strong>(1792~1822)가 1819년 가을에 쓴 시입니다. 가을의 거센 서풍에게 “겨울을 몰고 가고, 그 뒤에 봄의 씨앗을 깨워 달라”고 부탁하는 내용입니다. 시의 마지막 줄은 이렇게 끝납니다.</p>\n    <p>“<strong>겨울이 오면 봄이 그리 멀리 있으랴.</strong>” — 추위와 어둠이 아무리 길어도 그 끝에는 반드시 봄이 온다는 말입니다. 셸리는 이 시에서 서풍을 ‘파괴자이자 보존자’라 불렀습니다. 오늘처럼 추운 날, 마음 한쪽에 봄을 미리 준비해 두시면 좋겠습니다.</p>\n    <p class=\"small muted\">원문은 “If Winter comes, can Spring be far behind?”입니다. <strong>If</strong>는 ‘만약’, <strong>far behind</strong>는 ‘멀리 뒤에’라는 뜻입니다. 겨울이 이미 왔으니 봄도 곧 온다는 희망을 되물은 문장입니다.</p>\n\n    <h3>4개국어 하루 한 마디 — “오늘은 정말 추워요”</h3>\n    <p>단추를 누르면 소리로 들려 드립니다. 따라 말해 보시면 머리에도 좋습니다. 큰 소리로 세 번만 읽어 보십시오.</p>\n\n    <div class=\"lang-grid\">\n      <div class=\"lang\">\n        <span class=\"lang__flag\">한국어</span>\n        <div class=\"lang__phrase\">\n          <strong>오늘은 정말 추워요.</strong>\n          <span>oneureun jeongmal chuwoyo</span>\n        </div>\n        <button class=\"btn-play\" type=\"button\" data-audio=\"audio/2026-12-20-hello-ko.mp3\" data-say=\"오늘은 정말 추워요\" data-lang=\"ko-KR\">▶ 듣기</button>\n      </div>\n      <div class=\"lang\">\n        <span class=\"lang__flag\">English</span>\n        <div class=\"lang__phrase\">\n          <strong>It's really cold today.</strong>\n          <span>잇츠 리얼리 콜드 투데이</span>\n        </div>\n        <button class=\"btn-play\" type=\"button\" data-audio=\"audio/2026-12-20-hello-en.mp3\" data-say=\"It's really cold today.\" data-lang=\"en-US\">▶ 듣기</button>\n      </div>\n      <div class=\"lang\">\n        <span class=\"lang__flag\">中文</span>\n        <div class=\"lang__phrase\">\n          <strong>今天真的很冷。</strong>\n          <span>진톈 전더 헌 러엉</span>\n        </div>\n        <button class=\"btn-play\" type=\"button\" data-audio=\"audio/2026-12-20-hello-zh.mp3\" data-say=\"今天真的很冷。\" data-lang=\"zh-CN\">▶ 듣기</button>\n      </div>\n      <div class=\"lang\">\n        <span class=\"lang__flag\">日本語</span>\n        <div class=\"lang__phrase\">\n          <strong>今日は本当に寒いですね。</strong>\n          <span>쿄오와 혼토오니 사무이데스네</span>\n        </div>\n        <button class=\"btn-play\" type=\"button\" data-audio=\"audio/2026-12-20-hello-ja.mp3\" data-say=\"今日は本当に寒いですね。\" data-lang=\"ja-JP\">▶ 듣기</button>\n      </div>\n    </div>\n\n    <p class=\"small muted\">영어 ‘really’는 ‘리얼리’처럼 ‘리’를 살짝 짧게, ‘cold’의 ‘올’에 힘을 주어 읽습니다. 중국어 ‘冷’은 ‘렁’이 아니라 혀를 윗니 뒤에 대고 ‘러엉’처럼 냅니다. 일본어 ‘寒いですね’는 ‘사무이데스네’로 부드럽게 이어 읽습니다.</p>\n  </div>\n</details>"
+  },
+  {
+   "id": "slang",
+   "kicker": "세대이해",
+   "title": "젊은 세대 이해하기",
+   "sub": "요즘 노는 법·유행 + 오늘의 신조어",
+   "shareText": "요즘 젊은이들은 이렇게 놀아요 + 오늘의 신조어",
+   "hero": "images/hero-slang.webp",
+   "heroAlt": "30대 젊은 여자 선생님 두 명이 휴대폰 화면을 함께 보며 웃고 이야기하는 따뜻한 그림",
+   "num": "08",
+   "html": "<p class=\"card-lead\">손주들이 요즘 무엇을 하며 노는지, 왜 그런지 알면 <b>대화가 한결 쉬워집니다.</b> 오늘은 세 가지만 알아 보겠습니다.</p>\n\n<figure class=\"epfig\" data-zoom=\"1\" data-zoom-title=\"요즘 젊은이들은 이렇게 놀아요\" data-zoom-alt=\"원데이 클래스·등산 등린이·전시회 나들이 세 가지를 정리한 도표\" data-zoom-meta=\"에브리데이 포스트 · 젊은 세대 이해하기 · 2026-12-20\">\n  <img src=\"images/slang-20261220-trends.png\" alt=\"요즘 젊은이들은 이렇게 놀아요 — 1 원데이 클래스, 2 등산 ‘등린이’, 3 전시회 나들이\" width=\"1080\" height=\"440\" loading=\"lazy\">\n  <figcaption>요즘 젊은이들의 세 가지 놀이 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n</figure>\n\n<section class=\"culture\">\n  <h3 class=\"culture__title\">요즘 젊은이들은 이렇게 놀아요</h3>\n\n  <div class=\"culture__item\">\n    <p class=\"culture__head\"><span class=\"culture__n\">1</span>원데이 클래스 — 하루 만에 배우는 공방 체험</p>\n    <p class=\"culture__body\">도자기, 향초, 가죽공예, 꽃꽂이처럼 <b>하루 동안 배워서 하나를 만들어 오는 ‘원데이 클래스’</b>가 인기입니다. 공방에서 강사에게 배우고, 직접 만든 머그컵이나 향초를 집으로 가져가며 <b>사진을 남깁니다</b>. “내가 만든 것”이라는 뿌듯함이 재미인 셈입니다.</p>\n    <p class=\"culture__say\"><b>이렇게 말 걸어 보세요</b> “그 머그컵 네가 직접 만든 거니? 어디서 배웠는지 나도 한번 가 보게 알려 다오.”</p>\n  </div>\n\n  <div class=\"culture__item\">\n    <p class=\"culture__head\"><span class=\"culture__n\">2</span>등산 ‘등린이’ — 가벼운 산부터 오르는 젊은 초보 등산객</p>\n    <p class=\"culture__body\">‘등산’과 ‘어린이’를 합친 말로, <b>등산을 처음 시작한 젊은이들</b>을 귀엽게 부르는 이름입니다. 높은 산 대신 동네 뒷산이나 가까운 둘레길부터 오르고, 등산복과 등산화를 챙겨 주말 아침에 나섭니다. 정상에서 <b>인증 사진을 찍어</b> 친구들과 나눕니다.</p>\n    <p class=\"culture__say\"><b>이렇게 말 걸어 보세요</b> “주말에 어디 산에 올랐다며? 나도 가까운 산이라면 같이 가 볼까?”</p>\n  </div>\n\n  <div class=\"culture__item\">\n    <p class=\"culture__head\"><span class=\"culture__n\">3</span>전시회 나들이 — 미술관에서 사진 찍고 굿즈 사기</p>\n    <p class=\"culture__body\">요즘 젊은이들은 주말에 <b>미술관·전시회</b>를 찾아 전시를 보고, 포토존에서 사진을 찍고, 전시 굿즈(기념품)를 삽니다. 실내라 <b>겨울에도 따뜻하게</b> 즐길 수 있어 이맘때 특히 인기입니다. 온라인으로 예매하면 줄을 덜 서기도 합니다.</p>\n    <p class=\"culture__say\"><b>이렇게 말 걸어 보세요</b> “요즘 재미있는 전시가 있니? 나도 한번 따라가 볼까?”</p>\n  </div>\n</section>\n\n<div class=\"slang\" id=\"slangCard\">\n  <p class=\"muted\">오늘의 신조어를 불러오고 있습니다…</p>\n</div>\n\n<div class=\"slangquiz\">\n  <h3 class=\"slangquiz__title\">오늘 배운 것, 가볍게 맞히기</h3>\n  <p class=\"muted\">두 문제입니다. 틀려도 괜찮습니다.</p>\n  <div id=\"slangQuizHost\"></div>\n\n  <div class=\"quiz\" data-quiz\n       data-question=\"손주가 ‘등린이’라고 말합니다. 무슨 뜻일까요?\"\n       data-answer=\"1\"\n       data-explain=\"‘등산’과 ‘어린이’를 합친 말로, 등산을 처음 시작한 젊은 초보 등산객을 귀엽게 부르는 말입니다.\">\n    <p class=\"quiz__q\"><b>2.</b> 손주가 <b>‘등린이’</b>라고 말합니다. 무슨 뜻일까요?</p>\n    <ul class=\"quiz__opts\">\n      <li><button class=\"quiz__opt\" type=\"button\" data-key=\"1\"><span class=\"mark\">1</span><span>등산을 처음 시작한 젊은 초보 등산객</span></button></li>\n      <li><button class=\"quiz__opt\" type=\"button\" data-key=\"2\"><span class=\"mark\">2</span><span>등굣길을 함께 걷는 어린이</span></button></li>\n      <li><button class=\"quiz__opt\" type=\"button\" data-key=\"3\"><span class=\"mark\">3</span><span>등대를 보러 다니는 사람</span></button></li>\n    </ul>\n    <div class=\"quiz__result\" aria-live=\"polite\"></div>\n  </div>\n</div>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 더 많은 신조어 사전</summary>\n  <div class=\"more__body\" id=\"slangMore\">\n    <p class=\"muted\">신조어 사전을 불러오고 있습니다…</p>\n  </div>\n</details>\n\n<p class=\"card-hint\">오늘 배운 말을 손주에게 한 번 써 보시면, 그 대화가 오래 기억에 남습니다. 신조어는 <b>매일 두 개씩</b> 바뀝니다.</p>\n<p class=\"qten__from\">참고 — 이 코너는 요즘 젊은이들이 쓰는 말과 노는 방식을 어른의 눈높이로 풀어 쓰는 자리입니다. 같은 놀이도 동네와 또래에 따라 이름이 다를 수 있습니다.</p>"
+  },
+  {
+   "id": "listen",
+   "num": "09",
+   "kicker": "책",
+   "title": "귀로 듣는 책 · 오늘의 시",
+   "sub": "윤동주 「서시」 · 고전 낭독 「콩쥐팥쥐」(손녀·손주 대화)",
+   "shareText": "소리로 듣는 시와 옛이야기",
+   "hero": "images/hero-listen.webp",
+   "heroAlt": "창가 안락의자에 앉아 차를 곁에 두고 눈을 감은 채 이야기를 듣는 30대 남자 선생님",
+   "html": "<p class=\"card-lead\">눈이 침침해도 괜찮습니다. 오늘은 <b>윤동주 「서시」</b>와 고전 낭독 <b>「콩쥐팥쥐」</b>를 소리로 들려 드립니다. 고전 낭독은 <b>손녀·손주 남매가 알콩달콩 티격태격 대화</b>로 들려주고, 이야기 중간중간 등장인물들의 대사는 두 아이가 목소리를 바꿔 생생하게 들려드립니다.</p>\n\n<figure class=\"epfig\" data-zoom=\"1\" data-zoom-title=\"오늘의 시 — 윤동주 「서시」\" data-zoom-alt=\"별이 빛나는 밤하늘과 언덕, 윤동주 서시의 한 구절이 적힌 삽화\" data-zoom-meta=\"에브리데이 포스트 · 귀로 듣는 책 · 2026-12-20\">\n  <img src=\"images/listen-20261220-seosi.png\" alt=\"별이 빛나는 밤하늘과 초승달, ‘죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를’이 적힌 ‘서시’ 삽화 카드\" width=\"1080\" height=\"520\" loading=\"lazy\">\n  <figcaption>오늘의 시 윤동주 「서시」 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n</figure>\n\n<div class=\"player player--hero\">\n  <p class=\"player__label\">오늘의 시 · 약 30초 (차분한 해설자)</p>\n  <button class=\"player__big\" type=\"button\" data-audio=\"audio/2026-12-20-poem.mp3\" data-say=\"죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를. 잎새에 이는 바람에도 나는 괴로워했다. 별을 노래하는 마음으로 모든 죽어가는 것을 사랑해야지. 그리고 나한테 주어진 길을 걸어가야겠다. 오늘 밤에도 별이 바람에 스치운다.\" data-lang=\"ko-KR\">\n    <span class=\"ico\">▶</span> 서시 낭독 듣기\n  </button>\n  <p class=\"player__status\">단추를 누르면 낭독이 시작됩니다. 한 번 더 누르면 멈춥니다.</p>\n  <p class=\"player__verse\">죽는 날까지 하늘을 우러러<br>한 점 부끄럼이 없기를 …</p>\n</div>\n\n<div class=\"player\">\n  <p class=\"player__label\">고전 낭독 · 약 3분 31초 (손녀·손주 대화)</p>\n  <button class=\"player__big player__big--alt\" type=\"button\" data-audio=\"audio/2026-12-20-story.mp3\" data-lang=\"ko-KR\">\n    <span class=\"ico\">▶</span> 콩쥐팥쥐 — 손녀·손주 대화 낭독 듣기\n  </button>\n  <p class=\"player__status\">단추를 누르면 손녀·손주가 알콩달콩 이야기를 시작합니다. 한 번 더 누르면 멈춥니다.</p>\n</div>\n<p class=\"card-hint\">시 전문과 시인 이야기, 옛이야기 전문은 <b>자세히 보기</b>에 있습니다.</p>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 시 전문과 시인의 이야기</summary>\n  <div class=\"more__body\">\n    <h3>오늘의 시 — 윤동주, 「서시」</h3>\n    <div class=\"verse\">죽는 날까지 하늘을 우러러\n한 점 부끄럼이 없기를,\n잎새에 이는 바람에도\n나는 괴로워했다.\n\n별을 노래하는 마음으로\n모든 죽어가는 것을 사랑해야지\n그리고 나한테 주어진 길을\n걸어가야겠다.\n\n오늘 밤에도 별이 바람에 스치운다.</div>\n\n    <h4>이 시를 쓴 사람</h4>\n    <p>윤동주는 1917년, 지금의 중국 북간도 땅에서 태어났습니다. 우리말과 한글을 배우며 자랐고, 서울의 연희전문학교를 다니던 1941년에 이 시를 썼습니다. 스물네 살이었습니다. 그는 시집 한 권을 내려 했지만 뜻대로 되지 않았고, 일본으로 유학을 떠났다가 1943년에 붙잡혀 이듬해 스물일곱의 나이로 세상을 떠났습니다. 그가 남긴 시들은 친구들의 손에 의해 1948년에야 <strong>『하늘과 바람과 별과 시』</strong>라는 책으로 세상에 나왔습니다.</p>\n    <p><strong>「서시」는 책의 첫머리에 놓는 시</strong>입니다. 책을 펼친 사람이 가장 먼저 만나는 시, 그러니 이 시는 그의 다짐이자 인사말입니다.</p>\n\n    <div class=\"note\">\n      <p class=\"note__title\">오늘의 한 줄 — 마음에 담아 두기</p>\n      <p>“별을 노래하는 마음으로 / 모든 죽어가는 것을 사랑해야지”</p>\n      <p class=\"small\">겨울에도 별은 뜹니다. 오늘 저녁, 창밖을 한 번 올려다보십시오.</p>\n    </div>\n\n    <h3>고전 낭독 — 「콩쥐팥쥐」 전문</h3>\n    <p class=\"muted\">소리로는 손녀·손주 남매가 대화로 들려드립니다. 아래는 이야기 원문입니다.</p>\n    <div class=\"verse\">옛날 어느 마을에 콩쥐라는 착한 아이가 살았습니다. 콩쥐가 어릴 적에 어머니가 세상을 떠나자, 아버지는 새어머니를 맞아들였습니다. 새어머니는 딸 팥쥐를 데리고 왔습니다.\n\n새어머니는 콩쥐에게만 일을 시켰습니다. 새벽에 일어나 물을 길어 오고, 밭을 매고, 밤늦게까지 베를 짰습니다. 팥쥐는 새 옷을 입고 놀기만 했습니다.\n\n가을이 되어 마을 잔치가 열렸습니다. 새어머니는 팥쥐만 데리고 나가면서 콩쥐에게 말했습니다. “논두렁을 다 매고, 물동이를 열 번 채우고, 이 구멍 하나에 벼 한 섬을 다 부어라. 하나라도 어기면 집에 들이지 않겠다.”\n\n콩쥐는 논두렁에 앉아 울었습니다. 그때 어디선가 큰 소 한 마리가 나타났습니다. “콩쥐야, 울지 마라.” 소가 논두렁을 단숨에 매 주었습니다. 참새 떼가 날아와 구멍 속에 벼를 하나씩 물어다 넣었습니다. 두꺼비가 물동이를 가득 채워 주었습니다.\n\n그래도 콩쥐에게는 신발이 없었습니다. 하늘에서 내려온 선녀가 나무로 만든 신발 한 켤레를 주셨습니다. 콩쥐가 잔치에 가다가 다리 위에서 신발 한 짝을 물에 떨어뜨렸습니다. 마침 그 길로 지나던 고을 원님이 신발을 건져 올렸습니다.\n\n원님은 마을 처녀들을 모두 불러 신발을 신겨 보게 했습니다. 팥쥐도 신어 보았지만 발에 들어가지 않았습니다. 마지막으로 콩쥐가 신어 보니 꼭 맞았습니다. 원님은 콩쥐를 아내로 맞아들였습니다.\n\n새어머니와 팥쥐는 화가 나서 콩쥐를 연못에 밀어 넣었습니다. 그런데 이듬해 봄, 연못에 예쁜 연꽃이 피어났습니다. 원님이 그 꽃을 꺾어 방에 두었더니, 꽃잎 사이에서 콩쥐가 다시 나왔습니다.\n\n새어머니와 팥쥐는 부끄러워 마을을 떠났고, 콩쥐는 원님과 오래오래 행복하게 살았습니다. 착한 마음은 결국 이긴다는 이야기입니다.</div>\n\n    <div class=\"note\">\n      <p class=\"note__title\">이야기 속 옛말</p>\n      <ul>\n        <li><strong>논두렁</strong> — 논의 둘레에 흙을 쌓아 만든 둑. 물이 새지 않게 합니다.</li>\n        <li><strong>길쌈</strong> — 실을 뽑아 베를 짜는 일. 옛 여성들의 가장 큰 손일이었습니다.</li>\n        <li><strong>고을 원님</strong> — 지금의 시장·군수에 해당하는 옛 벼슬아치.</li>\n      </ul>\n    </div>\n  </div>\n</details>"
+  },
+  {
+   "id": "food",
+   "num": "10",
+   "kicker": "밥상",
+   "title": "오늘은 뭐 먹을까?",
+   "sub": "12월 제철 — 굴과 두부로 끓이는 10분 국",
+   "shareText": "12월 따뜻한 굴 두부국 1인분",
+   "hero": "images/hero-food.webp",
+   "heroAlt": "뚝배기에 끓는 굴 두부국 — 굴과 두부, 무, 대파가 보이고 김이 모락모락 나는 한 그릇",
+   "html": "<div class=\"chef\">\n  <img src=\"images/chef.webp\" alt=\"국자를 들고 웃고 있는 AI 셰프\" width=\"96\" height=\"96\">\n  <div>\n    <p class=\"chef__name\">AI 셰프 <b>밥상이</b></p>\n    <p class=\"chef__say\">“일요일 아침엔 뜨끈한 국 한 그릇이 좋습니다. 굴은 마지막에 넣어 십 분이면 끓입니다.”</p>\n  </div>\n</div>\n\n<p class=\"card-lead\">12월 아침, <b>제철 굴</b>과 <b>두부 반 모</b>만 있으면 됩니다. 오늘은 <b>굴 두부국</b>. <b>1인분</b>으로 끓이면 썰고 준비하는 데 2분, 끓이는 데 8분이면 됩니다. 굴의 감칠맛이 국물에 배어 국간장만으로도 구수하고, <b>속을 따뜻하게 데워 주는</b> 아침 한 그릇입니다.</p>\n\n<ul class=\"ingchips\" aria-label=\"1인분 재료\">\n  <li>굴 1줌</li>\n  <li>두부 반 모</li>\n  <li>무 한 조각</li>\n  <li>대파 반 대</li>\n  <li>국간장 1큰술</li>\n  <li>물 500ml</li>\n</ul>\n\n<figure class=\"epfig\" data-zoom=\"1\" data-zoom-title=\"굴 두부국 10분 조리 순서\" data-zoom-alt=\"굴 두부국을 5단계로 끓이는 시간과 방법을 그린 도표\" data-zoom-meta=\"에브리데이 포스트 · 오늘은 뭐 먹을까 · 2026-12-20\">\n  <img src=\"images/food-20261220-steps.png\" alt=\"굴 두부국 10분 조리 순서 — 2분 굴 씻고 준비, 1분 무 볶기, 5분 물 붓고 끓이기, 1분 굴 넣기, 1분 간·마무리\" width=\"1080\" height=\"520\" loading=\"lazy\">\n  <figcaption>굴 두부국 10분 조리 순서 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n</figure>\n\n<div class=\"actionrow\">\n  <button class=\"btn-primary btn-primary--sage\" type=\"button\"\n    data-copy=\"[굴 두부국 · 1인분]&#10;굴 1줌(약 100g) · 두부 반 모 · 무 한 조각 · 대파 반 대 · 참기름 1작은술 · 국간장 1큰술 · 물 500ml · 후추 약간\"\n    data-copy-done=\"장보기 목록을 복사했어요. 메모장에 붙여넣으세요.\">📋 장보기 목록 복사</button>\n</div>\n<p class=\"card-hint\">재료와 만드는 법, 맛내는 요령은 <b>자세히 보기</b>에 있습니다.</p>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 만드는 법과 요령</summary>\n  <div class=\"more__body\">\n    <h3>12월의 제철 — 지금이 가장 맛있는 것들</h3>\n    <ul class=\"season\">\n      <li>무</li><li>배추</li><li>굴</li><li>동태·명태</li><li>시금치</li><li>귤</li><li>더덕</li><li>과메기</li>\n    </ul>\n    <p>겨울 아침에는 뜨끈한 <b>국</b>이 속에 편합니다. 무를 참기름에 살짝 볶아 국물을 내면 굴과 두부의 맛이 한결 부드러워집니다.</p>\n\n    <h3>재료 (1인분)</h3>\n    <ul class=\"ingredients\">\n      <li><span>굴</span><span>1줌 (약 100g)</span></li>\n      <li><span>두부</span><span>반 모 (약 150g)</span></li>\n      <li><span>무</span><span>한 조각 (약 50g)</span></li>\n      <li><span>대파</span><span>반 대</span></li>\n      <li><span>국간장</span><span>1큰술</span></li>\n      <li><span>참기름</span><span>1작은술</span></li>\n      <li><span>물</span><span>500ml (종이컵 2잔 반)</span></li>\n      <li><span>후추</span><span>약간</span></li>\n    </ul>\n    <p class=\"small muted\">재료비 5천 원 안팎 (시세에 따라 다릅니다) · 두 분이면 재료를 두 배로</p>\n\n    <h3>만드는 법 — 10분</h3>\n    <ol class=\"steps\">\n      <li><b>굴 씻고 준비 (2분)</b> — 굴은 <em>소금물에 흔들어</em> 거품을 내 씻고 물기를 뺍니다. 두부는 깍둑썰기, 무는 얇게 저며 썰고, 대파는 송송 썹니다.</li>\n      <li><b>무 볶기 (1분)</b> — 냄비에 참기름 1작은술을 두르고 무를 <em>1분만</em> 볶습니다. 무에 기름이 배면 국물이 맑고 구수해집니다.</li>\n      <li><b>끓이기 (5분)</b> — 물 500ml를 붓고 센 불에서 끓어오르면 중불로 줄여 4분 끓인 뒤, <em>두부를 넣고 1분</em> 더 끓입니다.</li>\n      <li><b>굴 넣기 (1분)</b> — <em>약불에서</em> 굴을 넣고 1분만 익힙니다. 굴은 오래 끓이면 질겨지니 <em>마지막에</em> 넣으십시오.</li>\n      <li><b>간 맞추기 (1분)</b> — 국간장 1큰술로 간을 보고 대파와 후추를 넣은 뒤 불을 끕니다. 싱거우면 소금을 <em>조금씩</em> 더하십시오.</li>\n    </ol>\n\n    <div class=\"note\">\n      <p class=\"note__title\">제대로 맛내는 요령</p>\n      <ul>\n        <li><strong>굴은 마지막 1분</strong> — 굴을 먼저 넣으면 오그라들어 질겨집니다. 불을 줄인 뒤 넣고 1분만 익히십시오.</li>\n        <li><strong>굴 씻을 때 소금물</strong> — 옅은 소금물에 2~3번 흔들어 씻으면 껍질 부스러기가 잘 빠집니다.</li>\n        <li><strong>간은 국간장으로만</strong> — 굴에서 감칠맛이 나오므로 국간장 1큰술이면 충분합니다.</li>\n        <li><strong>두부가 부서지면</strong> — 국자로 휘젓지 말고 냄비를 가볍게 흔들어 섞으십시오.</li>\n      </ul>\n    </div>\n\n    <h3>우리 몸에</h3>\n    <ul>\n      <li><strong>굴</strong> — 단백질과 아연, 철분 같은 미네랄이 들어 있습니다. 반드시 <em>익혀</em> 드십시오.</li>\n      <li><strong>두부</strong> — 소화가 잘되는 식물성 단백질입니다.</li>\n      <li><strong>무</strong> — 국물에 단맛을 더해 주어 간장을 적게 쓸 수 있습니다.</li>\n    </ul>\n\n    <div class=\"note note--warn\">\n      <p class=\"note__title\">끓이실 때 꼭</p>\n      <ul>\n        <li>가스불 앞을 <strong>비우지 마십시오.</strong> 휴대폰 타이머를 5분에 맞춰 두고, 그동안은 부엌에 계십시오.</li>\n        <li>냄비 손잡이까지 <strong>뜨겁습니다.</strong> 마른 행주나 오븐 장갑으로 잡으십시오.</li>\n        <li>굴은 <strong>익혀</strong> 드십시오. 굴 알레르기가 있으시면 드시지 마십시오.</li>\n        <li>국이 끓는 동안 <strong>간을 보려고 입을 대지 마시고</strong>, 국자는 따로 떠서 드십시오.</li>\n      </ul>\n    </div>\n\n    <div class=\"note\">\n      <p class=\"note__title\">한 가지 더</p>\n      <p>굴 대신 <strong>바지락</strong> 한 줌을 넣어도 좋고, 무 대신 <strong>애호박</strong> 반 개를 얇게 썰어 넣으면 ‘굴 호박국’이 됩니다. 두부 대신 <strong>달걀</strong>을 풀어 넣어도 부드럽습니다. 남은 국은 다음 날 물을 조금 넣고 데워 드십시오.</p>\n    </div>\n\n    <h3>주중 어르신 건강 음식키트</h3>\n    <div class=\"kitbox\">\n      <p class=\"kitbox__tag\">제휴 문의 · 연결 예정</p>\n      <p class=\"kitbox__title\">끓이기만 하면 되는 1인분 국·죽 키트</p>\n      <p>혼자 사시는 어르신이 주중에 한 번, 불만 올리면 먹을 수 있는 키트를 준비하고 있습니다.</p>\n      <ul>\n        <li><b>국물 요리</b> — 된장국·곰탕·갈비탕 (1인분 400~500g)</li>\n        <li><b>전골</b> — 겨울 채소 전골 (2인분 1kg 안팎)</li>\n        <li><b>죽·수프</b> — 속 편한 아침 죽 (250~300g)</li>\n      </ul>\n      <p class=\"small muted\">상품명·가격·판매 링크는 <b>확정된 실제 상품만</b> 이 자리에 채웁니다. 지금은 자리만 마련해 두었습니다. 제휴 문의는 한국농수산TV·KAF뉴스로 주십시오.</p>\n    </div>\n    <p class=\"small muted\">※ 사 드실 때는 늘 <strong>유통기한과 나트륨 표시</strong>를 먼저 보십시오.</p>\n  </div>\n</details>"
+  },
+  {
+   "id": "style",
+   "num": "11",
+   "kicker": "스타일",
+   "title": "오늘의 스타일 코디",
+   "sub": "내 사진에 나들이·모임·겨울 룩을 입혀 봅니다",
+   "shareText": "오늘의 스타일 코디",
+   "hero": "images/style-winter.webp",
+   "heroAlt": "겨울 외출 차림의 30대 남자 선생님 전신 그림",
+   "focus": true,
+   "html": "<p class=\"card-lead\">전신이나 상반신 사진을 한 장 올려 보세요. 오늘 나들이·모임·겨울 외출에 맞는 <b>코디 세 가지</b>를 골라 드립니다. 사진은 <b>이 기기 안에서만</b> 쓰이고 어디에도 올라가지 않습니다.</p>\n\n<div class=\"stylecard\">\n  <div class=\"stylecard__stage\">\n    <canvas id=\"styleCanvas\" width=\"900\" height=\"1200\" aria-label=\"스타일 코디 미리보기\"></canvas>\n    <div class=\"stylecard__empty\" id=\"styleEmpty\">\n      <b>사진을 올리면</b>\n      <span>여기에 오늘의 코디가 입혀집니다.</span>\n    </div>\n  </div>\n\n  <div class=\"stylecard__cta\">\n    <label class=\"file-btn\" for=\"styleFile\">📷 내 사진 올리기\n      <input type=\"file\" id=\"styleFile\" accept=\"image/*\">\n    </label>\n    <button class=\"save-btn\" type=\"button\" id=\"styleSave\" disabled>💾 저장</button>\n  </div>\n\n  <div class=\"stylepick\" id=\"stylePick\" role=\"group\" aria-label=\"오늘의 스타일 고르기\"></div>\n\n  <div class=\"stylelook\" id=\"styleLook\" aria-live=\"polite\"></div>\n\n  <p class=\"card-hint\">아래 추천은 <b>지금은 스타일 예시</b>입니다. 실제 쿠팡 파트너스 실속 최저가 상품 링크 연동 예정이며, 상품명·가격은 그때 실제 상품으로만 채웁니다.</p>\n</div>"
+  },
+  {
+   "id": "photo",
+   "num": "12",
+   "kicker": "추억사진",
+   "title": "내 사진, 그 시절로 한 장",
+   "sub": "혼자 한 장, 둘이 두 장 · 이 기기 안에서만",
+   "shareText": "내 사진으로 만드는 추억 사진",
+   "hero": "images/hero-photo.webp",
+   "heroAlt": "오래된 사진첩과 옛 가족사진을 들여다보는 모습",
+   "focus": true,
+   "html": "<p class=\"card-lead\">사진첩 속 사진을 <b>한 장, 또는 두 장</b> 올려 보세요. 옛날 우리 동네 배경에 나란히 앉혀 70~80년대 사진처럼 만들어 드립니다. 사진은 <b>이 기기 안에서만</b> 쓰이고 어디에도 올라가지 않습니다.</p>\n\n<div class=\"lab\" id=\"photoLab\">\n  <div class=\"lab__stage\">\n    <canvas id=\"labCanvas\" width=\"1000\" height=\"700\" aria-label=\"추억 사진 미리보기\"></canvas>\n    <div class=\"lab__empty\" id=\"labEmpty\">\n      <b>아직 사진이 없습니다</b>\n      <span>아래의 <strong>‘첫 번째 사진’</strong>을 눌러 주세요.</span>\n      <small></small>\n    </div>\n  </div>\n\n  <div class=\"lab__cta\">\n    <label class=\"file-btn\" for=\"labFile\">📷 첫 번째 사진\n      <input type=\"file\" id=\"labFile\" accept=\"image/*\">\n    </label>\n    <label class=\"file-btn file-btn--alt\" for=\"labFile2\">＋ 함께 (두 번째)\n      <input type=\"file\" id=\"labFile2\" accept=\"image/*\">\n    </label>\n  </div>\n\n  <div class=\"lab__cap\">\n    <label for=\"labCaption\">사진 아래 글귀</label>\n    <select id=\"labCaption\">\n      <option value=\"그 시절, 우리 동네\">그 시절, 우리 동네</option>\n      <option value=\"소중한 사람과 함께\">소중한 사람과 함께</option>\n      <option value=\"함께한 날들\">함께한 날들</option>\n      <option value=\"우리 부부\">우리 부부</option>\n      <option value=\"친구야, 오래 보자\">친구야, 오래 보자</option>\n      <option value=\"\">글귀 없이</option>\n    </select>\n  </div>\n\n  <div class=\"lab__cta lab__cta--save\">\n    <button class=\"save-btn\" type=\"button\" id=\"labSave\" disabled>💾 이 사진 저장</button>\n  </div>\n  <p class=\"lab__hint\">사진을 마우스나 손가락으로 끌면 위치가 옮겨집니다. 두 장이면 왼쪽·오른쪽으로 나란히 놓입니다.</p>\n\n  <details class=\"more more--lab\">\n    <summary>자세히 보기 — 배경·크기·옛날 느낌</summary>\n    <div class=\"more__body\">\n      <div class=\"lab__controls\">\n        <div>\n          <label for=\"labBg\">배경 그림</label>\n          <select id=\"labBg\">\n            <option value=\"images/bg-alley.png\">옛 골목 (1978년 겨울)</option>\n            <option value=\"images/bg-village.png\">시골 마을 (1975년 늦가을)</option>\n          </select>\n        </div>\n        <div>\n          <label for=\"labScale\">사진 크기</label>\n          <input type=\"range\" id=\"labScale\" min=\"45\" max=\"110\" value=\"80\" step=\"1\">\n        </div>\n        <div>\n          <label for=\"labTone\">옛날 느낌</label>\n          <input type=\"range\" id=\"labTone\" min=\"0\" max=\"100\" value=\"72\" step=\"1\">\n        </div>\n      </div>\n      <button class=\"save-btn save-btn--share\" type=\"button\" id=\"labSharePhoto\" disabled>📱 친구에게 사진 보내기</button>\n      <p class=\"lab__hint\">저장한 사진은 휴대폰의 ‘사진’이나 컴퓨터의 ‘다운로드’ 폴더에 들어갑니다.</p>\n    </div>\n  </details>\n</div>"
+  },
+  {
+   "id": "omok",
+   "num": "13",
+   "kicker": "오목",
+   "title": "오목 한판",
+   "sub": "컴퓨터와 한판 · 이기면 급수가 오릅니다",
+   "shareText": "컴퓨터와 오목 한판",
+   "hero": "images/hero-omok.webp",
+   "heroAlt": "바둑판과 흑백 돌, 돌을 놓는 손",
+   "focus": true,
+   "layout": "board",
+   "html": "<div class=\"omok\">\n  <div class=\"omok__bar\">\n    <div class=\"omok__score\">\n      <span class=\"omok__me\"><span class=\"omok__face\" aria-hidden=\"true\">🧑‍🦳</span><b id=\"omokGrade\">18급</b></span>\n      <span><span data-i18n=\"omokRecord\">전적</span> <b id=\"omokRecord\">0승 0패</b></span>\n      <span><span data-i18n=\"omokRate\">승률</span> <b id=\"omokRate\">–</b></span>\n    </div>\n    <p class=\"omok__status\" id=\"omokStatus\" aria-live=\"polite\">당신 차례입니다. 검은 돌을 놓으세요.</p>\n  </div>\n\n  <div class=\"omok__cta\">\n    <button type=\"button\" id=\"omokBig\" class=\"btn-primary\">🖥️ 크게 보기 · 게임 시작</button>\n    <button type=\"button\" id=\"omokNew\" class=\"omok__undo\">새로 두기</button>\n    <button type=\"button\" id=\"omokUndo\" class=\"omok__undo\">무르기</button>\n  </div>\n\n  <div class=\"omok__boardwrap\">\n    <canvas id=\"omokBoard\" width=\"640\" height=\"640\" aria-label=\"오목판 — 돌을 놓으려면 판을 누르세요\"></canvas>\n  </div>\n</div>\n\n<details class=\"more\">\n  <summary>자세히 보기 — 규칙과 급수</summary>\n  <div class=\"more__body\">\n    <h3>두는 법</h3>\n    <ul>\n      <li><strong>🖥️ 크게 보기 · 게임 시작</strong>을 누르면 상·하단 막대까지 가린 <strong>전체 화면 바둑판</strong>이 열리고, 판이 화면 가로를 꽉 채웁니다.</li>\n      <li>휴대폰에서는 한 칸이 넓은 <strong>13×13 큰 판</strong>이 기본이고, 전체 화면 위쪽에서 <strong>15×15 정식판</strong>으로 한 번에 바꿀 수 있습니다.</li>\n      <li>손가락으로 <strong>누른 채 끌어서</strong> 놓을 자리를 맞추면 반투명 미리보기 돌이 보이고, <strong>손을 떼면</strong> 그 자리에 놓입니다.</li>\n      <li><strong>🔍 1.5배 확대</strong>를 누르면 판이 커지고, 손가락으로 밀어 옮겨 볼 수 있습니다. 탭하면 그 자리에 놓입니다.</li>\n      <li>판을 누르면 <strong>검은 돌</strong>이 놓입니다. 이어서 컴퓨터가 흰 돌을 놓습니다.</li>\n      <li>가로·세로·대각선 어느 쪽이든 <strong>다섯 개를 먼저</strong> 한 줄로 이으면 이깁니다.</li>\n      <li>한 번 놓은 돌은 옮길 수 없습니다. 대신 <strong>한 수 무르기</strong>로 한 수 물릴 수 있습니다.</li>\n    </ul>\n    <h3>급수 오르는 법</h3>\n    <p>이길 때마다 한 단계씩 오릅니다. <strong>18급 → 17급 → … → 1급 → 초단</strong> 순서입니다. 지는 것은 급수를 깎지 않으니 마음 놓고 두십시오.</p>\n    <p class=\"muted\">승률과 급수는 이 기기(브라우저)에만 저장됩니다. 다른 기기에서는 처음부터 시작합니다.</p>\n  </div>\n</details>"
+  },
+  {
+   "id": "playground",
+   "num": "14",
+   "kicker": "놀이터",
+   "title": "두뇌 놀이터",
+   "sub": "가로세로 · 칠교놀이 · 산수 · 기억력 꼬리물기",
+   "shareText": "오늘의 두뇌 놀이터 — 칠교·산수·기억력",
+   "hero": "images/hero-quiz.webp",
+   "heroAlt": "알록달록한 칠교 조각과 색종이 놀이",
+   "focus": true,
+   "layout": "board",
+   "html": "<p class=\"card-lead\">머리는 쓸수록 젊어집니다. 오늘은 <b>가로세로·칠교·산수·기억력</b> 네 가지 놀이를 한자리에 모았습니다. 위에서 <b>오늘의 학습지</b>와 <b>내 급수 도전</b> 가운데 하나를 고르고, 놀이를 눌러 시작하세요.</p>\n\n<div class=\"brain\" id=\"brain\" data-mode=\"daily\" data-tab=\"cross\">\n  <div class=\"brain__bar\">\n    <div class=\"brain__modes\" role=\"group\" aria-label=\"놀이 방식 고르기\">\n      <button type=\"button\" class=\"brain__mode is-on\" data-mode=\"daily\" aria-pressed=\"true\" data-i18n-brain=\"modeDaily\">📅 오늘의 학습지</button>\n      <button type=\"button\" class=\"brain__mode\" data-mode=\"rank\" aria-pressed=\"false\" data-i18n-brain=\"modeRank\">🏅 내 급수 도전</button>\n    </div>\n    <p class=\"brain__stamp\" id=\"brainStamp\" aria-live=\"polite\">오늘 도장 <b>0/3</b></p>\n  </div>\n  <p class=\"brain__note\" id=\"brainNote\">오늘 날짜의 문제가 나옵니다. 세 가지를 마치면 <b>오늘 도장</b>을 받습니다.</p>\n\n  <div class=\"brain__tabs\" role=\"tablist\" aria-label=\"두뇌 놀이 고르기\">\n    <button type=\"button\" class=\"brain__tab is-on\" role=\"tab\" data-tab=\"cross\" aria-selected=\"true\" data-i18n-brain=\"tabCross\">가로세로</button>\n    <button type=\"button\" class=\"brain__tab\" role=\"tab\" data-tab=\"tangram\" aria-selected=\"false\" data-i18n-brain=\"tabTangram\">칠교놀이</button>\n    <button type=\"button\" class=\"brain__tab\" role=\"tab\" data-tab=\"math\" aria-selected=\"false\" data-i18n-brain=\"tabMath\">산수·수 논리</button>\n    <button type=\"button\" class=\"brain__tab\" role=\"tab\" data-tab=\"memory\" aria-selected=\"false\" data-i18n-brain=\"tabMemory\">기억력 꼬리물기</button>\n  </div>\n\n  <section class=\"brain__panel\" data-panel=\"cross\" role=\"tabpanel\" aria-label=\"가로세로 낱말 퀴즈\">\n    <div class=\"cw\" id=\"crossword\">\n      <p class=\"cw__title\" id=\"cwTitle\">겨울 아침 낱말 퀴즈</p>\n      <div class=\"cw__grid\" id=\"cwGrid\" role=\"grid\" aria-label=\"가로세로 낱말판\"></div>\n      <div class=\"cw__cta\">\n        <button type=\"button\" class=\"btn-primary cw__check\" id=\"cwCheck\" data-i18n-brain=\"check\">정답 확인</button>\n        <button type=\"button\" class=\"cw__btn\" id=\"cwHint\" data-i18n-brain=\"hint\">한 칸 보기</button>\n        <button type=\"button\" class=\"cw__btn\" id=\"cwReveal\" data-i18n-brain=\"reveal\">모두 보기</button>\n      </div>\n      <p class=\"cw__status\" id=\"cwStatus\" aria-live=\"polite\"></p>\n      <div class=\"cw__clues\" id=\"cwClues\"></div>\n    </div>\n\n    <details class=\"more\">\n      <summary>자세히 보기 — 두뇌 퀴즈와 딱지접기</summary>\n      <div class=\"more__body\">\n        <h3>오늘의 두뇌 퀴즈</h3>\n        <p>머리를 조금 쓰면 머리가 조금 젊어집니다. 정답을 고르시면 바로 알려 드립니다.</p>\n\n        <div class=\"quiz\" data-quiz\n             data-question=\"오늘은 일요일입니다. 오늘부터 열흘 뒤는 무슨 요일일까요?\"\n             data-answer=\"2\"\n             data-explain=\"일주일(7일) 뒤는 다시 일요일입니다. 남은 사흘을 더하면 수요일입니다. 열흘은 7일과 3일로 나누어 세면 틀리지 않습니다.\">\n          <p class=\"quiz__q\">오늘은 <strong>일요일</strong>입니다. 오늘부터 <strong>열흘 뒤</strong>는 무슨 요일일까요?</p>\n          <ul class=\"quiz__opts\">\n            <li><button class=\"quiz__opt\" type=\"button\" data-key=\"1\"><span class=\"mark\">1</span><span>화요일</span></button></li>\n            <li><button class=\"quiz__opt\" type=\"button\" data-key=\"2\"><span class=\"mark\">2</span><span>수요일</span></button></li>\n            <li><button class=\"quiz__opt\" type=\"button\" data-key=\"3\"><span class=\"mark\">3</span><span>목요일</span></button></li>\n            <li><button class=\"quiz__opt\" type=\"button\" data-key=\"4\"><span class=\"mark\">4</span><span>금요일</span></button></li>\n          </ul>\n          <div class=\"quiz__result\" aria-live=\"polite\"></div>\n        </div>\n\n        <h3>손놀이 — 딱지 한 장 접어 봅시다</h3>\n        <p>예전 골목에서 딱지치기를 하던 손맛, 기억하십니까? 색종이 두 장이면 됩니다.</p>\n\n        <div class=\"fold\">\n          <figure>\n            <img src=\"images/fold-ttakji-1.svg\" alt=\"딱지 접기 1단계 — 색종이 두 장을 세로로 반 접어 긴 띠 두 개를 만듭니다\" width=\"160\" height=\"160\">\n            <figcaption><b>1단계</b>색종이 두 장을 각각 세로로 반 접어 <em>긴 띠 두 개</em>를 만듭니다.</figcaption>\n          </figure>\n          <figure>\n            <img src=\"images/fold-ttakji-2.svg\" alt=\"딱지 접기 2단계 — 두 띠를 십자 모양으로 겹칩니다\" width=\"160\" height=\"160\">\n            <figcaption><b>2단계</b>두 띠를 <em>십자(+)</em>가 되게 겹칩니다. 가운데가 어긋나면 네모가 반듯하지 않습니다.</figcaption>\n          </figure>\n          <figure>\n            <img src=\"images/fold-ttakji-3.svg\" alt=\"딱지 접기 3단계 — 네 귀를 차례로 삼각형이 되게 접습니다\" width=\"160\" height=\"160\">\n            <figcaption><b>3단계</b>아래 띠 끝을 삼각형으로 접어 올려 가운데에 걸치고, 시계 방향으로 <em>네 번</em> 돌려 접습니다.</figcaption>\n          </figure>\n          <figure>\n            <img src=\"images/fold-ttakji-4.svg\" alt=\"딱지 접기 4단계 — 마지막 삼각형을 틈에 밀어 넣어 완성합니다\" width=\"160\" height=\"160\">\n            <figcaption><b>4단계</b>마지막 삼각형 끝을 <em>틈에 밀어 넣으면</em> 완성. 손바닥으로 쳐서 뒤집으면 이깁니다.</figcaption>\n          </figure>\n        </div>\n\n        <div class=\"note\">\n          <p class=\"note__title\">잘 접히지 않을 때</p>\n          <ul>\n            <li>띠가 <strong>너무 짧으면</strong> 네 번 접어 넣지 못합니다. 색종이는 보통 15cm가 알맞습니다.</li>\n            <li>삼각형 끝이 <strong>넣을 틈을 찾기 어려우면</strong>, 손톱으로 틈을 살짝 벌려 밀어 넣으십시오.</li>\n            <li>딱딱하게 만들고 싶으면 두꺼운 종이 한 장을 가운데 넣어 함께 접습니다.</li>\n          </ul>\n        </div>\n      </div>\n    </details>\n  </section>\n\n  <section class=\"brain__panel\" data-panel=\"tangram\" role=\"tabpanel\" aria-label=\"칠교놀이\" hidden>\n    <div class=\"tg\" id=\"tangram\">\n      <div class=\"tg__top\">\n        <p class=\"tg__badge\" id=\"tgBadge\">입문 · 집</p>\n        <p class=\"tg__goal\" id=\"tgGoal\">조각을 눌러 고른 뒤, 판의 빈칸을 눌러 보세요.</p>\n      </div>\n      <div class=\"tg__stage\">\n        <svg id=\"tgBoard\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"칠교판 — 조각을 옮겨 목표 모양을 만듭니다\" data-nodrag></svg>\n      </div>\n      <div class=\"tg__tray\" id=\"tgTray\" aria-label=\"칠교 조각 고르기\"></div>\n      <div class=\"tg__tools\">\n        <button type=\"button\" class=\"btn-primary tg__rot\" id=\"tgRotate\" data-i18n-brain=\"rotate\">↻ 45도 돌리기</button>\n        <button type=\"button\" class=\"tg__btn\" id=\"tgHelp\" data-i18n-brain=\"tgHelp\">한 조각 도와주기</button>\n        <button type=\"button\" class=\"tg__btn\" id=\"tgReset\" data-i18n-brain=\"tgReset\">처음부터</button>\n      </div>\n      <p class=\"tg__status\" id=\"tgStatus\" aria-live=\"polite\">조각을 눌러 고른 뒤, 판의 빈칸을 눌러 보세요.</p>\n    </div>\n  </section>\n\n  <section class=\"brain__panel\" data-panel=\"math\" role=\"tabpanel\" aria-label=\"산수와 수 논리\" hidden>\n    <div class=\"math\" id=\"mathGame\">\n      <div class=\"math__head\">\n        <p class=\"math__badge\" id=\"mathBadge\">오늘의 학습지 · 1번</p>\n        <p class=\"math__grade\" id=\"mathGrade\"></p>\n      </div>\n      <p class=\"math__q\" id=\"mathQ\">문제를 준비하고 있습니다.</p>\n      <p class=\"math__ans\" id=\"mathAns\" aria-live=\"polite\">?</p>\n      <div class=\"keypad\" id=\"mathPad\">\n        <button type=\"button\" data-k=\"1\">1</button>\n        <button type=\"button\" data-k=\"2\">2</button>\n        <button type=\"button\" data-k=\"3\">3</button>\n        <button type=\"button\" data-k=\"4\">4</button>\n        <button type=\"button\" data-k=\"5\">5</button>\n        <button type=\"button\" data-k=\"6\">6</button>\n        <button type=\"button\" data-k=\"7\">7</button>\n        <button type=\"button\" data-k=\"8\">8</button>\n        <button type=\"button\" data-k=\"9\">9</button>\n        <button type=\"button\" data-k=\"0\">0</button>\n        <button type=\"button\" data-k=\"back\" class=\"keypad__wide\" data-i18n-brain=\"erase\">지우기</button>\n        <button type=\"button\" data-k=\"ok\" class=\"keypad__ok\" data-i18n-brain=\"ok\">확인</button>\n      </div>\n      <p class=\"math__fb\" id=\"mathFb\" aria-live=\"polite\"></p>\n    </div>\n  </section>\n\n  <section class=\"brain__panel\" data-panel=\"memory\" role=\"tabpanel\" aria-label=\"기억력 꼬리물기\" hidden>\n    <div class=\"mem\" id=\"memoryGame\">\n      <div class=\"mem__head\">\n        <p class=\"mem__badge\" id=\"memBadge\">새싹 · 세 개</p>\n        <p class=\"mem__best\" id=\"memBest\"></p>\n      </div>\n      <p class=\"mem__guide\" id=\"memGuide\">‘시작’을 누르면 장바구니가 하나씩 늘어납니다. 순서 그대로 따라 눌러 보세요.</p>\n      <div class=\"mem__strip\" id=\"memStrip\" aria-live=\"polite\"></div>\n      <div class=\"mem__pad\" id=\"memPad\"></div>\n      <div class=\"mem__tools\">\n        <button type=\"button\" class=\"btn-primary\" id=\"memStart\" data-i18n-brain=\"memStart\">시작</button>\n        <button type=\"button\" class=\"mem__btn\" id=\"memSpeak\" data-i18n-brain=\"memSpeak\">🔊 읽어 주기</button>\n        <button type=\"button\" class=\"mem__btn\" id=\"memAgain\" data-i18n-brain=\"memAgain\">다시 보기</button>\n      </div>\n      <p class=\"mem__status\" id=\"memStatus\" aria-live=\"polite\"></p>\n    </div>\n  </section>\n</div>\n\n<p class=\"card-hint\">기록과 도장은 이 기기(브라우저)에만 저장됩니다. 다른 기기에서는 처음부터 시작합니다.</p>"
+  },
+  {
+   "id": "companion",
+   "num": "15",
+   "kicker": "반려·식물",
+   "title": "반려동물 · 반려식물",
+   "sub": "일요일은 반려식물 날 — 겨울 화분 돌보기와 내 집에 맞는 식물",
+   "shareText": "겨울 반려식물 돌보기와 내 집에 맞는 식물 찾기",
+   "hero": "images/hero-companion.webp",
+   "heroAlt": "햇살 드는 거실 마루에 나란히 앉은 강아지와 고양이, 옆에 놓인 산세베리아·스파티필름·몬스테라 화분",
+   "html": "<p class=\"card-lead\">오늘은 <b>일요일</b>이라 <b>반려식물</b> 이야기가 먼저 열립니다. 위의 단추로 <b>강아지</b>와 <b>고양이</b>로 바꿔 보십시오. 해가 짧아진 겨울, 화분을 조금만 손봐 주면 봄까지 잘 겨냅니다.</p>\n\n<figure class=\"epfig\" data-zoom=\"1\" data-zoom-title=\"겨울 화분, 일요일 반려식물 돌보기 3가지\" data-zoom-alt=\"겨울 화분을 돌보는 일요일 세 가지 요령을 정리한 도표\" data-zoom-meta=\"에브리데이 포스트 · 반려식물 · 2026-12-20\">\n  <img src=\"images/companion-20261220-winter.png\" alt=\"겨울 화분 일요일 돌보기 3가지 — 1 밤엔 창가에서 안으로, 2 일주일에 한 번 화분 돌려 주기, 3 비료·분갈이는 봄까지\" width=\"1080\" height=\"440\" loading=\"lazy\">\n  <figcaption>겨울 화분 일요일 돌보기 3가지 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>\n</figure>\n\n<div class=\"comp\" id=\"companion\">\n  <div class=\"comp__tabs\" role=\"tablist\" aria-label=\"반려 코너 고르기\">\n    <button class=\"comp__tab\" type=\"button\" role=\"tab\" data-comp=\"dog\" aria-selected=\"false\">🐶 강아지</button>\n    <button class=\"comp__tab\" type=\"button\" role=\"tab\" data-comp=\"cat\" aria-selected=\"false\">🐱 고양이</button>\n    <button class=\"comp__tab\" type=\"button\" role=\"tab\" data-comp=\"plant\" aria-selected=\"true\">🪴 반려식물</button>\n  </div>\n\n  <section class=\"comp__panel\" id=\"compDog\" role=\"tabpanel\" aria-label=\"강아지\" hidden>\n    <p class=\"comp__when\">월·목요일에 먼저 열립니다</p>\n    <h3>강아지가 하는 말 — 이럴 땐 이렇게</h3>\n    <div class=\"comp__tips\">\n      <div class=\"comp__tip\">\n        <p class=\"comp__tipT\">하품을 하면</p>\n        <p>졸려서가 아니라 <b>긴장했다는 신호</b>일 때가 많습니다. 낯선 곳, 병원, 큰 소리 앞에서 하품을 하면 잠시 <b>한 걸음 물러나</b> 주십시오. 쓰다듬으며 “괜찮다”고 낮게 말해 주면 마음이 풀립니다.</p>\n      </div>\n      <div class=\"comp__tip\">\n        <p class=\"comp__tipT\">코를 핥으면</p>\n        <p>먹을 것 생각이 아니라 <b>불안하거나 어리둥절할 때</b> 나오는 몸짓입니다. 갑자기 코를 자주 핥으면 <b>시키던 일을 멈추고</b> 천천히 다가가십시오. 눈을 마주 보며 크게 부르면 더 긴장합니다.</p>\n      </div>\n      <div class=\"comp__tip\">\n        <p class=\"comp__tipT\">배를 보이면</p>\n        <p><b>“당신을 믿습니다”</b>라는 뜻입니다. 무조건 쓰다듬지 마시고, 손을 <b>가슴께에 살며시</b> 대어 허락을 받으십시오. 만지다가 몸을 뒤척이면 곧 그만두라는 말입니다.</p>\n      </div>\n    </div>\n\n    <h3>접종·심장사상충 관리 계산기</h3>\n    <div class=\"calc\" data-calc=\"dog\">\n      <div class=\"calc__grid\">\n        <label class=\"calc__field\">이름 <input type=\"text\" id=\"dogName\" placeholder=\"예: 뽀삐\" autocomplete=\"off\"></label>\n        <label class=\"calc__field\">태어난 달 <input type=\"month\" id=\"dogBirth\" placeholder=\"2020-05\"></label>\n        <label class=\"calc__field\">마지막 종합백신 <input type=\"date\" id=\"dogVacc\"></label>\n        <label class=\"calc__field\">마지막 광견병 <input type=\"date\" id=\"dogRabies\"></label>\n        <label class=\"calc__field\">마지막 심장사상충 약 <input type=\"date\" id=\"dogHeart\"></label>\n      </div>\n      <button class=\"calc__btn\" type=\"button\" id=\"dogCalc\">다음 날짜 계산하기</button>\n      <div class=\"calc__out\" id=\"dogOut\" aria-live=\"polite\"></div>\n    </div>\n  </section>\n\n  <section class=\"comp__panel\" id=\"compCat\" role=\"tabpanel\" aria-label=\"고양이\" hidden>\n    <p class=\"comp__when\">화·금요일에 먼저 열립니다</p>\n    <h3>겨울 고양이 — 이럴 땐 이렇게</h3>\n    <div class=\"comp__tips\">\n      <div class=\"comp__tip\">\n        <p class=\"comp__tipT\">물그릇을 외면하면</p>\n        <p>고양이는 원래 물을 적게 마십니다. 겨울에는 물이 차가워지고 방이 건조해져 <b>더 안 마시게</b> 됩니다. 물그릇을 <b>난방기에서 조금 떨어진 따뜻한 자리</b>에 두고 <b>하루 두 번</b> 갈아 주십시오. 사료만 먹으면 물이 더 모자라니, <b>젖은 사료를 한 숟가락</b> 섞어 주면 좋습니다. 오줌 양이 눈에 띄게 줄면 병원에 가 보셔야 합니다.</p>\n      </div>\n      <div class=\"comp__tip\">\n        <p class=\"comp__tipT\">몸을 둥글게 말고 숨으면</p>\n        <p>추울 때 고양이는 몸을 동그랗게 말고 발을 안으로 넣습니다. <b>따뜻한 자리</b>를 만들어 주시면 대개 괜찮습니다. 다만 <b>이틀 넘게 먹지 않거나</b>, 숨는 곳에서 나오지 않고 <b>부르는 데 반응이 없으면</b> 아픈 것입니다. 특히 나이 든 고양이는 관절이 아파 웅크리는 경우가 많으니 <b>낮은 발판</b>과 <b>푹신한 방석</b>을 마련해 주십시오.</p>\n      </div>\n      <div class=\"comp__tip\">\n        <p class=\"comp__tipT\">밤마다 우다다 뛰면</p>\n        <p>새벽에 집 안을 뛰어다니는 것은 <b>사냥 본능</b>이 남아 있어서입니다. 낮에 <b>10분만 실컷 놀아 주면</b> 밤이 한결 조용해집니다. 밤에는 <b>깨지기 쉬운 그릇과 넘어질 물건</b>을 치우고, 미끄러운 바닥에는 <b>매트</b>를 깔아 주십시오. 다리가 불편한 고양이가 미끄러져 다치는 일이 겨울에 특히 많습니다.</p>\n      </div>\n    </div>\n\n    <h3>접종·건강검진 관리 계산기</h3>\n    <div class=\"calc\" data-calc=\"cat\">\n      <div class=\"calc__grid\">\n        <label class=\"calc__field\">이름 <input type=\"text\" id=\"catName\" placeholder=\"예: 나비\" autocomplete=\"off\">\n        </label>\n        <label class=\"calc__field\">태어난 달 <input type=\"month\" id=\"catBirth\" placeholder=\"2020-05\"></label>\n        <label class=\"calc__field\">마지막 종합백신 <input type=\"date\" id=\"catVacc\"></label>\n        <label class=\"calc__field\">마지막 광견병 <input type=\"date\" id=\"catRabies\"></label>\n        <label class=\"calc__field\">마지막 건강검진 <input type=\"date\" id=\"catCheck\"></label>\n      </div>\n      <button class=\"calc__btn\" type=\"button\" id=\"catCalc\">다음 날짜 계산하기</button>\n      <div class=\"calc__out\" id=\"catOut\" aria-live=\"polite\"></div>\n    </div>\n  </section>\n\n  <section class=\"comp__panel\" id=\"compPlant\" role=\"tabpanel\" aria-label=\"반려식물\">\n    <p class=\"comp__when is-now\">수·토·일요일에 먼저 열립니다</p>\n    <h3>겨울 화분 — 이럴 땐 이렇게</h3>\n    <div class=\"comp__tips\">\n      <div class=\"comp__tip\">\n        <p class=\"comp__tipT\">밤엔 창가에서 안으로</p>\n        <p>해가 지면 창가가 급격히 차가워집니다. 밤에는 커튼 안쪽으로 <b>한 뼘만</b> 옮겨 주면 냉기로 잎이 얼거나 시드는 것을 막습니다. 낮에는 다시 볕 드는 자리로 옮겨 주십시오. 난방기 바람이 잎에 바로 닿지 않게도 해 주십시오.</p>\n      </div>\n      <div class=\"comp__tip\">\n        <p class=\"comp__tipT\">일주일에 한 번 돌려 주기</p>\n        <p>창가 한쪽만 볕을 받으면 잎과 줄기가 한쪽으로 기웁니다. <b>일주일에 한 번</b> 화분을 반 바퀴 돌려 고루 볕을 받게 하십시오. 물은 그대로 — 손가락으로 흙을 <b>2~3cm 찔러</b> 바싹 말랐을 때만 흠뻑 주고, 화분 밑에 고인 물은 부어 주십시오.</p>\n      </div>\n      <div class=\"comp__tip\">\n        <p class=\"comp__tipT\">비료·분갈이는 봄까지</p>\n        <p>겨울에는 식물이 느리게 자라 비료를 주면 오히려 뿌리가 상할 수 있습니다. <b>비료와 분갈이는 봄까지 쉬고</b>, 잎에 먼지가 쌓이면 젖은 천으로 살살 닦아 주거나 노란 잎을 정리해 주십시오. <b>남향 창가</b>에 두고 해가 짧아도 꼭 볕을 보게 하십시오.</p>\n      </div>\n    </div>\n\n    <h3>내 환경에 맞는 반려식물 찾기</h3>\n    <p class=\"muted small\">두 가지만 골라 주시면, 우리 집에서 잘 사는 아이를 골라 드립니다.</p>\n    <div class=\"plant\">\n      <div class=\"plant__q\">\n        <p class=\"plant__label\">1. 우리 집 햇빛은?</p>\n        <div class=\"plant__opts\" data-q=\"sun\">\n          <button type=\"button\" data-v=\"0\">☀️ 햇빛이 잘 듦</button>\n          <button type=\"button\" data-v=\"1\">⛅ 반그늘</button>\n          <button type=\"button\" data-v=\"2\">🌑 어두운 편</button>\n        </div>\n      </div>\n      <div class=\"plant__q\">\n        <p class=\"plant__label\">2. 물주기는 어느 쪽입니까?</p>\n        <div class=\"plant__opts\" data-q=\"water\">\n          <button type=\"button\" data-v=\"0\">💧 자주 (흙이 마르면 바로)</button>\n          <button type=\"button\" data-v=\"1\">🚿 가끔 (일주일이나 열흘에 한 번)</button>\n          <button type=\"button\" data-v=\"2\">😅 자주 잊어버리는 편</button>\n        </div>\n      </div>\n      <button class=\"calc__btn\" type=\"button\" id=\"plantPick\">나에게 맞는 식물 보기</button>\n      <div class=\"plant__out\" id=\"plantOut\" aria-live=\"polite\"></div>\n    </div>\n  </section>\n</div>\n\n<p class=\"card-hint\">넣으신 날짜와 이름은 <b>이 기기 안에만</b> 저장되고 어디로도 보내지 않습니다. 접종 간격은 보통 1년을 기준으로 계산한 어림이니, 아이 나이와 병원 기록에 따라 다를 수 있습니다. 마지막 결정은 <b>동물병원</b>에서 하십시오.</p>"
+  }
+ ],
+ "crossword": {
+  "title": "겨울 아침 낱말 퀴즈",
+  "size": 5,
+  "grid": [
+   "겨울.눈길",
+   "자음.물가"
+  ],
+  "clues": {
+   "겨울": "한 해의 마지막 계절. 눈과 추위가 함께 옵니다.",
+   "눈길": "눈이 쌓여 덮인 길. 미끄러우니 조심해서 걷습니다.",
+   "자음": "ㄱ, ㄴ, ㄷ처럼 홀로 소리 나지 않는 글자. 모음과 만나 소리가 납니다.",
+   "물가": "장에서 파는 물건의 값. ‘물가가 올랐다’처럼 씁니다.",
+   "겨자": "톡 쏘는 맛이 나는 노란 양념. 냉면이나 회에 곁들입니다.",
+   "울음": "슬프거나 아플 때 눈물을 흘리며 내는 소리.",
+   "눈물": "눈에서 흘러나오는 맑은 물방울.",
+   "길가": "길의 가장자리. ‘길가에 앉다’처럼 씁니다."
+  }
+ },
+ "styleLooks": [
+  {
+   "id": "winter",
+   "name": "겨울 따뜻 보온 룩",
+   "emoji": "❄️",
+   "image": "images/style-winter.webp",
+   "colors": [
+    "#E8A33D",
+    "#F6EEDC",
+    "#3D4C5C"
+   ],
+   "when": "눈 오는 날, 아침 병원 가는 날, 찬 바람 부는 외출",
+   "hair": "귀를 덮는 니트 모자. 머리가 눌리지 않게 조금 헐렁한 사이즈가 좋습니다.",
+   "outer": "무릎 위까지 오는 가벼운 패딩. 색은 겨자를 고르면 얼굴이 화사해집니다.",
+   "top": "목이 긴 기모 니트 위에 크림색 울 머플러를 한 번 감고, 앞은 푹 여밉니다.",
+   "acc": "손잡이 가방보다 가벼운 크로스백. 장갑은 손끝이 잘 움직이는 니트 장갑으로.",
+   "shoes": "미끄럽지 않은 밑창의 방한 부츠. 발목을 덮으면 시린 바람을 막아 줍니다.",
+   "tip": "겉옷은 한 겹, 속은 얇게 두 겹. 실내에 들어가서 벗기 쉬운 구성이 가장 좋습니다."
+  },
+  {
+   "id": "outing",
+   "name": "산뜻한 나들이 룩",
+   "emoji": "🌿",
+   "image": "images/style-outing.webp",
+   "colors": [
+    "#E7D8BE",
+    "#8FA98B",
+    "#FFFDF8"
+   ],
+   "when": "공원 산책, 시장 보기, 약속이 있는 오전",
+   "hair": "짧게 다듬은 웨이브에 옆으로 살짝 넘긴 가르마. 모자는 챙 넓은 밀짚모자.",
+   "outer": "가벼운 베이지 카디건이나 얇은 트렌치. 단추는 하나만 잠가도 단정합니다.",
+   "top": "아이보리 면 셔츠나 부드러운 니트. 목이 답답하면 브이넥으로.",
+   "acc": "세이지빛 실크 스카프를 목에 한 번만 둘러 주세요. 손목에는 가벼운 시계 하나면 충분합니다.",
+   "shoes": "쿠션 좋은 흰색 운동화. 발등이 높으면 벨크로(찍찍이) 신발이 편합니다.",
+   "tip": "색은 세 가지까지만. 크림·세이지·베이지로 맞추면 어떤 옷장에서도 어색하지 않습니다."
+  },
+  {
+   "id": "meeting",
+   "name": "모임·외식 단정 룩",
+   "emoji": "🍽️",
+   "image": "images/style-meeting.webp",
+   "colors": [
+    "#2C3E5C",
+    "#A9C3DA",
+    "#8A6A45"
+   ],
+   "when": "친구 모임, 식당 외식, 경조사",
+   "hair": "깔끔하게 빗어 넘기고, 옆머리는 짧게 정돈합니다. 흰머리는 그대로 두어도 좋습니다.",
+   "outer": "남색 재킷 한 벌. 어깨선이 살아 있으면 등이 곧아 보입니다.",
+   "top": "옅은 하늘색 셔츠에 단추 두 개만 열고, 속에 흰 러닝셔츠를 받칩니다.",
+   "acc": "손목의 시계와 어두운 색 허리띠. 안경은 깨끗이 닦아 주세요. 넥타이는 없어도 됩니다.",
+   "shoes": "가벼운 갈색 로퍼나 깔끔한 단화. 굽이 2cm 이하인 것이 오래 서 있어도 편합니다.",
+   "tip": "외식 자리에서는 밝은 색 셔츠가 얼굴을 환하게 보이게 합니다. 주머니에는 손수건 한 장."
+  }
+ ],
+ "kculture": {
+  "updated": "2026-12-17",
+  "note": "K-컬처 코너의 5개 국어 콘텐츠. build_issue.py가 모든 호에 issue.kculture 로 실어 보내고, assets/app.js 의 initKculture 가 그린다. 사실(요금·운영시간·제도)은 확인한 값만 적고, 비교광고·치료 보장 표현은 쓰지 않는다.",
+  "ko": {
+   "lead": "한국의 문화와 건강 이야기를 다섯 개 국어로 전합니다. 오늘은 <b>왜 지금 한국인가</b>, <b>시니어 건강·피부</b>, <b>서울 밖 힐링 코스</b>, 그리고 <b>해외에서 보내는 문의 창구</b>를 한 장에 담았습니다.",
+   "tabs": [
+    "🇰🇷 왜 지금 한국인가",
+    "✨ 건강·피부",
+    "🏝️ 힐링 코스",
+    "🌏 문의 창구"
+   ],
+   "why": {
+    "title": "왜 지금 한국인가 — K-의료·한의학",
+    "intro": "K-드라마와 영화가 세계로 퍼지면서, 한옥 마당·목욕탕(사우나)·한방원 풍경은 이제 낯설지 않은 장면이 되었습니다. 한국은 <b>몸을 따뜻하게 하고, 먹고, 쉬게 하는 '전인(全人) 돌봄'</b>을 오래 해 온 나라입니다.",
+    "blocks": [
+     {
+      "h": "우리 어르신께 — 65세 이상 외래 정액제",
+      "p": "65세 이상 건강보험 가입자·피부양자가 <b>의원·치과의원·한의원·보건의료원</b>에서 외래진료를 받고 급여비용 총액이 <b>15,000원 이하</b>이면 본인부담은 <b>1,500원</b>입니다. 한의원에서 투약 처방을 함께 받는 경우에도 15,000원 이하이면 1,500원입니다. <b>병원급 이상</b> 외래에는 이 정액제가 적용되지 않습니다."
+     },
+     {
+      "h": "보건소에서 무료로 받으실 수 있는 것",
+      "p": "<b>국가건강검진</b>은 보건소에서도 받으실 수 있고, <b>65세 이상 독감(인플루엔자) 예방접종</b>은 무료입니다. 신분증을 챙겨 가까운 보건소에 문의해 보십시오. 해마다 접종 기간이 정해져 있습니다."
+     },
+     {
+      "h": "해외에서 오시는 분께 — 한국의 건강검진과 웰니스",
+      "p": "한국에는 <b>국가건강검진</b> 제도가 있어 성인은 2년에 한 번(비사무직 등 일부는 매년) 기본 검진을 받습니다. 대학병원·검진센터에서는 예약 후 하루 안에 혈액·영상 검사를 묶어 받는 <b>종합검진</b>이 일반화되어 있습니다. 온천·사우나·한방 찜질·차(茶) 문화는 병원이 아니라 <b>쉼과 회복의 생활 문화</b>로 자리 잡고 있습니다."
+     }
+    ],
+    "bullets": [
+     "한방(韓方)은 침·뜸·부항·한약으로 몸의 균형을 살피는 한국의 전통 의학입니다.",
+     "사우나와 목욕탕은 때를 밀고 온몸을 데우는 한국인의 일상 휴식입니다.",
+     "식후 차 한 잔, 아침 산책, 발 마사지 — 거창하지 않은 회복이 일상에 있습니다."
+    ],
+    "note": "금액과 적용 범위는 국민건강보험법 시행규칙 별표 3(2026년 기준)에 따른 것입니다. 진료 내용·비급여 항목에 따라 실제 부담액은 달라질 수 있습니다."
+   },
+   "health": {
+    "title": "K-시니어 건강·피부 비결",
+    "intro": "한국 어르신들이 오래 해 온 습관에는 공통점이 있습니다. <b>매일 조금씩, 몸을 차갑게 두지 않고, 먹는 것으로 채우는</b> 것입니다. 값비싼 것보다 꾸준한 것이 낫습니다.",
+    "blocks": [
+     {
+      "h": "① 발효 식단 — 하루 한 번은 장(醬)과 김치",
+      "p": "된장·간장·고추장·청국장과 김치는 발효 과정에서 생긴 유산균과 구수한 맛이 특징입니다. <b>국 한 그릇, 김치 한 접시</b> 정도면 충분하고, 짜게 먹지 않도록 국물은 조금만 드십시오."
+     },
+     {
+      "h": "② 아침 10분 체조 — 목·어깨·무릎",
+      "p": "일어나서 물 한 잔, 그리고 <b>목 좌우로 돌리기 10회, 어깨 돌리기 10회, 의자에서 무릎 펴기 10회, 제자리 걷기 1분</b>. 숨이 조금 찰 정도면 알맞습니다. 어지럽거나 통증이 있으면 바로 멈추십시오."
+     },
+     {
+      "h": "③ 피부 3단계 — 씻고, 채우고, 가리고",
+      "p": "<b>순한 세안 → 보습(세라마이드·히알루론산) → 자외선 차단</b> 순서입니다. 얼굴만이 아니라 <b>목과 손등</b>까지 바르십시오. 목욕·사우나 뒤 <b>3분 안</b>에 보습하면 가장 촉촉합니다. 겨울 실내 습도는 40~50%가 알맞습니다."
+     }
+    ],
+    "bullets": [
+     "물은 하루 5~6잔, 한 번에 많이보다 조금씩 자주.",
+     "찬 바람이 부는 날은 목도리·장갑으로 피부를 먼저 가려 주십시오.",
+     "수면 7시간, 같은 시간에 자고 일어나기."
+    ],
+    "note": "이 내용은 생활 습관 안내입니다. 화장품·건강기능식품의 효능을 보장하지 않으며, 피부 질환이나 통증은 피부과·의원 진료를 받으십시오."
+   },
+   "healing": {
+    "title": "서울 밖 K-힐링 — 촬영지×전통시장×치유",
+    "intro": "서울을 벗어나야 보이는 한국이 있습니다. <b>온천·해수찜·약수</b>로 몸을 데우고, <b>전통시장</b>에서 한 끼 먹고, <b>드라마 촬영지</b>를 걸어 보는 하루입니다. 오늘의 추천 세 곳입니다.",
+    "courses": [
+     {
+      "title": "청송 — 솔샘온천과 달기약수",
+      "place": "경상북도 청송 · 주왕산 아래",
+      "lines": [
+       "<b>솔샘온천</b>은 지하 1,000m에서 끌어올린 물을 쓰는 온천으로, 하루 570톤을 양수합니다. 황산염·칼슘·스트론튬이 들어 있고 약알칼리성입니다. 운영 06:00~21:00, 정상가 어른 20,000원(2026년 12월 안내 기준), 월~목 13:00~13:30은 청소 시간입니다.",
+       "<b>달기약수</b>로 끓인 닭백숙은 청송에서 꼭 먹는 한 끼입니다. 산 아래 식당가에 모여 있습니다.",
+       "겨울 <b>청송 사과</b>는 아삭하고 단단합니다. 주왕산 계곡 산책까지 더하면 하루가 꽉 찹니다."
+      ],
+      "tip": "온천은 주말 오전 7시 전후와 오후 5시 이후가 붐빕니다. 평일 오전이 한적합니다."
+     },
+     {
+      "title": "함평·완도 — 해수찜과 해양치유",
+      "place": "전라남도 함평 · 완도",
+      "lines": [
+       "<b>함평 돌머리해수찜치유센터</b>(함평읍 주포로 624)는 유황 성분이 많은 돌을 달군 뒤 바닷물에 넣어 찜질하는 방식입니다. 평일 09:00~17:00, 주말 09:00~19:00, 연중무휴. 2인 40,000원, 1인 추가 15,000원(2026년 안내 기준). 문의 061-324-1600.",
+       "<b>완도해양치유센터</b>는 해수·머드·해조류로 하는 테라피 시설입니다. 09:20~18:00, 기본1 프로그램(5가지) 대인 36,000원, 기본2(4가지) 28,000원."
+      ],
+      "tip": "해수찜은 뜨거운 돌을 넣자마자 온도가 크게 오릅니다. 안내에 따라 발밑부터 천천히 몸을 들이십시오."
+     },
+     {
+      "title": "촬영지×전통시장 — 강릉 하루 코스",
+      "place": "강원도 강릉 · 주문진",
+      "lines": [
+       "드라마 촬영지로 이름난 <b>주문진 방파제</b>를 걷고, 항구 옆 <b>주문진 수산시장</b>에서 국수·회·건어물을 봅니다.",
+       "시장 골목에서 <b>커피 한 잔</b>으로 마무리하면 서울에서 기차로 다녀오는 당일 코스가 됩니다."
+      ],
+      "tip": "촬영지 위치와 시장 운영 시간은 방문 전에 관광 안내(1330)로 확인하시면 헛걸음이 없습니다."
+     }
+    ],
+    "note": "요금·운영시간은 2026년 12월에 확인한 값이며 바뀔 수 있습니다. 방문 전에 시설로 전화해 확인하십시오. 이 코너는 여행·문화 정보이며, 진료 예약이나 치료를 대신하지 않습니다."
+   },
+   "inquiry": {
+    "title": "🌏 글로벌 문의 창구",
+    "lead": "한국 웰니스·문화·치유 투어와 건강검진·한의학 안내에 대해 궁금한 점을 남겨 주십시오. <b>이름·연락처·관심 분야</b>만 있으면 됩니다. 무료이며, 남겨 주신 연락처로 <b>정보 안내</b>를 드립니다.",
+    "fields": {
+     "name": "이름",
+     "namePh": "예: 김영수 / John Kim",
+     "country": "국가·지역",
+     "countryPh": "예: 대한민국 / USA / 日本",
+     "lang": "선호 언어",
+     "interest": "관심 분야",
+     "email": "이메일",
+     "phone": "연락처(전화·카카오톡)",
+     "message": "남기실 말 (선택)",
+     "messagePh": "예: 3월에 부모님과 온천 여행을 계획하고 있습니다."
+    },
+    "interests": [
+     "웰니스·온천·해수찜 투어",
+     "K-드라마·전통시장 투어",
+     "건강검진·한의학 안내",
+     "K-건강식품·스킨케어 문의"
+    ],
+    "consent": "개인정보 수집·이용에 동의합니다 (문의 응대 목적, 이름·국가·연락처, 1년 보관)",
+    "submit": "문의 보내기",
+    "sending": "보내는 중…",
+    "ok": "접수되었습니다. 남겨 주신 연락처로 안내드리겠습니다.",
+    "err": "보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.",
+    "required": "이름과 이메일 또는 연락처를 넣어 주세요.",
+    "consentRequired": "개인정보 수집·이용 동의에 체크해 주세요.",
+    "privacy": "남겨 주신 정보는 문의 응대 목적으로만 쓰고 1년 뒤 지웁니다. 언제든 지워 달라고 하실 수 있습니다."
+   },
+   "law": "이 코너는 한국의 제도·문화·웰니스 정보를 소개하는 안내입니다. 진료 예약을 대행하거나 치료 효과를 보장하지 않으며, 다른 나라나 다른 병원과 비교하지 않습니다.",
+   "sources": [
+    "국민건강보험법 시행규칙 별표 3 (노인 외래 정액제)",
+    "질병관리청 예방접종 안내 · 보건복지부 국가건강검진 안내",
+    "소노벨 청송 공식 안내(솔샘온천) · 함평군 관광 안내 · 완도해양치유센터 요금 안내"
+   ]
+  },
+  "en": {
+   "lead": "Korean culture and wellbeing, in five languages. Today: <b>why Korea now</b>, <b>senior health and skin</b>, <b>healing routes outside Seoul</b>, and a <b>free inquiry desk</b> for readers abroad.",
+   "tabs": [
+    "🇰🇷 Why Korea now",
+    "✨ Health & skin",
+    "🏝️ Healing routes",
+    "🌏 Inquiry"
+   ],
+   "why": {
+    "title": "Why Korea now — K-medicine and hanbang",
+    "intro": "As K-dramas and films travel the world, hanok courtyards, public bathhouses (sauna) and herbal clinics have become familiar scenes. Korea has long practised <b>whole-person care</b>: warm the body, eat well, and rest properly.",
+    "blocks": [
+     {
+      "h": "For Korean residents — flat rate for outpatient visits over 65",
+      "p": "Health-insurance members and dependants aged 65 or older pay a flat <b>1,500 won</b> for an outpatient visit at a <b>clinic, dental clinic, Korean-medicine clinic or public medical centre</b> when the covered cost is <b>15,000 won or less</b>. The same 1,500 won applies at a Korean-medicine clinic that also prescribes herbal medicine within that amount. The flat rate does <b>not</b> apply to hospitals or general hospitals."
+     },
+     {
+      "h": "Free at the public health centre",
+      "p": "The <b>National Health Screening</b> is available at public health centres, and the <b>influenza vaccination for those aged 65 and over</b> is free. Take an ID card and ask at the nearest centre. Vaccination periods are set each season."
+     },
+     {
+      "h": "For visitors — check-ups and wellbeing in Korea",
+      "p": "Korea runs a <b>national screening programme</b>: adults receive a basic check-up every two years (annually for some occupations). At large hospitals and screening centres, a <b>comprehensive check-up</b> — blood tests and imaging in one visit — is routine after booking. Hot springs, saunas, herbal steam and tea culture are part of <b>everyday rest</b>, not a hospital service."
+     }
+    ],
+    "bullets": [
+     "Hanbang is Korea's traditional medicine: acupuncture, moxibustion, cupping and herbal prescriptions.",
+     "A bathhouse visit — scrubbing, soaking, warming up — is ordinary weekly rest for many Koreans.",
+     "A cup of tea after a meal, a morning walk, a foot rub: small recoveries built into the day."
+    ],
+    "note": "Amounts and scope follow the Enforcement Rule of the National Health Insurance Act, attached Table 3 (2026). The actual amount you pay can differ with the treatment and with non-covered items."
+   },
+   "health": {
+    "title": "K-senior health and skin",
+    "intro": "The habits Korean elders share are simple: <b>a little every day, never let the body get cold, and eat to nourish</b>. Steady beats expensive.",
+    "blocks": [
+     {
+      "h": "1. Fermented food — once a day",
+      "p": "Doenjang, ganjang, gochujang, cheonggukjang and kimchi are fermented, with live cultures and a deep savoury taste. <b>One bowl of soup and one small plate of kimchi</b> is enough. Keep it low in salt: sip the broth rather than drinking it all."
+     },
+     {
+      "h": "2. Ten minutes of morning exercise",
+      "p": "A glass of water, then <b>neck turns 10 times, shoulder rolls 10 times, seated knee extensions 10 times, marching in place for one minute</b>. You should be slightly out of breath. Stop at once if you feel dizzy or in pain."
+     },
+     {
+      "h": "3. Skin in three steps — cleanse, moisturise, protect",
+      "p": "<b>Gentle cleanse → moisturiser (ceramide or hyaluronic acid) → sunscreen.</b> Apply to the <b>neck and the back of the hands</b>, not only the face. Moisturise <b>within three minutes</b> of a bath or sauna. In winter, keep indoor humidity around 40–50%."
+     }
+    ],
+    "bullets": [
+     "Five or six glasses of water a day, little and often.",
+     "On cold, windy days cover the skin first — scarf and gloves.",
+     "Sleep seven hours, at the same time each night."
+    ],
+    "note": "This is everyday-habit guidance. It does not promise any effect from cosmetics or supplements; for a skin condition or pain, see a doctor."
+   },
+   "healing": {
+    "title": "K-healing outside Seoul — filming spots, markets, therapy",
+    "intro": "Some of Korea only appears once you leave Seoul. Warm up in a <b>hot spring, sea-steam bath or mineral spring</b>, eat a meal in a <b>traditional market</b>, and walk a <b>drama filming location</b>. Three suggestions for today.",
+    "courses": [
+     {
+      "title": "Cheongsong — Solsaem hot spring and Dalgi mineral water",
+      "place": "Cheongsong, Gyeongsangbuk-do · below Juwangsan",
+      "lines": [
+       "<b>Solsaem Oncheon</b> draws its water from 1,000 m underground, about 570 tonnes a day, rich in sulphates, calcium and strontium, mildly alkaline. Open 06:00–21:00; adult admission 20,000 won (December 2026 listing); closed for cleaning 13:00–13:30 Monday to Thursday.",
+       "<b>Chicken baek-suk</b> cooked in Dalgi mineral water is the meal to have here; the restaurants cluster at the foot of the mountain.",
+       "Winter <b>Cheongsong apples</b> are crisp and firm. Add a walk in the Juwangsan valley and the day is full."
+      ],
+      "tip": "Weekends are busiest around 7 a.m. and after 5 p.m.; a weekday morning is quiet."
+     },
+     {
+      "title": "Hampyeong and Wando — sea-steam and ocean therapy",
+      "place": "Hampyeong and Wando, Jeollanam-do",
+      "lines": [
+       "<b>Hampyeong Dolmeori Sea-steam Healing Centre</b> (Jupo-ro 624, Hampyeong-eup) heats sulphur-rich stones and lowers them into seawater for a steam bath. Weekdays 09:00–17:00, weekends 09:00–19:00, open all year. 40,000 won for two, 15,000 won per extra person (2026 listing). Tel. 061-324-1600.",
+       "<b>Wando Ocean Healing Centre</b> offers therapies using seawater, mud and seaweed. Open 09:20–18:00; Basic 1 (five therapies) 36,000 won, Basic 2 (four) 28,000 won per adult."
+      ],
+      "tip": "The room heats up quickly once the hot stones go in. Ease yourself in from the feet, following staff instructions."
+     },
+     {
+      "title": "Filming spot and market — a day in Gangneung",
+      "place": "Gangneung · Jumunjin, Gangwon-do",
+      "lines": [
+       "Walk the <b>Jumunjin breakwater</b>, long known as a drama filming spot, then browse <b>Jumunjin fish market</b> beside the harbour for noodles, raw fish and dried seafood.",
+       "Finish with <b>a cup of coffee</b> in the market alleys: an easy day trip from Seoul by train."
+      ],
+      "tip": "Check the filming spot and market hours with the tourist hotline (1330) before you go."
+     }
+    ],
+    "note": "Prices and hours were checked in December 2026 and may change — please call ahead. This is travel and culture information; it does not book appointments or provide treatment."
+   },
+   "inquiry": {
+    "title": "🌏 Global inquiry desk",
+    "lead": "Leave a question about Korean wellness, culture and healing tours, health check-ups or Korean medicine. <b>Your name, a contact and your area of interest</b> are all we need. It is free, and we will send you <b>information</b> at the contact you leave.",
+    "fields": {
+     "name": "Name",
+     "namePh": "e.g. John Kim",
+     "country": "Country / region",
+     "countryPh": "e.g. USA / Japan / 대한민국",
+     "lang": "Preferred language",
+     "interest": "Area of interest",
+     "email": "Email",
+     "phone": "Phone or messenger ID",
+     "message": "Message (optional)",
+     "messagePh": "e.g. We are planning a hot-spring trip with my parents in March."
+    },
+    "interests": [
+     "Wellness, hot spring and sea-steam tours",
+     "K-drama and traditional market tours",
+     "Health check-up and Korean medicine information",
+     "K-health food and skincare"
+    ],
+    "consent": "I agree to the collection and use of my information (to answer this inquiry; name, country, contact; kept for one year)",
+    "submit": "Send inquiry",
+    "sending": "Sending…",
+    "ok": "Received. We will get back to you at the contact you left.",
+    "err": "It did not go through. Please try again in a moment.",
+    "required": "Please add your name and an email or phone number.",
+    "consentRequired": "Please tick the consent box.",
+    "privacy": "Your details are used only to answer this inquiry and are deleted after one year. You can ask us to delete them at any time."
+   },
+   "law": "This section introduces Korean systems, culture and wellbeing information. It does not book medical appointments or guarantee any treatment, and it does not compare Korea with other countries or hospitals.",
+   "sources": [
+    "Enforcement Rule of the National Health Insurance Act, attached Table 3 (flat rate for senior outpatients)",
+    "Korea Disease Control and Prevention Agency (vaccination) · Ministry of Health and Welfare (national screening)",
+    "Sono Belle Cheongsong (Solsaem Oncheon) · Hampyeong tourism · Wando Ocean Healing Centre price list"
+   ]
+  },
+  "ja": {
+   "lead": "韓国の文化と健康の話を五つの言語でお届けします。今日は<b>なぜ今、韓国なのか</b>、<b>シニアの健康と肌</b>、<b>ソウル郊外の癒しコース</b>、そして<b>海外からのお問い合わせ窓口</b>を一枚にまとめました。",
+   "tabs": [
+    "🇰🇷 なぜ今、韓国",
+    "✨ 健康と肌",
+    "🏝️ 癒しコース",
+    "🌏 お問い合わせ"
+   ],
+   "why": {
+    "title": "なぜ今、韓国なのか — K医療と韓方",
+    "intro": "K-ドラマや映画が世界に広がり、韓屋（ハノク）の中庭、公衆浴場（サウナ）、韓方院の風景は珍しいものではなくなりました。韓国は古くから<b>体を温め、食べ、休ませる「全人的なケア」</b>を大切にしてきた国です。",
+    "blocks": [
+     {
+      "h": "韓国にお住まいの方へ — 65歳以上の外来定額制",
+      "p": "65歳以上の健康保険加入者・被扶養者が<b>医院・歯科医院・韓医院・保健医療院</b>で外来診療を受け、保険適用の総額が<b>15,000ウォン以下</b>の場合、自己負担は<b>1,500ウォン</b>です。韓医院で処方も受ける場合も、15,000ウォン以下なら1,500ウォンです。<b>病院級以上</b>の外来にはこの定額制は適用されません。"
+     },
+     {
+      "h": "保健所で無料で受けられるもの",
+      "p": "<b>国家健康検診</b>は保健所でも受けられ、<b>65歳以上のインフルエンザ予防接種</b>は無料です。身分証明書を持って近くの保健所にお尋ねください。接種期間は毎年決まっています。"
+     },
+     {
+      "h": "海外から来られる方へ — 健康検診とウェルネス",
+      "p": "韓国には<b>国家健康検診</b>制度があり、成人は2年に1回（職種によっては毎年）基本検診を受けます。大学病院や検診センターでは、予約後に血液検査と画像検査を一日でまとめて受ける<b>総合検診</b>が一般的です。温泉・サウナ・韓方蒸し・お茶の文化は、病院ではなく<b>休息と回復の生活文化</b>として根づいています。"
+     }
+    ],
+    "bullets": [
+     "韓方（ハンバン）は鍼・灸・吸い玉・漢方薬で体のバランスをみる韓国の伝統医学です。",
+     "サウナと公衆浴場は、体を温めて垢を落とす韓国人の日常の休息です。",
+     "食後のお茶、朝の散歩、足もみ — 大げさでない回復が日常の中にあります。"
+    ],
+    "note": "金額と適用範囲は国民健康保険法施行規則・別表第3（2026年基準）によります。診療内容や保険適用外の項目によって実際の負担額は変わります。"
+   },
+   "health": {
+    "title": "K-シニアの健康と肌の秘訣",
+    "intro": "韓国の年配の方に共通する習慣はとても素朴です。<b>毎日少しずつ、体を冷やさず、食べて養う</b>こと。高価なものより、続けられることが勝ちます。",
+    "blocks": [
+     {
+      "h": "① 発酵食 — 一日に一度",
+      "p": "テンジャン・カンジャン・コチュジャン・チョングッチャンとキムチは発酵食品で、乳酸菌と深い旨みが特徴です。<b>スープ一杯とキムチ一小皿</b>で十分。塩分を控えるため、スープは少しだけ飲むのがおすすめです。"
+     },
+     {
+      "h": "② 朝10分の体操 — 首・肩・ひざ",
+      "p": "起きたら水を一杯。そして<b>首を左右に10回、肩回し10回、椅子に座ってひざ伸ばし10回、その場足踏み1分</b>。少し息が上がる程度がちょうどよいです。めまいや痛みを感じたらすぐやめてください。"
+     },
+     {
+      "h": "③ 肌の3ステップ — 洗う・与える・守る",
+      "p": "<b>やさしい洗顔 → 保湿（セラミド・ヒアルロン酸）→ 紫外線対策</b>の順です。顔だけでなく<b>首と手の甲</b>にも。入浴やサウナのあと<b>3分以内</b>の保湿がいちばん潤います。冬の室内湿度は40〜50%が目安です。"
+     }
+    ],
+    "bullets": [
+     "水は一日5〜6杯、一度にたくさんより少しずつ。",
+     "冷たい風の日はマフラーと手袋で肌を先に守ってください。",
+     "睡眠は7時間、毎日同じ時刻に寝起きを。"
+    ],
+    "note": "これは生活習慣のご案内です。化粧品や健康食品の効能を保証するものではなく、肌の病気や痛みは皮膚科・医院でご相談ください。"
+   },
+   "healing": {
+    "title": "ソウル郊外のK-ヒーリング — 撮影地×市場×癒し",
+    "intro": "ソウルを離れてはじめて見える韓国があります。<b>温泉・海蒸し・鉱泉</b>で体を温め、<b>伝統市場</b>で一食いただき、<b>ドラマの撮影地</b>を歩く一日。今日のおすすめ三か所です。",
+    "courses": [
+     {
+      "title": "青松（チョンソン）— ソルセム温泉とタルギ鉱泉",
+      "place": "慶尚北道 青松 · 周王山のふもと",
+      "lines": [
+       "<b>ソルセム温泉</b>は地下1,000mから汲み上げる温泉で、一日570トンを揚水します。硫酸塩・カルシウム・ストロンチウムを含み、弱アルカリ性です。06:00〜21:00、大人20,000ウォン（2026年12月の案内）、月〜木の13:00〜13:30は清掃時間です。",
+       "<b>タルギ鉱泉</b>で煮た鶏の水炊き（タッペクスク）は青松で必ず食べたい一品。山のふもとに食堂が集まっています。",
+       "冬の<b>青松りんご</b>は歯ごたえがしっかり。周王山の渓谷散策を足せば一日が満ちます。"
+      ],
+      "tip": "週末は朝7時前後と17時以降が混みます。平日の午前が空いています。"
+     },
+     {
+      "title": "咸平（ハムピョン）・莞島（ワンド）— 海蒸しと海洋治癒",
+      "place": "全羅南道 咸平・莞島",
+      "lines": [
+       "<b>咸平（ハムピョン）トルモリ海蒸し治癒センター</b>（咸平邑 周浦路624）は、硫黄分の多い石を熱して海水に入れ、蒸し風呂のように温まる施設です。平日09:00〜17:00、週末09:00〜19:00、年中無休。2人40,000ウォン、追加1人15,000ウォン（2026年案内）。電話 061-324-1600。",
+       "<b>莞島（ワンド）海洋治癒センター</b>は海水・泥・海藻を使うセラピー施設です。09:20〜18:00、基本1（5種）大人36,000ウォン、基本2（4種）28,000ウォン。"
+      ],
+      "tip": "熱い石を入れると室温が一気に上がります。係りの案内に従って足元からゆっくり入ってください。"
+     },
+     {
+      "title": "撮影地×伝統市場 — 江陵（カンヌン）日帰り",
+      "place": "江原道 江陵 · 注文津（チュムンジン）",
+      "lines": [
+       "ドラマの撮影地として知られる<b>注文津の防波堤</b>を歩き、港の隣の<b>注文津水産市場</b>で麺や刺身、干物を見て回ります。",
+       "市場の路地で<b>コーヒー一杯</b>なら、ソウルから列車で日帰りできるコースになります。"
+      ],
+      "tip": "撮影地の場所と市場の営業時間は、観光案内（1330）で確認してから出かけると安心です。"
+     }
+    ],
+    "note": "料金と営業時間は2026年12月に確認した値で、変わることがあります。お出かけ前に施設へお電話ください。このコーナーは旅行・文化の情報であり、診療予約や治療の代行ではありません。"
+   },
+   "inquiry": {
+    "title": "🌏 海外からのお問い合わせ窓口",
+    "lead": "韓国のウェルネス・文化・癒しの旅、健康検診、韓方についてのご質問をお寄せください。<b>お名前・ご連絡先・ご関心</b>だけで結構です。無料で、ご連絡先に<b>情報</b>をお送りします。",
+    "fields": {
+     "name": "お名前",
+     "namePh": "例：山田 花子",
+     "country": "国・地域",
+     "countryPh": "例：日本 / 대한민국 / USA",
+     "lang": "ご希望の言語",
+     "interest": "ご関心のある分野",
+     "email": "メールアドレス",
+     "phone": "ご連絡先（電話・メッセンジャー）",
+     "message": "ご質問・ご要望（任意）",
+     "messagePh": "例：3月に両親と温泉旅行を計画しています。"
+    },
+    "interests": [
+     "ウェルネス・温泉・海蒸しツアー",
+     "K-ドラマ・伝統市場ツアー",
+     "健康検診・韓方のご案内",
+     "K-健康食品・スキンケアのご相談"
+    ],
+    "consent": "個人情報の収集・利用に同意します（お問い合わせ対応のため、氏名・国・連絡先、1年間保管）",
+    "submit": "送信する",
+    "sending": "送信中…",
+    "ok": "受け付けました。ご連絡先にご案内をお送りします。",
+    "err": "送信できませんでした。少し時間をおいてもう一度お試しください。",
+    "required": "お名前と、メールアドレスか電話番号をご記入ください。",
+    "consentRequired": "個人情報の同意にチェックをお願いします。",
+    "privacy": "お預かりした情報はお問い合わせ対応にのみ使い、1年後に削除します。いつでも削除をご依頼いただけます。"
+   },
+   "law": "このコーナーは韓国の制度・文化・ウェルネス情報のご案内です。診療予約の代行や治療効果の保証ではなく、他国や他の病院との比較も行いません。",
+   "sources": [
+    "国民健康保険法施行規則 別表第3（シニア外来定額制）",
+    "疾病管理庁 予防接種案内 · 保健福祉部 国家健康検診案内",
+    "ソノベル青松 公式案内（ソルセム温泉）・咸平郡観光案内・莞島海洋治癒センター料金案内"
+   ]
+  },
+  "zh": {
+   "lead": "用五种语言介绍韩国的文化与健康。今天这一页包含<b>为什么是现在的韩国</b>、<b>长者健康与肌肤</b>、<b>首尔之外的疗愈路线</b>，以及<b>面向海外的咨询窗口</b>。",
+   "tabs": [
+    "🇰🇷 为什么是韩国",
+    "✨ 健康与肌肤",
+    "🏝️ 疗愈路线",
+    "🌏 咨询"
+   ],
+   "why": {
+    "title": "为什么是现在的韩国 — K医疗与韩方",
+    "intro": "随着K剧和电影走向世界，韩屋庭院、大众浴池（桑拿）、韩方诊所的画面已不再陌生。韩国长久以来重视<b>「暖身、好好吃、好好休息」的整体照护</b>。",
+    "blocks": [
+     {
+      "h": "居住在韩国的读者 — 65岁以上门诊定额制",
+      "p": "65岁以上的健康保险参保人和被抚养人在<b>诊所、牙科诊所、韩医院、保健医疗院</b>就诊，医保范围内的费用总额在<b>15,000韩元以下</b>时，本人负担为<b>1,500韩元</b>。在韩医院同时接受处方时，15,000韩元以下同样为1,500韩元。<b>医院级以上</b>门诊不适用该定额制。"
+     },
+     {
+      "h": "保健所可以免费做的",
+      "p": "<b>国家健康检查</b>可在保健所进行，<b>65岁以上流感疫苗接种</b>免费。请携带身份证到附近保健所咨询。接种时间每年固定。"
+     },
+     {
+      "h": "来自海外的读者 — 健康体检与养生",
+      "p": "韩国设有<b>国家健康检查</b>制度，成年人每两年做一次基础检查（部分职业每年一次）。在大学医院和体检中心，预约后一天内完成抽血与影像检查的<b>综合体检</b>十分普遍。温泉、桑拿、韩方汗蒸和茶文化不是医院，而是<b>休息与恢复的生活文化</b>。"
+     }
+    ],
+    "bullets": [
+     "韩方是用针、灸、拔罐和韩药调理身体平衡的韩国传统医学。",
+     "桑拿和大众浴池是韩国人日常放松、暖身去垢的地方。",
+     "饭后一杯茶、早晨散步、按按脚——不夸张的恢复就在日常里。"
+    ],
+    "note": "金额与适用范围依据《国民健康保险法施行规则》附表3（2026年标准）。实际负担额会因诊疗内容和自费项目而不同。"
+   },
+   "health": {
+    "title": "K长者健康与肌肤的秘诀",
+    "intro": "韩国长者的习惯很朴素：<b>每天一点、不让身体受凉、用饮食来补</b>。坚持胜过昂贵。",
+    "blocks": [
+     {
+      "h": "① 发酵饮食 — 每天一次",
+      "p": "大酱、酱油、辣椒酱、清麴酱和泡菜都是发酵食品，富含乳酸菌和醇厚味道。<b>一碗汤、一小碟泡菜</b>就够了；为了少盐，汤只喝一点。"
+     },
+     {
+      "h": "② 早晨10分钟体操 — 颈、肩、膝",
+      "p": "起床先喝一杯水，然后<b>左右转颈10次、绕肩10次、坐在椅子上伸膝10次、原地踏步1分钟</b>。略微气喘正好。若头晕或疼痛，请立刻停止。"
+     },
+     {
+      "h": "③ 护肤三步 — 洗净、补水、防晒",
+      "p": "<b>温和洁面 → 保湿（神经酰胺、玻尿酸）→ 防晒</b>。不只脸，<b>脖子和手背</b>也要涂。洗澡或桑拿后<b>3分钟内</b>保湿最润。冬季室内湿度以40~50%为宜。"
+     }
+    ],
+    "bullets": [
+     "每天5~6杯水，少量多次。",
+     "刮风的日子先用围巾和手套护住皮肤。",
+     "睡足7小时，每天同一时间起床。"
+    ],
+    "note": "以上是生活习惯提示，不保证化妆品或保健食品的功效；皮肤疾病或疼痛请就医。"
+   },
+   "healing": {
+    "title": "首尔之外的K疗愈 — 拍摄地×传统市场×疗愈",
+    "intro": "离开首尔才能看到的韩国。用<b>温泉、海水蒸、矿泉</b>暖身，在<b>传统市场</b>吃一顿，再走一段<b>电视剧拍摄地</b>——这就是一天。今天推荐三处。",
+    "courses": [
+     {
+      "title": "青松 — 松泉温泉与达基矿泉",
+      "place": "庆尚北道 青松 · 周王山下",
+      "lines": [
+       "<b>松泉温泉</b>取自地下1,000米，日抽水量约570吨，含硫酸盐、钙、锶，属弱碱性。营业06:00~21:00，成人20,000韩元（2026年12月公示），周一至周四13:00~13:30为清洁时间。",
+       "<b>达基矿泉</b>炖的参鸡汤是青松必吃的一餐，山脚下餐馆聚集。",
+       "冬季<b>青松苹果</b>脆而紧实。再加上周王山溪谷散步，一天就满了。"
+      ],
+      "tip": "周末上午7点前后和下午5点后最挤，平日上午清静。"
+     },
+     {
+      "title": "咸平、莞岛 — 海水蒸与海洋疗愈",
+      "place": "全罗南道 咸平 · 莞岛",
+      "lines": [
+       "<b>咸平石磨里海水蒸疗愈中心</b>（咸平邑周浦路624）将含硫磺的石头烧热后放入海水蒸浴。平日09:00~17:00，周末09:00~19:00，全年无休。两人40,000韩元，每加一人15,000韩元（2026年公示）。电话 061-324-1600。",
+       "<b>莞岛海洋疗愈中心</b>以海水、泥和海藻进行理疗。09:20~18:00，基本1（5项）成人36,000韩元，基本2（4项）28,000韩元。"
+      ],
+      "tip": "放入热石后室温会迅速升高，请按工作人员指引从脚部慢慢适应。"
+     },
+     {
+      "title": "拍摄地×传统市场 — 江陵一日",
+      "place": "江原道 江陵 · 注文津",
+      "lines": [
+       "走过以电视剧拍摄地闻名的<b>注文津防波堤</b>，再到港边的<b>注文津水产市场</b>看看面条、生鱼片和干货。",
+       "在市场小巷喝<b>一杯咖啡</b>收尾，就是从首尔坐火车当天往返的路线。"
+      ],
+      "tip": "拍摄地位置和市场营业时间，出发前可拨旅游热线（1330）确认。"
+     }
+    ],
+    "note": "费用与营业时间为2026年12月确认，可能变动，出发前请致电确认。本栏是旅行与文化信息，不代办就诊预约，也不提供治疗。"
+   },
+   "inquiry": {
+    "title": "🌏 海外咨询窗口",
+    "lead": "欢迎留下关于韩国养生、文化、疗愈旅行、健康体检与韩方的问题。<b>姓名、联系方式、关注方向</b>即可。免费，我们会通过您留下的联系方式发送<b>资讯</b>。",
+    "fields": {
+     "name": "姓名",
+     "namePh": "例：王小明",
+     "country": "国家/地区",
+     "countryPh": "例：中国 / USA / 대한민국",
+     "lang": "希望语言",
+     "interest": "关注方向",
+     "email": "电子邮箱",
+     "phone": "联系方式（电话、微信等）",
+     "message": "留言（可选）",
+     "messagePh": "例：打算三月和父母去泡温泉。"
+    },
+    "interests": [
+     "养生·温泉·海水蒸之旅",
+     "K剧·传统市场之旅",
+     "健康体检·韩方资讯",
+     "K健康食品·护肤咨询"
+    ],
+    "consent": "同意收集与使用个人信息（用于回复咨询；姓名、国家、联系方式；保存一年）",
+    "submit": "发送咨询",
+    "sending": "发送中…",
+    "ok": "已收到。我们会通过您留下的联系方式与您联系。",
+    "err": "未能发送，请稍后再试。",
+    "required": "请填写姓名，以及邮箱或电话。",
+    "consentRequired": "请勾选个人信息同意。",
+    "privacy": "您提供的信息仅用于回复本次咨询，一年后删除，也可随时要求删除。"
+   },
+   "law": "本栏介绍韩国的制度、文化与养生信息，不代办就诊预约，不保证治疗效果，也不与其他国家或医院作比较。",
+   "sources": [
+    "《国民健康保险法施行规则》附表3（长者门诊定额制）",
+    "疾病管理厅预防接种指南 · 保健福祉部国家健康检查指南",
+    "索诺贝尔青松官方指南（松泉温泉）· 咸平郡旅游指南 · 莞岛海洋疗愈中心费用指南"
+   ]
+  },
+  "es": {
+   "lead": "Cultura y bienestar de Corea en cinco idiomas. Hoy: <b>por qué Corea ahora</b>, <b>salud y piel para mayores</b>, <b>rutas de descanso fuera de Seúl</b> y una <b>ventanilla de consultas</b> para lectores del exterior.",
+   "tabs": [
+    "🇰🇷 Por qué Corea",
+    "✨ Salud y piel",
+    "🏝️ Rutas de descanso",
+    "🌏 Consultas"
+   ],
+   "why": {
+    "title": "Por qué Corea ahora — K-medicina y hanbang",
+    "intro": "Con los dramas y el cine coreano por el mundo, los patios de hanok, los baños públicos (sauna) y las clínicas de medicina herbal ya resultan familiares. Corea practica desde hace siglos el <b>cuidado de la persona entera</b>: calentar el cuerpo, comer bien y descansar.",
+    "blocks": [
+     {
+      "h": "Para quienes viven en Corea — tarifa plana para mayores de 65",
+      "p": "Los afiliados y beneficiarios del seguro de salud de 65 años o más pagan una tarifa plana de <b>1.500 wones</b> por consulta externa en <b>clínicas, clínicas dentales, clínicas de medicina coreana y centros médicos públicos</b> cuando el coste cubierto es de <b>15.000 wones o menos</b>. La misma tarifa se aplica en una clínica de medicina coreana que además receta hierbas dentro de ese importe. La tarifa <b>no</b> se aplica en hospitales ni hospitales generales."
+     },
+     {
+      "h": "Gratis en el centro de salud pública",
+      "p": "El <b>chequeo nacional de salud</b> puede hacerse en los centros de salud pública, y la <b>vacuna de la gripe para mayores de 65 años</b> es gratuita. Lleve su documento de identidad y pregunte en el centro más cercano. El periodo de vacunación se fija cada temporada."
+     },
+     {
+      "h": "Para quienes visitan — chequeos y bienestar",
+      "p": "Corea tiene un <b>programa nacional de cribado</b>: los adultos se hacen un chequeo básico cada dos años (cada año en algunas profesiones). En los grandes hospitales y centros de chequeo es habitual el <b>chequeo integral</b> —analíticas y pruebas de imagen en una sola visita— tras reservar cita. Las aguas termales, las saunas, el vapor herbal y el té forman parte del <b>descanso cotidiano</b>, no de un servicio hospitalario."
+     }
+    ],
+    "bullets": [
+     "El hanbang es la medicina tradicional coreana: acupuntura, moxibustión, ventosas y hierbas.",
+     "Ir al baño público —frotarse, remojarse, entrar en calor— es el descanso semanal de muchos coreanos.",
+     "Un té tras la comida, un paseo por la mañana, un masaje de pies: pequeñas recuperaciones dentro del día."
+    ],
+    "note": "Los importes y el alcance siguen el Reglamento de la Ley del Seguro Nacional de Salud, tabla 3 (2026). Lo que se paga puede variar según el tratamiento y los conceptos no cubiertos."
+   },
+   "health": {
+    "title": "Salud y piel de los mayores coreanos",
+    "intro": "Las costumbres de los mayores coreanos son sencillas: <b>un poco cada día, no dejar que el cuerpo se enfríe y alimentarse bien</b>. La constancia vale más que el precio.",
+    "blocks": [
+     {
+      "h": "1. Comida fermentada — una vez al día",
+      "p": "Doenjang, ganjang, gochujang, cheonggukjang y kimchi son fermentados, con cultivos vivos y un sabor profundo. <b>Un cuenco de sopa y un plato pequeño de kimchi</b> bastan. Con poca sal: tome el caldo a sorbos en vez de acabarlo."
+     },
+     {
+      "h": "2. Diez minutos de ejercicio por la mañana",
+      "p": "Un vaso de agua y luego <b>giros de cuello 10 veces, círculos de hombros 10 veces, extensión de rodillas sentado 10 veces y marcha en el sitio 1 minuto</b>. Debe faltarte un poco el aire. Detente si sientes mareo o dolor."
+     },
+     {
+      "h": "3. La piel en tres pasos — limpiar, hidratar, proteger",
+      "p": "<b>Limpiador suave → hidratante (ceramidas o ácido hialurónico) → protector solar.</b> Aplícalo también en el <b>cuello y el dorso de las manos</b>. Hidrata <b>en los tres minutos</b> siguientes al baño o la sauna. En invierno, mantén la humedad interior en torno al 40–50%."
+     }
+    ],
+    "bullets": [
+     "Cinco o seis vasos de agua al día, poco y a menudo.",
+     "En días de viento frío, protege la piel primero: bufanda y guantes.",
+     "Siete horas de sueño, a la misma hora cada noche."
+    ],
+    "note": "Son pautas de hábitos diarios. No garantizan efectos de cosméticos ni suplementos; ante un problema de piel o dolor, consulta a un médico."
+   },
+   "healing": {
+    "title": "K-descanso fuera de Seúl — rodajes, mercados, terapia",
+    "intro": "Hay una Corea que solo aparece al salir de Seúl. Calienta el cuerpo en una <b>fuente termal, un baño de vapor marino o un manantial</b>, come en un <b>mercado tradicional</b> y pasea por una <b>localización de drama</b>. Tres propuestas para hoy.",
+    "courses": [
+     {
+      "title": "Cheongsong — termas de Solsaem y agua mineral de Dalgi",
+      "place": "Cheongsong, Gyeongsangbuk-do · al pie del Juwangsan",
+      "lines": [
+       "<b>Solsaem Oncheon</b> toma el agua a 1.000 m de profundidad, unos 570 litros por minuto al día en total, rica en sulfatos, calcio y estroncio, ligeramente alcalina. Abre de 06:00 a 21:00; entrada de adulto 20.000 wones (tarifa de diciembre de 2026); limpieza de 13:00 a 13:30 de lunes a jueves.",
+       "El <b>pollo baek-suk</b> cocido con agua mineral de Dalgi es el plato que hay que probar; los restaurantes se agrupan al pie de la montaña.",
+       "Las <b>manzanas de Cheongsong</b> de invierno son crujientes. Con un paseo por el valle del Juwangsan, el día queda completo."
+      ],
+      "tip": "Los fines de semana hay más gente hacia las 7 y después de las 17; una mañana entre semana es tranquila."
+     },
+     {
+      "title": "Hampyeong y Wando — vapor marino y terapia oceánica",
+      "place": "Hampyeong y Wando, Jeollanam-do",
+      "lines": [
+       "El <b>Centro de Vapor Marino de Dolmeori, Hampyeong</b> (Jupo-ro 624, Hampyeong-eup) calienta piedras ricas en azufre y las introduce en agua de mar. Laborables 09:00–17:00, fines de semana 09:00–19:00, abierto todo el año. 40.000 wones para dos personas y 15.000 por persona adicional (tarifa de 2026). Tel. 061-324-1600.",
+       "El <b>Centro de Terapia Oceánica de Wando</b> ofrece terapias con agua de mar, barro y algas. Abre 09:20–18:00; programa Básico 1 (cinco terapias) 36.000 wones y Básico 2 (cuatro) 28.000 wones por adulto."
+      ],
+      "tip": "La sala se calienta rápido al entrar las piedras. Incorpora el cuerpo despacio, desde los pies, siguiendo al personal."
+     },
+     {
+      "title": "Rodaje y mercado — un día en Gangneung",
+      "place": "Gangneung · Jumunjin, Gangwon-do",
+      "lines": [
+       "Camina por el <b>espigón de Jumunjin</b>, conocido como localización de dramas, y recorre el <b>mercado de pescado de Jumunjin</b> junto al puerto: fideos, pescado crudo y pescado seco.",
+       "Termina con <b>un café</b> en los callejones del mercado: una excursión de un día desde Seúl en tren."
+      ],
+      "tip": "Confirma la localización y el horario del mercado en el teléfono de turismo (1330) antes de salir."
+     }
+    ],
+    "note": "Precios y horarios se comprobaron en diciembre de 2026 y pueden cambiar; llama antes. Es información de viaje y cultura: no reserva citas médicas ni ofrece tratamiento."
+   },
+   "inquiry": {
+    "title": "🌏 Ventanilla de consultas",
+    "lead": "Déjanos tu pregunta sobre bienestar, cultura y rutas de descanso en Corea, chequeos médicos o medicina coreana. Basta con <b>tu nombre, un contacto y tu área de interés</b>. Es gratuito y te enviaremos <b>información</b> al contacto que dejes.",
+    "fields": {
+     "name": "Nombre",
+     "namePh": "p. ej. Ana Pérez",
+     "country": "País / región",
+     "countryPh": "p. ej. España / USA / 대한민국",
+     "lang": "Idioma preferido",
+     "interest": "Área de interés",
+     "email": "Correo electrónico",
+     "phone": "Teléfono o mensajería",
+     "message": "Mensaje (opcional)",
+     "messagePh": "p. ej. En marzo queremos ir a las termas con mis padres."
+    },
+    "interests": [
+     "Bienestar, termas y vapor marino",
+     "Dramas coreanos y mercados tradicionales",
+     "Chequeos médicos y medicina coreana",
+     "Alimentos saludables y cuidado de la piel"
+    ],
+    "consent": "Acepto la recogida y el uso de mis datos (para responder a esta consulta; nombre, país, contacto; se conservan un año)",
+    "submit": "Enviar consulta",
+    "sending": "Enviando…",
+    "ok": "Recibido. Te escribiremos al contacto que dejaste.",
+    "err": "No se pudo enviar. Inténtalo de nuevo en un momento.",
+    "required": "Añade tu nombre y un correo o teléfono.",
+    "consentRequired": "Marca la casilla de consentimiento.",
+    "privacy": "Tus datos se usan solo para responder a esta consulta y se borran al año. Puedes pedir que los borremos cuando quieras."
+   },
+   "law": "Esta sección presenta información sobre sistemas, cultura y bienestar de Corea. No reserva citas médicas, no garantiza ningún tratamiento y no compara Corea con otros países ni hospitales.",
+   "sources": [
+    "Reglamento de la Ley del Seguro Nacional de Salud, tabla 3 (tarifa plana para mayores)",
+    "Agencia de Prevención y Control de Enfermedades (vacunas) · Ministerio de Salud y Bienestar (cribado nacional)",
+    "Sono Belle Cheongsong (Solsaem Oncheon) · Turismo de Hampyeong · Tarifas del Centro de Terapia Oceánica de Wando"
+   ]
+  }
+ },
+ "artGallery": {
+  "curator": {
+   "name": "이음",
+   "role": "AI 큐레이터",
+   "image": "images/curator.webp",
+   "intro": "그림 앞에 서면 서두르지 않아도 됩니다. 오늘은 한 점만, 천천히 보십시오."
+  },
+  "paintings": [
+   {
+    "slug": "sunflowers",
+    "title": "해바라기",
+    "artist": "빈센트 반 고흐",
+    "life": "1853~1890",
+    "year": "1888년",
+    "place": "프랑스 아를",
+    "museum": "",
+    "image": "images/art-sunflowers.webp",
+    "alt": "노란 벽 앞 노란 화병에 해바라기 열 송이 남짓을 꽂은 유화",
+    "say": "노란 벽, 노란 꽃, 노란 화병. 한 가지 색으로 가득한데도 마음이 따뜻해집니다.",
+    "points": [
+     "꽃마다 고개 든 각도가 다릅니다. 아직 피지 않은 봉오리, 한창인 꽃, 고개 숙인 꽃이 한 화병에 나란히 있습니다.",
+     "화병 아래쪽에 작은 서명 한 줄이 숨어 있습니다. ‘Vincent’라고 적혀 있습니다.",
+     "노란 벽과 노란 꽃이 거의 같은 색입니다. 그래서 꽃의 모양은 색이 아니라 붓의 두께와 윤곽선으로 그려졌습니다."
+    ],
+    "story": [
+     {
+      "h": "손님을 기다리던 방",
+      "p": "1888년 여름, 고흐는 프랑스 남부 아를의 노란 집에 살았습니다. 곧 친구 화가 고갱이 함께 살러 오기로 되어 있었습니다. 고흐는 고갱의 방에 걸 그림으로 해바라기를 그렸습니다. 손님을 맞는 마음을 꽃으로 준비한 셈입니다."
+     },
+     {
+      "h": "시든 꽃까지 함께",
+      "p": "그림에는 한창인 꽃만 있지 않습니다. 아직 피지 않은 봉오리, 씨가 드러난 꽃, 고개를 숙인 꽃까지 한 화병에 담았습니다. 고흐는 해바라기를 ‘내 그림의 표지’라고 여겼고, 이 꽃을 여러 번 다시 그렸습니다. 그가 남긴 해바라기 그림은 세계 여러 미술관에 나뉘어 있습니다."
+     },
+     {
+      "h": "노란색으로 그린 노란 그림",
+      "p": "당시 새로 나온 선명한 노란 물감을 아낌없이 썼습니다. 노란 벽에 노란 꽃이라 처음 보면 어디가 꽃이고 어디가 벽인지 잠깐 헷갈립니다. 그 헷갈림이 이 그림의 재미입니다."
+     }
+    ],
+    "narration": "오늘은 빈센트 반 고흐의 해바라기입니다. 1888년 여름, 남프랑스 아를에서 친구 고갱을 기다리며 그린 그림입니다. 노란 벽, 노란 꽃, 노란 화병. 거의 한 가지 색인데도 꽃마다 고개 든 각도가 달라 지루하지 않습니다. 시들어 고개를 숙인 꽃까지 함께 그린 것이 고흐다운 다정함입니다. 화병 아래 작은 서명 한 줄을 오늘 한 번 찾아보십시오. 오늘 하루, 노란 것을 한 번쯤 찾아보시면 좋겠습니다. 이 그림이 그렇게 권하고 있습니다.",
+    "audioSec": "38",
+    "audio": "audio/art-sunflowers.mp3",
+    "credit": "빈센트 반 고흐 《해바라기》 1888년. 저작재산권 보호기간이 지난 그림(퍼블릭 도메인)이며, 그림 파일은 위키미디어 공용에서 받았습니다."
+   },
+   {
+    "slug": "starry-night",
+    "title": "별이 빛나는 밤",
+    "artist": "빈센트 반 고흐",
+    "life": "1853~1890",
+    "year": "1889년",
+    "place": "생레미",
+    "museum": "뉴욕 현대미술관(MoMA)",
+    "image": "images/art-starry-night.webp",
+    "alt": "소용돌이치는 밤하늘과 커다란 별, 아래로 마을과 사이프러스 한 그루가 있는 유화",
+    "say": "하늘이 강물처럼 소용돌이칩니다. 별을 보러 나간 밤이 아니라, 별을 그리운 마음으로 그린 밤입니다.",
+    "points": [
+     "하늘의 소용돌이와 땅의 마을 사이를 사이프러스 한 그루가 기둥처럼 잇고 있습니다.",
+     "별이 유난히 큽니다. 고흐는 별을 좋아해 밤 그림을 여러 점 남겼습니다.",
+     "교회 첨탑이 마을 가운데 높이 솟아 있습니다. 밤에도 사람들은 어딘가를 바라보고 있습니다."
+    ],
+    "story": [
+     {
+      "h": "요양원 창가에서",
+      "p": "1889년 여름, 고흐는 남프랑스 생레미의 요양원에 있었습니다. 이 그림은 그곳 창밖 풍경에서 시작했습니다. 다만 실제로 그 자리에서 밤을 보고 그린 것은 아닙니다. 낮에, 기억과 상상을 모아 그렸습니다."
+     },
+     {
+      "h": "마을은 상상이었습니다",
+      "p": "화면 아래 마을은 창밖에 보이던 마을이 아닙니다. 고흐가 머릿속으로 지어낸 마을입니다. 그래서 지붕과 첨탑의 모양이 조금씩 어긋나 있고, 그 어긋남이 꿈같은 느낌을 만듭니다."
+     },
+     {
+      "h": "요란한 하늘, 조용한 마을",
+      "p": "이 그림은 고갱과 다툰 뒤 고흐가 스스로 요양원에 들어간 시절에 나왔습니다. 그래서일까요. 하늘은 요란한데 마을은 조용합니다. 요란한 마음과 조용한 일상을 한 화면에 담은 그림처럼 보입니다."
+     }
+    ],
+    "narration": "오늘은 빈센트 반 고흐의 별이 빛나는 밤입니다. 1889년 여름, 남프랑스 생레미의 요양원에서 그렸습니다. 그런데 이 그림은 밤에 밖에 나가서 그린 것이 아닙니다. 낮에 창가에서, 기억과 상상으로 그렸습니다. 하늘은 소용돌이치는데 마을은 조용합니다. 오늘은 별 하나를 골라 오래 바라보십시오. 별이 생각보다 크다는 것을 느끼실 겁니다. 오늘 밤 하늘이 맑으면 창문을 한 번 열어 보십시오. 별은 늘 그 자리에 있습니다.",
+    "audioSec": "38",
+    "audio": "audio/art-starry-night.mp3",
+    "credit": "빈센트 반 고흐 《별이 빛나는 밤》 1889년, 뉴욕 현대미술관. 저작재산권 보호기간이 지난 그림(퍼블릭 도메인)이며, 그림 파일은 위키미디어 공용에서 받았습니다."
+   },
+   {
+    "slug": "impression-sunrise",
+    "title": "인상·해돋이",
+    "artist": "클로드 모네",
+    "life": "1840~1926",
+    "year": "1872년",
+    "place": "르아브르 항구",
+    "museum": "파리 마르모탕 모네 미술관",
+    "image": "images/art-impression-sunrise.webp",
+    "alt": "안개 낀 항구 위로 붉은 해가 떠오르고 물에 주황색 그림자가 비치는 유화",
+    "say": "안개 낀 항구에 붉은 해가 하나 떠 있습니다. 이 그림 제목 하나가 ‘인상파’라는 이름을 만들었습니다.",
+    "points": [
+     "해와 물그림자가 같은 주황색입니다. 화면에서 가장 따뜻한 두 점입니다.",
+     "배와 굴뚝, 사람은 거의 형체가 없습니다. 몇 번의 붓질로만 남아 있습니다.",
+     "왼쪽 아래에 서명과 ‘72’라는 숫자가 작게 적혀 있습니다."
+    ],
+    "story": [
+     {
+      "h": "이름을 만든 그림",
+      "p": "1874년 파리에서 젊은 화가들이 함께 전시회를 열었습니다. 평론가 루이 르루아는 이 그림 제목을 빌려 ‘인상파’라고 비꼬았습니다. 완성된 그림이 아니라 인상만 그린 것 같다는 뜻이었습니다. 그 별명이 곧 화가들의 이름이 되었습니다."
+     },
+     {
+      "h": "르아브르의 아침",
+      "p": "모네가 어린 시절을 보낸 항구 르아브르의 아침입니다. 안개, 굴뚝 연기, 배, 물결. 모두 흐릿한데 붉은 해만 또렷합니다. 눈을 가늘게 뜨고 봐도 그 해는 보입니다."
+     },
+     {
+      "h": "빠르게 그린 그림",
+      "p": "오래 다듬은 그림이 아니라, 그 순간의 빛을 붙잡으려 짧은 시간에 그린 그림입니다. 그래서 물감이 두껍고 붓자국이 그대로 남았습니다. 가까이 가서 보시면 물결이 점과 짧은 선으로만 이루어져 있습니다."
+     }
+    ],
+    "narration": "오늘은 클로드 모네의 인상, 해돋이입니다. 안개 낀 르아브르 항구에 붉은 해가 하나 떠 있습니다. 이 그림의 제목에서 인상파라는 이름이 나왔습니다. 처음에는 칭찬이 아니라 놀림이었습니다. 인상만 그린 것 같다는 뜻이었지요. 그런데 지금은 그 이름이 한 시대를 부르는 말이 되었습니다. 오늘은 붉은 해와 물그림자만 눈으로 따라가 보십시오. 그림을 다 보셨으면, 오늘 아침 하늘이 어떤 색이었는지 잠시 떠올려 보십시오.",
+    "audioSec": "34",
+    "audio": "audio/art-impression-sunrise.mp3",
+    "credit": "클로드 모네 《인상·해돋이》 1872년, 파리 마르모탕 모네 미술관. 저작재산권 보호기간이 지난 그림(퍼블릭 도메인)이며, 그림 파일은 위키미디어 공용에서 받았습니다."
+   },
+   {
+    "slug": "water-lilies",
+    "title": "수련",
+    "artist": "클로드 모네",
+    "life": "1840~1926",
+    "year": "1906년",
+    "place": "지베르니",
+    "museum": "시카고 미술관",
+    "image": "images/art-water-lilies.webp",
+    "alt": "푸른 물 위에 수련 잎과 꽃이 떠 있고 물에 하늘이 비친 유화",
+    "say": "물 위에 하늘이 내려앉았습니다. 어디까지가 물이고 어디부터가 하늘인지 잠시 잊게 됩니다.",
+    "points": [
+     "수면에 비친 하늘과 구름이 그림의 절반을 차지합니다. 물이 곧 거울입니다.",
+     "꽃은 작고 잎은 넓습니다. 잎 사이의 어두운 그림자가 물의 깊이를 알려 줍니다.",
+     "가까이 보면 붓자국이 여럿 보이고, 멀리서 보면 물빛 하나로 뭉칩니다."
+    ],
+    "story": [
+     {
+      "h": "지베르니의 연못",
+      "p": "모네는 파리 근교 지베르니에 집을 얻고 정원에 연못을 만들었습니다. 다리를 놓고 수련을 직접 가꾸었습니다. 그 연못을 그는 30년 가까이 그렸습니다."
+     },
+     {
+      "h": "눈이 흐려지던 때",
+      "p": "1906년 무렵 모네의 눈은 백내장으로 흐려지고 있었습니다. 그래서일까요. 이 시기 수련 그림은 형태보다 빛과 색이 앞섭니다. 잘 보이지 않아도 느껴지는 것을 그린 그림입니다."
+     },
+     {
+      "h": "같은 연못, 다른 아침",
+      "p": "모네는 같은 연못을 아침, 낮, 저녁으로 나누어 수십 번 그렸습니다. 시간이 바뀌면 같은 물도 다른 색이 된다는 것을 보여 주려 했습니다."
+     }
+    ],
+    "narration": "오늘은 클로드 모네의 수련입니다. 모네는 파리 근교 지베르니에 연못을 만들고, 그 연못을 삼십 년 가까이 그렸습니다. 이 그림에는 꽃보다 물이 더 많습니다. 물에 비친 하늘이 그림의 절반을 차지합니다. 어디까지가 물이고 어디부터가 하늘인지, 오늘 한 번 헤아려 보십시오. 헤아리다 보면 마음이 조용해집니다. 가까이 보는 재미와 멀리서 보는 재미가 다른 그림입니다. 두 번 보시기를 권합니다.",
+    "audioSec": "32",
+    "audio": "audio/art-water-lilies.mp3",
+    "credit": "클로드 모네 《수련》 1906년, 시카고 미술관. 저작재산권 보호기간이 지난 그림(퍼블릭 도메인)이며, 그림 파일은 위키미디어 공용에서 받았습니다."
+   },
+   {
+    "slug": "gleaners",
+    "title": "이삭 줍는 사람들",
+    "artist": "장프랑수아 밀레",
+    "life": "1814~1875",
+    "year": "1857년",
+    "place": "바르비종",
+    "museum": "파리 오르세 미술관",
+    "image": "images/art-gleaners.webp",
+    "alt": "추수가 끝난 넓은 밭에서 세 여인이 허리를 굽혀 이삭을 줍는 유화",
+    "say": "추수가 끝난 밭에서 허리를 굽힌 세 사람. 멀리 쌓인 곡식 더미와 참 대조적입니다.",
+    "points": [
+     "세 사람의 허리 각도가 조금씩 다릅니다. 오른쪽 여인은 무릎을 굽혔고, 왼쪽 여인은 허리를 더 깊이 숙였습니다.",
+     "오른쪽 뒤로 수확한 곡식이 산처럼 쌓여 있습니다. 세 사람이 줍는 것은 그 뒤에 떨어진 이삭뿐입니다.",
+     "하늘은 넓고 노을이 배어 있습니다. 하루의 끝을 알리는 빛입니다."
+    ],
+    "story": [
+     {
+      "h": "허락받은 유일한 것",
+      "p": "당시 마을에서는 추수가 끝난 밭에서 떨어진 이삭을 줍는 일만 가난한 사람들에게 허락했습니다. 곡식을 베는 것은 주인의 몫이었습니다. 세 여인은 그 허락 안에서 하루치를 모읍니다."
+     },
+     {
+      "h": "논란이 된 그림",
+      "p": "1857년 전시회에 나왔을 때 어떤 이들은 이 그림을 ‘위험하다’고 했습니다. 가난한 사람을 크게, 당당하게 그렸기 때문입니다. 그 시절 그림 속 농민은 대개 작고 우스꽝스럽게 그려졌습니다."
+     },
+     {
+      "h": "농부의 아들",
+      "p": "밀레는 농부의 아들로 태어나 파리에서 그림을 배웠지만, 다시 시골로 돌아가 살았습니다. 그는 농사일을 세상에서 가장 귀한 일로 여겼다고 전해집니다. 그래서 이 그림의 여인들은 가엾게 보이기보다 당당합니다."
+     }
+    ],
+    "narration": "오늘은 장프랑수아 밀레의 이삭 줍는 사람들입니다. 추수가 끝난 넓은 밭에서 세 여인이 허리를 굽혀 떨어진 이삭을 줍습니다. 그 뒤로는 수확한 곡식이 산처럼 쌓여 있습니다. 이 그림이 처음 나왔을 때, 어떤 이들은 위험한 그림이라고 했습니다. 가난한 사람을 당당하게 그렸기 때문입니다. 오늘은 세 사람의 허리 각도를 한 번씩 견주어 보십시오. 허리를 펴고 잠시 쉬어 가시는 것도 이 그림이 하는 말입니다.",
+    "audioSec": "32",
+    "audio": "audio/art-gleaners.mp3",
+    "credit": "장프랑수아 밀레 《이삭 줍는 사람들》 1857년, 파리 오르세 미술관. 저작재산권 보호기간이 지난 그림(퍼블릭 도메인)이며, 그림 파일은 위키미디어 공용에서 받았습니다."
+   },
+   {
+    "slug": "ssireum",
+    "title": "씨름",
+    "artist": "김홍도",
+    "life": "1745~1806년 무렵",
+    "year": "18세기",
+    "place": "조선",
+    "museum": "국립중앙박물관 · 보물 《단원풍속도첩》",
+    "image": "images/art-ssireum.webp",
+    "alt": "마당 가운데 두 사람이 씨름을 하고 사방으로 구경꾼이 둘러앉은 조선 시대 풍속화",
+    "say": "가운데 두 사람이 맞붙었고, 둘레에는 사람이 빙 둘러섰습니다. 그림에서 웃음소리가 들리는 듯합니다.",
+    "points": [
+     "가운데 두 사람의 다리와 허리 힘이 한눈에 보입니다. 한 사람이 상대의 다리를 걸고 있습니다.",
+     "구경꾼 얼굴이 저마다 다릅니다. 웃는 사람, 입을 벌린 사람, 손에 부채를 든 사람.",
+     "오른쪽 아래에는 넘어지거나 기대앉은 사람이 있습니다. 판이 막 끝난 뒤인지도 모릅니다."
+    ],
+    "story": [
+     {
+      "h": "풍속화첩 속 한 장",
+      "p": "김홍도는 18세기에 활약한 화가로, 사람들의 일상을 즐겨 그렸습니다. 《단원풍속도첩》은 이런 그림 스물다섯 점을 모은 화첩으로, 보물로 지정되어 국립중앙박물관에 있습니다."
+     },
+     {
+      "h": "그림 속 잔치",
+      "p": "씨름은 그 시절 마을 잔치의 중심이었습니다. 그림에는 삿갓 쓴 나그네, 먹거리를 든 장수, 부채를 든 사람까지 함께 있습니다. 한 판의 씨름이 마을 전체의 날이었음을 보여 줍니다."
+     },
+     {
+      "h": "여백의 힘",
+      "p": "사람을 많이 그렸는데도 답답하지 않습니다. 가운데와 둘레에 여백을 두어, 눈이 먼저 두 사람에게 가도록 했습니다. 우리 옛 그림이 여백을 아끼지 않는 까닭을 이 한 장에서 배울 수 있습니다."
+     }
+    ],
+    "narration": "오늘은 김홍도의 씨름입니다. 마당 가운데 두 사람이 맞붙었고, 사방으로 구경꾼이 둘러앉았습니다. 그림인데도 웃음소리가 들리는 것 같습니다. 구경꾼 얼굴을 하나씩 보십시오. 웃는 사람, 입을 벌린 사람, 부채를 든 사람이 저마다 다릅니다. 오늘은 이 그림 속에서 가장 재미있는 얼굴을 하나 찾아보시면 좋겠습니다. 이 그림은 한 폭의 잔치입니다. 마음이 심심하실 때 다시 펼쳐 보십시오.",
+    "audioSec": "33",
+    "audio": "audio/art-ssireum.mp3",
+    "credit": "김홍도 《씨름》, 국립중앙박물관 소장 《단원풍속도첩》. 저작재산권 보호기간이 지난 그림(퍼블릭 도메인)이며, 그림 파일은 위키미디어 공용에서 받았습니다."
+   },
+   {
+    "slug": "wolha-jeongin",
+    "title": "월하정인",
+    "artist": "신윤복",
+    "life": "1758~1813년 무렵",
+    "year": "18세기 말",
+    "place": "조선",
+    "museum": "간송미술관 · 《혜원전신첩》",
+    "image": "images/art-wolha-jeongin.webp",
+    "alt": "초승달이 뜬 밤, 담장 곁에서 너울 쓴 여인과 갓 쓴 남자가 나란히 걷는 조선 시대 그림",
+    "say": "달이 기울도록 담장 곁에 서 있는 두 사람. 말은 없는데 마음이 다 보입니다.",
+    "points": [
+     "초승달이 담장 위로 낮게 걸려 있습니다. 시간이 흐르고 있음을 알려 줍니다.",
+     "여인은 너울로 얼굴을 가리고, 남자는 갓을 눌러썼습니다. 서로를 보지 않는데 걸음은 같습니다.",
+     "그림에 적힌 글은 ‘달이 뽕나무에 지도록 두 사람의 마음’이라는 뜻으로 읽힙니다."
+    ],
+    "story": [
+     {
+      "h": "혜원의 밤그림",
+      "p": "신윤복은 18세기 말에 활동한 화가로, 호가 혜원입니다. 그는 남녀의 만남과 도시의 밤을 즐겨 그렸습니다. 《혜원전신첩》은 그런 그림을 모은 화첩으로 간송미술관에 있습니다."
+     },
+     {
+      "h": "가릴수록 보이는 마음",
+      "p": "여인은 너울을 깊이 눌러쓰고 고개를 숙였습니다. 남자는 앞을 보고 있습니다. 두 사람은 서로를 쳐다보지 않지만, 발끝은 같은 방향입니다. 그 조용한 걸음이 이 그림의 전부입니다."
+     },
+     {
+      "h": "글이 그림을 마무리합니다",
+      "p": "그림 한쪽에 붓으로 쓴 글이 있습니다. ‘달이 지도록’이라는 말이 그림의 시간을 밤새로 늘려 줍니다. 그림을 보는 우리도 그 담장 곁에 서서 밤을 함께 새는 셈입니다."
+     }
+    ],
+    "narration": "오늘은 신윤복의 월하정인입니다. 초승달이 낮게 걸린 밤, 담장 곁을 두 사람이 나란히 걷습니다. 여인은 너울로 얼굴을 가렸고, 남자는 갓을 눌러썼습니다. 서로를 쳐다보지 않는데 발끝은 같은 방향입니다. 그림에 적힌 글은 달이 뽕나무에 지도록 두 사람의 마음이라는 뜻으로 읽힙니다. 오늘은 이 그림 속 달을 한 번 찾아보십시오. 말없이 걷는 두 사람의 걸음이 오늘은 조금 다르게 보이실 것입니다.",
+    "audioSec": "34",
+    "audio": "audio/art-wolha-jeongin.mp3",
+    "credit": "신윤복 《월하정인》, 간송미술관 소장 《혜원전신첩》. 저작재산권 보호기간이 지난 그림(퍼블릭 도메인)이며, 그림 파일은 위키미디어 공용에서 받았습니다."
+   },
+   {
+    "slug": "two-sisters",
+    "title": "두 자매 (테라스에서)",
+    "artist": "피에르오귀스트 르누아르",
+    "life": "1841~1919",
+    "year": "1881년",
+    "place": "샤투",
+    "museum": "시카고 미술관",
+    "image": "images/art-two-sisters.webp",
+    "alt": "테라스에서 붉은 모자를 쓴 소녀와 꽃모자를 쓴 어린아이가 마주 앉은 유화",
+    "say": "붉은 모자와 파란 옷, 그 사이로 봄 햇살이 흐릅니다. 인물화인데 꽃 그림처럼 화사합니다.",
+    "points": [
+     "붉은 모자와 짙은 파란 옷이 서로를 돋보이게 합니다. 색의 짝이 참 좋습니다.",
+     "아이는 정면을, 어른은 살짝 옆을 봅니다. 두 시선이 달라 그림이 조용히 움직입니다.",
+     "뒤로 강과 나뭇가지가 흐릿하게 이어집니다. 실내와 실외의 경계가 부드럽습니다."
+    ],
+    "story": [
+     {
+      "h": "테라스의 오후",
+      "p": "르누아르는 파리 근교 샤투의 강변 식당 테라스에서 이 그림을 그렸습니다. 난간 너머로 물과 배가 보이고, 앞에는 꽃바구니가 놓였습니다. 화면 속 두 사람은 관람객을 바라보며 앉아 있습니다."
+     },
+     {
+      "h": "자매는 아니었다고 합니다",
+      "p": "제목은 나중에 붙은 것입니다. 두 사람은 실제 자매가 아니었다고 전해집니다. 그래도 그림 속에서는 누구보다 가까운 사이고, 그 다정함이 제목이 되었습니다."
+     },
+     {
+      "h": "밝은 시절의 붓",
+      "p": "1880년대 초 르누아르는 밝고 부드러운 색으로 사람을 그렸습니다. 이 그림도 붓질이 가볍고, 살갗과 꽃과 햇살이 같은 온기로 칠해져 있습니다."
+     }
+    ],
+    "narration": "오늘은 르누아르의 두 자매입니다. 파리 근교 샤투의 강변 식당 테라스에서 그린 그림입니다. 붉은 모자를 쓴 소녀와 꽃모자를 쓴 어린아이가 나란히 앉아 있습니다. 사실 이 두 사람은 자매가 아니었다고 전해집니다. 그래도 그림 속에서는 누구보다 가까운 사이입니다. 오늘은 붉은 모자와 파란 옷이 어떻게 서로를 돋보이게 하는지 보십시오. 햇살이 좋은 날, 창가에 앉아 한 번 더 보시면 좋겠습니다.",
+    "audioSec": "33",
+    "audio": "audio/art-two-sisters.mp3",
+    "credit": "피에르오귀스트 르누아르 《두 자매(테라스에서)》 1881년, 시카고 미술관. 저작재산권 보호기간이 지난 그림(퍼블릭 도메인)이며, 그림 파일은 위키미디어 공용에서 받았습니다."
+   }
+  ]
+ },
+ "artToday": "two-sisters",
+ "slangAll": [
+  {
+   "slug": "aljalddak",
+   "word": "알잘딱깔센",
+   "origin": "‘알아서 잘 딱 깔끔하고 센스 있게’의 첫 글자를 딴 말",
+   "meaning": "누가 시키지 않아도 눈치껏, 빈틈없이 잘 처리한다는 뜻입니다. 일을 척척 해내는 사람에게 이렇게 말합니다.",
+   "example": "이번 제사 준비 알잘딱깔센하게 끝냈네!",
+   "reply": "“그래, 나도 예전부터 알잘딱깔센했단다.”",
+   "quiz": {
+    "q": "‘알잘딱깔센’은 어떤 사람을 두고 하는 말일까요?",
+    "opts": [
+     "시키지 않아도 알아서 잘 처리하는 사람",
+     "말이 아주 많은 사람",
+     "약속을 자주 잊는 사람"
+    ],
+    "answer": 1,
+    "explain": "‘알아서 잘 딱 깔끔하고 센스 있게’의 줄임말입니다. 손주가 이 말을 쓰면 ‘일을 야무지게 잘한다’는 칭찬으로 알아들으시면 됩니다."
+   }
+  },
+  {
+   "slug": "jungkkwekma",
+   "word": "중꺾마",
+   "origin": "‘중요한 건 꺾이지 않는 마음’의 첫 글자를 딴 말",
+   "meaning": "결과가 안 좋아도 포기하지 않는 마음이 가장 중요하다는 뜻입니다. 운동 경기나 시험을 앞둔 사람에게 힘을 주려고 씁니다.",
+   "example": "이번 시험 망했어도 중꺾마야. 다음에 또 하면 되지!",
+   "reply": "“맞다. 중꺾마지. 나도 젊을 때 그 마음으로 살았단다.”",
+   "quiz": {
+    "q": "‘중꺾마’의 뜻으로 알맞은 것은?",
+    "opts": [
+     "중간에 그만두는 것이 낫다",
+     "중요한 건 꺾이지 않는 마음이다",
+     "중요한 것은 마지막 결과뿐이다"
+    ],
+    "answer": 2,
+    "explain": "‘중요한 건 꺾이지 않는 마음’의 줄임말입니다. 잘 안 풀려도 마음을 꺾지 말자는 뜻이 담겨 있습니다."
+   }
+  },
+  {
+   "slug": "luckyvicky",
+   "word": "럭키비키",
+   "origin": "영어 ‘럭키(lucky)’에 ‘비키’를 붙여 만든 말. 아이돌이 밝게 웃으며 쓴 데서 퍼졌습니다",
+   "meaning": "어떤 일이 생겨도 ‘나는 운이 좋다’고 긍정적으로 받아들이는 태도를 말합니다.",
+   "example": "버스 놓쳤는데 다음 버스가 바로 왔어. 완전 럭키비키잖아?",
+   "reply": "“그래, 그렇게 생각하면 하루가 다 좋아진다. 나도 럭키비키다.”",
+   "quiz": {
+    "q": "손주가 ‘완전 럭키비키잖아’라고 하면 무슨 뜻일까요?",
+    "opts": [
+     "운이 좋다고 긍정적으로 생각한다",
+     "아주 화가 났다",
+     "약속을 미루자는 뜻이다"
+    ],
+    "answer": 1,
+    "explain": "안 좋은 일도 ‘내가 운이 좋아서 그런 거다’ 하고 밝게 넘기는 태도입니다. 요즘은 ‘좋게 생각하자’는 뜻으로 널리 씁니다."
+   }
+  },
+  {
+   "slug": "wonyoung",
+   "word": "원영적 사고",
+   "origin": "아이돌 장원영 씨가 어떤 상황도 좋게 해석하는 모습에서 생긴 말",
+   "meaning": "안 좋은 일을 겪어도 ‘이 또한 다 좋은 일이 될 것’이라고 뒤집어 생각하는 것을 말합니다.",
+   "example": "지갑을 잃어버렸는데 원영적 사고로 ‘새 지갑 살 기회’라고 생각했어.",
+   "reply": "“그 마음씨가 참 좋구나. 원영적 사고, 나도 배워야겠다.”",
+   "quiz": {
+    "q": "‘원영적 사고’와 가장 가까운 말은?",
+    "opts": [
+     "나쁜 일만 골라서 생각하기",
+     "어떤 일도 좋게 뒤집어 생각하기",
+     "남의 말을 따라 하기"
+    ],
+    "answer": 2,
+    "explain": "어떤 일이든 긍정적으로 해석하는 태도를 이릅니다. ‘원영적 사고’는 요즘 손주들이 자주 쓰는 말입니다."
+   }
+  },
+  {
+   "slug": "gatssaeng",
+   "word": "갓생",
+   "origin": "‘갓(God)’과 ‘인생’을 줄여 만든 말",
+   "meaning": "부지런하고 알차게, 계획대로 하루를 사는 삶을 말합니다. 아침에 일찍 일어나 운동하고 할 일을 해내면 ‘갓생 살았다’고 합니다.",
+   "example": "나 오늘 아침 여섯 시에 일어나서 운동하고 갓생 살았어!",
+   "reply": "“그래, 아침부터 부지런하네. 나도 오늘 갓생 살아 볼까?”",
+   "quiz": {
+    "q": "‘갓생’은 어떤 하루를 두고 하는 말일까요?",
+    "opts": [
+     "부지런하고 알차게 보낸 하루",
+     "하루 종일 누워서 보낸 하루",
+     "돈을 많이 쓴 하루"
+    ],
+    "answer": 1,
+    "explain": "‘갓(God) + 인생’의 줄임말로, 부지런하고 알차게 사는 삶을 말합니다. 손주가 ‘갓생 살았다’고 하면 칭찬하는 말입니다."
+   }
+  },
+  {
+   "slug": "seubuljae",
+   "word": "스불재",
+   "origin": "‘스스로 불러온 재앙’의 첫 글자를 딴 말",
+   "meaning": "내가 한 일 때문에 생긴 곤란을 스스로 웃으며 이르는 말입니다. 미리 잔소리해도 듣지 않고 일을 벌이다가 탈이 났을 때 씁니다.",
+   "example": "밤에 라면 끓이지 말라고 했잖아. 스불재다, 나.",
+   "reply": "“그래도 스스로 웃을 줄 아니까 괜찮다. 다음엔 말 좀 들으렴.”",
+   "quiz": {
+    "q": "‘스불재’는 어떤 경우에 쓰는 말일까요?",
+    "opts": [
+     "남이 준 선물이 고마울 때",
+     "내가 벌인 일 때문에 내가 곤란해졌을 때",
+     "날씨가 갑자기 추워졌을 때"
+    ],
+    "answer": 2,
+    "explain": "‘스스로 불러온 재앙’의 줄임말입니다. 내가 한 선택 때문에 생긴 일을 스스로 놀리며 쓰는 말입니다."
+   }
+  },
+  {
+   "slug": "neujot",
+   "word": "느좋",
+   "origin": "‘느낌 좋다’를 줄여 만든 말",
+   "meaning": "분위기가 마음에 든다는 뜻입니다. 옷이나 카페, 노래처럼 ‘왠지 기분 좋은 것’에 씁니다.",
+   "example": "이 카페 음악 완전 느좋~ 이 노래 같이 들어 보실래요?",
+   "reply": "“그러네, 참 조용하고 좋구나. 느좋, 이 말 알아 두어야겠다.”",
+   "quiz": {
+    "q": "‘느좋’을 줄이기 전의 말은 무엇일까요?",
+    "opts": [
+     "느긋한 좋음",
+     "느낌 좋다",
+     "느린 좋아요"
+    ],
+    "answer": 2,
+    "explain": "‘느낌 좋다’를 줄인 말로, 마음에 드는 분위기를 가볍게 칭찬할 때 씁니다."
+   }
+  },
+  {
+   "slug": "wan-nae-seu",
+   "word": "완내스",
+   "origin": "‘완전 내 스타일’의 첫 글자를 딴 말",
+   "meaning": "아주 마음에 든다는 뜻입니다. 옷이나 물건이 딱 내 취향일 때 이렇게 말합니다.",
+   "example": "이 코트 어때? 나는 완내스인데.",
+   "reply": "“그래? 나도 한 벌 맞춰 볼까. 완내스, 참 좋은 말이네.”",
+   "quiz": {
+    "q": "‘완내스’의 뜻으로 알맞은 것은?",
+    "opts": [
+     "완전히 내 스타일이다",
+     "완전히 새것이다",
+     "완전히 남의 것이다"
+    ],
+    "answer": 1,
+    "explain": "‘완전 내 스타일’의 줄임말입니다. 물건이나 옷이 마음에 딱 들 때 손주들이 즐겨 씁니다."
+   }
+  },
+  {
+   "slug": "samgwida",
+   "word": "삼귀다",
+   "origin": "‘사귀다’의 ‘사’를 숫자 ‘3(삼)’으로 바꾼 말",
+   "meaning": "아직 정식으로 사귀지는 않고, 서로 알아 가는 단계를 말합니다. 손주에게 애인 이야기를 들을 때 나오는 말입니다.",
+   "example": "아직 삼귀는 단계야. 아직 사귀는 건 아니야!",
+   "reply": "“그래, 천천히 알아 가는 것이 좋지. 삼귀다, 이제 알아듣겠다.”",
+   "quiz": {
+    "q": "‘삼귀다’는 어느 단계를 말할까요?",
+    "opts": [
+     "이별한 단계",
+     "정식으로 사귀기 전 알아 가는 단계",
+     "결혼을 약속한 단계"
+    ],
+    "answer": 1,
+    "explain": "‘사귀다’의 앞 글자를 숫자로 바꾼 말로, 서로 호감을 가지고 알아 가는 단계를 뜻합니다."
+   }
+  },
+  {
+   "slug": "eokten",
+   "word": "억텐",
+   "origin": "‘억지 텐션’을 줄인 말",
+   "meaning": "기분이 좋지 않은데 억지로 신이 난 척하는 것을 말합니다. 모임에서 억지로 활짝 웃으며 “텐션 올려!” 하는 모습입니다.",
+   "example": "오늘 너무 피곤한데 모임이라서 억텐으로 버텼어.",
+   "reply": "“힘들면 억텐 말고 집에 가서 쉬려무나.”",
+   "quiz": {
+    "q": "‘억텐’은 어떤 상태를 말할까요?",
+    "opts": [
+     "억지로 들뜬 기분을 내는 것",
+     "아주 졸린 기분",
+     "기분이 아주 좋은 것"
+    ],
+    "answer": 1,
+    "explain": "‘억지 텐션’의 준말입니다. 속마음은 힘든데 겉으로만 신이 난 척할 때 씁니다."
+   }
+  },
+  {
+   "slug": "ojeochigo",
+   "word": "오저치고",
+   "origin": "‘오늘 저녁은 치킨 고’(고르세요)의 첫 글자를 딴 말",
+   "meaning": "오늘 저녁 메뉴를 어디로 할지 물을 때 쓰는 말입니다. ‘오늘 저녁은 치킨 고쓰’처럼 길게 쓰기도 합니다.",
+   "example": "오늘 저녁 오저치고? 나는 치킨 먹고 싶어.",
+   "reply": "“치킨은 어제 먹지 않았니? 오늘 저녁은 국수로 하자. 오저치고!”",
+   "quiz": {
+    "q": "‘오저치고’는 어떤 상황에서 쓰는 말일까요?",
+    "opts": [
+     "저녁 메뉴를 정할 때",
+     "아침에 인사할 때",
+     "잠자리에 들 때"
+    ],
+    "answer": 1,
+    "explain": "‘오늘 저녁은 치킨 고’에서 나온 말로, 저녁 메뉴를 서로 정할 때 가볍게 던지는 말입니다."
+   }
+  },
+  {
+   "slug": "naedonnaesan",
+   "word": "내돈내산",
+   "origin": "‘내 돈 내고 산’의 앞 글자를 딴 말",
+   "meaning": "광고나 협찬이 아니라 내 돈을 주고 사서 써 보고 쓴 후기라는 뜻입니다. 믿을 만한 후기라는 표시로 씁니다.",
+   "example": "이 크림 좋다고 해서 내돈내산으로 사 봤어.",
+   "reply": "“광고 말고 직접 사서 쓴 이야기라니, 그건 믿어도 되겠구나.”",
+   "quiz": {
+    "q": "‘내돈내산’은 무엇을 강조하는 말일까요?",
+    "opts": [
+     "남에게 선물 받은 물건이다",
+     "내 돈 주고 산 솔직한 후기다",
+     "회사에서 준 물건이다"
+    ],
+    "answer": 2,
+    "explain": "‘내 돈 내고 산’의 줄임말로, 광고비를 받지 않고 직접 사서 쓴 후기라는 뜻입니다."
+   }
+  }
+ ],
+ "slangToday": [
+  {
+   "slug": "ojeochigo",
+   "word": "오저치고",
+   "origin": "‘오늘 저녁은 치킨 고’(고르세요)의 첫 글자를 딴 말",
+   "meaning": "오늘 저녁 메뉴를 어디로 할지 물을 때 쓰는 말입니다. ‘오늘 저녁은 치킨 고쓰’처럼 길게 쓰기도 합니다.",
+   "example": "오늘 저녁 오저치고? 나는 치킨 먹고 싶어.",
+   "reply": "“치킨은 어제 먹지 않았니? 오늘 저녁은 국수로 하자. 오저치고!”",
+   "quiz": {
+    "q": "‘오저치고’는 어떤 상황에서 쓰는 말일까요?",
+    "opts": [
+     "저녁 메뉴를 정할 때",
+     "아침에 인사할 때",
+     "잠자리에 들 때"
+    ],
+    "answer": 1,
+    "explain": "‘오늘 저녁은 치킨 고’에서 나온 말로, 저녁 메뉴를 서로 정할 때 가볍게 던지는 말입니다."
+   }
+  },
+  {
+   "slug": "naedonnaesan",
+   "word": "내돈내산",
+   "origin": "‘내 돈 내고 산’의 앞 글자를 딴 말",
+   "meaning": "광고나 협찬이 아니라 내 돈을 주고 사서 써 보고 쓴 후기라는 뜻입니다. 믿을 만한 후기라는 표시로 씁니다.",
+   "example": "이 크림 좋다고 해서 내돈내산으로 사 봤어.",
+   "reply": "“광고 말고 직접 사서 쓴 이야기라니, 그건 믿어도 되겠구나.”",
+   "quiz": {
+    "q": "‘내돈내산’은 무엇을 강조하는 말일까요?",
+    "opts": [
+     "남에게 선물 받은 물건이다",
+     "내 돈 주고 산 솔직한 후기다",
+     "회사에서 준 물건이다"
+    ],
+    "answer": 2,
+    "explain": "‘내 돈 내고 산’의 줄임말로, 광고비를 받지 않고 직접 사서 쓴 후기라는 뜻입니다."
+   }
+  }
+ ],
+ "tangramPuzzles": {
+  "note": "칠교놀이 문제 — pieces[].pts 는 100×100 판 위 최종 좌표입니다.",
+  "pieceShapes": {
+   "big1": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "big2": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "mid": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "square": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     -1,
+     1
+    ]
+   ],
+   "para": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "small1": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "small2": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "puzzles": [
+   {
+    "id": "house",
+    "name": "집",
+    "emoji": "🏠",
+    "stage": 0,
+    "hint": "지붕은 큰 삼각형 하나입니다. 지붕부터 얹어 보세요.",
+    "pieces": [
+     {
+      "id": "big1",
+      "rot": 0.0,
+      "color": "#e0563c",
+      "t": [
+       0.6,
+       0.6
+      ],
+      "pts": [
+       [
+        0.6,
+        0.6
+       ],
+       [
+        99.4,
+        0.6
+       ],
+       [
+        50.0,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "para",
+      "rot": 90.0,
+      "color": "#8b5fbf",
+      "t": [
+       99.4,
+       0.6
+      ],
+      "pts": [
+       [
+        99.4,
+        0.6
+       ],
+       [
+        99.4,
+        50.0
+       ],
+       [
+        74.7,
+        74.7
+       ],
+       [
+        74.7,
+        25.3
+       ]
+      ]
+     },
+     {
+      "id": "mid",
+      "rot": 180.0,
+      "color": "#3f7159",
+      "t": [
+       50.0,
+       50.0
+      ],
+      "pts": [
+       [
+        50.0,
+        50.0
+       ],
+       [
+        0.6,
+        50.0
+       ],
+       [
+        0.6,
+        0.6
+       ]
+      ]
+     },
+     {
+      "id": "small1",
+      "rot": 90.0,
+      "color": "#eda93d",
+      "t": [
+       74.7,
+       25.3
+      ],
+      "pts": [
+       [
+        74.7,
+        25.3
+       ],
+       [
+        74.7,
+        74.7
+       ],
+       [
+        50.0,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "small2",
+      "rot": 0.0,
+      "color": "#3fa6a0",
+      "t": [
+       0.6,
+       50.0
+      ],
+      "pts": [
+       [
+        0.6,
+        50.0
+       ],
+       [
+        50.0,
+        50.0
+       ],
+       [
+        25.3,
+        74.7
+       ]
+      ]
+     },
+     {
+      "id": "square",
+      "rot": 0.0,
+      "color": "#3c6ee0",
+      "t": [
+       50.0,
+       50.0
+      ],
+      "pts": [
+       [
+        50.0,
+        50.0
+       ],
+       [
+        74.7,
+        74.7
+       ],
+       [
+        50.0,
+        99.4
+       ],
+       [
+        25.3,
+        74.7
+       ]
+      ]
+     }
+    ],
+    "pre": 2,
+    "guide": true,
+    "unit": 24.7
+   },
+   {
+    "id": "box",
+    "name": "네모 상자",
+    "emoji": "📦",
+    "stage": 0,
+    "hint": "큰 삼각형 하나를 먼저 놓으면 반은 끝납니다.",
+    "pieces": [
+     {
+      "id": "big1",
+      "rot": 0.0,
+      "color": "#e0563c",
+      "t": [
+       0.6,
+       25.3
+      ],
+      "pts": [
+       [
+        0.6,
+        25.3
+       ],
+       [
+        99.4,
+        25.3
+       ],
+       [
+        50.0,
+        74.7
+       ]
+      ]
+     },
+     {
+      "id": "mid",
+      "rot": 90.0,
+      "color": "#3f7159",
+      "t": [
+       99.4,
+       25.3
+      ],
+      "pts": [
+       [
+        99.4,
+        25.3
+       ],
+       [
+        99.4,
+        74.7
+       ],
+       [
+        50.0,
+        74.7
+       ]
+      ]
+     },
+     {
+      "id": "small1",
+      "rot": 270.0,
+      "color": "#eda93d",
+      "t": [
+       0.6,
+       74.7
+      ],
+      "pts": [
+       [
+        0.6,
+        74.7
+       ],
+       [
+        0.6,
+        25.3
+       ],
+       [
+        25.3,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "small2",
+      "rot": 180.0,
+      "color": "#3fa6a0",
+      "t": [
+       50.0,
+       74.7
+      ],
+      "pts": [
+       [
+        50.0,
+        74.7
+       ],
+       [
+        0.6,
+        74.7
+       ],
+       [
+        25.3,
+        50.0
+       ]
+      ]
+     }
+    ],
+    "pre": 1,
+    "guide": true,
+    "unit": 24.7
+   },
+   {
+    "id": "diamond",
+    "name": "마름모",
+    "emoji": "🔷",
+    "stage": 1,
+    "hint": "네모 조각은 비스듬히 서서 마름모 가운데를 채웁니다.",
+    "pieces": [
+     {
+      "id": "mid",
+      "rot": 90.0,
+      "color": "#3f7159",
+      "t": [
+       50.0,
+       0.6
+      ],
+      "pts": [
+       [
+        50.0,
+        0.6
+       ],
+       [
+        50.0,
+        50.0
+       ],
+       [
+        0.6,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "small1",
+      "rot": 270.0,
+      "color": "#eda93d",
+      "t": [
+       50.0,
+       50.0
+      ],
+      "pts": [
+       [
+        50.0,
+        50.0
+       ],
+       [
+        50.0,
+        0.6
+       ],
+       [
+        74.7,
+        25.3
+       ]
+      ]
+     },
+     {
+      "id": "square",
+      "rot": 0.0,
+      "color": "#3c6ee0",
+      "t": [
+       74.7,
+       25.3
+      ],
+      "pts": [
+       [
+        74.7,
+        25.3
+       ],
+       [
+        99.4,
+        50.0
+       ],
+       [
+        74.7,
+        74.7
+       ],
+       [
+        50.0,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "para",
+      "rot": 0.0,
+      "color": "#8b5fbf",
+      "t": [
+       0.6,
+       50.0
+      ],
+      "pts": [
+       [
+        0.6,
+        50.0
+       ],
+       [
+        50.0,
+        50.0
+       ],
+       [
+        74.7,
+        74.7
+       ],
+       [
+        25.3,
+        74.7
+       ]
+      ]
+     },
+     {
+      "id": "small2",
+      "rot": 0.0,
+      "color": "#3fa6a0",
+      "t": [
+       25.3,
+       74.7
+      ],
+      "pts": [
+       [
+        25.3,
+        74.7
+       ],
+       [
+        74.7,
+        74.7
+       ],
+       [
+        50.0,
+        99.4
+       ]
+      ]
+     }
+    ],
+    "pre": 0,
+    "guide": true,
+    "unit": 24.7
+   },
+   {
+    "id": "boat",
+    "name": "긴 배",
+    "emoji": "⛵",
+    "stage": 1,
+    "hint": "요트처럼 길쭉한 모양입니다. 두 큰 삼각형이 돛이 됩니다.",
+    "pieces": [
+     {
+      "id": "big1",
+      "rot": 0.0,
+      "color": "#e0563c",
+      "t": [
+       0.6,
+       37.65
+      ],
+      "pts": [
+       [
+        0.6,
+        37.65
+       ],
+       [
+        50.0,
+        37.65
+       ],
+       [
+        25.3,
+        62.35
+       ]
+      ]
+     },
+     {
+      "id": "big2",
+      "rot": 180.0,
+      "color": "#e08a3c",
+      "t": [
+       74.7,
+       62.35
+      ],
+      "pts": [
+       [
+        74.7,
+        62.35
+       ],
+       [
+        25.3,
+        62.35
+       ],
+       [
+        50.0,
+        37.65
+       ]
+      ]
+     },
+     {
+      "id": "mid",
+      "rot": 0.0,
+      "color": "#3f7159",
+      "t": [
+       50.0,
+       37.65
+      ],
+      "pts": [
+       [
+        50.0,
+        37.65
+       ],
+       [
+        74.7,
+        37.65
+       ],
+       [
+        74.7,
+        62.35
+       ]
+      ]
+     },
+     {
+      "id": "small1",
+      "rot": 0.0,
+      "color": "#eda93d",
+      "t": [
+       74.7,
+       37.65
+      ],
+      "pts": [
+       [
+        74.7,
+        37.65
+       ],
+       [
+        99.4,
+        37.65
+       ],
+       [
+        87.05,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "small2",
+      "rot": 270.0,
+      "color": "#3fa6a0",
+      "t": [
+       74.7,
+       62.35
+      ],
+      "pts": [
+       [
+        74.7,
+        62.35
+       ],
+       [
+        74.7,
+        37.65
+       ],
+       [
+        87.05,
+        50.0
+       ]
+      ]
+     }
+    ],
+    "pre": 0,
+    "guide": true,
+    "unit": 12.35
+   },
+   {
+    "id": "mountain",
+    "name": "큰 산",
+    "emoji": "⛰️",
+    "stage": 2,
+    "hint": "일곱 조각을 모두 씁니다. 가이드 선이 없으니 아랫변부터 맞춰 보세요.",
+    "pieces": [
+     {
+      "id": "big1",
+      "rot": 0.0,
+      "color": "#e0563c",
+      "t": [
+       0.6,
+       25.3
+      ],
+      "pts": [
+       [
+        0.6,
+        25.3
+       ],
+       [
+        50.0,
+        25.3
+       ],
+       [
+        25.3,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "big2",
+      "rot": 90.0,
+      "color": "#e08a3c",
+      "t": [
+       50.0,
+       25.3
+      ],
+      "pts": [
+       [
+        50.0,
+        25.3
+       ],
+       [
+        50.0,
+        74.7
+       ],
+       [
+        25.3,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "mid",
+      "rot": 270.0,
+      "color": "#3f7159",
+      "t": [
+       50.0,
+       50.0
+      ],
+      "pts": [
+       [
+        50.0,
+        50.0
+       ],
+       [
+        50.0,
+        25.3
+       ],
+       [
+        74.7,
+        25.3
+       ]
+      ]
+     },
+     {
+      "id": "square",
+      "rot": 0.0,
+      "color": "#3c6ee0",
+      "t": [
+       74.7,
+       25.3
+      ],
+      "pts": [
+       [
+        74.7,
+        25.3
+       ],
+       [
+        87.05,
+        37.65
+       ],
+       [
+        74.7,
+        50.0
+       ],
+       [
+        62.35,
+        37.65
+       ]
+      ]
+     },
+     {
+      "id": "small1",
+      "rot": 0.0,
+      "color": "#eda93d",
+      "t": [
+       74.7,
+       25.3
+      ],
+      "pts": [
+       [
+        74.7,
+        25.3
+       ],
+       [
+        99.4,
+        25.3
+       ],
+       [
+        87.05,
+        37.65
+       ]
+      ]
+     },
+     {
+      "id": "para",
+      "rot": 90.0,
+      "color": "#8b5fbf",
+      "t": [
+       62.35,
+       37.65
+      ],
+      "pts": [
+       [
+        62.35,
+        37.65
+       ],
+       [
+        62.35,
+        62.35
+       ],
+       [
+        50.0,
+        74.7
+       ],
+       [
+        50.0,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "small2",
+      "rot": 270.0,
+      "color": "#3fa6a0",
+      "t": [
+       62.35,
+       62.35
+      ],
+      "pts": [
+       [
+        62.35,
+        62.35
+       ],
+       [
+        62.35,
+        37.65
+       ],
+       [
+        74.7,
+        50.0
+       ]
+      ]
+     }
+    ],
+    "pre": 0,
+    "guide": false,
+    "unit": 12.35
+   },
+   {
+    "id": "hexagon",
+    "name": "육각형",
+    "emoji": "💠",
+    "stage": 2,
+    "hint": "좌우로 뾰족한 육각형입니다. 일곱 조각을 모두 씁니다.",
+    "pieces": [
+     {
+      "id": "big1",
+      "rot": 90.0,
+      "color": "#e0563c",
+      "t": [
+       33.53,
+       17.07
+      ],
+      "pts": [
+       [
+        33.53,
+        17.07
+       ],
+       [
+        33.53,
+        82.93
+       ],
+       [
+        0.6,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "para",
+      "rot": 0.0,
+      "color": "#8b5fbf",
+      "t": [
+       33.53,
+       17.07
+      ],
+      "pts": [
+       [
+        33.53,
+        17.07
+       ],
+       [
+        66.47,
+        17.07
+       ],
+       [
+        82.93,
+        33.53
+       ],
+       [
+        50.0,
+        33.53
+       ]
+      ]
+     },
+     {
+      "id": "big2",
+      "rot": 270.0,
+      "color": "#e08a3c",
+      "t": [
+       33.53,
+       82.93
+      ],
+      "pts": [
+       [
+        33.53,
+        82.93
+       ],
+       [
+        33.53,
+        17.07
+       ],
+       [
+        66.47,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "mid",
+      "rot": 0.0,
+      "color": "#3f7159",
+      "t": [
+       50.0,
+       33.53
+      ],
+      "pts": [
+       [
+        50.0,
+        33.53
+       ],
+       [
+        82.93,
+        33.53
+       ],
+       [
+        82.93,
+        66.47
+       ]
+      ]
+     },
+     {
+      "id": "small1",
+      "rot": 270.0,
+      "color": "#eda93d",
+      "t": [
+       82.93,
+       66.47
+      ],
+      "pts": [
+       [
+        82.93,
+        66.47
+       ],
+       [
+        82.93,
+        33.53
+       ],
+       [
+        99.4,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "square",
+      "rot": 0.0,
+      "color": "#3c6ee0",
+      "t": [
+       66.47,
+       50.0
+      ],
+      "pts": [
+       [
+        66.47,
+        50.0
+       ],
+       [
+        82.93,
+        66.47
+       ],
+       [
+        66.47,
+        82.93
+       ],
+       [
+        50.0,
+        66.47
+       ]
+      ]
+     },
+     {
+      "id": "small2",
+      "rot": 180.0,
+      "color": "#3fa6a0",
+      "t": [
+       66.47,
+       82.93
+      ],
+      "pts": [
+       [
+        66.47,
+        82.93
+       ],
+       [
+        33.53,
+        82.93
+       ],
+       [
+        50.0,
+        66.47
+       ]
+      ]
+     }
+    ],
+    "pre": 0,
+    "guide": false,
+    "unit": 16.467
+   },
+   {
+    "id": "square7",
+    "name": "정사각형",
+    "emoji": "🟧",
+    "stage": 3,
+    "hint": "칠교의 기본 — 일곱 조각이 모두 들어가는 정사각형입니다.",
+    "pieces": [
+     {
+      "id": "big1",
+      "rot": 0.0,
+      "color": "#e0563c",
+      "t": [
+       0.6,
+       0.6
+      ],
+      "pts": [
+       [
+        0.6,
+        0.6
+       ],
+       [
+        99.4,
+        0.6
+       ],
+       [
+        50.0,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "big2",
+      "rot": 90.0,
+      "color": "#e08a3c",
+      "t": [
+       99.4,
+       0.6
+      ],
+      "pts": [
+       [
+        99.4,
+        0.6
+       ],
+       [
+        99.4,
+        99.4
+       ],
+       [
+        50.0,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "small1",
+      "rot": 270.0,
+      "color": "#eda93d",
+      "t": [
+       0.6,
+       50.0
+      ],
+      "pts": [
+       [
+        0.6,
+        50.0
+       ],
+       [
+        0.6,
+        0.6
+       ],
+       [
+        25.3,
+        25.3
+       ]
+      ]
+     },
+     {
+      "id": "square",
+      "rot": 0.0,
+      "color": "#3c6ee0",
+      "t": [
+       25.3,
+       25.3
+      ],
+      "pts": [
+       [
+        25.3,
+        25.3
+       ],
+       [
+        50.0,
+        50.0
+       ],
+       [
+        25.3,
+        74.7
+       ],
+       [
+        0.6,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "small2",
+      "rot": 180.0,
+      "color": "#3fa6a0",
+      "t": [
+       74.7,
+       74.7
+      ],
+      "pts": [
+       [
+        74.7,
+        74.7
+       ],
+       [
+        25.3,
+        74.7
+       ],
+       [
+        50.0,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "mid",
+      "rot": 180.0,
+      "color": "#3f7159",
+      "t": [
+       50.0,
+       99.4
+      ],
+      "pts": [
+       [
+        50.0,
+        99.4
+       ],
+       [
+        0.6,
+        99.4
+       ],
+       [
+        0.6,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "para",
+      "rot": 0.0,
+      "color": "#8b5fbf",
+      "t": [
+       25.3,
+       74.7
+      ],
+      "pts": [
+       [
+        25.3,
+        74.7
+       ],
+       [
+        74.7,
+        74.7
+       ],
+       [
+        99.4,
+        99.4
+       ],
+       [
+        50.0,
+        99.4
+       ]
+      ]
+     }
+    ],
+    "pre": 0,
+    "guide": false,
+    "unit": 24.7
+   },
+   {
+    "id": "mountain45",
+    "name": "비스듬한 산",
+    "emoji": "🗻",
+    "stage": 3,
+    "hint": "큰 산을 45도 기울인 모양입니다. 조각도 45도씩 돌려야 맞습니다.",
+    "pieces": [
+     {
+      "id": "big1",
+      "rot": 45.0,
+      "color": "#e0563c",
+      "t": [
+       0.6,
+       0.6
+      ],
+      "pts": [
+       [
+        0.6,
+        0.6
+       ],
+       [
+        50.0,
+        50.0
+       ],
+       [
+        0.6,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "big2",
+      "rot": 135.0,
+      "color": "#e08a3c",
+      "t": [
+       50.0,
+       50.0
+      ],
+      "pts": [
+       [
+        50.0,
+        50.0
+       ],
+       [
+        0.6,
+        99.4
+       ],
+       [
+        0.6,
+        50.0
+       ]
+      ]
+     },
+     {
+      "id": "mid",
+      "rot": 315.0,
+      "color": "#3f7159",
+      "t": [
+       25.3,
+       74.7
+      ],
+      "pts": [
+       [
+        25.3,
+        74.7
+       ],
+       [
+        50.0,
+        50.0
+       ],
+       [
+        74.7,
+        74.7
+       ]
+      ]
+     },
+     {
+      "id": "square",
+      "rot": 45.0,
+      "color": "#3c6ee0",
+      "t": [
+       74.7,
+       74.7
+      ],
+      "pts": [
+       [
+        74.7,
+        74.7
+       ],
+       [
+        74.7,
+        99.4
+       ],
+       [
+        50.0,
+        99.4
+       ],
+       [
+        50.0,
+        74.7
+       ]
+      ]
+     },
+     {
+      "id": "small1",
+      "rot": 45.0,
+      "color": "#eda93d",
+      "t": [
+       74.7,
+       74.7
+      ],
+      "pts": [
+       [
+        74.7,
+        74.7
+       ],
+       [
+        99.4,
+        99.4
+       ],
+       [
+        74.7,
+        99.4
+       ]
+      ]
+     },
+     {
+      "id": "para",
+      "rot": 135.0,
+      "color": "#8b5fbf",
+      "t": [
+       50.0,
+       74.7
+      ],
+      "pts": [
+       [
+        50.0,
+        74.7
+       ],
+       [
+        25.3,
+        99.4
+       ],
+       [
+        0.6,
+        99.4
+       ],
+       [
+        25.3,
+        74.7
+       ]
+      ]
+     },
+     {
+      "id": "small2",
+      "rot": 315.0,
+      "color": "#3fa6a0",
+      "t": [
+       25.3,
+       99.4
+      ],
+      "pts": [
+       [
+        25.3,
+        99.4
+       ],
+       [
+        50.0,
+        74.7
+       ],
+       [
+        50.0,
+        99.4
+       ]
+      ]
+     }
+    ],
+    "pre": 0,
+    "guide": false,
+    "unit": 17.466
+   }
+  ]
+ }
+}

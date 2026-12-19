@@ -1,0 +1,73 @@
+<p class="card-lead">하루가 시작되기 전에, <b>오늘 미리 감사한 일 세 가지</b>를 적어 보십시오. 손으로 적어도 좋고, <b>말로 하면 글이 됩니다.</b> 세 줄이면 충분합니다.</p>
+
+<figure class="epfig" data-zoom="1" data-zoom-title="세 줄 미리 감사 일기, 이렇게 씁니다" data-zoom-alt="세 줄 감사 일기 쓰는 방법을 세 단계로 정리한 도표" data-zoom-meta="에브리데이 포스트 · 감사일기 · 2026-12-20">
+  <img src="images/gratitude-20261220-guide.png" alt="세 줄 미리 감사 일기 쓰는 법 — 1 일요일 아침에 먼저, 2 세 줄이면 충분, 3 말로 써도 됩니다" width="1080" height="420" loading="lazy">
+  <figcaption>세 줄 미리 감사 일기 안내 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>
+</figure>
+
+<div class="grat" id="gratDiary">
+  <p class="grat__date" id="gratDate">오늘의 세 줄</p>
+
+  <div class="grat__rows">
+    <div class="grat__row">
+      <span class="grat__no" aria-hidden="true">1</span>
+      <div class="grat__field">
+        <label class="grat__label" for="gratLine1">첫째 줄 — 감사한 일 하나</label>
+        <textarea class="grat__input" id="gratLine1" rows="2" placeholder="일요일 아침을 별탈 없이 맞이할 수 있어서 감사합니다."></textarea>
+        <button class="grat__mic" type="button" data-line="1" aria-label="첫째 줄을 말로 쓰기">🎙️ 말로 쓰기</button>
+      </div>
+    </div>
+
+    <div class="grat__row">
+      <span class="grat__no" aria-hidden="true">2</span>
+      <div class="grat__field">
+        <label class="grat__label" for="gratLine2">둘째 줄 — 감사한 일 하나</label>
+        <textarea class="grat__input" id="gratLine2" rows="2" placeholder="집 안이 따뜻하고 가족과 이웃이 모두 건강해서 감사합니다."></textarea>
+        <button class="grat__mic" type="button" data-line="2" aria-label="둘째 줄을 말로 쓰기">🎙️ 말로 쓰기</button>
+      </div>
+    </div>
+
+    <div class="grat__row">
+      <span class="grat__no" aria-hidden="true">3</span>
+      <div class="grat__field">
+        <label class="grat__label" for="gratLine3">셋째 줄 — 감사한 일 하나</label>
+        <textarea class="grat__input" id="gratLine3" rows="2" placeholder="오늘 한 끼는 따뜻한 국 한 그릇과 함께 먹을 수 있어서 감사합니다."></textarea>
+        <button class="grat__mic" type="button" data-line="3" aria-label="셋째 줄을 말로 쓰기">🎙️ 말로 쓰기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grat__examples">
+    <p class="grat__exlabel">오늘의 예시 세 줄</p>
+    <ol class="grat__exlist">
+      <li>“일요일 아침을 별탈 없이 맞이할 수 있어서 감사합니다.”</li>
+      <li>“집 안이 따뜻하고 가족과 이웃이 모두 건강해서 감사합니다.”</li>
+      <li>“오늘 한 끼는 따뜻한 국 한 그릇과 함께 먹을 수 있어서 감사합니다.”</li>
+    </ol>
+    <div class="grat__exbtns">
+      <button class="grat__fill" type="button" id="gratFillExample">🪄 예시 그대로 채우기</button>
+      <button class="grat__clear" type="button" id="gratClear">지우기</button>
+    </div>
+  </div>
+
+  <div class="grat__actions">
+    <button class="btn-primary btn-primary--sage" type="button" id="gratSave">💾 오늘 감사 일기 저장</button>
+  </div>
+  <div class="grat__actions grat__actions--two">
+    <button class="save-btn" type="button" id="gratCard">🖼️ 감사 카드 저장</button>
+    <button class="save-btn save-btn--share" type="button" id="gratShare">📱 친구에게 보내기</button>
+  </div>
+
+  <p class="grat__status" id="gratStatus" aria-live="polite">아직 저장하지 않았습니다. 세 줄을 적으시고 저장을 눌러 주십시오.</p>
+
+  <details class="more" id="gratArchiveWrap">
+    <summary>내가 쓴 감사 일기 모아보기 — <span id="gratDays">0일</span> 모았습니다</summary>
+    <div class="more__body" id="gratArchive">
+      <p class="muted">아직 쌓인 일기가 없습니다. 오늘 세 줄을 저장하시면 여기에 하나씩 쌓입니다.</p>
+    </div>
+  </details>
+
+  <p class="card-hint">적으신 일기는 <b>이 기기 안에만</b> 남고 어디로도 보내지 않습니다. 말로 쓰기는 휴대폰이 알아듣는 대로 받아 적으며, 잘못 알아들으면 그 자리에서 고쳐 쓰시면 됩니다.</p>
+</div>
+
+<canvas id="gratCanvas" width="1080" height="1350" class="grat__canvas" aria-hidden="true"></canvas>
