@@ -109,6 +109,16 @@ a { color: var(--coral-d); }
   background: radial-gradient(circle at 35% 30%, #ff8a6b, #e0563c);
   box-shadow: 0 0 0 3px rgba(224, 86, 60, .14);
 }
+.brand__logo {
+  width: 28px; height: 28px; border-radius: 50%; flex: 0 0 auto;
+  display: block; object-fit: cover;
+  box-shadow: 0 1px 4px rgba(200, 70, 40, .2);
+}
+.chip__logo {
+  width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto;
+  display: inline-block; vertical-align: middle; object-fit: cover;
+  background: #fff;
+}
 .topbar__tools { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 
 .pill {
@@ -1027,6 +1037,7 @@ a { color: var(--coral-d); }
   .topbar__row { gap: 6px; padding: 3px 11px 4px; }
   .brand { font-size: .88rem; }
   .brand__dot { width: 9px; height: 9px; }
+  .brand__logo { width: 24px; height: 24px; }
   .brand__tag { display: none; }
   .pill { min-height: 31px; padding: 0 .55em; font-size: .76rem; gap: .3em; }
   .pill--lang > span[aria-hidden] { display: none; }   /* 지구본은 깃발과 겹쳐 두지 않는다 */
