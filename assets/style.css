@@ -1792,6 +1792,28 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 .about__install-word b { font-size: .92em; font-weight: 800; color: var(--coral-d); }
 .about__install-word i { font-style: normal; font-size: .74em; font-weight: 600; color: var(--ink-soft); }
 
+.installbar__logo {
+  width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto;
+  display: block; object-fit: cover;
+  box-shadow: 0 1px 4px rgba(200, 70, 40, .18);
+}
+.sheet__logo {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: block; margin: 0 auto .5em; object-fit: cover;
+  box-shadow: 0 3px 10px rgba(200, 70, 40, .18);
+}
+.sheet__ok--primary {
+  display: block; width: 100%; text-align: center; text-decoration: none;
+  background: var(--coral); color: #fff; border: 1px solid var(--coral-d);
+}
+.sheet__subbtn {
+  display: block; width: 100%; margin-top: .5em; padding: .65em;
+  border: 0; background: transparent; color: var(--ink-faint);
+  font-family: var(--ui); font-size: .88em; cursor: pointer;
+}
+.sheet__steps--tiny {
+  font-size: .78em; color: var(--ink-faint); margin: .7em 0 .2em;
+}
 /* 이미 깔았으면 설치 단추는 감춥니다 */
 html.is-installed [data-install] { display: none !important; }
 

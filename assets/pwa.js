@@ -47,6 +47,24 @@
     return /iPad|iPhone|iPod/.test(ua) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
+  function isAndroid() {
+    return /Android/i.test(navigator.userAgent || '');
+  }
+  function isChromeAndroid() {
+    var ua = navigator.userAgent || '';
+    return isAndroid() && /Chrome\//i.test(ua) && !/SamsungBrowser|EdgA|OPR|Whale|NAVER|KAKAOTALK|; wv\)/i.test(ua);
+  }
+  function chromeIntentUrl() {
+    var path = (location.pathname || '/senior-daily/').replace(/^\//, '');
+    var params = new URLSearchParams(location.search || '');
+    params.set('install', '1');
+    return 'intent://' + location.host + '/' + path + '?' + params.toString() +
+      '#Intent;scheme=https;package=com.android.chrome;end';
+  }
+  var autoInstallPending = false;
+  try {
+    autoInstallPending = new URLSearchParams(location.search || '').get('install') === '1';
+  } catch (e) {}
   function scene() {
     var app = inApp();
     if (app && isIOS()) return 'ios-inapp';
@@ -87,7 +105,7 @@
   function bannerHtml() {
     return '<div class="installbar" id="installBar">' +
       '<button class="installbar__go" type="button" data-install>' +
-        '<span class="installbar__ico" aria-hidden="true">📲</span>' +
+        '<img class="installbar__logo" src="images/ep-home-logo.png?v=20261219c" alt="" width="34" height="34">' +
         '<span class="installbar__word"><b>' + esc(t('install')) + '</b><i>' + esc(t('installSub')) + '</i></span>' +
         '<span class="installbar__arrow" aria-hidden="true">›</span>' +
       '</button>' +
@@ -126,19 +144,37 @@
     return el;
   }
 
-  function openSheet() {
+  function openSheet(opts) {
     var s = scene();
     if (s === 'installed') { toast(t('installDone')); return; }
     var el = sheetEl();
     lastFocus = document.activeElement;
+    var hasNative = !!(opts && opts.native);
+    var showIntent = isAndroid() && !hasNative;
+    var bodyHtml = '';
+    if (hasNative) {
+      bodyHtml =
+        '<p class="sheet__lead">버튼 한 번만 누르면 홈 화면에 아이콘이 바로 추가됩니다.</p>' +
+        '<button class="sheet__ok sheet__ok--primary" type="button" data-install-native>홈 화면에 바로 추가하기</button>' +
+        '<button class="sheet__subbtn" type="button" data-sheet-close>' + esc(t('installClose')) + '</button>';
+    } else if (showIntent) {
+      bodyHtml =
+        '<p class="sheet__lead">지금 열린 화면에서는 브라우저 보안 때문에 자동 설치 창이 막혀 있습니다.<br>아래 버튼을 누르면 <b>크롬으로 바로 열려</b> 한 번에 추가됩니다.</p>' +
+        '<a class="sheet__ok sheet__ok--primary" href="' + esc(chromeIntentUrl()) + '">크롬으로 열어 바로 추가</a>' +
+        '<p class="sheet__steps sheet__steps--tiny">※ 이미 크롬인데도 안 열리면 오른쪽 위 <b>⋮ → 설치 및 바로가기 만들기</b>를 눌러 주세요.</p>' +
+        '<button class="sheet__subbtn" type="button" data-sheet-close>닫기</button>';
+    } else {
+      bodyHtml =
+        '<p class="sheet__lead">' + esc(t('installLead')) + '</p>' +
+        '<p class="sheet__steps">' + (stepsFor(s) || '') + '</p>' +
+        '<button class="sheet__ok" type="button" data-sheet-close>' + esc(t('installClose')) + '</button>';
+    }
     el.innerHTML =
       '<div class="sheet__bg" data-sheet-close></div>' +
       '<div class="sheet__box" role="dialog" aria-modal="true" aria-labelledby="pwaSheetTitle" tabindex="-1">' +
-        '<p class="sheet__ico" aria-hidden="true">📲</p>' +
+        '<img class="sheet__logo" src="images/ep-home-logo.png?v=20261219c" alt="" width="64" height="64">' +
         '<h2 class="sheet__title" id="pwaSheetTitle">' + esc(t('install')) + '</h2>' +
-        '<p class="sheet__lead">' + esc(t('installLead')) + '</p>' +
-        '<p class="sheet__steps">' + (stepsFor(s) || '') + '</p>' +
-        '<button class="sheet__ok" type="button" data-sheet-close>' + esc(t('installClose')) + '</button>' +
+        bodyHtml +
       '</div>';
     el.hidden = false;
     document.documentElement.classList.add('sheet-open');
@@ -176,6 +212,12 @@
   document.addEventListener('click', function (e) {
     var target = e.target;
     if (!target || !target.closest) return;
+    if (target.closest('[data-install-native]')) {
+      e.preventDefault();
+      closeSheet();
+      startInstall();
+      return;
+    }
     if (target.closest('[data-install]')) {
       e.preventDefault();
       startInstall();
@@ -202,6 +244,15 @@
     e.preventDefault();
     deferred = e;
     document.documentElement.classList.add('can-install');
+    if (autoInstallPending) {
+      autoInstallPending = false;
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete('install');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (err) {}
+      openSheet({ native: true });
+    }
   });
 
   window.addEventListener('appinstalled', function () {
