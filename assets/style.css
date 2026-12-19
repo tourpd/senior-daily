@@ -2318,6 +2318,22 @@ body.is-pts-open { overflow: hidden; }
 }
 .storyboard__more[hidden] { display: none; }
 
+/* ── 공개 방문자·조회수 카운터 ─────────────────── */
+.ep-cnt {
+  display: flex; align-items: center; gap: 6px;
+  padding: 2px 14px 4px;
+  font-family: var(--ui); font-size: 12px; font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.ep-cnt[hidden] { display: none; }
+.ep-cnt b {
+  font-weight: 800; color: var(--coral-d);
+  font-variant-numeric: tabular-nums;
+}
+.ep-cnt__dot { opacity: .45; }
+
 @media print {
-  .pts, .ptsbanner, .storyboard { display: none !important; }
+  .pts, .ptsbanner, .storyboard, .ep-cnt { display: none !important; }
 }

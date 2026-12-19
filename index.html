@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="에브리데이 포스트">
 <link rel="preload" as="image" href="images/hero-quote.webp">
-<link rel="stylesheet" href="assets/style.css?v=20261218c1">
+<link rel="stylesheet" href="assets/style.css?v=20261219a1">
 </head>
 <body>
 <a class="skip" href="#deck">본문 바로가기</a>
@@ -95,6 +95,12 @@
       </div>
     </div>
 
+    <div class="ep-cnt" id="cnt" hidden aria-live="polite">
+      <span>오늘 방문자 <b id="cnt-day">-</b>명</span>
+      <span class="ep-cnt__dot" aria-hidden="true">·</span>
+      <span>누적 조회수 <b id="cnt-total">-</b>회</span>
+    </div>
+
     <nav class="chips" aria-label="코너 바로 가기">
       <button class="chip chip--home" id="homeBtn" type="button" aria-label="첫 장(오늘의 마음 한 줄)으로 가기" data-i18n-aria="homeTitle"><span aria-hidden="true">🏠</span> <span data-i18n="home">홈</span></button>
       <div class="chips__scroll" id="deckChips"></div>
@@ -162,5 +168,6 @@
 <script src="assets/points.js?v=20261218a1"></script>
 <script src="assets/app.js?v=20261218b9"></script>
 <script src="assets/pwa.js?v=20261218b3"></script>
+<script src="assets/counter.js?v=20261219a1"></script>
 </body>
 </html>
