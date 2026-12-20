@@ -291,8 +291,10 @@ a { color: var(--coral-d); }
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   min-height: 0;
+  min-width: 0;
+  overflow: hidden;
 }
-.card__head { padding: .9rem 1.15rem .1rem; }
+.card__head { padding: .9rem 1.15rem .1rem; min-width: 0; }
 .card__kicker {
   margin: 0 0 .12em;
   font-size: .68em; font-weight: 800; letter-spacing: .22em;
@@ -309,7 +311,7 @@ a { color: var(--coral-d); }
   font-size: .82em; line-height: 1.5; color: var(--ink-soft);
 }
 .card__body {
-  min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  min-height: 0; min-width: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding: .55rem 1.15rem 1rem;
   scrollbar-width: thin; scrollbar-color: #dccbaa transparent;
@@ -1137,9 +1139,9 @@ body.is-dragging-card { user-select: none; -webkit-user-select: none; cursor: gr
 }
 
 /* 📜 오늘의 역사 */
-.history { list-style: none; margin: .25em 0 0; padding: 0; display: grid; gap: .65em; }
+.history { list-style: none; margin: .25em 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .65em; min-width: 0; }
 .history__item {
-  margin: 0; padding: .7em .85em .75em;
+  margin: 0; padding: .7em .85em .75em; min-width: 0; max-width: 100%; overflow: hidden;
   background: #fffdf7; border: 1px solid var(--line); border-left: 4px solid var(--coral);
   border-radius: 6px 18px 18px 6px;
 }
@@ -2375,9 +2377,9 @@ body.is-pts-open { overflow: hidden; }
    2026-12-19 시각 보강 — 코너 인포그래픽 그림 · 비교 도표 · 역사 사진
    · 그림을 누르면 기존 그림 크게 보기(라이트박스, data-zoom)로 열립니다.
    ═══════════════════════════════════════════════════════════ */
-.card .epfig { margin: .7em 0 .85em; }
+.card .epfig { margin: .7em 0 .85em; min-width: 0; max-width: 100%; }
 .card .epfig img {
-  display: block; width: 100%; height: auto;
+  display: block; width: 100%; max-width: 100%; height: auto;
   border-radius: 16px; border: 1px solid var(--line);
   box-shadow: 0 12px 26px -20px rgba(70, 45, 12, .55);
   background: #fffaf0;
@@ -2387,9 +2389,9 @@ body.is-pts-open { overflow: hidden; }
   margin: .42em 0 0; font-size: .74em; line-height: 1.5; color: var(--ink-soft); text-align: center;
 }
 
-.card .histfig { margin: .35em 0 .65em; text-align: center; }
+.card .histfig { margin: .35em 0 .65em; text-align: center; min-width: 0; max-width: 100%; }
 .card .histfig img {
-  display: block; width: auto; max-width: 100%; max-height: 300px; height: auto; margin: 0 auto;
+  display: block; width: 100%; max-width: 100%; max-height: 300px; height: auto; margin: 0 auto; object-fit: contain;
   border-radius: 14px; border: 1px solid var(--line);
   box-shadow: 0 12px 26px -20px rgba(70, 45, 12, .55);
   background: #fff; cursor: zoom-in;
