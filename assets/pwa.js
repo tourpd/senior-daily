@@ -105,7 +105,7 @@
   function bannerHtml() {
     return '<div class="installbar" id="installBar">' +
       '<button class="installbar__go" type="button" data-install>' +
-        '<img class="installbar__logo" src="images/ep-home-logo.png?v=20261219c" alt="" width="34" height="34">' +
+        '<img class="installbar__logo" src="images/ep-home-logo.png?v=20261220a" alt="" width="34" height="34">' +
         '<span class="installbar__word"><b>' + esc(t('install')) + '</b><i>' + esc(t('installSub')) + '</i></span>' +
         '<span class="installbar__arrow" aria-hidden="true">›</span>' +
       '</button>' +
@@ -172,7 +172,7 @@
     el.innerHTML =
       '<div class="sheet__bg" data-sheet-close></div>' +
       '<div class="sheet__box" role="dialog" aria-modal="true" aria-labelledby="pwaSheetTitle" tabindex="-1">' +
-        '<img class="sheet__logo" src="images/ep-home-logo.png?v=20261219c" alt="" width="64" height="64">' +
+        '<img class="sheet__logo" src="images/ep-home-logo.png?v=20261220a" alt="" width="64" height="64">' +
         '<h2 class="sheet__title" id="pwaSheetTitle">' + esc(t('install')) + '</h2>' +
         bodyHtml +
       '</div>';
