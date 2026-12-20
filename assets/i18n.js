@@ -251,11 +251,11 @@ window.EPI18N = (function () {
       es: { kicker: 'Gratitud', title: 'Tres líneas de gratitud', sub: 'Empieza con tres gracias · escrito o en voz alta' }
     },
     news: {
-      ko: { kicker: '소식', title: '오늘의 소식 — 챙길 것 세 가지', sub: '나라 방침·혜택·지자체 소식과 따뜻한 이야기' },
-      en: { kicker: 'News', title: 'Today’s Three Things to Check', sub: 'Government benefits, local notices and warm stories' },
-      ja: { kicker: 'お知らせ', title: '今日の知っておきたい三つ', sub: '国の制度・自治体の支援と心温まる話' },
-      zh: { kicker: '消息', title: '今天要留意的三件事', sub: '国家政策·地方福利与暖心故事' },
-      es: { kicker: 'Noticias', title: 'Tres cosas que conviene saber hoy', sub: 'Ayudas del Estado, avisos locales e historias cálidas' }
+      ko: { kicker: '소식', title: '오늘의 소식 — 꼭 챙길 것', sub: '나라·지자체 혜택, 전통시장 나들이와 따뜻한 이야기' },
+      en: { kicker: 'News', title: 'Today’s News — What to Check', sub: 'Government and local benefits, a market outing and warm stories' },
+      ja: { kicker: 'お知らせ', title: '今日のお知らせ — 知っておきたいこと', sub: '国・自治体の支援、伝統市場の散策と心温まる話' },
+      zh: { kicker: '消息', title: '今日消息 — 要留意的事', sub: '国家·地方福利、传统市场一日游与暖心故事' },
+      es: { kicker: 'Noticias', title: 'Noticias de hoy — lo que conviene saber', sub: 'Ayudas del Estado y locales, paseo por un mercado e historias cálidas' }
     },
     kculture: {
       ko: { kicker: 'K-컬처', title: '🇰🇷 K-컬처 & K-힐링', sub: '한국 문화 · K-의료·한의학 · 시니어 건강·피부 · 힐링 코스 · 글로벌 문의' },
@@ -286,11 +286,11 @@ window.EPI18N = (function () {
       es: { kicker: 'Ejercicio', title: 'Ejercicio del día', sub: 'Una zona distinta cada día · tres movimientos de 30 s' }
     },
     learn: {
-      ko: { kicker: '배움', title: '배워보세요', sub: '동백꽃 따라 그리기 · 오늘의 고전 영어 명대사 · 4개국어 한 마디' },
-      en: { kicker: 'Learn', title: 'Let’s Learn', sub: 'Draw a camellia · a classic English line · a phrase in four languages' },
-      ja: { kicker: '学び', title: '学んでみましょう', sub: '椿の描き方 · 今日の英語の名句 · 四か国語のひとこと' },
-      zh: { kicker: '学习', title: '一起来学', sub: '画山茶花 · 今日英语名句 · 四种语言一句话' },
-      es: { kicker: 'Aprender', title: 'Vamos a aprender', sub: 'Dibuja una camelia · una frase clásica · una frase en cuatro idiomas' }
+      ko: { kicker: '배움', title: '배워보세요', sub: '따라 그리기 · 오늘의 고전 영어 명대사 · 4개국어 한 마디' },
+      en: { kicker: 'Learn', title: 'Let’s Learn', sub: 'Draw along · a classic English line · a phrase in four languages' },
+      ja: { kicker: '学び', title: '学んでみましょう', sub: 'お絵かき · 今日の英語の名句 · 四か国語のひとこと' },
+      zh: { kicker: '学习', title: '一起来学', sub: '一起画 · 今日英语名句 · 四种语言一句话' },
+      es: { kicker: 'Aprender', title: 'Vamos a aprender', sub: 'Dibuja · una frase clásica · una frase en cuatro idiomas' }
     },
     slang: {
       ko: { kicker: '세대이해', title: '젊은 세대 이해하기', sub: '요즘 노는 법·유행 + 오늘의 신조어' },
@@ -300,11 +300,11 @@ window.EPI18N = (function () {
       es: { kicker: 'Generaciones', title: 'Entender a los jóvenes', sub: 'Cómo se divierten hoy + jerga del día' }
     },
     listen: {
-      ko: { kicker: '책', title: '귀로 듣는 책 · 오늘의 시', sub: '윤동주 「서시」 · 옛이야기 「콩쥐팥쥐」' },
-      en: { kicker: 'Books', title: 'Books for the Ear · Today’s Poem', sub: 'Yun Dong-ju, “Prologue” · the old tale “Kongjwi and Patjwi”' },
-      ja: { kicker: '本', title: '耳で読む本 · 今日の詩', sub: '尹東柱「序詩」 · 昔話「コンジとパッチ」' },
-      zh: { kicker: '听书', title: '用耳朵读书 · 今日之诗', sub: '尹东柱《序诗》 · 老故事《豆女与饼女》' },
-      es: { kicker: 'Libros', title: 'Libros para el oído · poema del día', sub: 'Yun Dong-ju, «Preludio» · el cuento «Kongjwi y Patjwi»' }
+      ko: { kicker: '책', title: '귀로 듣는 책 · 오늘의 시', sub: '오늘의 시와 고전 낭독 · 손녀·손주 대화' },
+      en: { kicker: 'Books', title: 'Books for the Ear · Today’s Poem', sub: 'Today’s poem and a classic tale · read by two children' },
+      ja: { kicker: '本', title: '耳で読む本 · 今日の詩', sub: '今日の詩と古典朗読 · 孫娘・孫息子の会話' },
+      zh: { kicker: '听书', title: '用耳朵读书 · 今日之诗', sub: '今日之诗与古典朗读 · 孙辈对话' },
+      es: { kicker: 'Libros', title: 'Libros para el oído · poema del día', sub: 'Poema del día y un cuento clásico · diálogo de niños' }
     },
     food: {
       ko: { kicker: '밥상', title: '오늘은 뭐 먹을까?', sub: '제철 재료로 끓이는 1인분 건강 밥상' },
