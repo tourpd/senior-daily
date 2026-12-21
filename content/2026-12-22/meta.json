@@ -1,0 +1,295 @@
+{
+ "date": "2026-12-22",
+ "weekday": "화",
+ "no": 6,
+ "label": "제6호",
+ "quote": {
+  "text": "동지 지나 열흘이면 해가 노루꼬리만큼씩 길어진다.",
+  "author": "한국 속담",
+  "note": "오늘은 일 년 중 낮이 가장 짧고 밤이 가장 긴 동지입니다. 노루의 꼬리는 흔적만 남아 있을 만큼 짧아 ‘아주 조금’을 뜻합니다. 가장 긴 밤을 지났으니 오늘부터 낮이 노루꼬리만큼씩 길어집니다. 조급해하지 말고 오늘 하루의 작은 변화부터 반겨 보시기 바랍니다.",
+  "source": "국립민속박물관 한국민속대백과사전 「동지 지나 열흘이면 해가 노루꼬리만큼씩 길어진다」에 실린 속담을 그대로 옮긴 것입니다.",
+  "i18n": {
+   "en": {
+    "text": "Ten days past the winter solstice, the daylight grows by a roe deer's tail.",
+    "note": "Today is the winter solstice, the shortest day and longest night of the year. A roe deer's tail is barely a stub, so 'a roe deer's tail' means a very small amount. The longest night has passed, and from today the daylight grows a tiny bit each day. Take heart from the small changes of an ordinary day.",
+    "source": "A Korean proverb, as recorded in the Encyclopedia of Korean Folklore (National Folk Museum of Korea).",
+    "author": "Korean proverb"
+   },
+   "ja": {
+    "text": "冬至から十日過ぎれば、日が鹿の尾ほどの分ずつ長くなる。",
+    "note": "今日は一年で昼が最も短く、夜が最も長い冬至です。ノロの尾は跡だけが残るほど短く、「ほんの少し」という意味です。最も長い夜を越えたので、今日から昼が少しずつ長くなります。小さな変化から喜んでみてください。",
+    "source": "韓国の昔のことわざ。国立民俗博物館『韓国民俗大百科事典』「동지 지나 열흘이면 해가 노루꼬리만큼씩 길어진다」より。",
+    "author": "韓国の諺"
+   },
+   "zh": {
+    "text": "冬至过后十天，白天会一点一点地变长，就像狍子的尾巴那么短。",
+    "note": "今天是冬至，是一年中白天最短、黑夜最长的一天。狍子的尾巴短得几乎看不见，所以说‘像狍子尾巴那么长’就是‘一点点’。最长的夜已经过去，从今天起白天会一点点变长。请从平凡日子里的小小变化开始感到欣慰吧。",
+    "source": "韩国谚语，见韩国国立民俗博物馆《韩国民俗大百科事典》。",
+    "author": "韩国谚语"
+   },
+   "es": {
+    "text": "Pasados diez días del solsticio de invierno, el día crece cada jornada otro poquito, como la cola de un corzo.",
+    "note": "Hoy es el solsticio de invierno, el día más corto y la noche más larga del año. La cola del corzo es apenas un muñón, así que 'como la cola de un corzo' quiere decir 'muy poquito'. Ya pasó la noche más larga: desde hoy la luz del día crece un poco cada día. Alégrese de los pequeños cambios de un día cualquiera.",
+    "source": "Refrán coreano recogido en la Gran Enciclopedia del Folclore Coreano (Museo Nacional de Folclore de Corea).",
+    "author": "Refrán coreano"
+   }
+  }
+ },
+ "lead": {
+  "label": "창간사 · 편집장의 말",
+  "paragraphs": [
+   "2026년 12월 17일, 어른을 위한 신문 한 장이 처음 여러분께 찾아갔습니다. 이름은 <strong>「에브리데이 포스트」</strong>입니다. 뉴스도 있고 급한 소식도 있지만, 이 신문은 조금 다릅니다. 읽고 나면 몸이 조금 가벼워지고, 손이 조금 근질거리고, 오늘 하루가 조금 기다려지는 그런 신문입니다.",
+   "길게 내리지 않습니다. <strong>한 화면에 한 가지씩</strong>, 모두 열일곱 장입니다. 화면을 손가락으로 좌우로 밀거나, 아래의 <strong>‘다음’</strong> 단추를 누르면 다음 장이 넘어옵니다. 마지막 장에서 한 번 더 누르면 다시 첫 장으로 돌아옵니다. 위의 코너 이름(명언·감사일기·소식·역사…)을 누르면 그 장으로 바로 갑니다.",
+   "글씨가 작으면 위의 <strong>‘글자 크게’</strong>를 눌러 주십시오. 혼자 보기 아까운 날에는 각 장 아래의 <strong>‘친구에게 보내기’</strong>로 한 장 보내 주십시오. 아침마다 <strong>세 줄 감사 일기</strong>를 먼저 적어 보시고, 그날그날 챙기실 <strong>소식 네 가지</strong>도 함께 보십시오. 오늘도 건강하십시오."
+  ]
+ },
+ "sections": [
+  {
+   "id": "gratitude",
+   "kicker": "감사일기",
+   "file": "13-gratitude.html",
+   "title": "세 줄 미리 감사 일기",
+   "sub": "동지 아침에 먼저 감사 세 줄 · 말로 써도 됩니다",
+   "shareText": "오늘의 세 줄 감사 일기",
+   "hero": "images/hero-gratitude.webp",
+   "heroAlt": "아침 햇살이 드는 나무 책상 위에 펼친 일기장과 따뜻한 차 한 잔, 붉은 동백꽃 한 송이",
+   "num": "01"
+  },
+  {
+   "id": "news",
+   "kicker": "소식",
+   "file": "14-news.html",
+   "title": "오늘의 소식 — 화요일 챙길 것 네 가지",
+   "sub": "동지·주말 한파 · 국가건강검진 12/31 마감 · 연말 마감 혜택 · 2027 농사 지원사업 접수",
+   "shareText": "오늘 챙겨야 할 소식 네 가지",
+   "hero": "images/hero-news.webp",
+   "heroAlt": "큰 활자를 펼친 신문과 돋보기, 따뜻한 차가 놓인 나무 식탁",
+   "num": "02"
+  },
+  {
+   "id": "kculture",
+   "kicker": "K-컬처",
+   "file": "17-kculture.html",
+   "title": "🇰🇷 K-컬처 & K-힐링",
+   "sub": "한국 문화 · K-의료·한의학 · 시니어 건강·피부 · 힐링 코스 · 글로벌 문의",
+   "shareText": "K-컬처 & K-힐링 — 한국 문화·건강·힐링 코스와 글로벌 문의",
+   "hero": "images/hero-kculture.webp",
+   "heroAlt": "따뜻한 한옥 마루에 놓인 차 한 잔과 온천 김이 피어오르는 한국 전통 웰니스 그림",
+   "num": "03"
+  },
+  {
+   "id": "history",
+   "num": "04",
+   "kicker": "역사",
+   "file": "03-history.html",
+   "title": "📜 오늘의 역사",
+   "sub": "국내·해외·인류사 4건 · 연도와 사실을 확인한 오늘의 역사",
+   "shareText": "오늘의 역사 — 12월 22일, 세계와 우리가 함께 걸어온 길",
+   "hero": "images/hero-history.webp",
+   "heroAlt": "지구본과 역사책, 연표가 있는 따뜻한 서재에서 손짓하며 이야기하는 안경 쓴 30대 남자 역사 선생님"
+  },
+  {
+   "id": "art",
+   "num": "05",
+   "kicker": "명화",
+   "file": "11-art.html",
+   "title": "오늘의 명화 큐레이터",
+   "sub": "매일 한 점 · 큐레이터의 삼 분 감상",
+   "shareText": "오늘의 명화 한 점과 큐레이터의 해설",
+   "hero": "images/art-starry-night.webp",
+   "heroAlt": "별이 소용돌이치는 밤하늘 아래 잠든 마을과 사이프러스 나무",
+   "focus": true
+  },
+  {
+   "id": "exercise",
+   "num": "06",
+   "kicker": "운동",
+   "file": "01-exercise.html",
+   "title": "요일별 맞춤 운동",
+   "sub": "화요일 — 허벅지와 엉덩이를 튼튼하게 하는 대근육 운동",
+   "shareText": "화요일 허벅지·엉덩이 대근육 운동 3동작",
+   "hero": "images/hero-exercise-legs.webp",
+   "heroAlt": "의자에 앉아 한쪽 다리를 쭉 뻗어 올리며 다리 운동을 하는 밝은 표정의 30대 여자 체조 선생님",
+   "youtubeId": ""
+  },
+  {
+   "id": "learn",
+   "num": "07",
+   "kicker": "배움",
+   "file": "02-learn.html",
+   "title": "배워보세요",
+   "sub": "오늘의 고전 영어 명대사 · 4개국어 한 마디 · 동지 팥죽 따라 그리기",
+   "shareText": "오늘의 영어 명대사, 4개국어 한 마디, 동지 팥죽 그리기",
+   "hero": "images/hero-learn.webp",
+   "heroAlt": "따뜻한 식탁에서 색연필로 그림을 함께 그리는 젊은 선생님 두 사람"
+  },
+  {
+   "id": "slang",
+   "kicker": "세대이해",
+   "file": "15-slang.html",
+   "title": "젊은 세대 이해하기",
+   "sub": "요즘 노는 법·유행 + 오늘의 신조어",
+   "shareText": "요즘 젊은이들은 이렇게 놀아요 + 오늘의 신조어",
+   "hero": "images/hero-slang.webp",
+   "heroAlt": "30대 젊은 여자 선생님 두 명이 휴대폰 화면을 함께 보며 웃고 이야기하는 따뜻한 그림",
+   "num": "08"
+  },
+  {
+   "id": "listen",
+   "num": "09",
+   "kicker": "책",
+   "file": "03-listen.html",
+   "title": "귀로 듣는 책 · 오늘의 시",
+   "sub": "에밀리 디킨슨 「희망은 깃털 달린 것」 · 고전 낭독 「브레멘 음악대」(손녀·손주 대화)",
+   "shareText": "소리로 듣는 에밀리 디킨슨의 시와 옛이야기",
+   "hero": "images/hero-listen.webp",
+   "heroAlt": "창가 안락의자에 앉아 차를 곁에 두고 눈을 감은 채 이야기를 듣는 30대 남자 선생님"
+  },
+  {
+   "id": "food",
+   "num": "10",
+   "kicker": "밥상",
+   "file": "04-food.html",
+   "title": "오늘은 뭐 먹을까?",
+   "sub": "동지 — 팥과 찹쌀로 끓이는 10분 팥죽 한 그릇",
+   "shareText": "동지 팥죽 1인분 10분 레시피",
+   "hero": "images/hero-food.webp",
+   "heroAlt": "뚝배기에 끓는 국 한 그릇 — 건더기와 대파가 보이고 김이 모락모락 나는 모습"
+  },
+  {
+   "id": "style",
+   "num": "11",
+   "kicker": "스타일",
+   "file": "09-style.html",
+   "title": "오늘의 스타일 코디",
+   "sub": "월요일~주말 3룩 — 한파 보온 · 나들이 · 연말 모임",
+   "shareText": "오늘의 스타일 코디",
+   "hero": "images/style-winter.webp",
+   "heroAlt": "겨울 외출 차림의 30대 남자 선생님 전신 그림",
+   "focus": true
+  },
+  {
+   "id": "photo",
+   "num": "12",
+   "kicker": "추억사진",
+   "file": "05-photo.html",
+   "title": "내 사진, 그 시절로 한 장",
+   "sub": "혼자 한 장, 둘이 두 장 · 겨울·연말 글귀 · 이 기기 안에서만",
+   "shareText": "내 사진으로 만드는 추억 사진",
+   "hero": "images/hero-photo.webp",
+   "heroAlt": "오래된 사진첩과 옛 가족사진을 들여다보는 모습",
+   "focus": true
+  },
+  {
+   "id": "omok",
+   "num": "13",
+   "kicker": "오목",
+   "file": "10-omok.html",
+   "title": "오목 한판",
+   "sub": "컴퓨터와 한판 · 이기면 급수가 오릅니다 (제5호 시즌)",
+   "shareText": "컴퓨터와 오목 한판",
+   "hero": "images/hero-omok.webp",
+   "heroAlt": "바둑판과 흑백 돌, 돌을 놓는 손",
+   "focus": true,
+   "layout": "board"
+  },
+  {
+   "id": "playground",
+   "num": "14",
+   "kicker": "놀이터",
+   "file": "06-playground.html",
+   "title": "두뇌 놀이터",
+   "sub": "가로세로 · 칠교놀이 · 산수 · 기억력 꼬리물기",
+   "shareText": "오늘의 두뇌 놀이터 — 칠교·산수·기억력",
+   "hero": "images/hero-quiz.webp",
+   "heroAlt": "알록달록한 칠교 조각과 색종이 놀이",
+   "focus": true,
+   "layout": "board"
+  },
+  {
+   "id": "companion",
+   "num": "15",
+   "kicker": "반려·식물",
+   "file": "16-companion.html",
+   "title": "반려동물 · 반려식물",
+   "sub": "화요일은 고양이 날 — 겨울 물그릇·숨기·밤 놀이와 접종 계산기",
+   "shareText": "겨울 고양이 돌보기와 접종 계산기",
+   "hero": "images/hero-companion.webp",
+   "heroAlt": "햇살 드는 거실 마루에 나란히 앉은 강아지와 고양이, 옆에 놓인 산세베리아·스파티필름·몬스테라 화분"
+  }
+ ],
+ "crossword": {
+  "title": "동지 아침 낱말 퀴즈",
+  "size": 5,
+  "grid": [
+   "동시.시계",
+   "지도.장기"
+  ],
+  "clues": {
+   "동시": "같은 때. ‘동시에’처럼 같은 시간에 함께 일어나는 것을 이릅니다.",
+   "시계": "시간을 알려 주는 물건. 손목에 차기도 하고 벽에 걸기도 합니다.",
+   "지도": "땅의 모양과 길, 고장을 그려 놓은 그림.",
+   "장기": "오래 쓰는 것. 또는 ‘장기 자랑’처럼 오래 견디는 힘. 장기 두는 놀이와도 같은 소리입니다.",
+   "동지": "일 년 중 낮이 가장 짧고 밤이 가장 긴 절기. 팥죽을 쑤어 먹는 날입니다.",
+   "시도": "어떤 일을 해 볼 만하다고 생각하여 해 봄.",
+   "시장": "물건을 사고파는 곳. ‘전통시장’처럼 씁니다.",
+   "계기": "어떤 일이 일어나게 하는 실마리나 기회."
+  }
+ },
+ "styleLooks": [
+  {
+   "id": "winter",
+   "name": "한파 월요일 보온 룩",
+   "emoji": "❄️",
+   "image": "images/style-winter.webp",
+   "colors": [
+    "#E8A33D",
+    "#F6EEDC",
+    "#3D4C5C"
+   ],
+   "when": "한파 아침 외출, 병원 가는 날, 이른 아침 시장 보기, 눈발 오는 날",
+   "hair": "귀를 덮는 니트 모자. 머리가 눌리지 않게 조금 헐렁한 사이즈가 좋습니다.",
+   "outer": "무릎 위까지 오는 가벼운 패딩. 겨자색이나 밤색을 고르면 어두운 겨울 거리에서도 잘 보입니다.",
+   "top": "목이 긴 기모 니트 위에 크림색 울 머플러를 한 번 감고, 앞은 푹 여밉니다.",
+   "acc": "손잡이 가방보다 가벼운 크로스백. 장갑은 손끝이 잘 움직이는 니트 장갑으로.",
+   "shoes": "미끄럽지 않은 밑창의 방한 부츠. 양말은 발목까지 올라오는 기모 양말을 신습니다.",
+   "tip": "겉옷은 한 겹, 속은 얇게 두 겹. 실내에 들어가서 벗기 쉬운 구성이 가장 좋습니다."
+  },
+  {
+   "id": "outing",
+   "name": "겨울 주말 나들이 룩",
+   "emoji": "🌿",
+   "image": "images/style-outing.webp",
+   "colors": [
+    "#E7D8BE",
+    "#8FA98B",
+    "#FFFDF8"
+   ],
+   "when": "가까운 전통시장 나들이, 강변 산책, 토요일 오전 볼일",
+   "hair": "짧게 다듬은 머리에 작은 헤어핀 하나. 바람이 세면 귀가 덮이는 니트 모자를 더합니다.",
+   "outer": "가벼운 베이지 카디건이나 누빔 조끼. 무거운 코트보다 움직이기 편합니다.",
+   "top": "아이보리 면 셔츠나 부드러운 니트. 목이 답답하면 브이넥으로.",
+   "acc": "세이지빛 스카프를 목에 한 번만 둘러 주세요. 손목에는 가벼운 시계 하나면 충분합니다.",
+   "shoes": "쿠션 좋고 밑창이 무늬진 흰색 운동화. 발등이 높으면 벨크로(찍찍이) 신발이 편합니다.",
+   "tip": "색은 세 가지까지만. 크림·세이지·베이지로 맞추면 어떤 옷장에서도 어색하지 않습니다."
+  },
+  {
+   "id": "meeting",
+   "name": "연말 모임·성탄 단정 룩",
+   "emoji": "🕯️",
+   "image": "images/style-meeting.webp",
+   "colors": [
+    "#2C3E5C",
+    "#A9C3DA",
+    "#8A6A45"
+   ],
+   "when": "연말 친구 모임, 성탄 식사, 가족 모임, 경조사",
+   "hair": "깔끔하게 빗어 넘기고, 옆머리는 짧게 정돈합니다. 흰머리는 그대로 두어도 좋습니다.",
+   "outer": "남색 재킷 한 벌. 어깨선이 살아 있으면 등이 곧아 보입니다. 실내가 따뜻하면 재킷만 벗어도 단정합니다.",
+   "top": "옅은 하늘색 셔츠에 단추 두 개만 열고, 속에 흰 러닝셔츠를 받칩니다.",
+   "acc": "손목의 시계와 어두운 색 허리띠. 안경은 깨끗이 닦아 주세요. 넥타이는 없어도 됩니다.",
+   "shoes": "가벼운 갈색 로퍼나 깔끔한 단화. 굽이 2cm 이하인 것이 오래 서 있어도 편합니다.",
+   "tip": "연말 자리에는 밝은 색 셔츠가 얼굴을 환하게 보이게 합니다. 주머니에는 손수건 한 장."
+  }
+ ]
+}
