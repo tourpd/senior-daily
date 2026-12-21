@@ -29,13 +29,21 @@ case "$body" in
   *) echo "$(printf '%-58s' 'K-컬처 5개 국어')" "MISSING" ;;
 esac
 case "$body" in
-  *'"id": "game2048"'*) echo "$(printf '%-58s' '에브리데이 2048 코너 데이터')" "OK" ;;
-  *'"id":"game2048"'*) echo "$(printf '%-58s' '에브리데이 2048 코너 데이터')" "OK" ;;
-  *) echo "$(printf '%-58s' '에브리데이 2048 코너 데이터')" "MISSING" ;;
+  *'"id": "game2048"'*) echo "$(printf '%-58s' '아미65 2048 코너 데이터')" "OK" ;;
+  *'"id":"game2048"'*) echo "$(printf '%-58s' '아미65 2048 코너 데이터')" "OK" ;;
+  *) echo "$(printf '%-58s' '아미65 2048 코너 데이터')" "MISSING" ;;
 esac
 case "$body" in
-  *'data-g="rankList"'*) echo "$(printf '%-58s' '아미65 2048 TOP 30 랭킹 판·런칭 이벤트 배너')" "OK" ;;
-  *) echo "$(printf '%-58s' '아미65 2048 TOP 30 랭킹 판·런칭 이벤트 배너')" "MISSING" ;;
+  *'rankList'*) echo "$(printf '%-58s' '아미65 2048 TOP 30 랭킹 판')" "OK" ;;
+  *) echo "$(printf '%-58s' '아미65 2048 TOP 30 랭킹 판')" "MISSING" ;;
+esac
+case "$body" in
+  *'런칭 4주 한정'*) echo "$(printf '%-58s' '아미65 2048 런칭 4주 이벤트 배너')" "OK" ;;
+  *) echo "$(printf '%-58s' '아미65 2048 런칭 4주 이벤트 배너')" "MISSING" ;;
+esac
+case "$body" in
+  *'아미65 500ml'*) echo "$(printf '%-58s' '256 아미65 500ml 진화 타일')" "OK" ;;
+  *) echo "$(printf '%-58s' '256 아미65 500ml 진화 타일')" "MISSING" ;;
 esac
 case "$body" in
   *'"id": "history"'*) echo "$(printf '%-58s' '오늘의 역사 코너 데이터')" "OK" ;;
