@@ -29,6 +29,15 @@ case "$body" in
   *) echo "$(printf '%-58s' 'K-컬처 5개 국어')" "MISSING" ;;
 esac
 case "$body" in
+  *'"id": "game2048"'*) echo "$(printf '%-58s' '에브리데이 2048 코너 데이터')" "OK" ;;
+  *'"id":"game2048"'*) echo "$(printf '%-58s' '에브리데이 2048 코너 데이터')" "OK" ;;
+  *) echo "$(printf '%-58s' '에브리데이 2048 코너 데이터')" "MISSING" ;;
+esac
+case "$body" in
+  *'data-g="rankList"'*) echo "$(printf '%-58s' '아미65 2048 TOP 30 랭킹 판·런칭 이벤트 배너')" "OK" ;;
+  *) echo "$(printf '%-58s' '아미65 2048 TOP 30 랭킹 판·런칭 이벤트 배너')" "MISSING" ;;
+esac
+case "$body" in
   *'"id": "history"'*) echo "$(printf '%-58s' '오늘의 역사 코너 데이터')" "OK" ;;
   *'"id":"history"'*) echo "$(printf '%-58s' '오늘의 역사 코너 데이터')" "OK" ;;
   *) echo "$(printf '%-58s' '오늘의 역사 코너 데이터')" "MISSING" ;;
@@ -51,6 +60,17 @@ case "$body" in
   *) echo "$(printf '%-58s' '꽃꽂이 코너 제거됨')" "OK" ;;
 esac
 check "$BASE/assets/i18n.js" "5개 국어 사전"
+check "$BASE/assets/game2048.js" "아미65 2048 스크립트"
+check "$BASE/images/hero-2048.webp" "아미65 2048 카드 그림"
+check "$BASE/images/ami65-bottle-140.webp" "아미65 실물 병 그림"
+g2048js=$(curl -s -L --max-time 25 "$BASE/assets/game2048.js")
+for pair in 'ranking_2048_list|아미65 2048 랭킹 조회(TOP 30)' 'ranking_2048_submit|아미65 2048 랭킹 제출' '런칭 4주 한정|런칭 4주 이벤트 배너 문구'; do
+  pat=${pair%%|*}; label=${pair##*|}
+  case "$g2048js" in
+    *"$pat"*) echo "$(printf '%-52s' "game2048.js · $label")" "OK" ;;
+    *) echo "$(printf '%-52s' "game2048.js · $label")" "MISSING" ;;
+  esac
+done
 check "$BASE/assets/inquiry.js" "글로벌 문의 접수처 설정"
 check "$BASE/assets/points.js" "포인트 지갑·사연·라디오 퀴즈 서버 설정"
 i18n=$(curl -s -L --max-time 25 "$BASE/assets/i18n.js")

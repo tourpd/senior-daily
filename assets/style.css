@@ -2083,6 +2083,302 @@ body.is-omok-fs-open { overflow: hidden; }
 .toast { z-index: 1200; }
 
 /* ═══════════════════════════════════════════════════════════
+   🎮 에브리데이 2048 — 카드 안 판 · 전용 전체화면 · TOP 10 랭킹 · 1등 선물
+   ═══════════════════════════════════════════════════════════ */
+.g2048 { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; font-family: var(--ui); }
+.g2048 [hidden] { display: none !important; }
+
+.g2048__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.g2048__id { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.g2048__brand {
+  font-family: var(--serif); font-size: 1rem; font-weight: 800; letter-spacing: -.02em;
+  color: #7a4f05; white-space: nowrap;
+}
+.g2048__tier {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: var(--ink); color: #ffe082; font-size: .72rem; font-weight: 800; white-space: nowrap;
+}
+.g2048__scores { display: flex; gap: 6px; margin-left: auto; }
+.g2048__score {
+  background: #fff; border: 1.5px solid var(--line-2); border-radius: 12px;
+  padding: 4px 10px; min-width: 68px; text-align: center; position: relative; line-height: 1.15;
+}
+.g2048__score .k { display: block; font-size: .58rem; font-weight: 700; color: var(--ink-soft); }
+.g2048__score b { font-size: 1.1rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.g2048__pop {
+  position: absolute; right: 8px; top: -12px;
+  font-size: .78rem; font-weight: 800; color: var(--coral-d); pointer-events: none;
+  animation: g2048Pop .6s ease-out forwards;
+}
+@keyframes g2048Pop { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-18px); } }
+
+.g2048__progress {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .76rem; color: var(--ink-soft);
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px;
+}
+.g2048__progress strong { color: var(--coral-d); }
+.g2048__bar { flex: 1 1 auto; min-width: 36px; height: 7px; background: #eadfca; border-radius: 999px; overflow: hidden; }
+.g2048__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--mustard), var(--coral)); border-radius: 999px; transition: width .25s ease; }
+
+/* 아미65 완성 토스트 — 게임판 위 상단에 잠깐 띄웁니다 */
+.g2048__toast {
+  align-self: center; margin: -2px auto 0; padding: 7px 14px; border-radius: 999px;
+  background: linear-gradient(180deg, #2a231b, #4d3d27); color: #ffe082;
+  font-size: .82rem; font-weight: 800; text-align: center; max-width: 100%;
+  box-shadow: 0 10px 24px -14px rgba(40, 25, 8, .9), 0 0 0 1.5px rgba(255, 214, 90, .6) inset;
+}
+.g2048__toast.is-show { animation: g2048ToastIn .28s ease-out; }
+@keyframes g2048ToastIn { 0% { opacity: 0; transform: translateY(-8px) scale(.94); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+
+.g2048__controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.g2048__btn {
+  flex: 1 1 auto; min-height: 40px; padding: 0 .7em;
+  border: 1.5px solid var(--line-2); border-radius: 12px; background: #fff; color: var(--ink);
+  font-family: var(--ui); font-size: .82rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .08s ease, background .15s ease;
+}
+.g2048__btn:active { transform: scale(.96); background: #f5ecdc; }
+.g2048__btn:disabled { opacity: .42; cursor: not-allowed; }
+.g2048__btn--primary { background: linear-gradient(180deg, #f0704f, #dc4c31); border-color: #d9553a; color: #fff; }
+.g2048__btn--primary:active { background: #b73d25; }
+.g2048__btn--gold { background: #fff3d6; border-color: #e4b95b; color: #7a4f05; flex: 0 1 auto; }
+.g2048__btn--fs { background: #eef5ee; border-color: #b8d3bd; color: var(--sage-d); }
+button.g2048__btn:focus-visible, .g2048__dpad button:focus-visible,
+.g2048__nick input:focus-visible, .g2048fs__exit:focus-visible, .g2048fs__btn:focus-visible {
+  outline: 2px solid var(--coral); outline-offset: 2px;
+}
+
+.g2048__confirm {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 10px; border: 1.5px solid #e5b438; border-radius: 12px; background: #fff3e0;
+  font-size: .8rem; font-weight: 700;
+}
+.g2048__confirmbtns { display: flex; gap: 6px; margin-left: auto; }
+.g2048__confirm .g2048__btn { min-height: 36px; flex: 0 0 auto; }
+
+.g2048__boardwrap {
+  position: relative; width: min(100%, 330px); margin: 0 auto; aspect-ratio: 1 / 1; padding: 8px;
+  background: #b8ad9b; border-radius: 16px; touch-action: none;
+  box-shadow: 0 10px 22px -14px rgba(31, 36, 32, .55);
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.g2048__gridbg { position: absolute; inset: 8px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 8px; }
+.g2048__gridbg i { display: block; background: #cfc5b5; border-radius: 10px; }
+.g2048__tiles { position: absolute; inset: 8px; pointer-events: none; }
+.g2048__tile {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.03em;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .12); transition: transform .11s ease-in-out;
+}
+.g2048__tile.is-new { animation: g2048Appear .16s ease-out; }
+.g2048__tile.is-merged { animation: g2048Pop2 .18s ease-out; }
+@keyframes g2048Appear { 0% { opacity: 0; scale: 0.6; } 100% { opacity: 1; scale: 1; } }
+@keyframes g2048Pop2 { 0% { scale: 1; } 50% { scale: 1.14; } 100% { scale: 1; } }
+.g2048__tile--2    { background: #faf6ee; color: #3d3830; }
+.g2048__tile--4    { background: #f1e6ce; color: #3d3830; }
+.g2048__tile--8    { background: #f2b179; color: #fff; }
+.g2048__tile--16   { background: #ec8d54; color: #fff; }
+.g2048__tile--32   { background: #e36b42; color: #fff; }
+.g2048__tile--64   { background: #ce4b29; color: #fff; }
+.g2048__tile--128  { background: #e8c054; color: #fff; }
+.g2048__tile--1024 { background: linear-gradient(160deg, #3d8e62 0%, #2d6e49 55%, #1b4d3e 100%); color: #ffe082; }
+.g2048__tile--2048 { background: linear-gradient(160deg, #ffe58a 0%, #e8b62b 40%, #c8890f 75%, #7a4f05 100%); color: #3b2600; box-shadow: 0 0 20px rgba(217, 155, 28, .65), inset 0 0 0 2px rgba(255, 255, 255, .6); }
+.g2048__tile--big  { background: linear-gradient(160deg, #3a3322 0%, #1f2420 55%, #0d0f0d 100%); color: #ffe066; box-shadow: 0 0 22px rgba(201, 91, 43, .6), inset 0 0 0 2px rgba(255, 214, 90, .45); }
+
+/* 아미65 진화 타일 (256 아미65 500ml · 512 1L · 1024 5L · 2048 마스터 · 4096+ 전설)
+   글자를 가장 크게, 숫자는 작게 — 한눈에 읽히게 하고 실물 병은 옅은 물결 그림으로 */
+.g2048__tile--named { flex-direction: column; gap: 0; line-height: 1.04; }
+.g2048__tile--named::before {
+  content: ""; position: absolute; right: -2%; bottom: -2%; width: 58%; height: 58%;
+  background: url("../images/ami65-bottle-140.webp") center/contain no-repeat;
+  opacity: .24; pointer-events: none;
+}
+.g2048__tile--named .g2048__t-main, .g2048__tile--named .g2048__t-sub, .g2048__tile--named .g2048__t-num {
+  position: relative; z-index: 1; font-weight: 800; letter-spacing: -.045em; white-space: nowrap;
+}
+.g2048__tile--named .g2048__t-sub { font-weight: 800; }
+.g2048__tile--named .g2048__t-num { opacity: .82; font-weight: 700; letter-spacing: 0; }
+.g2048__tile--256 { background: linear-gradient(160deg, #f9de7a 0%, #edb631 55%, #d99b1c 100%); color: #4a2f00; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55), 0 3px 8px rgba(180, 120, 10, .35); }
+.g2048__tile--512 { background: linear-gradient(160deg, #f4c04b 0%, #de9520 60%, #bf6f0b 100%); color: #fff; text-shadow: 0 1px 2px rgba(120, 70, 0, .45); }
+
+/* 128 + 128 → 256 아미65 500ml 완성! 황금 파동과 별 반짝임 */
+.g2048__tile.is-burst {
+  z-index: 3;
+  animation: g2048Burst .95s cubic-bezier(.2, .8, .3, 1) both;
+}
+@keyframes g2048Burst {
+  0% { box-shadow: 0 0 0 0 rgba(255, 214, 90, .95), 0 0 0 0 rgba(255, 255, 255, .9); }
+  35% { scale: 1.16; box-shadow: 0 0 0 6px rgba(255, 214, 90, .55), 0 10px 26px rgba(232, 170, 40, .85); }
+  100% { scale: 1; box-shadow: 0 0 22px rgba(217, 155, 28, .85), 0 0 0 10px rgba(255, 214, 90, 0); }
+}
+.g2048__tile.is-burst::after {
+  content: "✨"; position: absolute; top: 2%; right: 4%; z-index: 2;
+  font-size: .95em; line-height: 1; pointer-events: none;
+  animation: g2048Spark .95s ease-out both;
+}
+@keyframes g2048Spark {
+  0% { opacity: 0; scale: .4; rotate: -20deg; }
+  30% { opacity: 1; scale: 1.15; }
+  100% { opacity: 0; scale: 1.5; rotate: 25deg; }
+}
+
+.g2048__overlay {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px; text-align: center; border-radius: 16px; background: rgba(253, 246, 233, .95);
+}
+.g2048__overlay h3 { margin: 0; font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
+.g2048__overlay p { margin: 0; font-size: .78rem; line-height: 1.5; color: var(--ink-soft); white-space: pre-line; }
+.g2048__ovbtns { display: flex; gap: 8px; width: 100%; max-width: 260px; }
+
+.g2048__dpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: min(100%, 210px); margin: 0 auto; }
+.g2048__dpad button {
+  min-height: 44px; border: 1.5px solid var(--line-2); border-radius: 12px; background: #fff;
+  color: var(--ink); font-size: 1.15rem; font-weight: 800; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.g2048__dpad button:active { background: #e9e0ce; transform: scale(.95); }
+.g2048__hint { margin: -2px 0 0; text-align: center; font-size: .68rem; line-height: 1.45; color: var(--ink-faint); }
+
+.g2048__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.g2048__stats > div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 4px; text-align: center; }
+.g2048__stats span { display: block; font-size: .62rem; color: var(--ink-soft); }
+.g2048__stats b { font-size: .88rem; font-weight: 800; color: var(--ink); }
+
+/* 아미65 바로 보기 — 게임판 아래 한 줄 CTA (플레이를 가리지 않는 작은 링크 단추) */
+.g2048__cta {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 44px; padding: 0 12px; border-radius: 14px;
+  border: 1.5px solid #e1c58c; background: #fffaf0; color: #6b4004;
+  font-family: var(--ui); font-size: .86rem; font-weight: 800; text-decoration: none;
+  -webkit-tap-highlight-color: transparent; transition: background .15s ease;
+}
+.g2048__cta:hover { background: #fff3d6; border-color: #d99b1c; }
+.g2048__cta:active { transform: scale(.985); }
+.g2048__cta-ico { width: 24px; height: 24px; border-radius: 6px; background: #fff; object-fit: contain; }
+.g2048__cta i { font-style: normal; color: var(--coral-d); }
+
+.g2048__prize {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 3px; padding: 11px 12px; border-radius: 16px;
+  background: linear-gradient(135deg, #fff3d6 0%, #ffe7c2 55%, #ffd9b0 100%);
+  border: 1.5px solid #e9c070; box-shadow: 0 10px 22px -18px rgba(120, 70, 10, .8);
+}
+.g2048__prize::after {
+  content: "🏆"; position: absolute; right: 8px; bottom: -10px;
+  font-size: 2.6rem; opacity: .14; transform: rotate(-12deg); pointer-events: none;
+}
+.g2048__prize-title { position: relative; z-index: 1; font-size: .9rem; font-weight: 800; color: #6b4004; line-height: 1.4; }
+.g2048__prize-note { position: relative; z-index: 1; font-size: .72rem; font-weight: 700; color: #9a5d09; line-height: 1.45; }
+.g2048__prize-detail { position: relative; z-index: 1; font-size: .66rem; line-height: 1.45; color: #8a6a33; }
+
+.g2048__rank { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 12px; }
+.g2048__rank-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.g2048__rank-head h3 { margin: 0; font-family: var(--serif); font-size: 1rem; color: var(--ink); }
+.g2048__week { font-size: .66rem; font-weight: 700; color: var(--ink-soft); }
+.g2048__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.g2048__row {
+  display: grid; grid-template-columns: 1.7em minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 10px; background: #fffaf0; border: 1px solid #f2e7d2; font-size: .8rem;
+}
+.g2048__row.is-top { background: linear-gradient(90deg, #fff4d8, #fffaf0); border-color: #e9c070; }
+/* 4~30위 — 한 줄에 꼭 들어가는 작은 줄 */
+.g2048__row.is-compact { padding: 4px 8px; background: #fffdf8; border-color: #f4ecdc; }
+.g2048__row.is-compact .g2048__rank-no { width: 1.5em; height: 1.5em; font-size: .62rem; background: #f1e8d6; }
+.g2048__row.is-compact .g2048__who { flex-direction: row; align-items: baseline; gap: 5px; }
+.g2048__row.is-compact .g2048__who b { font-size: .76rem; flex: 0 1 auto; }
+.g2048__row.is-compact .g2048__who small { font-size: .58rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.g2048__row.is-compact .g2048__pts b { font-size: .78rem; }
+.g2048__row.is-compact .g2048__pts small { display: none; }
+.g2048__rank-no {
+  display: grid; place-items: center; width: 1.55em; height: 1.55em; border-radius: 50%;
+  background: #efe3cd; color: var(--ink); font-size: .72rem; font-weight: 800;
+}
+.g2048__row.is-top .g2048__rank-no { background: #d99b1c; color: #fff; }
+.g2048__row.r1 .g2048__rank-no { background: #c8890f; }
+.g2048__row.r2 .g2048__rank-no { background: #9aa3ab; }
+.g2048__row.r3 .g2048__rank-no { background: #b9794a; }
+.g2048__who { min-width: 0; display: flex; flex-direction: column; }
+.g2048__who b { font-size: .82rem; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g2048__who small { font-size: .62rem; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g2048__pts { text-align: right; line-height: 1.15; }
+.g2048__pts b { font-size: .9rem; font-weight: 800; color: var(--coral-d); font-variant-numeric: tabular-nums; }
+.g2048__pts small { display: block; font-size: .6rem; color: var(--ink-soft); }
+.g2048__empty {
+  padding: 12px 8px; text-align: center; font-size: .78rem; color: var(--ink-soft);
+  border: 1px dashed var(--line-2); border-radius: 12px; background: #fffaf0; list-style: none;
+}
+.g2048__empty b { display: block; font-size: .88rem; color: var(--ink); margin-bottom: 2px; }
+.g2048__sync { margin: 6px 0 0; font-size: .64rem; line-height: 1.5; color: var(--ink-faint); }
+.g2048__sync.is-pending { color: #9a5d09; }
+.g2048__submit { display: flex; gap: 6px; align-items: flex-end; margin-top: 8px; flex-wrap: wrap; }
+.g2048__nick { flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: .64rem; font-weight: 700; color: var(--ink-soft); }
+.g2048__nick input {
+  width: 100%; min-width: 0; height: 40px; padding: 0 10px;
+  border: 1.5px solid var(--line-2); border-radius: 12px; background: #fff;
+  font-family: var(--ui); font-size: .9rem; font-weight: 700; color: var(--ink);
+}
+.g2048__submit .g2048__btn { flex: 0 0 auto; min-height: 40px; }
+.g2048__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.g2048__msg { margin: 6px 0 0; font-size: .72rem; line-height: 1.5; color: var(--ink-soft); }
+.g2048__msg.is-ok { color: var(--sage-d); font-weight: 700; }
+.g2048__msg.is-err { color: var(--coral-d); font-weight: 700; }
+.g2048__more { margin-top: 2px; }
+
+/* 전용 전체화면 — 상·하단 막대까지 덮고, 판 노드를 이 안으로 옮겨 옵니다 */
+.g2048fs {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; flex-direction: column;
+  background: #fff8ec; color: var(--ink); font-family: var(--ui);
+  padding: max(4px, env(safe-area-inset-top)) 0 max(4px, env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: contain;
+}
+.g2048fs[hidden] { display: none; }
+body.is-g2048-fs-open { overflow: hidden; }
+.g2048fs__top { flex: 0 0 auto; display: flex; align-items: stretch; gap: 5px; padding: 0 4px; }
+.g2048fs__exit, .g2048fs__btn {
+  flex: 0 0 auto; min-height: 42px; padding: 0 .62em;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 12px; border: 1.5px solid var(--line-2); background: #fff;
+  font-family: var(--ui); font-size: .8rem; font-weight: 800; color: var(--ink);
+  white-space: nowrap; cursor: pointer; box-shadow: 0 4px 10px -8px rgba(60, 40, 15, .6);
+  -webkit-tap-highlight-color: transparent;
+}
+.g2048fs__exit { background: #fff0ea; border-color: #f0b9a8; color: var(--coral-d); }
+.g2048fs__btn--new { background: linear-gradient(180deg, #f0704f, #dc4c31); border-color: #d9553a; color: #fff; }
+.g2048fs__btn:disabled { opacity: .42; }
+.g2048fs__exit:active, .g2048fs__btn:active { transform: translateY(1px); }
+.g2048fs__info {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0; text-align: center; line-height: 1.2; padding: 0 2px;
+}
+.g2048fs__info b { max-width: 100%; font-size: .82rem; font-weight: 800; color: var(--coral-d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g2048fs__info span { max-width: 100%; font-size: .64rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g2048fs__stage {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  padding: 6px 6px 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.g2048fs__stage::-webkit-scrollbar { display: none; }
+
+.g2048--fs { max-width: 520px; margin: 0 auto; gap: 8px; }
+.g2048--fs .g2048__top, .g2048--fs .g2048__controls { display: none; }
+.g2048--fs .g2048__boardwrap { width: min(100%, 430px); }
+.g2048--fs .g2048__dpad { width: min(100%, 300px); }
+.g2048--fs .g2048__dpad button { min-height: 52px; font-size: 1.3rem; }
+.g2048--fs .g2048__hint { font-size: .72rem; }
+
+/* 카드 판 배치(layout: board) 안에서 */
+.card--board .g2048 { flex: 0 0 auto; }
+.card--board .g2048__controls .g2048__btn { font-size: .78rem; padding: 0 .5em; }
+@media (max-width: 380px) {
+  .g2048__controls .g2048__btn { flex: 1 1 40%; }
+  .g2048fs__exit, .g2048fs__btn { padding: 0 .5em; font-size: .74rem; }
+}
+
+/* ═══════════════════════════════════════════════════════════
    🎁 포인트 지갑 · 출석 배너 · 자사몰 교환 · 💌 사연 마당 · 📻 라디오 퀴즈
    ═══════════════════════════════════════════════════════════ */
 .pill--points {

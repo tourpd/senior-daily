@@ -341,6 +341,13 @@ window.EPI18N = (function () {
       zh: { kicker: '益智', title: '大脑乐园', sub: '填字 · 七巧板 · 算术 · 记忆接龙' },
       es: { kicker: 'Juegos', title: 'Parque cerebral', sub: 'Crucigrama · tangram · cálculo · memoria encadenada' }
     },
+    game2048: {
+      ko: { kicker: '아미65 2048', title: '🧩 아미65 2048', sub: '128+128 → 아미65 500ml! 숫자를 합쳐 아미65로 진화 · 1등~30등 주간 랭킹 · 매주 1등 아미65 5L' },
+      en: { kicker: 'Ami65 2048', title: '🧩 Ami65 2048', sub: '128+128 becomes Ami65 500ml! Merge tiles and evolve · weekly Top 30 ranking · weekly No.1 wins Ami65 5L' },
+      ja: { kicker: 'アミ65 2048', title: '🧩 アミ65 2048', sub: '128+128でアミ65 500mlに進化！数字を合わせてアミ65へ · 週間トップ30ランキング · 毎週1位にアミ65 5L' },
+      zh: { kicker: '아미65 2048', title: '🧩 아미65 2048', sub: '128+128合成为 아미65 500ml！合成数字进化 · 每周前30名排行榜 · 每周第一名赢 아미65 5L' },
+      es: { kicker: 'Ami65 2048', title: '🧩 Ami65 2048', sub: '¡128+128 se convierte en Ami65 500ml! Une los números y evoluciona · ranking semanal Top 30 · el N.º 1 gana Ami65 5L' }
+    },
     companion: {
       ko: { kicker: '반려·식물', title: '반려동물 · 반려식물', sub: '강아지·고양이 소통 상식과 접종 계산기 · 내 집에 맞는 식물' },
       en: { kicker: 'Pets·Plants', title: 'Pets & Plants', sub: 'Dog and cat basics, vaccination calculator · a plant for your home' },

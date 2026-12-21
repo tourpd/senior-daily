@@ -56,6 +56,7 @@ def build_one(date_str):
 
     sections = []
     meta_sections = list(meta.get("sections", []))
+    inject_tpl = {}   # 자동으로 넣는 코너의 공용 HTML 조각(코너 id → html)
 
     # ── 🇰🇷 K-컬처 & K-힐링 — 어느 호든 03번에 반드시 싣니다 ──
     # (새 호를 쓸 때 meta.json 에 이 코너를 빼먹어도 자동으로 들어가고,
@@ -67,6 +68,7 @@ def build_one(date_str):
                 kc_html = f.read().strip()
         else:
             kc_html = '<div class="kc" id="kculture"></div>'
+        inject_tpl["kculture"] = kc_html
         for s in meta_sections:
             try:
                 n = int(str(s.get("num") or "99"))
@@ -85,6 +87,37 @@ def build_one(date_str):
         })
         print("  · K-컬처 코너를 03번에 자동으로 넣었습니다.")
 
+    # ── 🎮 에브리데이 2048 — 어느 호든 15번에 반드시 싣니다 ──
+    # (새 호를 쓸 때 meta.json 에 이 코너를 빼먹어도 자동으로 들어가고,
+    #  15번 이후 코너 번호는 하나씩 밀려 순서가 어긋나지 않습니다.
+    #  게임 본체는 assets/game2048.js, 화면 조각은 content/_shared/game2048.html, 랭킹은 포인트 시트.)
+    if not any(str(s.get("id")) == "game2048" for s in meta_sections):
+        tpl = os.path.join(SHARED, "game2048.html")
+        if os.path.exists(tpl):
+            with open(tpl, encoding="utf-8") as f:
+                g2048_html = f.read().strip()
+        else:
+            g2048_html = '<div class="g2048" data-g2048 data-nodrag></div>'
+        inject_tpl["game2048"] = g2048_html
+        for s in meta_sections:
+            try:
+                n = int(str(s.get("num") or "99"))
+            except ValueError:
+                continue
+            if n >= 15:
+                s["num"] = "%02d" % (n + 1)
+        meta_sections.append({
+            "id": "game2048", "num": "15", "kicker": "아미65 2048",
+            "title": "🧩 아미65 2048",
+            "sub": "128+128 → 아미65 500ml! 숫자를 합쳐 아미65로 진화 · 1등~30등 주간 랭킹 · 매주 1등 아미65 5L",
+            "shareText": "아미65 2048 — 128+128을 합치면 아미65 500ml! 주간 TOP 30 랭킹과 1등 아미65 5L 선물",
+            "hero": "images/hero-2048.webp",
+            "heroAlt": "따뜻한 신문 색감의 아미65 2048 숫자 타일 그림",
+            "layout": "board",
+            "file": "game2048.html", "_inject": True,
+        })
+        print("  · 아미65 2048 코너를 15번에 자동으로 넣었습니다.")
+
     # 번호(num) 차례대로 싣습니다. 같은 번호가 두 번 나오면 알려 줍니다.
     nums = [x.get("num") for x in meta_sections]
     dup = sorted({n for n in nums if nums.count(n) > 1})
@@ -94,7 +127,7 @@ def build_one(date_str):
     for s in meta_sections:
         path = os.path.join(folder, s["file"])
         if not os.path.exists(path) and s.pop("_inject", False):
-            html = kc_html
+            html = inject_tpl.get(str(s.get("id")), "")
             sec = {k: v for k, v in s.items() if k != "file"}
             sec.setdefault("sub", "")
             sec.setdefault("shareText", "")

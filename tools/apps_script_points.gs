@@ -17,6 +17,8 @@
  *   · 사연공감 : A story_id | B liker | C created_at   (같은 사람이 같은 사연에 두 번 공감하지 못하게)
  *   · 라디오퀴즈 : A quiz_id | B question | C answer | D reward | E max_winners | F winners_count
  *   · 퀴즈응모   : A quiz_id | B phone | C nickname | D submitted_answer | E is_correct | F won | G created_at
+ *   · 2048랭킹   : A id | B created_at | C week | D phone(비공개) | E device | F nickname(원문) |
+ *                  G name_masked(공개용) | H score | I max_tile | J tier | K achieved_at
  *
  * API (POST JSON, Content-Type: text/plain;charset=utf-8 로 보내면 CORS 없이 됩니다)
  *   { action:'register', name, phone, consent, pendingItems:[{date,reason}] }
@@ -28,7 +30,9 @@
  *   { action:'likeStory', storyId, liker }
  *   { action:'getQuiz', quizId }                      quizId 생략 시 마지막(최신) 퀴즈
  *   { action:'submitQuiz', quizId, phone, answer, nickname }
- *   GET ?health=1 , GET ?action=listStories&sort=popular , GET ?action=getQuiz
+ *   { action:'ranking_2048_list', limit? }          이번 주(월~일) TOP 30 (기본·최대 30, 전화번호 없음·이름 마스킹)
+ *   { action:'ranking_2048_submit', nickname, phone?, device, score, maxTile, hp }
+ *   GET ?health=1 , GET ?action=listStories&sort=popular , GET ?action=getQuiz , GET ?action=ranking_2048_list
  *
  * 배포: 배포 → 새 배포 → 웹 앱 · 실행: 나(tourpd70@gmail.com) · 액세스: 모든 사용자
  *   주소(/exec)는 assets/points.js 의 endpoint 에 넣습니다.
@@ -53,7 +57,8 @@ var TABS = {
   pollOpinions: '투표의견',
   agriQuiz: '농사퀴즈',
   agriQuizEntries: '농사퀴즈응모',
-  kafSubs: '맞춤구독'
+  kafSubs: '맞춤구독',
+  ranking2048: '2048랭킹'
 };
 var HEADERS = {
   members: ['phone', 'name', 'consent', 'points', 'streak', 'best_streak', 'last_attend_date',
@@ -73,6 +78,7 @@ HEADERS['투표의견'] = ['id', 'vote_id', 'date', 'phone', 'name', 'region', '
 HEADERS['농사퀴즈'] = ['quiz_key', 'question', 'answer', 'explain', 'reward', 'active'];
 HEADERS['농사퀴즈응모'] = ['quiz_id', 'date', 'phone', 'answer', 'correct', 'awarded', 'created_at'];
 HEADERS['맞춤구독'] = ['phone', 'name', 'region', 'crops', 'topics', 'created_at', 'updated_at'];
+HEADERS['2048랭킹'] = ['id', 'created_at', 'week', 'phone', 'device', 'nickname', 'name_masked', 'score', 'max_tile', 'tier', 'achieved_at'];
 
 /* ── 포인트 규칙 (적자 방지) ─────────────────────────────── */
 var POINTS = {
@@ -126,7 +132,8 @@ function doGet(e) {
         pollVotes: Math.max(0, sheet_(TABS.pollVotes).getLastRow() - 1),
         pollOpinions: Math.max(0, sheet_(TABS.pollOpinions).getLastRow() - 1),
         agriQuizEntries: Math.max(0, sheet_(TABS.agriQuizEntries).getLastRow() - 1),
-        kafSubs: Math.max(0, sheet_(TABS.kafSubs).getLastRow() - 1)
+        kafSubs: Math.max(0, sheet_(TABS.kafSubs).getLastRow() - 1),
+        ranking2048: Math.max(0, sheet_(TABS.ranking2048).getLastRow() - 1)
       });
     } catch (err) {
       return out({ ok: false, error: 'server', detail: String(err && err.message || err) });
@@ -152,7 +159,11 @@ function doGet(e) {
     try { return out(kafQuiz_(p)); }
     catch (err) { return out({ ok: false, error: 'server', detail: String(err && err.message || err) }); }
   }
-  return out({ ok: true, service: 'everyday-post-points', hint: 'POST JSON {action: register|state|earn|redeem|submitStory|listStories|likeStory|getQuiz|submitQuiz|kafSubscribe|kafReport|kafPoll|kafVote|kafVoteComment|kafRead|kafQuiz|kafQuizAnswer}' });
+  if (p.action === 'ranking_2048_list') {
+    try { return out(ranking2048List_(p)); }
+    catch (err) { return out({ ok: false, error: 'server', detail: String(err && err.message || err) }); }
+  }
+  return out({ ok: true, service: 'everyday-post-points', hint: 'POST JSON {action: register|state|earn|redeem|submitStory|listStories|likeStory|getQuiz|submitQuiz|kafSubscribe|kafReport|kafPoll|kafVote|kafVoteComment|kafRead|kafQuiz|kafQuizAnswer|ranking_2048_list|ranking_2048_submit}' });
 }
 
 function doPost(e) {
@@ -184,6 +195,9 @@ function doPost(e) {
     if (action === 'kafRead') return out(kafRead_(d));
     if (action === 'kafQuiz') return out(kafQuiz_(d));
     if (action === 'kafQuizAnswer') return out(kafQuizAnswer_(d));
+    /* ── 🎮 에브리데이 2048 랭킹 ── */
+    if (action === 'ranking_2048_list') return out(ranking2048List_(d));
+    if (action === 'ranking_2048_submit') return out(ranking2048Submit_(d));
     if (action === 'health') return doGet({ parameter: { health: 1 } });
     return out({ ok: false, error: 'unknown_action' });
   } catch (err) {
@@ -840,6 +854,164 @@ function awardTopStoryBonus(storyId) {
       '인기 사연 특별 포인트 (' + storyId + ')', member);
     msh.getRange(row, 1, 1, HEADERS.members.length).setValues([memberRow_(member)]);
     return { ok: true, phone: phone, points: member.points };
+  });
+}
+
+/* ── 🎮 에브리데이 2048 — 주간 TOP 10 랭킹 ───────────────────
+   · 한 주 = 월요일 0시 ~ 일요일 자정(한국 시간). 매주 새로 시작합니다.
+   · 한 사람(전화번호 또는 기기 ID)의 그 주 최고 점수 한 줄만 남깁니다.
+   · 공개 응답에는 휴대폰 번호를 절대 넣지 않고, 이름은 가려서(name_masked)만 내보냅니다. */
+function week2048_(today) {
+  var p = String(today || today_()).split('-');
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  var dow = d.getUTCDay();                 // 0=일 … 6=토
+  var sinceMon = (dow + 6) % 7;
+  var mon = new Date(d.getTime() - sinceMon * 86400000);
+  var sun = new Date(mon.getTime() + 6 * 86400000);
+  function y(x) { return Utilities.formatDate(x, 'UTC', 'yyyy-MM-dd'); }
+  return { key: y(mon), start: y(mon), end: y(sun) };
+}
+function isPow2_(n) {
+  n = Number(n);
+  return n >= 2 && n <= 1048576 && Math.floor(n) === n && (n & (n - 1)) === 0;
+}
+function tier2048_(maxTile) {
+  if (maxTile >= 4096) return '전설';
+  if (maxTile >= 2048) return '명인';
+  if (maxTile >= 1024) return '달인';
+  if (maxTile >= 512) return '고수';
+  if (maxTile >= 256) return '중수';
+  if (maxTile >= 128) return '초급';
+  return '입문';
+}
+function maskName_(name) {
+  var s = cut_(name, 20);
+  if (!s) return '';
+  var a = s.split('');
+  var n = a.length;
+  if (n <= 1) return a[0] + '*';
+  if (n === 2) return a[0] + '*';
+  if (n === 3) return a[0] + '*' + a[2];
+  return a[0] + new Array(n - 1).join('*') + a[n - 1];
+}
+function ranking2048Rows_(sh) {
+  var n = sh.getLastRow();
+  if (n < 2) return [];
+  var w = HEADERS['2048랭킹'].length;
+  var v = sh.getRange(2, 1, n - 1, w).getValues();
+  var rows = [];
+  for (var i = 0; i < v.length; i++) {
+    rows.push({
+      id: String(v[i][0]), created_at: String(v[i][1]), week: String(v[i][2]),
+      phone: String(v[i][3]).replace(/[^0-9]/g, ''), device: String(v[i][4]),
+      nickname: String(v[i][5] || ''), name_masked: String(v[i][6] || ''),
+      score: Number(v[i][7]) || 0, max_tile: Number(v[i][8]) || 0,
+      tier: String(v[i][9] || ''), achieved_at: String(v[i][10] || '')
+    });
+  }
+  return rows;
+}
+function ranking2048List_(d) {
+  var wk = week2048_(today_());
+  var lim = parseInt((d && d.limit), 10);
+  if (!lim || lim < 1) lim = 30;
+  if (lim > 30) lim = 30;                  // TOP 30 까지
+  var sh = sheet_(TABS.ranking2048);
+  var rows = ranking2048Rows_(sh);
+  var by = {};
+  rows.forEach(function (r) {
+    if (r.week !== wk.key) return;
+    var k = r.phone ? ('p:' + r.phone) : (r.device ? ('d:' + r.device) : ('n:' + r.name_masked));
+    if (!by[k] || r.score > by[k].score || (r.score === by[k].score && r.achieved_at < by[k].achieved_at)) by[k] = r;
+  });
+  var list = Object.keys(by).map(function (k) { return by[k]; });
+  list.sort(function (a, b) {
+    if (b.score !== a.score) return b.score - a.score;
+    if (b.max_tile !== a.max_tile) return b.max_tile - a.max_tile;
+    return a.achieved_at < b.achieved_at ? -1 : (a.achieved_at > b.achieved_at ? 1 : 0);
+  });
+  var top = list.slice(0, lim).map(function (r, i) {
+    return {
+      rank: i + 1,
+      nickname: r.name_masked || maskName_(r.nickname) || '이름없음',
+      score: r.score,
+      maxTile: r.max_tile,
+      tier: r.tier || tier2048_(r.max_tile),
+      date: String(r.achieved_at || r.created_at).slice(0, 10)
+    };
+  });
+  return { ok: true, week: wk.key, weekStart: wk.start, weekEnd: wk.end, total: list.length, limit: lim, top: top };
+}
+function ranking2048Submit_(d) {
+  var wk = week2048_(today_());
+  var score = Math.floor(Number(d.score) || 0);
+  if (score < 16) return { ok: false, error: 'score_too_low' };
+  if (score > 5000000) return { ok: false, error: 'score_too_high' };
+  var maxTile = Math.floor(Number(d.maxTile) || 0);
+  if (!isPow2_(maxTile) || maxTile < 4) return { ok: false, error: 'tile_invalid' };
+  if (maxTile > score) return { ok: false, error: 'tile_invalid' };
+  var phone = normPhone_(d.phone);
+  var device = cut_(d.device, 64);
+  var nickRaw = cut_(d.nickname, 12);
+  var nameMasked = '';
+  if (phone) {
+    var msh = sheet_(TABS.members);
+    var mrow = findMemberRow_(msh, phone);
+    if (mrow) {
+      var m = msh.getRange(mrow, 1, 1, HEADERS.members.length).getValues()[0];
+      var mname = String(m[1] || '');
+      if (mname) nameMasked = maskName_(mname);
+    }
+  }
+  if (!nickRaw && nameMasked) nickRaw = nameMasked;
+  if (!nickRaw) return { ok: false, error: 'nickname_required' };
+  var shown = nameMasked || maskName_(nickRaw);
+  if (!device && !phone) device = 'n:' + shown;
+  var tier = tier2048_(maxTile);
+
+  return withLock_(function () {
+    var sh = sheet_(TABS.ranking2048);
+    var rows = ranking2048Rows_(sh);
+    var mine = null, mineIdx = -1;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (r.week !== wk.key) continue;
+      var same = (phone && r.phone === phone) || (device && r.device === device);
+      if (same && (!mine || r.score > mine.score)) { mine = r; mineIdx = i; }
+    }
+    if (mine && score <= mine.score) {
+      var resDup = ranking2048List_({});
+      resDup.duplicate = true;
+      resDup.rank = 0;
+      for (var t = 0; t < resDup.top.length; t++) {
+        if (resDup.top[t].nickname === (mine.name_masked || maskName_(mine.nickname)) && resDup.top[t].score === mine.score) {
+          resDup.rank = resDup.top[t].rank; break;
+        }
+      }
+      return resDup;
+    }
+    var now = now_();
+    var achieved = today_();
+    if (mine) {
+      sh.getRange(mineIdx + 2, 1, 1, 11).setValues([[
+        mine.id, now, wk.key, phone || mine.phone, device || mine.device,
+        nickRaw, shown, score, maxTile, tier, achieved
+      ]]);
+    } else {
+      var id = 'R2048-' + Utilities.formatDate(new Date(), TZ, 'yyyyMMdd-HHmmss') + '-' + Math.floor(Math.random() * 9000 + 1000);
+      var row = sh.getLastRow() + 1;
+      sh.getRange(row, 1, 1, 11).setValues([[
+        id, now, wk.key, phone, device, nickRaw, shown, score, maxTile, tier, achieved
+      ]]);
+    }
+    var res = ranking2048List_({});
+    res.duplicate = false;
+    res.rank = 0;
+    for (var j = 0; j < res.top.length; j++) {
+      if (res.top[j].nickname === shown && res.top[j].score === score) { res.rank = res.top[j].rank; break; }
+    }
+    res.entry = { nickname: shown, score: score, maxTile: maxTile, tier: tier, date: achieved };
+    return res;
   });
 }
 
