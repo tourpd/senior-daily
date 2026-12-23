@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 224" role="img" aria-label="3동작 · 수건 기지개">
+  <rect width="200" height="224" rx="22" fill="#FBF4E8"/>
+  <rect x="64" y="138" width="72" height="58" rx="14" fill="#8FA98B"/>
+  <circle cx="100" cy="78" r="24" fill="#F3C7A3" stroke="#5A4636" stroke-width="4"/>
+  <path d="M76 74 Q100 46 124 74" fill="#4A3A2E"/>
+  <circle cx="92" cy="79" r="2.8" fill="#4A3A2E"/>
+  <circle cx="108" cy="79" r="2.8" fill="#4A3A2E"/>
+  <path d="M93 90 Q100 96 107 90" fill="none" stroke="#4A3A2E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="56" y1="36" x2="144" y2="36" stroke="#D96B52" stroke-width="10" stroke-linecap="round"/><path d="M74 120 L58 38" fill="none" stroke="#5A4636" stroke-width="8" stroke-linecap="round"/><path d="M126 120 L142 38" fill="none" stroke="#5A4636" stroke-width="8" stroke-linecap="round"/>
+  <text x="100" y="212" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#5A4636" font-weight="700">3동작 · 수건 기지개</text>
+</svg>

@@ -1,0 +1,295 @@
+{
+ "date": "2026-12-24",
+ "weekday": "목",
+ "no": 8,
+ "label": "제8호",
+ "quote": {
+  "text": "나는 내 마음속에 성탄을 간직하고, 일 년 내내 그 마음을 지키려 합니다.",
+  "author": "찰스 디킨스 《크리스마스 캐럴》",
+  "note": "오늘은 크리스마스 이브입니다. 디킨스의 《크리스마스 캐럴》에서 주인공 스크루지는 차가웠던 마음을 열고 이렇게 다짐합니다. 거창한 선물이 아니어도 좋습니다. 오늘 가족이나 이웃에게 건네는 따뜻한 안부 한마디가 일 년 내내 이어지는 성탄의 마음이 됩니다.",
+  "source": "찰스 디킨스(1812~1870)의 소설 《크리스마스 캐럴(A Christmas Carol, 1843)》 5장의 ‘I will honour Christmas in my heart, and try to keep it all the year.’를 우리말로 옮긴 것입니다.",
+  "i18n": {
+   "en": {
+    "text": "I will honour Christmas in my heart, and try to keep it all the year.",
+    "note": "Today is Christmas Eve. In Dickens's A Christmas Carol, Scrooge opens his cold heart and makes this promise. A gift does not have to be grand. A warm greeting shared today with family or a neighbor keeps the spirit of Christmas alive all year.",
+    "source": "From Charles Dickens (1812–1870), A Christmas Carol (1843), Stave 5.",
+    "author": "Charles Dickens, A Christmas Carol"
+   },
+   "ja": {
+    "text": "私は心の中にクリスマスを大切にし、一年じゅうその心を守り続けようと思う。",
+    "note": "今日はクリスマスイブです。ディケンズの『クリスマス・キャロル』で、冷たかった心を開いたスクルージがこう誓います。大きな贈り物でなくても構いません。今日、家族や隣人にかける温かいひとことが、一年じゅう続くクリスマスの心になります。",
+    "source": "チャールズ・ディケンズ（1812〜1870）『クリスマス・キャロル』（1843年）第5章より。",
+    "author": "チャールズ・ディケンズ『クリスマス・キャロル』"
+   },
+   "zh": {
+    "text": "我要把圣诞节珍藏在心里，并努力一年四季都守护着它。",
+    "note": "今天是平安夜。在狄更斯的《圣诞颂歌》里，打开冷漠心扉的斯克鲁奇许下这样的誓言。礼物不必贵重，今天送给家人或邻居的一句温暖问候，就是一整年不灭的圣诞心意。",
+    "source": "出自查尔斯·狄更斯（1812—1870）小说《圣诞颂歌》（1843年）第五章。",
+    "author": "查尔斯·狄更斯《圣诞颂歌》"
+   },
+   "es": {
+    "text": "Honraré la Navidad en mi corazón y procuraré conservarla durante todo el año.",
+    "note": "Hoy es Nochebuena. En Cuento de Navidad de Dickens, Scrooge abre su corazón frío y hace esta promesa. No hace falta un gran regalo: un saludo cálido a la familia o a un vecino hoy mantiene vivo el espíritu navideño todo el año.",
+    "source": "De Charles Dickens (1812–1870), Cuento de Navidad (1843), Estrofa 5.",
+    "author": "Charles Dickens, Cuento de Navidad"
+   }
+  }
+ },
+ "lead": {
+  "label": "창간사 · 편집장의 말",
+  "paragraphs": [
+   "2026년 12월 17일, 어른을 위한 신문 한 장이 처음 여러분께 찾아갔습니다. 이름은 <strong>「에브리데이 포스트」</strong>입니다. 뉴스도 있고 급한 소식도 있지만, 이 신문은 조금 다릅니다. 읽고 나면 몸이 조금 가벼워지고, 손이 조금 근질거리고, 오늘 하루가 조금 기다려지는 그런 신문입니다.",
+   "길게 내리지 않습니다. <strong>한 화면에 한 가지씩</strong>, 모두 열일곱 장입니다. 화면을 손가락으로 좌우로 밀거나, 아래의 <strong>‘다음’</strong> 단추를 누르면 다음 장이 넘어옵니다. 마지막 장에서 한 번 더 누르면 다시 첫 장으로 돌아옵니다. 위의 코너 이름(명언·감사일기·소식·역사…)을 누르면 그 장으로 바로 갑니다.",
+   "글씨가 작으면 위의 <strong>‘글자 크게’</strong>를 눌러 주십시오. 혼자 보기 아까운 날에는 각 장 아래의 <strong>‘친구에게 보내기’</strong>로 한 장 보내 주십시오. 아침마다 <strong>세 줄 감사 일기</strong>를 먼저 적어 보시고, 그날그날 챙기실 <strong>소식 네 가지</strong>도 함께 보십시오. 오늘도 건강하십시오."
+  ]
+ },
+ "sections": [
+  {
+   "id": "gratitude",
+   "kicker": "감사일기",
+   "file": "13-gratitude.html",
+   "title": "세 줄 미리 감사 일기",
+   "sub": "성탄 이브 아침에 먼저 감사 세 줄 · 말로 써도 됩니다",
+   "shareText": "오늘의 세 줄 감사 일기",
+   "hero": "images/hero-gratitude.webp",
+   "heroAlt": "아침 햇살이 드는 나무 책상 위에 펼친 일기장과 따뜻한 차 한 잔, 붉은 동백꽃 한 송이",
+   "num": "01"
+  },
+  {
+   "id": "news",
+   "kicker": "소식",
+   "file": "14-news.html",
+   "title": "오늘의 소식 — 성탄 이브 챙길 것 네 가지",
+   "sub": "26·27일 영하 16도 한파 · 에너지바우처 12/31 · 서울시 난방비 특별지원 · 성남 모란5일장",
+   "shareText": "오늘 챙겨야 할 소식 네 가지",
+   "hero": "images/hero-news.webp",
+   "heroAlt": "큰 활자를 펼친 신문과 돋보기, 따뜻한 차가 놓인 나무 식탁",
+   "num": "02"
+  },
+  {
+   "id": "kculture",
+   "kicker": "K-컬처",
+   "file": "17-kculture.html",
+   "title": "🇰🇷 K-컬처 & K-힐링",
+   "sub": "한국 문화 · K-의료·한의학 · 시니어 건강·피부 · 힐링 코스 · 글로벌 문의",
+   "shareText": "K-컬처 & K-힐링 — 한국 문화·건강·힐링 코스와 글로벌 문의",
+   "hero": "images/hero-kculture.webp",
+   "heroAlt": "따뜻한 한옥 마루에 놓인 차 한 잔과 온천 김이 피어오르는 한국 전통 웰니스 그림",
+   "num": "03"
+  },
+  {
+   "id": "history",
+   "num": "04",
+   "kicker": "역사",
+   "file": "03-history.html",
+   "title": "📜 오늘의 역사",
+   "sub": "12월 24일 — 고요한 밤 첫 연주·최초 라디오 방송·흥남철수·아폴로 8호",
+   "shareText": "오늘의 역사 — 12월 24일, 세계와 우리가 함께 걸어온 길",
+   "hero": "images/hero-history.webp",
+   "heroAlt": "지구본과 역사책, 연표가 있는 따뜻한 서재에서 손짓하며 이야기하는 안경 쓴 30대 남자 역사 선생님"
+  },
+  {
+   "id": "art",
+   "num": "05",
+   "kicker": "명화",
+   "file": "11-art.html",
+   "title": "오늘의 명화 큐레이터",
+   "sub": "매일 한 점 · 큐레이터의 삼 분 감상",
+   "shareText": "오늘의 명화 한 점과 큐레이터의 해설",
+   "hero": "images/art-starry-night.webp",
+   "heroAlt": "별이 소용돌이치는 밤하늘 아래 잠든 마을과 사이프러스 나무",
+   "focus": true
+  },
+  {
+   "id": "exercise",
+   "num": "06",
+   "kicker": "운동",
+   "file": "01-exercise.html",
+   "title": "요일별 맞춤 운동",
+   "sub": "목요일 — 굳은 팔과 어깨를 푸는 3동작",
+   "shareText": "목요일 팔·어깨 운동 3동작 — 어깨 으쓱 내리기·팔 원 그리기·수건 기지개",
+   "hero": "images/hero-exercise.webp",
+   "heroAlt": "의자에 앉아 양팔을 옆으로 활짝 벌리고 스트레칭하는 밝은 표정의 30대 여자 체조 선생님",
+   "youtubeId": ""
+  },
+  {
+   "id": "learn",
+   "num": "07",
+   "kicker": "배움",
+   "file": "02-learn.html",
+   "title": "배워보세요",
+   "sub": "디킨스 영어 명대사 · 4개국어 성탄 인사 · 여섯 꼭지 눈송이 따라 그리기",
+   "shareText": "오늘의 영어 명대사, 4개국어 한 마디, 눈송이 그리기",
+   "hero": "images/hero-learn.webp",
+   "heroAlt": "따뜻한 식탁에서 색연필로 그림을 함께 그리는 젊은 선생님 두 사람"
+  },
+  {
+   "id": "slang",
+   "kicker": "세대이해",
+   "file": "15-slang.html",
+   "title": "젊은 세대 이해하기",
+   "sub": "요즘 연말 노는 법·유행 + 오늘의 신조어",
+   "shareText": "요즘 젊은이들은 연말을 이렇게 보내요 + 오늘의 신조어",
+   "hero": "images/hero-slang.webp",
+   "heroAlt": "30대 젊은 여자 선생님 두 명이 휴대폰 화면을 함께 보며 웃고 이야기하는 따뜻한 그림",
+   "num": "08"
+  },
+  {
+   "id": "listen",
+   "num": "09",
+   "kicker": "책",
+   "file": "03-listen.html",
+   "title": "귀로 듣는 책 · 오늘의 시",
+   "sub": "미야자와 겐지 「비에도 지지 않고」 · 고전 낭독 「크리스마스 선물」(손녀·손주 대화)",
+   "shareText": "소리로 듣는 미야자와 겐지의 시와 오 헨리의 「크리스마스 선물」",
+   "hero": "images/hero-listen.webp",
+   "heroAlt": "창가 안락의자에 앉아 차를 곁에 두고 눈을 감은 채 이야기를 듣는 30대 남자 선생님"
+  },
+  {
+   "id": "food",
+   "num": "10",
+   "kicker": "밥상",
+   "file": "04-food.html",
+   "title": "오늘은 뭐 먹을까?",
+   "sub": "목요일 — 따뜻하고 부드러운 1인분 단호박 죽(10분)",
+   "shareText": "1인분 10분 단호박 죽 레시피",
+   "hero": "images/hero-food.webp",
+   "heroAlt": "뚝배기에 끓는 국 한 그릇 — 건더기와 대파가 보이고 김이 모락모락 나는 모습"
+  },
+  {
+   "id": "style",
+   "num": "11",
+   "kicker": "스타일",
+   "file": "09-style.html",
+   "title": "오늘의 스타일 코디",
+   "sub": "월요일~주말 3룩 — 한파 보온 · 나들이 · 연말 모임",
+   "shareText": "오늘의 스타일 코디",
+   "hero": "images/style-winter.webp",
+   "heroAlt": "겨울 외출 차림의 30대 남자 선생님 전신 그림",
+   "focus": true
+  },
+  {
+   "id": "photo",
+   "num": "12",
+   "kicker": "추억사진",
+   "file": "05-photo.html",
+   "title": "내 사진, 그 시절로 한 장",
+   "sub": "혼자 한 장, 둘이 두 장 · 겨울·연말 글귀 · 이 기기 안에서만",
+   "shareText": "내 사진으로 만드는 추억 사진",
+   "hero": "images/hero-photo.webp",
+   "heroAlt": "오래된 사진첩과 옛 가족사진을 들여다보는 모습",
+   "focus": true
+  },
+  {
+   "id": "omok",
+   "num": "13",
+   "kicker": "오목",
+   "file": "10-omok.html",
+   "title": "오목 한판",
+   "sub": "컴퓨터와 한판 · 이기면 급수가 오릅니다 (제5호 시즌)",
+   "shareText": "컴퓨터와 오목 한판",
+   "hero": "images/hero-omok.webp",
+   "heroAlt": "바둑판과 흑백 돌, 돌을 놓는 손",
+   "focus": true,
+   "layout": "board"
+  },
+  {
+   "id": "playground",
+   "num": "14",
+   "kicker": "놀이터",
+   "file": "06-playground.html",
+   "title": "두뇌 놀이터",
+   "sub": "가로세로 · 칠교놀이 · 산수 · 기억력 꼬리물기",
+   "shareText": "오늘의 두뇌 놀이터 — 칠교·산수·기억력",
+   "hero": "images/hero-quiz.webp",
+   "heroAlt": "알록달록한 칠교 조각과 색종이 놀이",
+   "focus": true,
+   "layout": "board"
+  },
+  {
+   "id": "companion",
+   "num": "15",
+   "kicker": "반려·식물",
+   "file": "16-companion.html",
+   "title": "반려동물 · 반려식물",
+   "sub": "목요일은 강아지 날 — 한파 산책·염화칼슘 씻기·접종 계산기",
+   "shareText": "목요일 강아지 겨울 돌보기와 접종 계산기",
+   "hero": "images/hero-companion.webp",
+   "heroAlt": "햇살 드는 거실 마루에 나란히 앉은 강아지와 고양이, 옆에 놓인 산세베리아·스파티필름·몬스테라 화분"
+  }
+ ],
+ "crossword": {
+  "title": "성탄 이브 낱말 퀴즈",
+  "size": 5,
+  "grid": [
+   "성탄.눈꽃",
+   "가정.선물"
+  ],
+  "clues": {
+   "성탄": "예수님이 태어나신 날을 기리는 겨울 명절.",
+   "눈꽃": "나뭇가지나 창에 핀 꽃 모양의 눈 결정.",
+   "가정": "가족이 모여 함께 살아가는 집안.",
+   "선물": "고마운 마음을 담아 남에게 주는 물건.",
+   "성가": "성탄이나 예배 때 함께 부르는 노래.",
+   "탄정": "마음이 탄복하여 고요히 머무름.",
+   "눈선": "겨울에 내린 눈이 그어 놓은 고운 선.",
+   "꽃물": "꽃잎을 찧거나 우려 낸 고운 빛깔의 물."
+  }
+ },
+ "styleLooks": [
+  {
+   "id": "winter",
+   "name": "한파 월요일 보온 룩",
+   "emoji": "❄️",
+   "image": "images/style-winter.webp",
+   "colors": [
+    "#E8A33D",
+    "#F6EEDC",
+    "#3D4C5C"
+   ],
+   "when": "한파 아침 외출, 병원 가는 날, 이른 아침 시장 보기, 눈발 오는 날",
+   "hair": "귀를 덮는 니트 모자. 머리가 눌리지 않게 조금 헐렁한 사이즈가 좋습니다.",
+   "outer": "무릎 위까지 오는 가벼운 패딩. 겨자색이나 밤색을 고르면 어두운 겨울 거리에서도 잘 보입니다.",
+   "top": "목이 긴 기모 니트 위에 크림색 울 머플러를 한 번 감고, 앞은 푹 여밉니다.",
+   "acc": "손잡이 가방보다 가벼운 크로스백. 장갑은 손끝이 잘 움직이는 니트 장갑으로.",
+   "shoes": "미끄럽지 않은 밑창의 방한 부츠. 양말은 발목까지 올라오는 기모 양말을 신습니다.",
+   "tip": "겉옷은 한 겹, 속은 얇게 두 겹. 실내에 들어가서 벗기 쉬운 구성이 가장 좋습니다."
+  },
+  {
+   "id": "outing",
+   "name": "겨울 주말 나들이 룩",
+   "emoji": "🌿",
+   "image": "images/style-outing.webp",
+   "colors": [
+    "#E7D8BE",
+    "#8FA98B",
+    "#FFFDF8"
+   ],
+   "when": "가까운 전통시장 나들이, 강변 산책, 토요일 오전 볼일",
+   "hair": "짧게 다듬은 머리에 작은 헤어핀 하나. 바람이 세면 귀가 덮이는 니트 모자를 더합니다.",
+   "outer": "가벼운 베이지 카디건이나 누빔 조끼. 무거운 코트보다 움직이기 편합니다.",
+   "top": "아이보리 면 셔츠나 부드러운 니트. 목이 답답하면 브이넥으로.",
+   "acc": "세이지빛 스카프를 목에 한 번만 둘러 주세요. 손목에는 가벼운 시계 하나면 충분합니다.",
+   "shoes": "쿠션 좋고 밑창이 무늬진 흰색 운동화. 발등이 높으면 벨크로(찍찍이) 신발이 편합니다.",
+   "tip": "색은 세 가지까지만. 크림·세이지·베이지로 맞추면 어떤 옷장에서도 어색하지 않습니다."
+  },
+  {
+   "id": "meeting",
+   "name": "연말 모임·성탄 단정 룩",
+   "emoji": "🕯️",
+   "image": "images/style-meeting.webp",
+   "colors": [
+    "#2C3E5C",
+    "#A9C3DA",
+    "#8A6A45"
+   ],
+   "when": "연말 친구 모임, 성탄 식사, 가족 모임, 경조사",
+   "hair": "깔끔하게 빗어 넘기고, 옆머리는 짧게 정돈합니다. 흰머리는 그대로 두어도 좋습니다.",
+   "outer": "남색 재킷 한 벌. 어깨선이 살아 있으면 등이 곧아 보입니다. 실내가 따뜻하면 재킷만 벗어도 단정합니다.",
+   "top": "옅은 하늘색 셔츠에 단추 두 개만 열고, 속에 흰 러닝셔츠를 받칩니다.",
+   "acc": "손목의 시계와 어두운 색 허리띠. 안경은 깨끗이 닦아 주세요. 넥타이는 없어도 됩니다.",
+   "shoes": "가벼운 갈색 로퍼나 깔끔한 단화. 굽이 2cm 이하인 것이 오래 서 있어도 편합니다.",
+   "tip": "연말 자리에는 밝은 색 셔츠가 얼굴을 환하게 보이게 합니다. 주머니에는 손수건 한 장."
+  }
+ ]
+}
