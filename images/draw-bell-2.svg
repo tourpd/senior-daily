@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="2단계 종 몸통">
+  <rect width="160" height="160" rx="20" fill="#FBF6EC"/>
+  <path d="M44 118 Q48 76 80 54 Q112 76 116 118 Z" fill="#FBEBC8" stroke="#A86E1C" stroke-width="4" stroke-linejoin="round"/>
+  <text x="80" y="148" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#6B4A1C" font-weight="700">2단계 종 몸통</text>
+</svg>

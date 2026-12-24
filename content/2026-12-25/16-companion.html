@@ -1,0 +1,117 @@
+<p class="card-lead">오늘은 <b>금요일, 성탄절</b>이라 <b>고양이</b> 이야기가 먼저 열립니다. 위의 단추로 <b>강아지</b>와 <b>반려식물</b>로 바꿔 보십시오. 트리 장식과 성탄 화분, 손님맞이로 고양이가 놀랄 일이 많은 날입니다. 세 가지만 살펴 주시면 한겨울도 편안합니다.</p>
+
+<figure class="epfig" data-zoom="1" data-zoom-title="성탄절 고양이, 조심할 것 3가지" data-zoom-alt="트리 장식과 전선 조심, 백합과 초콜릿 금지, 따뜻한 물그릇과 자리 만들기를 정리한 도표" data-zoom-meta="에브리데이 포스트 · 반려동물 · 2026-12-25">
+  <img src="images/companion-20261225-cat.png" alt="성탄절 고양이 조심할 것 3가지 — 1 트리 장식·전선 조심 2 백합·초콜릿은 절대 금지 3 따뜻한 물그릇과 자리" width="1080" height="440" loading="lazy">
+  <figcaption>성탄절 고양이 금요일 돌보기 3가지 — 그림을 누르면 크게 볼 수 있습니다.</figcaption>
+</figure>
+
+<div class="comp" id="companion">
+  <div class="comp__tabs" role="tablist" aria-label="반려 코너 고르기">
+    <button class="comp__tab" type="button" role="tab" data-comp="dog" aria-selected="true">🐶 강아지</button>
+    <button class="comp__tab" type="button" role="tab" data-comp="cat" aria-selected="false">🐱 고양이</button>
+    <button class="comp__tab" type="button" role="tab" data-comp="plant" aria-selected="false">🪴 반려식물</button>
+  </div>
+
+  <section class="comp__panel" id="compDog" role="tabpanel" aria-label="강아지">
+    <p class="comp__when">월·목요일에 먼저 열립니다</p>
+    <h3>겨울 강아지 — 이럴 땐 이렇게</h3>
+    <div class="comp__tips">
+      <div class="comp__tip">
+        <p class="comp__tipT">산책 뒤 발바닥은 꼭 씻기</p>
+        <p>눈길에는 <b>제설용 소금(염화칼슘)</b>이 뿌려져 있어 발바닥 살이 붉어지거나 갈라질 수 있습니다. 집에 돌아오면 <b>미지근한 물</b>로 발바닥을 헹구고 수건으로 꼭꼭 닦은 뒤, <b>발가락 사이</b>까지 살펴 주십시오. 발을 자꾸 핥으면 물기나 이물질이 있는지 확인하고 <b>동물병원</b>에 보여 주십시오.</p>
+      </div>
+      <div class="comp__tip">
+        <p class="comp__tipT">영하 5도 이하면 짧게</p>
+        <p>성탄 연휴에 한파가 내려옵니다. 추위에 약한 <b>소형견·단모종·노령견</b>은 영하 5도 이하에서 <b>10~15분</b>만 산책하십시오. 몸집에 맞는 방한복과 신발을 신기고, <b>얼음판과 녹은 소금물</b>은 피해 걷게 하십시오. 추워서 다리를 들거나 떨면 바로 안아서 집으로 돌아옵니다.</p>
+      </div>
+      <div class="comp__tip">
+        <p class="comp__tipT">따뜻한 물과 실내 놀이</p>
+        <p>찬 바닥에 놓인 물그릇은 <b>실온</b>으로 옮기고 하루 두 번 갈아 주십시오. 난방기 바로 앞에 <b>장시간 두지 않아</b> 화상이나 건조를 막습니다. 산책이 짧아진 날에는 <b>집에서 공놀이 · 노즈워크</b>로 10분만 놀아 주면 밤에 차분하게 잡니다.</p>
+      </div>
+    </div>
+
+    <h3>접종·심장사상충 관리 계산기</h3>
+    <div class="calc" data-calc="dog">
+      <div class="calc__grid">
+        <label class="calc__field">이름 <input type="text" id="dogName" placeholder="예: 뽀삐" autocomplete="off"></label>
+        <label class="calc__field">태어난 달 <input type="month" id="dogBirth" placeholder="2020-05"></label>
+        <label class="calc__field">마지막 종합백신 <input type="date" id="dogVacc"></label>
+        <label class="calc__field">마지막 광견병 <input type="date" id="dogRabies"></label>
+        <label class="calc__field">마지막 심장사상충 약 <input type="date" id="dogHeart"></label>
+      </div>
+      <button class="calc__btn" type="button" id="dogCalc">다음 날짜 계산하기</button>
+      <div class="calc__out" id="dogOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="comp__panel" id="compCat" role="tabpanel" aria-label="고양이" hidden>
+    <p class="comp__when is-now">화·금요일에 먼저 열립니다</p>
+    <h3>성탄절 고양이 — 이럴 땐 이렇게</h3>
+    <div class="comp__tips">
+      <div class="comp__tip">
+        <p class="comp__tipT">트리 장식과 전선은 손이 닿지 않게</p>
+        <p>반짝이 줄, 리본, 작은 트리 장식은 고양이가 삼키면 장에 걸려 위험합니다. <b>손이 닿는 낮은 가지에는 장식을 달지 마십시오.</b> 트리 전선은 <b>채나 호스로 감싸</b> 씹지 못하게 하고 콘센트 쪽은 가려 두십시오. 장식을 삼킨 것 같으면 바로 <b>동물병원</b>에 가십시오.</p>
+      </div>
+      <div class="comp__tip">
+        <p class="comp__tipT">백합·초콜릿은 꼭 피하기</p>
+        <p><b>백합</b>은 고양이에게 치명적이어서 꽃가루나 꽃병의 물을 만져도 위험합니다. 성탄 화분은 백합을 피하고, <b>초콜릿·양파·마늘·건포도</b>도 주지 마십시오. 손님이 오면 문이 열릴 때 고양이가 밖으로 나가지 않게 한 번 더 살피십시오.</p>
+      </div>
+      <div class="comp__tip">
+        <p class="comp__tipT">물그릇과 따뜻한 자리</p>
+        <p>물그릇을 <b>난방기에서 조금 떨어진 따뜻한 자리</b>에 두고 <b>하루 두 번</b> 갈아 주십시오. 추울 때는 <b>푹신한 방석</b>과 낮은 발판을 마련해 주시고, 낮에 <b>10분만 실컷 놀아 주면</b> 밤이 한결 조용해집니다. 미끄러운 바닥에는 <b>매트</b>를 깔아 관절을 보호해 주십시오.</p>
+      </div>
+    </div>
+
+    <h3>접종·건강검진 관리 계산기</h3>
+    <div class="calc" data-calc="cat">
+      <div class="calc__grid">
+        <label class="calc__field">이름 <input type="text" id="catName" placeholder="예: 나비" autocomplete="off"></label>
+        <label class="calc__field">태어난 달 <input type="month" id="catBirth" placeholder="2020-05"></label>
+        <label class="calc__field">마지막 종합백신 <input type="date" id="catVacc"></label>
+        <label class="calc__field">마지막 광견병 <input type="date" id="catRabies"></label>
+        <label class="calc__field">마지막 건강검진 <input type="date" id="catCheck"></label>
+      </div>
+      <button class="calc__btn" type="button" id="catCalc">다음 날짜 계산하기</button>
+      <div class="calc__out" id="catOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="comp__panel" id="compPlant" role="tabpanel" aria-label="반려식물" hidden>
+    <p class="comp__when">수·토·일요일에 먼저 열립니다</p>
+    <h3>겨울 화분 — 이럴 땐 이렇게</h3>
+    <div class="comp__tips">
+      <div class="comp__tip">
+        <p class="comp__tipT">물은 아침에, 흙을 찌르고</p>
+        <p>손가락으로 흙을 <b>2~3cm 찔러</b> 바싹 말랐을 때만 눅은 물로 <b>아침</b>에 주십시오. 저녁에 주면 밤 추위로 뿌리가 얼 수 있습니다.</p>
+      </div>
+      <div class="comp__tip">
+        <p class="comp__tipT">잎 먼지를 닦고 시든 잎 정리</p>
+        <p>젖은 천으로 <b>잎 앞뒤를 살살</b> 닦아 볕을 잘 받게 해 주시고, 난방기 바람에서 1m 이상 떨어뜨려 두십시오.</p>
+      </div>
+    </div>
+
+    <h3>내 환경에 맞는 반려식물 찾기</h3>
+    <div class="plant">
+      <div class="plant__q">
+        <p class="plant__label">1. 우리 집 햇빛은?</p>
+        <div class="plant__opts" data-q="sun">
+          <button type="button" data-v="0">☀️ 햇빛이 잘 듦</button>
+          <button type="button" data-v="1">⛅ 반그늘</button>
+          <button type="button" data-v="2">🌑 어두운 편</button>
+        </div>
+      </div>
+      <div class="plant__q">
+        <p class="plant__label">2. 물주기는 어느 쪽입니까?</p>
+        <div class="plant__opts" data-q="water">
+          <button type="button" data-v="0">💧 자주 (흙이 마르면 바로)</button>
+          <button type="button" data-v="1">🚿 가끔 (일주일이나 열흘에 한 번)</button>
+          <button type="button" data-v="2">😅 자주 잊어버리는 편</button>
+        </div>
+      </div>
+      <button class="calc__btn" type="button" id="plantPick">나에게 맞는 식물 보기</button>
+      <div class="plant__out" id="plantOut" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+
+<p class="card-hint">넣으신 날짜와 이름은 <b>이 기기 안에만</b> 저장되고 어디로도 보내지 않습니다. 접종 간격은 보통 1년을 기준으로 계산한 어림이니, 아이 나이와 병원 기록에 따라 다를 수 있습니다. 마지막 결정은 <b>동물병원</b>에서 하십시오.</p>

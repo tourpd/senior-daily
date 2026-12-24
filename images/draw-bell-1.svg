@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="1단계 중심 선">
+  <rect width="160" height="160" rx="20" fill="#FBF6EC"/>
+  <line x1="80" y1="30" x2="80" y2="122" stroke="#C9A86A" stroke-width="3" stroke-dasharray="6 5"/><line x1="46" y1="124" x2="114" y2="124" stroke="#C9A86A" stroke-width="3" stroke-dasharray="6 5"/><circle cx="80" cy="30" r="4" fill="#C9A86A"/>
+  <text x="80" y="148" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#6B4A1C" font-weight="700">1단계 중심 선</text>
+</svg>
