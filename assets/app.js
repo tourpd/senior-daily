@@ -1119,18 +1119,14 @@
   }
 
   /* ═══ 소리 ════════════════════════════════ */
-  function speak(text, lang) {
-    if (!('speechSynthesis' in window)) { toast('이 브라우저에서는 소리를 재생할 수 없습니다.'); return; }
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = lang || 'ko-KR';
-    u.rate = 0.92;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
-  }
+  /* 무료 기계 음성(edge-tts)으로 만든 옛 파일 — 다시 들려 드리지 않습니다(2026-12-25 대표 지시).
+     기기에 든 기계 음성(speechSynthesis)도 쓰지 않습니다. */
+  var BANNED_AUDIO = /-(hello-(en|zh|ja)|quote-en)\.mp3$/;
   function bindAudio(root) {
     $$('[data-audio]', root).forEach(function (btn) {
       if (btn.dataset.bound) return;
       btn.dataset.bound = '1';
+      if (!btn.dataset.audio || BANNED_AUDIO.test(btn.dataset.audio)) { btn.hidden = true; btn.style.display = 'none'; return; }
       var wrap = btn.closest('.player, .lang, .quote, .lab');
       var status = wrap ? wrap.querySelector('.player__status') : null;
       var audio = null;
@@ -1158,15 +1154,12 @@
           audio.addEventListener('ended', function () { setPlaying(false); upd(); });
           audio.addEventListener('error', function () {
             setPlaying(false);
-            if (btn.dataset.say) speak(btn.dataset.say, btn.dataset.lang);
-            else toast('녹음 파일을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3600);
+            toast('녹음 파일을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3600);
           });
         }
         if (audio.paused) {
           var p = audio.play();
-          if (p && p.catch) p.then(function () { setPlaying(true); upd(); }).catch(function () {
-            if (btn.dataset.say) speak(btn.dataset.say, btn.dataset.lang);
-          });
+          if (p && p.catch) p.then(function () { setPlaying(true); upd(); }).catch(function () { setPlaying(false); });
           else { setPlaying(true); upd(); }
         } else { audio.pause(); setPlaying(false); upd(); }
       });
@@ -1544,50 +1537,16 @@
     var box = root.querySelector('#dailyQuote');
     if (!box || box.dataset.inited) return;
     box.dataset.inited = '1';
-    var au = root.querySelector('#quoteEnAudio');
-    var src = box.dataset.quoteAudio || '';
-    var line = box.dataset.quoteSay || '';
     var statusEl = root.querySelector('#quoteEnStatus');
-    var playBtn = root.querySelector('#quoteEnPlay');
-    var slowBtn = root.querySelector('#quoteEnSlow');
+    var listenBtns = root.querySelector('.qten__btns');
     var recBtn = root.querySelector('#quoteEnRec');
     var mineBtn = root.querySelector('#quoteEnMine');
     var mineAu = root.querySelector('#quoteEnMineA');
     var recT = root.querySelector('#quoteEnRecT');
-    var broken = false;
-    if (au && src) { try { au.src = src; } catch (e) { broken = true; } }
-
-    function setStatus(t) { if (statusEl) statusEl.textContent = t; }
-    function speakOut(rate) {
-      if (!('speechSynthesis' in window)) { setStatus('이 브라우저에서는 소리를 들을 수 없습니다.'); return; }
-      var u = new SpeechSynthesisUtterance(line);
-      u.lang = 'en-US';
-      u.rate = rate || 0.95;
-      speechSynthesis.cancel();
-      speechSynthesis.speak(u);
+    if (listenBtns) {   // 옛 호의 ‘원어민 발음 듣기’(기계 음성) 단추는 감춥니다.
+      listenBtns.style.display = 'none';
+      if (statusEl) statusEl.textContent = '한글 발음을 보며 천천히 따라 읽어 보십시오.';
     }
-    function play(rate, label) {
-      if (!au || broken || !src) {
-        speakOut(rate);
-        setStatus(label + ' — 기기 음성으로 들려 드렸습니다.');
-        return;
-      }
-      try { au.playbackRate = rate; } catch (e) {}
-      try { au.currentTime = 0; } catch (e) {}
-      var p = null;
-      try { p = au.play(); } catch (e) { p = null; }
-      if (p && p.then) {
-        p.then(function () { setStatus(label + ' — 소리로 듣고 계십니다.'); })
-         .catch(function () { broken = true; speakOut(rate); setStatus(label + ' — 기기 음성으로 들려 드렸습니다.'); });
-      } else if (p) {
-        setStatus(label + ' — 소리로 듣고 계십니다.');
-      } else {
-        broken = true; speakOut(rate); setStatus(label + ' — 기기 음성으로 들려 드렸습니다.');
-      }
-    }
-    if (au) au.addEventListener('error', function () { broken = true; });
-    if (playBtn) playBtn.addEventListener('click', function () { play(1, '원어민 발음'); });
-    if (slowBtn) slowBtn.addEventListener('click', function () { play(0.75, '천천히 듣기'); });
 
     // ── 내 목소리 녹음(이 화면에서만, 저장하지 않음) ──
     var rec = null, chunks = [], recTimer = null, recUrl = null;
@@ -1654,7 +1613,7 @@
           if (mineBtn) mineBtn.hidden = false;
           rec = null;
           resetRecBtn();
-          if (recT) recT.textContent = '방금 녹음한 내 목소리입니다. 원어민 발음과 견주어 보십시오.';
+          if (recT) recT.textContent = '방금 녹음한 내 목소리입니다. 한 번 더 따라 읽어 보십시오.';
         };
         rec.start();
         recBtn.classList.add('is-rec');
@@ -4181,16 +4140,7 @@
         playing = true;
         showSeq(true);
       });
-      if (speakBtn) speakBtn.addEventListener('click', function () {
-        if (!('speechSynthesis' in window)) { status('이 브라우저에서는 소리 읽기를 쓸 수 없습니다.'); return; }
-        if (!seq.length) { status('먼저 ‘시작’을 눌러 주세요.'); return; }
-        try {
-          window.speechSynthesis.cancel();
-          var u = new SpeechSynthesisUtterance('나는 ' + seq.map(function (x) { return x.k; }).join(' 먹고 ') + ' 먹고');
-          u.lang = 'ko-KR'; u.rate = 0.85;
-          window.speechSynthesis.speak(u);
-        } catch (e) {}
-      });
+      if (speakBtn) speakBtn.style.display = 'none';   // 기기 기계 음성은 쓰지 않습니다.
 
       function enter() {
         clearTimers();

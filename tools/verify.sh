@@ -11,6 +11,7 @@ check() {  # $1=url  $2=설명
   printf '%-58s %s  (%s bytes)\n' "$2" "$code" "$size"
 }
 
+# 새 호에는 소리 파일이 없습니다(2026-12-25 — 무료 기계 음성 금지).
 echo "== 에브리데이 포스트 라이브 점검 ($DATE)"
 check "$BASE/" "첫 화면"
 check "$BASE/data/issues.json" "지난 호 목록"
@@ -98,7 +99,6 @@ for pair in 'EP_POINTS|포인트 서버 연동' 'data-pts-banner|표지 출석 �
   esac
 done
 check "$BASE/images/hero-kculture.webp" "K-컬처 카드 그림"
-check "$BASE/audio/$DATE-poem.mp3" "시 낭독 MP3"
 check "$BASE/assets/style.css" "스타일"
 check "$BASE/assets/app.js" "스크립트"
 check "$BASE/assets/pwa.js" "홈 화면 설치 도우미 스크립트"
@@ -109,12 +109,6 @@ check "$BASE/icons/icon-512.png" "홈 화면 아이콘 512"
 check "$BASE/icons/icon-192-maskable.png" "홈 화면 아이콘 192(마스커블)"
 check "$BASE/icons/icon-512-maskable.png" "홈 화면 아이콘 512(마스커블)"
 check "$BASE/icons/apple-touch-icon-180.png" "아이폰 홈 화면 아이콘"
-check "$BASE/audio/$DATE-story.mp3" "옛이야기 낭독 MP3"
-check "$BASE/audio/$DATE-hello-ko.mp3" "한국어 한 마디"
-check "$BASE/audio/$DATE-hello-en.mp3" "영어 한 마디"
-check "$BASE/audio/$DATE-hello-zh.mp3" "중국어 한 마디"
-check "$BASE/audio/$DATE-hello-ja.mp3" "일본어 한 마디"
-check "$BASE/audio/$DATE-quote-en.mp3" "고전 영어 명대사 음성"
 check "$BASE/images/bg-alley.png" "배경 그림(골목)"
 check "$BASE/images/bg-village.png" "배경 그림(시골)"
 check "$BASE/images/exercise-1.svg" "운동 도해"

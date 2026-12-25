@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""명화 큐레이터 코너의 음성 해설(MP3)을 만듭니다. (edge-tts · 무료 인공지능 음성)
+"""명화 큐레이터 코너의 음성 해설(MP3)을 만듭니다. (speech CLI)
 
    해설 대본은 content/_shared/art.json 의 narration 에 있습니다.
    파일 이름은 날짜와 무관하게 고정입니다(audio/art-<slug>.mp3).
@@ -14,7 +14,6 @@
    모든 오디오는 맨 앞에 0.6초(LEAD_SILENCE) 무음을 붙여 첫 글자가 잘리지 않게 만듭니다.
 """
 import asyncio, json, os, subprocess, sys
-import edge_tts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED = os.path.join(ROOT, "content", "_shared")

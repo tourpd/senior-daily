@@ -21,9 +21,9 @@
 | 04 | 📜 오늘의 역사 | 03-history.html | 날짜별 국내·해외·인류사 3~4건 · 연도 배지·제목·‘오늘 우리에게’ 해설 · `images/hero-history.webp` (30대 역사 선생님) |
 | 05 | 오늘의 명화 큐레이터 | 11-art.html | 명화 1점 + 큐레이터 해설 3줄 · 40초 음성 · 8점 돌아가며 · **그림을 누르면 전체 화면 확대(라이트박스, 1×→2×→3× · 두 번 누르기 · 손가락 벌리기 · 밀어 보기)** |
 | 06 | 요일별 맞춤 운동 | 01-exercise.html | AI 체조 강사 + 유튜브 자리(`youtubeId`) + 30초 타이머 3동작 |
-| 07 | 배워보세요 | 02-learn.html | 동백꽃 4단계 그리기 · 4개국어 듣기 |
+| 07 | 배워보세요 | 02-learn.html | 그림 4단계 그리기 · 4개국어 한 마디 |
 | 08 | 젊은 세대 이해하기 (칩: 세대이해) | 15-slang.html | 요즘 노는 법·유행 3가지(네컷사진·러닝크루·톡 문화) + 신조어 2개(뜻·손주 예문·말 거는 법) + 퀴즈 2문제 · `_shared/slang.json` 에서 날마다 회전 |
-| 09 | 귀로 듣는 책 | 03-listen.html | 시 낭독 · 옛이야기 낭독 (MP3) |
+| 09 | 오늘의 책 · 오늘의 시 | 03-listen.html | 시 전문 · 옛이야기 읽기 |
 | 10 | 오늘은 뭐 먹을까? | 04-food.html | AI 셰프의 1인분 건강 밥상 · 장보기 복사 · 키트 자리 |
 | 11 | 오늘의 스타일 코디 | 09-style.html | 내 사진 + 나들이·모임·겨울 룩 3가지, 저장 |
 | 12 | 내 사진, 그 시절로 | 05-photo.html | 사진 1~2장 + 글귀 → 옛날 사진/엽서 (Canvas) |
@@ -159,13 +159,14 @@ tools/                제작 도구 (apps_script_inquiry.gs · apps_script_point
 
 ## 한 호 더 만들기
 
-1. `content/<날짜>/` 폴더를 만들고 `meta.json` 과 코너 HTML 조각을 씁니다.
-   `meta.json` 의 `sections[]` 순서가 카드 순서입니다. 각 항목:
-   `id, num, kicker, title, sub, file, hero, heroAlt, shareText` (+ 선택 `focus: true`, `youtubeId`).
-2. `python3 tools/make_audio.py <날짜>` — 낭독 MP3 (edge-tts).
-3. `python3 tools/build_issue.py` — `data/<날짜>.json` + `data/issues.json`.
-4. `bash tools/deploy.sh "<날짜> 제N호"` — 빌드·커밋·푸시·Pages 확인.
-5. 1~3분 뒤 라이브에서 확인.
+1. `drafts/<날짜>.json` — 원고 한 장을 씁니다. 가장 최근 원고를 본떠 값만 바꿉니다.
+2. `python3 tools/compose_issue.py <날짜>` — 코너 HTML·`meta.json`·도표를 만듭니다. 지난 호와 겹치는 소식·시·밥상, 빠진 그림, 낱말판 오류가 있으면 멈춥니다.
+3. `python3 tools/build_issue.py <날짜>` — `data/<날짜>.json` + `data/issues.json`.
+4. 커밋해서 `main` 에 올리면 1~3분 뒤 발행됩니다. `bash tools/verify.sh <날짜>` 로 확인합니다.
+
+- **소리 파일은 만들지 않습니다.** 무료 기계 음성(edge-tts)은 영구 금지입니다(2026-12-25 대표 지시). 옛 호의 영어·중국어·일본어 소리 단추는 `assets/app.js` 의 `BANNED_AUDIO` 가 감춥니다.
+- 도표 글꼴은 Pretendard 하나입니다(`assets/fonts/`).
+- 운동·반려 코너는 요일별로 지난 호 본문을 다시 쓰고, 추억사진·코디·오목·놀이터는 앞 호를 이어 씁니다.
 
 `meta.json` 의 최상위 `crossword`(낱말판)와 `styleLooks`(코디 3종)는 카드가 직접 읽습니다.
 낱말 단서는 `번호+가로/세로` 또는 **낱말 이름** 으로 적으면 됩니다(이름으로 적는 편이 안전).
@@ -185,7 +186,7 @@ tools/                제작 도구 (apps_script_inquiry.gs · apps_script_point
 | `images/curator.webp` | AI 큐레이터 얼굴 |
 | `audio/art-<slug>.mp3` | 해설 음성(날짜와 무관한 고정 이름) |
 
-- 해설 음성은 `python3 tools/make_curation_audio.py --seconds` 로 만듭니다(edge-tts). 없는 것만 만들고, `--all` 이면 전부 다시 만듭니다.
+- 해설 음성은 `python3 tools/make_curation_audio.py --seconds` 로 만듭니다(speech CLI). 없는 것만 만들고, `--all` 이면 전부 다시 만듭니다.
 - 그림을 새로 넣으려면 `art.json` 에 항목을 더하고, 그림은 webp(긴 변 1200px 안팎)로 넣은 뒤 음성을 만드시면 됩니다.
 
 ## 그림 도구
@@ -204,7 +205,7 @@ tools/                제작 도구 (apps_script_inquiry.gs · apps_script_point
 - 시 「서시」: 윤동주(1917~1945) — 보호기간 만료로 자유 이용 / 「콩쥐팥쥐」는 다시 쓴 글
 - 명화: 반 고흐·모네·밀레·르누아르·김홍도·신윤복 등 **저작재산권 보호기간이 지난 그림**만. 그림마다 작가·소장처·출처(위키미디어 공용)를 카드에 적습니다.
 - 캐릭터 얼굴: `images` CLI 로 새로 만든 그림
-- 음성: edge-tts 인공지능 합성 음성
+- 음성: 옛 호의 시·이야기 낭독과 명화 해설만 남아 있습니다(speech CLI). 새로 만들지 않습니다.
 - 사진(스타일·추억사진)과 감사 일기·반려동물 접종 기록은 **브라우저 안에서만** 처리하고(localStorage) 서버로 보내지 않습니다.
 - 오늘의 소식은 보건복지부·질병관리청·지자체 보도자료처럼 **실제 확인된 내용만** 싣고 카드에 출처를 밝힙니다.
 - K-컬처의 제도 안내(65세 이상 외래 정액제 등)는 **국민건강보험법 시행규칙 별표 3** 기준을 적고, 시설 요금·운영시간은 그 시설이 공개한 값만 씁니다.

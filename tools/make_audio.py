@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""지면에 들어갈 소리(MP3)를 만듭니다. (성우 — speech CLI · edge-tts)
+"""지면에 들어갈 소리(MP3)를 만듭니다. (성우 — speech CLI)
 
    코너별 성우 배정 (2026-12-18 대표 지시 — 코너마다 다른 목소리):
      · 시 낭독 (poem)                 ko-kr-storyteller-9  — 차분한 여성 해설자, 연과 연 사이 0.9초 여백
      · 고전 낭독 (story / classic)    손녀·손주 두 어린이  — content/_shared/classic.json 의 대화 대본
                                         (손녀: ko-kr-assistant-3 피치 ×1.15 / 손주: ko-kr-assistant-5 피치 ×1.22)
-     · 고전 영어 명대사 (quote-en)    en-US-GuyNeural — 원어민 남성 (문장은 content/<날짜>/02-learn.html 의 data-quote-say)
-     · 4개국어 한 마디 (hello-*)       ko: ko-kr-assistant-3 (밝은 여성) / en: en-US-JennyNeural /
-                                        zh: zh-CN-XiaoyiNeural / ja: ja-JP-NanamiNeural
+     · 한국어 한 마디 (hello-ko)     ko-kr-assistant-3 (밝은 여성)
+
+   무료 기계 음성(edge-tts)은 영구 금지입니다(2026-12-25 대표 지시). 영어·중국어·일본어 소리는 만들지 않습니다.
+   speech 명령이 없는 컴퓨터에서는 실행하지 않아도 됩니다. 새 호는 소리 없이 발행합니다.
 
    쓰는 법:
        python3 tools/make_audio.py 2026-12-17            # 그날 소리 전부
-       python3 tools/make_audio.py 2026-12-17 story      # 한 가지만 (poem|story|quote-en|hello-ko|...)
+       python3 tools/make_audio.py 2026-12-17 story      # 한 가지만 (poem|story|hello-ko)
        python3 tools/make_audio.py 2026-12-17 --lead     # 이미 만든 그날 소리 맨 앞에 0.6초 무음만 다시 붙이기
 
    모든 오디오는 맨 앞에 0.6초(LEAD_SILENCE) 무음을 붙여 첫 글자가 잘리지 않게 만듭니다.
 """
-import asyncio, html as htmllib, json, os, re, shutil, subprocess, sys, tempfile
-import edge_tts
+import html as htmllib, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIO = os.path.join(ROOT, "audio")
@@ -27,12 +27,8 @@ os.makedirs(AUDIO, exist_ok=True)
 
 # ── 성우 배정표 ──
 POEM_VOICE = "ko-kr-storyteller-9"       # 차분한 여성 해설자 (시 낭독)
-QUOTE_EN_VOICE = "en-US-GuyNeural"       # 원어민 남성 (고전 영어 명대사)
 HELLO = [
     ("hello-ko", "ko-kr-assistant-3", "좋은 하루 보내세요."),
-    ("hello-en", "en-US-JennyNeural", "Have a nice day."),
-    ("hello-zh", "zh-CN-XiaoyiNeural", "祝您今天愉快。"),
-    ("hello-ja", "ja-JP-NanamiNeural", "よい一日を。"),
 ]
 
 # 2026-12-25(제9호) — 크리스티나 로제티 「깊은 겨울에(A Christmas Carol / In the Bleak Midwinter)」
@@ -66,16 +62,11 @@ def dur(path):
 
 
 def speak(text, voice, out_mp3):
-    """speech CLI 로 읽습니다(ko-kr-… · en-US-… 등)."""
+    """speech CLI 로 읽습니다(ko-kr-… · 등)."""
     r = subprocess.run(["speech", text, "--voice", voice, "--out", out_mp3],
                        capture_output=True, text=True)
     if r.returncode != 0 or not os.path.exists(out_mp3) or os.path.getsize(out_mp3) < 400:
         raise RuntimeError("speech 실패(%s): %s" % (voice, (r.stderr or r.stdout)[:300]))
-
-
-async def edge_say(text, voice, out_mp3, rate="-8%"):
-    c = edge_tts.Communicate(text, voice, rate=rate)
-    await c.save(out_mp3)
 
 
 def to_wav(src_mp3, dst_wav, pitch=1.0, tempo=1.0):
@@ -182,28 +173,17 @@ def hello_texts(date_str):
     with open(p, encoding="utf-8") as f:
         html = f.read()
     out = dict((h[0], h[2]) for h in HELLO)
-    for code in ("ko", "en", "zh", "ja"):
+    for code in ("ko",):
         m = re.search(r'data-audio="audio/[^"]*-hello-%s\.mp3"[^>]*?data-say="([^"]+)"' % code, html)
         if m:
             out["hello-" + code] = htmllib.unescape(m.group(1))
     return out
 
 
-def quote_text(date_str):
-    p = os.path.join(CONTENT, date_str, "02-learn.html")
-    with open(p, encoding="utf-8") as f:
-        html = f.read()
-    m = re.search(r'data-quote-say="([^"]+)"', html)
-    if not m:
-        raise RuntimeError("data-quote-say 를 찾지 못했습니다: " + p)
-    return m.group(1).replace("&amp;", "&").replace("&quot;", '"').replace("&#39;", "'")
-
-
-async def main(date_str, only=None):
+def main(date_str, only=None):
     jobs = [
         ("poem", os.path.join(AUDIO, "%s-poem.mp3" % date_str)),
         ("story", os.path.join(AUDIO, "%s-story.mp3" % date_str)),
-        ("quote-en", os.path.join(AUDIO, "%s-quote-en.mp3" % date_str)),
     ]
     for name, _voice, _text in HELLO:
         jobs.append((name, os.path.join(AUDIO, "%s-%s.mp3" % (date_str, name))))
@@ -215,18 +195,11 @@ async def main(date_str, only=None):
             make_poem(path)
         elif name == "story":
             make_classic(path)
-        elif name == "quote-en":
-            tmpm = os.path.join(TMP, "quote_en.mp3")
-            await edge_say(quote_text(date_str), QUOTE_EN_VOICE, tmpm, rate="-8%")
-            add_lead_silence(tmpm, path)   # 맨 앞 0.6초 한 호흡
         else:
             voice = dict((h[0], h[1]) for h in HELLO)[name]
             text = hello_texts(date_str)[name]
             tmpm = os.path.join(TMP, name + ".mp3")
-            if name == "hello-ko":
-                speak(text, voice, tmpm)
-            else:
-                await edge_say(text, voice, tmpm, rate="-8%")
+            speak(text, voice, tmpm)
             add_lead_silence(tmpm, path)   # 맨 앞 0.6초 한 호흡
         print("  · %-28s %6.1f초  (%4.0f KB)" % (os.path.basename(path), dur(path), os.path.getsize(path) / 1024))
 
@@ -236,7 +209,7 @@ if __name__ == "__main__":
     only = sys.argv[2] if len(sys.argv) > 2 else None
     if only == "--lead":
         # 이미 만든 그날 오디오 맨 앞에 0.6초 무음만 다시 붙입니다(다시 읽지 않음).
-        for nm in ("poem", "story", "quote-en", "hello-ko", "hello-en", "hello-zh", "hello-ja"):
+        for nm in ("poem", "story", "hello-ko"):
             p = os.path.join(AUDIO, "%s-%s.mp3" % (date, nm))
             if os.path.exists(p):
                 add_lead_silence(p)
@@ -244,6 +217,6 @@ if __name__ == "__main__":
         clean()
         sys.exit(0)
     try:
-        asyncio.run(main(date, only))
+        main(date, only)
     finally:
         clean()

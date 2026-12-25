@@ -300,11 +300,11 @@ window.EPI18N = (function () {
       es: { kicker: 'Generaciones', title: 'Entender a los jóvenes', sub: 'Cómo se divierten hoy + jerga del día' }
     },
     listen: {
-      ko: { kicker: '책', title: '귀로 듣는 책 · 오늘의 시', sub: '오늘의 시와 고전 낭독 · 손녀·손주 대화' },
-      en: { kicker: 'Books', title: 'Books for the Ear · Today’s Poem', sub: 'Today’s poem and a classic tale · read by two children' },
-      ja: { kicker: '本', title: '耳で読む本 · 今日の詩', sub: '今日の詩と古典朗読 · 孫娘・孫息子の会話' },
-      zh: { kicker: '听书', title: '用耳朵读书 · 今日之诗', sub: '今日之诗与古典朗读 · 孙辈对话' },
-      es: { kicker: 'Libros', title: 'Libros para el oído · poema del día', sub: 'Poema del día y un cuento clásico · diálogo de niños' }
+      ko: { kicker: '책', title: '오늘의 책 · 오늘의 시', sub: '오늘의 시와 고전 이야기' },
+      en: { kicker: 'Books', title: 'Today’s Poem & Tale', sub: 'Today’s poem and a classic tale' },
+      ja: { kicker: '本', title: '今日の詩と物語', sub: '今日の詩と古典の物語' },
+      zh: { kicker: '书', title: '今日诗与故事', sub: '今日的诗与古典故事' },
+      es: { kicker: 'Libros', title: 'Poema y cuento de hoy', sub: 'El poema de hoy y un cuento clásico' }
     },
     food: {
       ko: { kicker: '밥상', title: '오늘은 뭐 먹을까?', sub: '제철 재료로 끓이는 1인분 건강 밥상' },
