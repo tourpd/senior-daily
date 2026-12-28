@@ -1,0 +1,64 @@
+<p class="card-lead">사진첩 속 사진을 <b>한 장, 또는 두 장</b> 올려 보세요. 옛날 우리 동네 배경에 나란히 앉혀 70~80년대 사진처럼 만들어 드립니다. 이번 주는 <b>겨울·연말 글귀</b>로 새로 꾸몄습니다. 사진은 <b>이 기기 안에서만</b> 쓰이고 어디에도 올라가지 않습니다.</p>
+
+<div class="lab" id="photoLab">
+  <div class="lab__stage">
+    <canvas id="labCanvas" width="1000" height="700" aria-label="추억 사진 미리보기"></canvas>
+    <div class="lab__empty" id="labEmpty">
+      <b>아직 사진이 없습니다</b>
+      <span>아래의 <strong>‘첫 번째 사진’</strong>을 눌러 주세요.</span>
+      <small></small>
+    </div>
+  </div>
+
+  <div class="lab__cta">
+    <label class="file-btn" for="labFile">📷 첫 번째 사진
+      <input type="file" id="labFile" accept="image/*">
+    </label>
+    <label class="file-btn file-btn--alt" for="labFile2">＋ 함께 (두 번째)
+      <input type="file" id="labFile2" accept="image/*">
+    </label>
+  </div>
+
+  <div class="lab__cap">
+    <label for="labCaption">사진 아래 글귀</label>
+    <select id="labCaption">
+      <option value="겨울, 우리 동네">겨울, 우리 동네</option>
+      <option value="첫눈 오던 날">첫눈 오던 날</option>
+      <option value="그 해 겨울, 함께">그 해 겨울, 함께</option>
+      <option value="연말, 따뜻한 식탁">연말, 따뜻한 식탁</option>
+      <option value="우리 부부의 겨울">우리 부부의 겨울</option>
+      <option value="친구야, 새해에도 보자">친구야, 새해에도 보자</option>
+      <option value="">글귀 없이</option>
+    </select>
+  </div>
+
+  <div class="lab__cta lab__cta--save">
+    <button class="save-btn" type="button" id="labSave" disabled>💾 이 사진 저장</button>
+  </div>
+  <p class="lab__hint">사진을 마우스나 손가락으로 끌면 위치가 옮겨집니다. 두 장이면 왼쪽·오른쪽으로 나란히 놓입니다.</p>
+
+  <details class="more more--lab">
+    <summary>자세히 보기 — 배경·크기·옛날 느낌</summary>
+    <div class="more__body">
+      <div class="lab__controls">
+        <div>
+          <label for="labBg">배경 그림</label>
+          <select id="labBg">
+            <option value="images/bg-alley.png">옛 골목 (1978년 겨울)</option>
+            <option value="images/bg-village.png">시골 마을 (1975년 늦가을)</option>
+          </select>
+        </div>
+        <div>
+          <label for="labScale">사진 크기</label>
+          <input type="range" id="labScale" min="45" max="110" value="80" step="1">
+        </div>
+        <div>
+          <label for="labTone">옛날 느낌</label>
+          <input type="range" id="labTone" min="0" max="100" value="72" step="1">
+        </div>
+      </div>
+      <button class="save-btn save-btn--share" type="button" id="labSharePhoto" disabled>📱 친구에게 사진 보내기</button>
+      <p class="lab__hint">저장한 사진은 휴대폰의 ‘사진’이나 컴퓨터의 ‘다운로드’ 폴더에 들어갑니다.</p>
+    </div>
+  </details>
+</div>
