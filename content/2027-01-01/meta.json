@@ -1,0 +1,295 @@
+{
+ "date": "2027-01-01",
+ "weekday": "금",
+ "no": 16,
+ "label": "제16호",
+ "quote": {
+  "text": "일 년의 계획은 봄에 있고, 하루의 계획은 새벽에 있다.",
+  "author": "《명심보감》 입교편",
+  "note": "새해 첫날 아침입니다. 큰 계획을 세우지 않으셔도 됩니다. 오늘 아침에 물 한 잔 마시고, 안부 전화 한 통 할 사람만 정해도 좋은 시작입니다.",
+  "source": "《명심보감(明心寶鑑)》 입교편의 ‘一年之計在於春 一日之計在於寅(일년지계재어춘 일일지계재어인)’을 우리말로 옮긴 것입니다.",
+  "i18n": {
+   "en": {
+    "text": "The plan for a year is made in spring; the plan for a day is made at dawn.",
+    "note": "It is the first morning of the new year. You need no grand plan. Drink a glass of water and choose one person to call today. That is already a good beginning.",
+    "source": "From the Myeongsim Bogam (Precious Mirror of the Heart).",
+    "author": "Myeongsim Bogam"
+   },
+   "ja": {
+    "text": "一年の計は春にあり、一日の計は寅の刻（夜明け）にあり。",
+    "note": "新年最初の朝です。大きな計画を立てなくても大丈夫です。水を一杯飲み、今日電話をかける人を一人決めるだけでも、よい始まりです。",
+    "source": "『明心宝鑑』より。",
+    "author": "『明心宝鑑』立教篇"
+   },
+   "zh": {
+    "text": "一年之计在于春，一日之计在于寅。",
+    "note": "今天是新年的第一个早晨。不必定下宏大的计划。喝一杯水，想好今天要给谁打个问候电话，就是很好的开始。",
+    "source": "出自《明心宝鉴》。",
+    "author": "《明心宝鉴》立教篇"
+   },
+   "es": {
+    "text": "El plan del año se hace en primavera; el plan del día, al amanecer.",
+    "note": "Es la primera mañana del año. No hace falta un gran plan. Beba un vaso de agua y elija a una persona a quien llamar hoy. Ya es un buen comienzo.",
+    "source": "Del Myeongsim Bogam (Espejo precioso del corazón).",
+    "author": "Myeongsim Bogam"
+   }
+  }
+ },
+ "lead": {
+  "label": "창간사 · 편집장의 말",
+  "paragraphs": [
+   "2026년 12월 17일, 어른을 위한 신문 한 장이 처음 여러분께 찾아갔습니다. 이름은 <strong>「에브리데이 포스트」</strong>입니다. 뉴스도 있고 급한 소식도 있지만, 이 신문은 조금 다릅니다. 읽고 나면 몸이 조금 가벼워지고, 손이 조금 근질거리고, 오늘 하루가 조금 기다려지는 그런 신문입니다.",
+   "길게 내리지 않습니다. <strong>한 화면에 한 가지씩</strong>, 모두 열일곱 장입니다. 화면을 손가락으로 좌우로 밀거나, 아래의 <strong>‘다음’</strong> 단추를 누르면 다음 장이 넘어옵니다. 마지막 장에서 한 번 더 누르면 다시 첫 장으로 돌아옵니다. 위의 코너 이름(명언·감사일기·소식·역사…)을 누르면 그 장으로 바로 갑니다.",
+   "글씨가 작으면 위의 <strong>‘글자 크게’</strong>를 눌러 주십시오. 혼자 보기 아까운 날에는 각 장 아래의 <strong>‘친구에게 보내기’</strong>로 한 장 보내 주십시오. 아침마다 <strong>세 줄 감사 일기</strong>를 먼저 적어 보시고, 그날그날 챙기실 <strong>소식 네 가지</strong>도 함께 보십시오. 오늘도 건강하십시오."
+  ]
+ },
+ "sections": [
+  {
+   "id": "gratitude",
+   "kicker": "감사일기",
+   "file": "13-gratitude.html",
+   "title": "세 줄 미리 감사 일기",
+   "sub": "아침에 먼저 감사 세 줄 · 말로 써도 됩니다",
+   "shareText": "오늘의 세 줄 감사 일기",
+   "hero": "images/hero-gratitude.webp",
+   "heroAlt": "아침 햇살이 드는 나무 책상 위에 펼친 일기장과 따뜻한 차 한 잔, 붉은 동백꽃 한 송이",
+   "num": "01"
+  },
+  {
+   "id": "news",
+   "kicker": "소식",
+   "file": "14-news.html",
+   "title": "오늘의 소식 — 금요일 챙길 것",
+   "sub": "새해 첫날 아침 영하 16℃ 한파 · 위기가구 30만 원 바로 지급 · 홀수 해 출생 건강검진 · 홍천장",
+   "shareText": "오늘 챙겨야 할 소식",
+   "hero": "images/hero-news.webp",
+   "heroAlt": "큰 활자를 펼친 신문과 돋보기, 따뜻한 차가 놓인 나무 식탁",
+   "num": "02"
+  },
+  {
+   "id": "kculture",
+   "kicker": "K-컬처",
+   "file": "17-kculture.html",
+   "title": "🇰🇷 K-컬처 & K-힐링",
+   "sub": "한국 문화 · K-의료·한의학 · 시니어 건강·피부 · 힐링 코스 · 글로벌 문의",
+   "shareText": "K-컬처 & K-힐링 — 한국 문화·건강·힐링 코스와 글로벌 문의",
+   "hero": "images/hero-kculture.webp",
+   "heroAlt": "따뜻한 한옥 마루에 놓인 차 한 잔과 온천 김이 피어오르는 한국 전통 웰니스 그림",
+   "num": "03"
+  },
+  {
+   "id": "history",
+   "num": "04",
+   "kicker": "역사",
+   "file": "03-history.html",
+   "title": "📜 오늘의 역사",
+   "sub": "1월 1일 — 소행성 세레스 발견·노예 해방 선언·쓰레기 종량제·유로의 탄생",
+   "shareText": "오늘의 역사 — 1월 1일, 세계와 우리가 함께 걸어온 길",
+   "hero": "images/hero-history.webp",
+   "heroAlt": "지구본과 역사책, 연표가 있는 따뜻한 서재에서 손짓하며 이야기하는 안경 쓴 30대 남자 역사 선생님"
+  },
+  {
+   "id": "art",
+   "num": "05",
+   "kicker": "명화",
+   "file": "11-art.html",
+   "title": "오늘의 명화 큐레이터",
+   "sub": "매일 한 점 · 큐레이터의 삼 분 감상",
+   "shareText": "오늘의 명화 한 점과 큐레이터의 해설",
+   "hero": "images/art-starry-night.webp",
+   "heroAlt": "별이 소용돌이치는 밤하늘 아래 잠든 마을과 사이프러스 나무",
+   "focus": true
+  },
+  {
+   "id": "exercise",
+   "num": "06",
+   "kicker": "운동",
+   "file": "01-exercise.html",
+   "title": "요일별 맞춤 운동",
+   "sub": "금요일 — 의자에 앉아 하는 다리·무릎 운동",
+   "shareText": "금요일 다리·무릎 운동 3동작 — 앉아서 다리 펴기·발목 당겼다 밀기·다리 벌렸다 모으기",
+   "hero": "images/hero-exercise-legs.webp",
+   "heroAlt": "의자에 앉아 한쪽 다리를 쭉 뻗어 올리며 다리 운동을 하는 밝은 표정의 30대 여자 체조 선생님",
+   "youtubeId": ""
+  },
+  {
+   "id": "learn",
+   "num": "07",
+   "kicker": "배움",
+   "file": "02-learn.html",
+   "title": "배워보세요",
+   "sub": "새해의 희망 한 줄 · 4개국어 새해 인사 · 눈사람 따라 그리기",
+   "shareText": "오늘의 영어 명대사, 4개국어 한 마디, 그림 따라 그리기",
+   "hero": "images/hero-learn.webp",
+   "heroAlt": "따뜻한 식탁에서 색연필로 그림을 함께 그리는 젊은 선생님 두 사람"
+  },
+  {
+   "id": "slang",
+   "kicker": "세대이해",
+   "file": "15-slang.html",
+   "title": "젊은 세대 이해하기",
+   "sub": "요즘 젊은이들의 새해 다짐 지키는 법 + 오늘의 신조어",
+   "shareText": "요즘 젊은이들의 새해 다짐 지키는 법",
+   "hero": "images/hero-slang.webp",
+   "heroAlt": "30대 젊은 여자 선생님 두 명이 휴대폰 화면을 함께 보며 웃고 이야기하는 따뜻한 그림",
+   "num": "08"
+  },
+  {
+   "id": "listen",
+   "num": "09",
+   "kicker": "책",
+   "file": "03-listen.html",
+   "title": "오늘의 책 · 오늘의 시",
+   "sub": "로버트 번스 「올드 랭 사인」 · 고전 「열두 동물의 달리기」",
+   "shareText": "오늘의 시와 고전 이야기",
+   "hero": "images/hero-listen.webp",
+   "heroAlt": "창가 안락의자에 앉아 차를 곁에 두고 눈을 감은 채 이야기를 듣는 30대 남자 선생님"
+  },
+  {
+   "id": "food",
+   "num": "10",
+   "kicker": "밥상",
+   "file": "04-food.html",
+   "title": "오늘은 뭐 먹을까?",
+   "sub": "금요일 — 1인분 소고기 떡국",
+   "shareText": "1인분 소고기 떡국 레시피",
+   "hero": "images/hero-food.webp",
+   "heroAlt": "뚝배기에 끓는 국 한 그릇 — 건더기와 대파가 보이고 김이 모락모락 나는 모습"
+  },
+  {
+   "id": "style",
+   "num": "11",
+   "kicker": "스타일",
+   "file": "09-style.html",
+   "title": "오늘의 스타일 코디",
+   "sub": "월요일~주말 3룩 — 한파 보온 · 나들이 · 새해 모임",
+   "shareText": "오늘의 스타일 코디",
+   "hero": "images/style-winter.webp",
+   "heroAlt": "겨울 외출 차림의 30대 남자 선생님 전신 그림",
+   "focus": true
+  },
+  {
+   "id": "photo",
+   "num": "12",
+   "kicker": "추억사진",
+   "file": "05-photo.html",
+   "title": "내 사진, 그 시절로 한 장",
+   "sub": "혼자 한 장, 둘이 두 장 · 겨울·새해 글귀 · 이 기기 안에서만",
+   "shareText": "내 사진으로 만드는 추억 사진",
+   "hero": "images/hero-photo.webp",
+   "heroAlt": "오래된 사진첩과 옛 가족사진을 들여다보는 모습",
+   "focus": true
+  },
+  {
+   "id": "omok",
+   "num": "13",
+   "kicker": "오목",
+   "file": "10-omok.html",
+   "title": "오목 한판",
+   "sub": "컴퓨터와 한판 · 이기면 급수가 오릅니다",
+   "shareText": "컴퓨터와 오목 한판",
+   "hero": "images/hero-omok.webp",
+   "heroAlt": "바둑판과 흑백 돌, 돌을 놓는 손",
+   "focus": true,
+   "layout": "board"
+  },
+  {
+   "id": "playground",
+   "num": "14",
+   "kicker": "놀이터",
+   "file": "06-playground.html",
+   "title": "두뇌 놀이터",
+   "sub": "가로세로 · 칠교놀이 · 산수 · 기억력 꼬리물기",
+   "shareText": "오늘의 두뇌 놀이터 — 칠교·산수·기억력",
+   "hero": "images/hero-quiz.webp",
+   "heroAlt": "알록달록한 칠교 조각과 색종이 놀이",
+   "focus": true,
+   "layout": "board"
+  },
+  {
+   "id": "companion",
+   "num": "15",
+   "kicker": "반려·식물",
+   "file": "16-companion.html",
+   "title": "반려동물 · 반려식물",
+   "sub": "금요일은 고양이 날 — 겨울 돌보기 세 가지",
+   "shareText": "고양이 겨울 돌보기 세 가지",
+   "hero": "images/hero-companion.webp",
+   "heroAlt": "햇살 드는 거실 마루에 나란히 앉은 강아지와 고양이, 옆에 놓인 산세베리아·스파티필름·몬스테라 화분"
+  }
+ ],
+ "crossword": {
+  "title": "새해 첫날 낱말 퀴즈",
+  "size": 5,
+  "grid": [
+   "새해.전화",
+   "벽지.통장"
+  ],
+  "clues": {
+   "새해": "새로 시작하는 해. 오늘이 그 첫날입니다.",
+   "벽지": "벽에 바르는 종이. 이사할 때 새로 바릅니다.",
+   "새벽": "날이 밝아 올 무렵.",
+   "해지": "맺은 계약을 중간에 끝내는 것. 휴대폰이나 보험을 그만둘 때 씁니다.",
+   "전화": "멀리 있는 사람과 목소리로 이야기하는 것. “여보세요?”",
+   "통장": "은행에서 돈이 들고 난 것을 적어 주는 작은 책.",
+   "전통": "옛날부터 이어 내려오는 풍습이나 문화.",
+   "화장": "얼굴에 분과 연지를 발라 곱게 꾸미는 것."
+  }
+ },
+ "styleLooks": [
+  {
+   "id": "winter",
+   "name": "한파 월요일 보온 룩",
+   "emoji": "❄️",
+   "image": "images/style-winter.webp",
+   "colors": [
+    "#E8A33D",
+    "#F6EEDC",
+    "#3D4C5C"
+   ],
+   "when": "한파 아침 외출, 병원 가는 날, 이른 아침 시장 보기, 눈발 오는 날",
+   "hair": "귀를 덮는 니트 모자. 머리가 눌리지 않게 조금 헐렁한 사이즈가 좋습니다.",
+   "outer": "무릎 위까지 오는 가벼운 패딩. 겨자색이나 밤색을 고르면 어두운 겨울 거리에서도 잘 보입니다.",
+   "top": "목이 긴 기모 니트 위에 크림색 울 머플러를 한 번 감고, 앞은 푹 여밉니다.",
+   "acc": "손잡이 가방보다 가벼운 크로스백. 장갑은 손끝이 잘 움직이는 니트 장갑으로.",
+   "shoes": "미끄럽지 않은 밑창의 방한 부츠. 양말은 발목까지 올라오는 기모 양말을 신습니다.",
+   "tip": "겉옷은 한 겹, 속은 얇게 두 겹. 실내에 들어가서 벗기 쉬운 구성이 가장 좋습니다."
+  },
+  {
+   "id": "outing",
+   "name": "겨울 주말 나들이 룩",
+   "emoji": "🌿",
+   "image": "images/style-outing.webp",
+   "colors": [
+    "#E7D8BE",
+    "#8FA98B",
+    "#FFFDF8"
+   ],
+   "when": "가까운 전통시장 나들이, 강변 산책, 토요일 오전 볼일",
+   "hair": "짧게 다듬은 머리에 작은 헤어핀 하나. 바람이 세면 귀가 덮이는 니트 모자를 더합니다.",
+   "outer": "가벼운 베이지 카디건이나 누빔 조끼. 무거운 코트보다 움직이기 편합니다.",
+   "top": "아이보리 면 셔츠나 부드러운 니트. 목이 답답하면 브이넥으로.",
+   "acc": "세이지빛 스카프를 목에 한 번만 둘러 주세요. 손목에는 가벼운 시계 하나면 충분합니다.",
+   "shoes": "쿠션 좋고 밑창이 무늬진 흰색 운동화. 발등이 높으면 벨크로(찍찍이) 신발이 편합니다.",
+   "tip": "색은 세 가지까지만. 크림·세이지·베이지로 맞추면 어떤 옷장에서도 어색하지 않습니다."
+  },
+  {
+   "id": "meeting",
+   "name": "모임 단정 룩",
+   "emoji": "🕯️",
+   "image": "images/style-meeting.webp",
+   "colors": [
+    "#2C3E5C",
+    "#A9C3DA",
+    "#8A6A45"
+   ],
+   "when": "새해 친구 모임, 가족 모임, 경조사",
+   "hair": "깔끔하게 빗어 넘기고, 옆머리는 짧게 정돈합니다. 흰머리는 그대로 두어도 좋습니다.",
+   "outer": "남색 재킷 한 벌. 어깨선이 살아 있으면 등이 곧아 보입니다. 실내가 따뜻하면 재킷만 벗어도 단정합니다.",
+   "top": "옅은 하늘색 셔츠에 단추 두 개만 열고, 속에 흰 러닝셔츠를 받칩니다.",
+   "acc": "손목의 시계와 어두운 색 허리띠. 안경은 깨끗이 닦아 주세요. 넥타이는 없어도 됩니다.",
+   "shoes": "가벼운 갈색 로퍼나 깔끔한 단화. 굽이 2cm 이하인 것이 오래 서 있어도 편합니다.",
+   "tip": "모임 자리에는 밝은 색 셔츠가 얼굴을 환하게 보이게 합니다. 주머니에는 손수건 한 장."
+  }
+ ]
+}
